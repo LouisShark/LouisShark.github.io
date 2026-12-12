@@ -81,7 +81,9 @@ function announce(message) {
     if (!menu.contains(event.target)) setOpen(false);
   });
   navbar.addEventListener('focusout', event => {
-    if (!navbar.contains(event.relatedTarget)) setOpen(false);
+    // WebKit blurs the first link with no next focus before a tap becomes a click.
+    // Only close on a known focus transfer. The click handler covers taps.
+    if (event.relatedTarget && !navbar.contains(event.relatedTarget)) setOpen(false);
   });
 
   const models = document.querySelectorAll('[data-model-filter]');
@@ -101,7 +103,7 @@ function announce(message) {
   const quick = Array.from(dialog.querySelector('template').content.querySelectorAll('a'), link => ({
     title: link.textContent, path: link.href, group: link.dataset.group, target: link.target,
     summary: link.dataset.detail || '', tags: link.dataset.model
-      ? [link.dataset.group, 'AI 测试结果', link.hostname, link.dataset.model.replace(/\s/g, '')] : []
+      ? [link.dataset.group, 'AI Demo', link.hostname, link.dataset.model.replace(/\s/g, '')] : [link.dataset.group]
   }));
   const normalize = text => text.normalize('NFKC').toLowerCase();
   let articles = window.offlineArticles;
@@ -317,7 +319,7 @@ function announce(message) {
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) {
     const trigger = document.querySelector('.search-trigger');
     trigger.querySelector('kbd').textContent = 'Ctrl K';
-    trigger.setAttribute('aria-label', '搜索 Ctrl K，查找文章和项目');
+    trigger.setAttribute('aria-label', '搜索 Ctrl K，查找文章、作品、项目和 Demo');
   }
   if (dialog.hasAttribute('data-autostart') && dialog.showModal) openSearch();
 })();

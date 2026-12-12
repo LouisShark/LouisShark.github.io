@@ -51,15 +51,17 @@
     
       <a href="/archives/" >归档</a>
     
-      <a href="/projects/" >项目</a>
+      <a href="/#works" >作品</a>
     
-      <a href="/ai/" >AI Demo</a>
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
     
       <a href="/about/" aria-current="page">关于</a>
     
   </nav>
   <div class="nav-actions">
-    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
       <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
     </a>
     <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
@@ -110,20 +112,20 @@
   <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
   <div class="search-field">
     <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
-    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI Demo…" autocomplete="off" aria-label="搜索文章、项目或 AI Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
     <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
   </div>
   <div id="matches" role="listbox" aria-label="搜索结果"></div>
   <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
   <template id="quick-links">
-    <a href="/ai/" data-group="页面" data-detail="AI Demo">AI 测试结果</a>
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
     
-      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI Demo" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
     
-      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI Demo" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
     
     
-      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="PromptCraft  HTML GPT 系统提示词合集与研究笔记" data-group="项目">chatgpt_system_prompt</a>
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
     
       <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
     

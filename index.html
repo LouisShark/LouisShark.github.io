@@ -334,6 +334,45 @@ main { flex: 1; }
   align-items: start;
 }
 .stories { grid-row: 1 / 3; grid-column: 1; }
+.home-grid.has-spotlight { grid-template-rows: auto auto; row-gap: clamp(2.55rem, 3.5vw, 4rem); }
+.has-spotlight .stories { grid-row: 2; }
+.has-spotlight .pins { grid-column: 2; }
+.picked { display: flex; flex-direction: column; align-self: stretch; }
+.spotlight {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  gap: clamp(1.25rem, 2.2vw, 2.65rem);
+  border-radius: .9rem;
+}
+.spotlight .art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: .9rem;
+  min-height: 11.8rem;
+  background: radial-gradient(ellipse, #e8f6ffb0, transparent 73%),
+    radial-gradient(#523dab32 1px, transparent 1.3px) center / 13px 13px,
+    linear-gradient(160deg, #d0e4ff, #b3c3ff 47%, #dfd4ff);
+}
+[data-mode="dark"] .spotlight .art {
+  background: radial-gradient(ellipse, #e8f6ff40, transparent 73%),
+    radial-gradient(#ccc1ff42 1px, transparent 1.3px) center / 13px 13px,
+    linear-gradient(150deg, #1a335d, #383375 61%, #604e8c);
+}
+.spotlight .art .app { width: min(47%, 8.2rem); filter: drop-shadow(0 .43rem 0 #282a6230); }
+.spotlight .work-spark { position: absolute; top: 17%; right: 15%; width: 12%; margin: 0; }
+.spotlight .work-spark:last-child { width: 8%; bottom: 22%; left: 14%; top: auto; transform: scaleX(-1); }
+.spotlight:is(:hover, :focus-visible) .app { transform: translateY(-4px) rotate(-3deg); }
+.spotlight .copy { align-self: center; display: grid; gap: .68rem; min-width: 0; overflow-wrap: anywhere; }
+.spotlight strong { font: 700 clamp(1.52rem, 2.14vw, 2.4rem)/1.22 var(--display); letter-spacing: -.038em; }
+.spotlight .desc { line-height: 1.85; color: var(--text); text-wrap: pretty; max-width: 23em; }
+.spotlight .readit { display: flex; align-items: center; gap: .32rem; color: var(--blue); font-weight: 560; font-size: .9rem; margin-top: .3rem; }
+.spotlight .readit .icon { width: 1.12em; height: 1.12em; }
+.aside-intro { font-size: .93rem; color: var(--muted); margin: calc(-.6 * var(--gap)) 0 1rem; }
+@media (min-width: 1001px) {
+  .has-spotlight .work-shelf { grid-column: 2; margin: 0; }
+}
 .work-shelf { margin-bottom: clamp(2.25rem, 3vw, 3.5rem); }
 .work-spark { display: inline-block; margin-left: .28em; width: .92em; height: auto; vertical-align: .05em; }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 1.2vw, 1.5rem); }
@@ -514,6 +553,9 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 }
 @media (max-width: 1000px) {
   .home-grid { display: block; max-width: 48rem; }
+  .picked { margin-bottom: 2.15rem; }
+  .spotlight { grid-template-columns: 38% 1fr; }
+  .spotlight .art { min-height: 10.8rem; }
   .pins { margin-top: 3rem; }
   .pin-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2rem; }
   .reader { display: block; max-width: 46rem; }
@@ -563,15 +605,16 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
     position: absolute;
     top: calc(100% - 2px);
     right: 0;
-    padding: .5rem 1.3rem .8rem;
-    justify-content: space-between;
-    gap: .75rem;
+    padding: .45rem .55rem .65rem;
+    gap: 0;
     background: var(--paper);
     width: min(100%, 24rem);
     border-radius: .85rem;
     color: var(--text);
     box-shadow: 0 .55rem 2.5rem rgb(8 34 66 / 14%);
   }
+  #nav-links a { flex: 1; display: grid; place-items: center; min-height: 44px; white-space: nowrap; }
+  #nav-links a::after { inset-inline: calc(50% - 1em); }
   .js .menu-open #nav-links { display: flex; }
   .coast {
     --picture: clamp(224px, 57vw, 310px);
@@ -606,7 +649,18 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   .sea-notes { bottom: calc(var(--picture) * .65); right: 8%; width: 2rem; }
   .listen { position: absolute; left: 5%; bottom: 1.25rem; padding: .45rem .95rem; font-size: .85rem; background: var(--paper); box-shadow: 0 3px 15px #08244a1c; }
   .home-grid { margin: 2rem auto 3rem; }
-  .work-shelf { margin-bottom: 2rem; }
+  .picked, .work-shelf { margin-bottom: 2rem; }
+  .picked .section-bar { margin-bottom: 1.1rem; }
+  .spotlight { gap: 1rem; grid-template-columns: 34% 1fr; }
+  .spotlight .copy { gap: .35rem; }
+  .spotlight strong { font-size: 1.36rem; }
+  .spotlight .desc { font-size: .885rem; line-height: 1.63; }
+  .spotlight .readit { font-size: .82rem; margin-top: .15rem; }
+  .spotlight .art { min-height: 8.25rem; border-radius: .73rem; }
+  .spotlight .art .app { width: min(64%, 7rem); }
+  .spotlight .work-spark { right: 10%; width: 16%; top: 11%; }
+  .spotlight .work-spark:last-child { bottom: 16%; left: 10%; width: 11%; }
+  .aside-intro { font-size: .9rem; }
   .work-shelf .work-caption strong { font-size: 1.02rem; }
   .work-shelf .work-model { font-size: .8rem; }
   .section-bar { min-height: 2rem; gap: .8rem; }
@@ -650,7 +704,6 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   .stars { font-size: .775rem; }
 }
 @media (max-width: 380px) {
-  #nav-links { padding-inline: .78rem; gap: .35rem; }
   #nav-links a { font-size: .91rem; }
   .brand { font-size: 1.12rem; }
   .contact-line { gap: .4rem; }
@@ -698,15 +751,17 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
     
       <a href="/archives/" >归档</a>
     
-      <a href="/projects/" >项目</a>
+      <a href="/#works" >作品</a>
     
-      <a href="/ai/" >AI Demo</a>
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
     
       <a href="/about/" >关于</a>
     
   </nav>
   <div class="nav-actions">
-    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
       <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
     </a>
     <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
@@ -759,11 +814,42 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 
   </div>
   <main id="main">
-<div class="wrap home-grid">
+<div class="wrap home-grid has-spotlight">
+  
+  <section class="picked" id="works" aria-labelledby="works-title">
+    <div class="section-bar"><h2 id="works-title">作品</h2></div>
+    <a class="spotlight" href="https://github.com/LouisShark/chatgpt_system_prompt" target="_blank" rel="noopener">
+      <span class="art" aria-hidden="true">
+        <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M3 2h14v1h1v1h1v10h-1v1h-5v1h2v2H5v-2h2v-1H2v-1H1V4h1V3h1Z"/><path fill="#7960dd" d="M3 3h14v1h1v9h-1v1H3v-1H2V4h1ZM8 15h4v1H8Z"/><path fill="#c5abff" d="M3 3h13v1h1v8H2V4h1ZM6 16h8v1H6Z"/><path fill="#112950" d="M4 5h12v7H4Z"/><path fill="#73ffdf" d="M6 6h1v1h1v1h1v1H8v1H7v1H6V9h1V8H6ZM10 10h4v1h-4Z"/><path fill="#f6fbff" d="M3 3h7v1H3Zm11 10h2v1h-2Z"/></svg>
+        <svg class="work-spark" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" shape-rendering="crispEdges">
+  <path fill="#df8a12" d="M8 3h3v5h2v3h5v3h-5v3h-2v5H8v-5H6v-3H1v-3h5V8h2z"/>
+  <path fill="#ffca32" d="M8 2h3v5h2v3h5v3h-5v3h-2v5H8v-5H6v-3H1v-3h5V7h2z"/>
+  <path fill="#fff4b1" d="M8 7h2v4H6v-1h2z"/>
+  <path fill="#299dff" d="M21 0h2v4h4v2h-4v4h-2V6h-4V4h4z"/>
+  <path fill="#57cde3" d="M21 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+</svg>
+
+        <svg class="work-spark" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" shape-rendering="crispEdges">
+  <path fill="#df8a12" d="M8 3h3v5h2v3h5v3h-5v3h-2v5H8v-5H6v-3H1v-3h5V8h2z"/>
+  <path fill="#ffca32" d="M8 2h3v5h2v3h5v3h-5v3h-2v5H8v-5H6v-3H1v-3h5V7h2z"/>
+  <path fill="#fff4b1" d="M8 7h2v4H6v-1h2z"/>
+  <path fill="#299dff" d="M21 0h2v4h4v2h-4v4h-2V6h-4V4h4z"/>
+  <path fill="#57cde3" d="M21 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+</svg>
+
+      </span>
+      <span class="copy">
+        <strong>PromptCraft</strong>
+        <span class="desc">不同的 GPT 为什么说话不一样？我收集了它们的系统提示词，放在一起对照着看。</span>
+        <span class="readit">在 GitHub 上看 <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+      </span>
+    </a>
+  </section>
+  
   
   <section class="work-shelf" aria-labelledby="ai-title">
     <div class="section-bar">
-      <h2 id="ai-title">AI 测试结果<svg class="work-spark" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" shape-rendering="crispEdges">
+      <h2 id="ai-title">新模型尝鲜<svg class="work-spark" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" shape-rendering="crispEdges">
   <path fill="#df8a12" d="M8 3h3v5h2v3h5v3h-5v3h-2v5H8v-5H6v-3H1v-3h5V8h2z"/>
   <path fill="#ffca32" d="M8 2h3v5h2v3h5v3h-5v3h-2v5H8v-5H6v-3H1v-3h5V7h2z"/>
   <path fill="#fff4b1" d="M8 7h2v4H6v-1h2z"/>
@@ -773,6 +859,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 </h2>
       <a class="see-more" href="/ai/">全部 Demo <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
+    <p class="aside-intro">新模型一出，就想拿它做点小玩意儿。</p>
     <div class="work-grid">
       
         
@@ -785,7 +872,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   
   <span class="work-caption">
     <strong>Purr FM</strong>
-    <span class="work-model">Astra 6.3 生成</span>
+    <span class="work-model">Astra 6.3</span>
     <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
   </span>
   
@@ -802,7 +889,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   
   <span class="work-caption">
     <strong>一张打样</strong>
-    <span class="work-model">Fable 5.2 生成</span>
+    <span class="work-model">Fable 5.2</span>
     <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
   </span>
   
@@ -1194,22 +1281,6 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
       
         
 <div class="project">
-  <a class="project-link" href="https://github.com/LouisShark/chatgpt_system_prompt" rel="noopener" target="_blank" title="https://github.com/LouisShark/chatgpt_system_prompt">
-    <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M3 2h14v1h1v1h1v10h-1v1h-5v1h2v2H5v-2h2v-1H2v-1H1V4h1V3h1Z"/><path fill="#7960dd" d="M3 3h14v1h1v9h-1v1H3v-1H2V4h1ZM8 15h4v1H8Z"/><path fill="#c5abff" d="M3 3h13v1h1v8H2V4h1ZM6 16h8v1H6Z"/><path fill="#112950" d="M4 5h12v7H4Z"/><path fill="#73ffdf" d="M6 6h1v1h1v1h1v1H8v1H7v1H6V9h1V8H6ZM10 10h4v1h-4Z"/><path fill="#f6fbff" d="M3 3h7v1H3Zm11 10h2v1h-2Z"/></svg>
-    <div class="project-copy">
-      <h3>chatgpt_system_prompt</h3>
-      <p>GPT 系统提示词合集与研究笔记</p>
-    </div>
-    
-      <span class="stars" title="GitHub 置顶快照 · 2026-12-13" aria-label="10.9k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>10.9k</span>
-    
-  </a>
-  
-</div>
-
-      
-        
-<div class="project">
   <a class="project-link" href="https://github.com/BerriAI/litellm" rel="noopener" target="_blank" title="https://github.com/BerriAI/litellm">
     <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M5 1h10v1h1v1h1v1h1v1h1v4h-1v1h1v4h-1v1h1v3H1v-3h1v-1H1v-4h1V9H1V5h1V4h1V3h1V2h1Z"/><path fill="#2585ed" d="M5 2h10v1h1v1h1v1h1v3H2V5h1V4h1V3h1ZM2 10h16v3H2Zm0 5h16v2H2Z"/><path fill="#7fd7ff" d="M5 2h9v1h1v1h1v1H3V4h1V3h1ZM2 6h13v2H2Zm0 5h13v2H2Zm0 5h13v1H2Z"/><path fill="#112950" d="M4 7h5v1H4Zm0 5h5v1H4Zm0 4h5v1H4Z"/><path fill="#f6fbff" d="M5 2h5v1H5ZM2 5h11v1H2Zm0 5h11v1H2Zm0 5h11v1H2Z"/><path fill="#e0ff74" d="M15 6h2v2h-2Zm0 5h2v2h-2Zm0 4h2v2h-2Z"/></svg>
     <div class="project-copy">
@@ -1305,20 +1376,20 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
   <div class="search-field">
     <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
-    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI Demo…" autocomplete="off" aria-label="搜索文章、项目或 AI Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
     <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
   </div>
   <div id="matches" role="listbox" aria-label="搜索结果"></div>
   <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
   <template id="quick-links">
-    <a href="/ai/" data-group="页面" data-detail="AI Demo">AI 测试结果</a>
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
     
-      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI Demo" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
     
-      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI Demo" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
     
     
-      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="PromptCraft  HTML GPT 系统提示词合集与研究笔记" data-group="项目">chatgpt_system_prompt</a>
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
     
       <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
     
