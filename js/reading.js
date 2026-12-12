@@ -1,0 +1,299 @@
+'use strict';
+
+(() => {
+  const prose = document.querySelector('.prose');
+  const progress = document.querySelector('.reading-progress');
+  const panel = document.querySelector('.toc-panel > .toc');
+  const mobile = document.querySelector('.mobile-toc');
+  const mobilePanel = mobile?.querySelector('.toc');
+  const mobileLinks = mobilePanel?.querySelectorAll('.toc-link') || [];
+  const links = Array.from(panel?.querySelectorAll('.toc-link') || []);
+  const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+  const canonical = document.querySelector('link[rel=canonical]').href;
+  const key = 'reading:' + canonical;
+  function pref(name, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(name);
+      if (value === null) localStorage.removeItem(name);
+      else localStorage.setItem(name, value);
+    } catch { /* Reading also works without storage. */ }
+  }
+
+  const sizes = document.querySelectorAll('.type-scale button');
+  function setSize(size) {
+    prose.dataset.size = size;
+    for (const button of sizes) button.setAttribute('aria-pressed', button.dataset.size === size);
+  }
+  const preferredSize = pref('reader-size');
+  setSize(['0', '1', '2'].includes(preferredSize) ? preferredSize : '1');
+  for (const button of sizes) button.addEventListener('click', () => {
+    if (prose.dataset.size === button.dataset.size) return;
+    const box = prose.getBoundingClientRect();
+    // A legacy URL can target a zero-height span inside a heading. Keep that
+    // heading in place even when the next paragraph intersects the reading line.
+    let anchor = current >= 0 && offsets[current] >= scrollY ? headings[current] : null;
+    if (!anchor && box.top < 98 && box.bottom > 98) {
+      for (const y of [98, 122, 146]) {
+        anchor = document.elementFromPoint(box.left + box.width / 2, y)?.closest('.prose > *');
+        if (anchor) break;
+      }
+    }
+    const before = anchor?.getBoundingClientRect().top;
+    setSize(button.dataset.size);
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+    measure();
+    pref('reader-size', button.dataset.size);
+  });
+
+  const resume = document.querySelector('.resume');
+  const last = Number(pref(key));
+  const range = () => Math.max(1, prose.clientHeight - innerHeight);
+  if (last > .04 && last < .98 && !location.hash && range() > 300) {
+    resume.hidden = false;
+    const jump = resume.querySelector('.continue');
+    jump.textContent = '继续上次阅读　' + Math.round(last * 100) + '% →';
+    jump.addEventListener('click', () => {
+      resume.hidden = true;
+      window.scrollBy(0, prose.getBoundingClientRect().top + range() * last - 72);
+    });
+    resume.querySelector('.forget').addEventListener('click', () => {
+      resume.hidden = true;
+      pref(key, null);
+      announce('已清除这篇的阅读进度');
+    });
+  }
+
+  let current = -1;
+  let touched = false;
+  function savePosition() {
+    if (!touched || range() < 300) return;
+    const ratio = (72 - prose.getBoundingClientRect().top) / range();
+    if (ratio > .04) pref(key, ratio < .98 ? String(ratio) : null);
+  }
+  window.addEventListener('pagehide', savePosition);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') savePosition();
+  });
+  // Move only the list containing the current section. Keep the article still.
+  function reveal(list, item) {
+    if (!list?.clientHeight || !item) return;
+    const box = list.getBoundingClientRect();
+    const row = item.getBoundingClientRect();
+    if (row.top < box.top || row.bottom > box.bottom) {
+      list.scrollTop += row.top - box.top - box.height / 3;
+    }
+  }
+
+  function fitMobileList() {
+    if (!mobile?.open || !mobile.clientHeight) return;
+    const room = () => innerHeight - mobile.getBoundingClientRect().bottom - 20;
+    if (room() < 160) mobile.scrollIntoView({block: 'start'});
+    mobile.style.setProperty('--toc-room', Math.max(80, room()) + 'px');
+    reveal(mobilePanel, mobileLinks[current]);
+  }
+
+  // Store document coordinates. A frame of scrolling only needs the current scroll offset.
+  let start, span, bottom, offsets, frame;
+  function measure() {
+    const y = window.scrollY;
+    start = prose.getBoundingClientRect().top + y - 72;
+    span = range();
+    bottom = document.documentElement.scrollHeight - innerHeight - 1;
+    offsets = headings.map(heading => heading.getBoundingClientRect().top + y);
+    updatePosition();
+  }
+  function updatePosition() {
+    const y = window.scrollY;
+    const ratio = (y - start) / span;
+    progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ratio)) + ')';
+    if (!links.length) return;
+
+    let lo = 0, hi = offsets.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (offsets[mid] <= y + 98) lo = mid + 1;
+      else hi = mid;
+    }
+    let active = lo - 1;
+    // Very short final sections cannot reach the reading line on a tall screen.
+    if (y > 0 && y >= bottom) {
+      const target = document.querySelector(':target');
+      const destination = target?.matches('.old-anchor') ? target.parentElement : target;
+      const index = headings.indexOf(destination);
+      active = index >= 0 && offsets[index] >= y ? index : headings.length - 1;
+    }
+    if (active === current) return;
+    links[current]?.removeAttribute('aria-current');
+    mobileLinks[current]?.removeAttribute('aria-current');
+    current = active;
+    mobile.querySelector('summary span').textContent = links[active]?.textContent || '';
+    if (active >= 0) {
+      links[active].setAttribute('aria-current', 'location');
+      mobileLinks[active].setAttribute('aria-current', 'location');
+      reveal(panel, links[active]);
+      if (mobile.open) reveal(mobilePanel, mobileLinks[active]);
+    }
+  }
+  mobile?.addEventListener('toggle', fitMobileList);
+  window.addEventListener('hashchange', updatePosition);
+  mobile?.addEventListener('click', event => {
+    if (event.target.closest('a')) mobile.open = false;
+  });
+  document.addEventListener('click', event => {
+    if (mobile?.open && !mobile.contains(event.target)) mobile.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile?.open) {
+      mobile.open = false;
+      mobile.querySelector('summary').focus({preventScroll: true});
+    }
+  });
+  window.addEventListener('scroll', () => {
+    touched = true;
+    if (!frame) frame = requestAnimationFrame(() => {
+      frame = 0;
+      updatePosition();
+    });
+  }, {passive: true});
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    for (const area of [prose, document.body, document.querySelector('.post-head')]) observer.observe(area);
+  }
+  document.fonts?.ready.then(measure);
+  window.addEventListener('pageshow', measure);
+  prose.addEventListener('toggle', measure, true);
+  window.addEventListener('resize', () => {
+    measure();
+    reveal(panel, links[current]);
+    fitMobileList();
+  });
+
+  async function copy(text, button) {
+    try {
+      await navigator.clipboard.writeText(text);
+      announce('已复制' + (button.matches('.copy-link') ? '链接' : '代码'));
+    } catch {
+      announce('无法访问剪贴板，请手动复制');
+    }
+  }
+  document.querySelector('.copy-link').addEventListener('click', event => {
+    copy(canonical + location.hash, event.currentTarget);
+  });
+
+  const blocks = prose.querySelectorAll('figure.highlight');
+  const wrapButtons = [];
+  const scrollAreas = prose.querySelectorAll('table, pre:not(.highlight pre)');
+  function syncScrollFocus() {
+    for (const area of scrollAreas) {
+      if (area.scrollWidth > area.clientWidth) area.tabIndex = 0;
+      else area.removeAttribute('tabindex');
+    }
+  }
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(syncScrollFocus);
+    for (const area of scrollAreas) {
+      observer.observe(area);
+      // A different font or wrapping mode can resize the contents alone.
+      if (area.tBodies?.length) observer.observe(area.tBodies[0]);
+    }
+  } else {
+    window.addEventListener('resize', syncScrollFocus);
+  }
+  function wrapLines(on) {
+    prose.classList.toggle('wrap-code', on);
+    for (const button of wrapButtons) button.setAttribute('aria-pressed', on);
+    syncScrollFocus();
+    measure();
+  }
+  blocks.forEach(block => {
+    const header = document.createElement('div');
+    header.className = 'code-head';
+    header.textContent = block.classList[1] || 'code';
+    block.querySelector('table')?.setAttribute('aria-label', header.textContent + ' 代码');
+    block.querySelector('.gutter')?.setAttribute('aria-hidden', 'true');
+    const wrap = document.createElement('button');
+    wrap.type = 'button';
+    wrap.textContent = '自动换行';
+    wrap.title = '所有代码块自动换行，隐藏行号';
+    wrap.addEventListener('click', () => {
+      const enabled = !prose.classList.contains('wrap-code');
+      wrapLines(enabled);
+      pref('reader-wrap', enabled ? 'on' : 'off');
+    });
+    wrapButtons.push(wrap);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = '复制代码';
+    button.addEventListener('click', () => {
+      const lines = block.querySelectorAll('.code pre > .line');
+      copy(lines.length ? Array.from(lines, line => line.textContent).join('\n') : block.querySelector('.code pre').innerText, button);
+    });
+    header.append(wrap, button);
+    block.prepend(header);
+  });
+  const small = matchMedia('(max-width: 600px)');
+  function adjustWrap() {
+    const preference = pref('reader-wrap');
+    wrapLines(preference ? preference === 'on' : small.matches);
+  }
+  small.addEventListener('change', adjustWrap);
+  adjustWrap();
+
+  const comments = document.getElementById('comments');
+  if (!comments) return;
+  const status = comments.querySelector('.discussion-status');
+  const expand = comments.querySelector('button');
+  const thread = document.getElementById('comment-thread');
+  const article = new URL(canonical);
+  // Only the canonical origin is allowed to submit by the repository's beaudar.json.
+  if (location.origin !== article.origin || !expand) {
+    const live = document.createElement('a');
+    live.href = new URL('#comments', article).href;
+    live.target = '_blank';
+    live.rel = 'noopener noreferrer';
+    live.textContent = '前往 ' + article.host + ' 留言';
+    status.append('本地预览不支持站内登录。', live);
+    return;
+  }
+  expand.hidden = false;
+  function showThread(open) {
+    thread.hidden = !open;
+    expand.setAttribute('aria-expanded', String(open));
+    expand.querySelector('span').textContent = open ? '收起站内评论' : '展开站内评论';
+    status.textContent = open ? '如遇加载失败或访问限制，请使用上方的 GitHub 链接。' : '';
+  }
+
+  function loadComments() {
+    showThread(thread.hidden);
+    // Preserve the editor (and any draft) across collapse and reopen.
+    if (thread.hidden || thread.childElementCount) return;
+    const script = document.createElement('script');
+    script.src = 'https://beaudar.lipk.org/client.js';
+    script.setAttribute('repo', comments.dataset.repo);
+    script.setAttribute('branch', comments.dataset.branch);
+    if (comments.dataset.issue) {
+      script.setAttribute('issue-number', comments.dataset.issue);
+    } else {
+      // Use the same path even when the visitor explicitly opened index.html.
+      script.setAttribute('issue-term', location.pathname === article.pathname ? 'pathname' : article.pathname.slice(1));
+    }
+    script.setAttribute('theme', document.documentElement.dataset.mode === 'dark' ? 'github-dark' : 'github-light');
+    script.setAttribute('keep-theme', 'false');
+    script.setAttribute('input-position', 'top');
+    script.setAttribute('comment-order', 'desc');
+    script.crossOrigin = 'anonymous';
+    script.async = true;
+    script.onerror = () => {
+      script.remove();
+      showThread(false);
+      status.textContent = '评论组件加载失败，请重试或直接前往 GitHub。';
+    };
+    thread.append(script);
+  }
+  expand.addEventListener('click', loadComments);
+  // The client consumes its own OAuth callback and removes the parameter.
+  if (new URLSearchParams(location.search).has('beaudar')) {
+    loadComments();
+    comments.scrollIntoView();
+  }
+})();

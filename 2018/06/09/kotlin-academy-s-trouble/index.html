@@ -1,918 +1,521 @@
 
-<!DOCTYPE html><html lang="zh-CN">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.28.1" theme-name="Stellar" theme-version="1.28.1">
-  
-  <meta name="generator" content="Hexo 7.2.0">
-  <meta http-equiv='x-dns-prefetch-control' content='on' />
-  
-  <meta name="renderer" content="webkit">
-  <meta name="force-rendering" content="webkit">
-  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
-  <meta name="HandheldFriendly" content="True" >
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
-  
-  <title>kotlin academy's trouble - LouisShark</title>
-
-  
-    <meta name="description" content="Kotlin puzzlers 话说已经好久没写blog了呢，又是失踪人口回归，我一直觉得不能强迫自己为了写博客而写博客，总是要为了记录点什么才行，这次我就刚好见到kotlin academy发的邮件，瞥了一眼觉得很多易错的题目蛮好(鬼畜)的，就忍不住想写了blog记录一下啦。 原文地址：Kotlin Academy  以下题目的答案和解析都下一题揭晓啦（学自夜雀 逃。 Order of null">
-<meta property="og:type" content="article">
-<meta property="og:title" content="kotlin academy&#39;s trouble">
-<meta property="og:url" content="https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/index.html">
-<meta property="og:site_name" content="LouisShark">
-<meta property="og:description" content="Kotlin puzzlers 话说已经好久没写blog了呢，又是失踪人口回归，我一直觉得不能强迫自己为了写博客而写博客，总是要为了记录点什么才行，这次我就刚好见到kotlin academy发的邮件，瞥了一眼觉得很多易错的题目蛮好(鬼畜)的，就忍不住想写了blog记录一下啦。 原文地址：Kotlin Academy  以下题目的答案和解析都下一题揭晓啦（学自夜雀 逃。 Order of null">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2018-06-09T03:15:48.000Z">
-<meta property="article:modified_time" content="2024-03-15T07:08:17.022Z">
-<meta property="article:author" content="LouisShark">
-<meta property="article:tag" content="-kotlin -易错题">
-<meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Kotlin Academy’s Trouble · LouisShark</title>
+  <meta name="description" content="x ?: 0 + y，先算哪边？来试试 14 道 Kotlin 易错题。">
+  <meta name="author" content="LouisShark">
+  <link rel="canonical" href="https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/">
   
   
+  <meta property="article:published_time" content="2018-06-09T03:15:48.000Z">
+  <meta property="article:modified_time" content="2026-12-11T16:00:00.000Z">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kotlin Academy’s Trouble","description":"x ?: 0 + y，先算哪边？来试试 14 道 Kotlin 易错题。","inLanguage":"zh-CN","mainEntityOfPage":"https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/","author":{"@type":"Person","name":"LouisShark","url":"https://ilouis.me/about/"},"datePublished":"2018-06-09T03:15:48.000Z","dateModified":"2026-12-11T16:00:00.000Z","image":"https://ilouis.me/images/coast.webp"}</script>
   
-  <meta name="keywords" content="-kotlin -易错题">
-
-  <!-- feed -->
-  
-    <link rel="alternate" href="/atom.xml" title="LouisShark" type="application/atom+xml">
-  
-
-  <link rel="stylesheet" href="/css/main.css?v=1.28.1">
-
-  
-    <link rel="shortcut icon" href="https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png">
-  
-
-  
-
-  
-</head>
-<body>
-
-<div class="l_body s:aa content tech" id="start" layout="post" ><aside class="l_left"><div class="leftbar-container">
-
-
-<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png" onerror="javascript:this.classList.add('error');this.src='https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png';"></a><a class="title" href="/"><div class="main" ff="title">LouisShark</div><div class="sub cap">博客不定期更新</div></a></div></header>
-
-<div class="nav-area">
-<div class="search-wrapper" id="search-wrapper"><form class="search-form"><a class="search-button" onclick="document.getElementById(&quot;search-input&quot;).focus();"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></a><input type="text" class="search-input" id="search-input" placeholder="站内搜索"></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div>
-
-
-<nav class="menu dis-select"></nav>
-</div>
-<div class="widgets">
-
-
-<widget class="widget-wrapper post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2017/06/23/AppCompatActivity%E7%9A%84%E4%BD%9C%E7%94%A8%E5%88%86%E6%9E%90/"><span class="title">AppCompatActivity的作用分析</span></a><a class="item title" href="/2017/07/05/Mrak-message-parts-that-should-not-be-translated/"><span class="title">Mrak message parts that should not be translated</span></a><a class="item title" href="/2018/06/09/kotlin-academy-s-trouble/"><span class="title">kotlin academy's trouble</span></a><a class="item title" href="/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/"><span class="title">ffmpeg知识点</span></a><a class="item title" href="/2017/10/11/%E6%90%AD%E5%BB%BAngnix/"><span class="title">搭建nginx</span></a><a class="item title" href="/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/"><span class="title">Kotlin的柯里化</span></a><a class="item title" href="/2017/12/12/Binder/"><span class="title">Binder随意记录</span></a><a class="item title" href="/2017/11/07/%E5%87%A0%E5%88%86%E9%92%9F%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AA%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/"><span class="title">几分钟手写一个双向链表</span></a><a class="item title" href="/2017/09/11/C++%E7%BC%96%E7%A8%8B%E9%A3%8E%E6%A0%BC%E7%AC%94%E8%AE%B0/"><span class="title">C++编程风格笔记</span></a><a class="item title" href="/2017/06/14/%E6%BB%91%E5%8A%A8%E5%86%B2%E7%AA%81%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E5%BC%8F/"><span class="title">滑动冲突的解决方式</span></a></div></widget>
-</div>
-
-</div></aside><div class="l_main" id="main">
-
-
-
-
-
-<div class="article banner top">
-  <div class="content">
-    <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
-<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a></div>
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2018-06-09T03:15:48.000Z">2018-06-09</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2024-03-15T07:08:17.022Z">2024-03-15</time></span></div></div></div>
-    
-    <div class="bottom only-title">
+  <meta property="og:title" content="Kotlin Academy’s Trouble · LouisShark">
+  <meta property="og:description" content="x ?: 0 + y，先算哪边？来试试 14 道 Kotlin 易错题。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
       
-      <div class="text-area">
-        <h1 class="text title"><span>kotlin academy's trouble</span></h1>
-        
-      </div>
-    </div>
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/projects/" >项目</a>
+    
+      <a href="/ai/" >AI 作品</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI 作品" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
     
   </div>
-  </div><article class="md-text content"><h1 id="Kotlin-puzzlers"><a href="#Kotlin-puzzlers" class="headerlink" title="Kotlin puzzlers"></a>Kotlin puzzlers</h1><blockquote>
-<p>话说已经好久没写blog了呢，又是失踪人口回归，我一直觉得不能强迫自己为了写博客而写博客，总是要为了记录点什么才行，这次我就刚好见到kotlin academy发的邮件，瞥了一眼觉得很多易错的题目蛮好(鬼畜)的，就忍不住想写了blog记录一下啦。 <strong>原文地址：<a href="https://kotlin-academy.herokuapp.com/#/">Kotlin Academy</a></strong></p>
-</blockquote>
-<p><strong>以下题目的答案和解析都下一题揭晓啦（学自夜雀 逃。</strong></p>
-<h3 id="Order-of-nullable-operators-（猫王操作符的优先级-重要提示"><a href="#Order-of-nullable-operators-（猫王操作符的优先级-重要提示" class="headerlink" title="Order of nullable operators （猫王操作符的优先级 重要提示"></a>Order of nullable operators （猫王操作符的优先级 <em>重要提示</em></h3><p><strong>Level：Beginner</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> x: <span class="built_in">Int</span>? = <span class="number">2</span></span><br><span class="line">    <span class="keyword">val</span> y: <span class="built_in">Int</span> = <span class="number">3</span></span><br><span class="line">    <span class="keyword">val</span> sum = x?:<span class="number">0</span> + y</span><br><span class="line"></span><br><span class="line">    println(sum)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      <h1>Kotlin Academy’s Trouble</h1>
+      <div class="post-meta">
+  
+  <time datetime="2018-06-09T03:15:48.000Z"><svg class="icon icon-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>2018-06-09</time>
+  
+    <time datetime="2026-12-11T16:00:00.000Z">更新于 2026-12-12</time>
+  
+  <span><svg class="icon icon-clock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.1"/></svg>8 分钟</span>
+  <span class="topic">Kotlin</span>
+</div>
 
-<p><strong>What will it print ? Some possibilities:</strong> &#x2F;&#x2F;这个不用翻译了吧…</p>
-<p>a. 3</p>
-<p>b. 5</p>
-<p>c. 2</p>
-<p>d. 0</p>
-<blockquote>
-<p>Author: Thomas Nield</p>
-</blockquote>
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>文章目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Kotlin-puzzlers"><span class="toc-text">Kotlin puzzlers</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#01-Elvis-%E5%92%8C%E5%8A%A0%E6%B3%95%E8%B0%81%E5%85%88%E7%BB%93%E5%90%88"><span class="toc-num">01</span> <span class="toc-text">Elvis 和加法谁先结合</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#02-%E9%80%86%E5%8F%98%E7%9A%84%E6%96%B9%E5%90%91"><span class="toc-num">02</span> <span class="toc-text">逆变的方向</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#03-%E8%A7%A3%E6%9E%84%E5%87%BA%E6%9D%A5%E7%9A%84%E6%98%AF%E5%88%97%E8%A1%A8%E5%90%97"><span class="toc-num">03</span> <span class="toc-text">解构出来的是列表吗</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#04-%E4%B8%80%E4%B8%B2%E6%A0%87%E7%AD%BE%E5%88%B0%E5%BA%95%E5%B9%B2%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-num">04</span> <span class="toc-text">一串标签到底干了什么</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#05-return-%E5%88%B0%E5%BA%95%E9%80%80%E5%87%BA%E5%93%AA%E4%B8%80%E5%B1%82"><span class="toc-num">05</span> <span class="toc-text">return 到底退出哪一层</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#06-%E8%B0%83%E7%94%A8-inc-%E4%BC%9A%E6%94%B9%E6%8E%89%E5%8F%98%E9%87%8F%E5%90%97"><span class="toc-num">06</span> <span class="toc-text">调用 inc 会改掉变量吗</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#07-%E5%8F%8D%E5%BC%95%E5%8F%B7%E8%83%BD%E5%8C%85%E4%BD%8F%E5%93%AA%E4%BA%9B%E5%87%BD%E6%95%B0%E5%90%8D"><span class="toc-num">07</span> <span class="toc-text">反引号能包住哪些函数名</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#08-%E5%90%8C%E5%90%8D%E5%87%BD%E6%95%B0%E4%BC%9A%E8%B0%83%E7%94%A8%E5%93%AA%E4%B8%80%E4%B8%AA"><span class="toc-num">08</span> <span class="toc-text">同名函数会调用哪一个</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#09-%E8%B4%9F%E5%8F%B7%E5%92%8C%E6%96%B9%E6%B3%95%E8%B0%83%E7%94%A8"><span class="toc-num">09</span> <span class="toc-text">负号和方法调用</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#10-apply-%E9%87%8C%E7%9A%84%E9%9A%90%E5%BC%8F%E6%8E%A5%E6%94%B6%E8%80%85"><span class="toc-num">10</span> <span class="toc-text">apply 里的隐式接收者</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#11-%E7%A9%BA%E9%93%BE%E8%A1%A8%E8%83%BD%E5%BD%93%E9%BB%98%E8%AE%A4%E5%80%BC%E5%90%97"><span class="toc-num">11</span> <span class="toc-text">空链表能当默认值吗</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#12-copy-%E4%B9%8B%E5%90%8E%E8%BF%98%E5%85%B1%E4%BA%AB%E4%BB%80%E4%B9%88"><span class="toc-num">12</span> <span class="toc-text">copy 之后还共享什么</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#13-%E4%B8%A4%E4%B8%AA-object-%E4%BA%92%E7%9B%B8%E5%BC%95%E7%94%A8"><span class="toc-num">13</span> <span class="toc-text">两个 object 互相引用</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#14-%E7%88%B6%E7%B1%BB%E6%9E%84%E9%80%A0%E6%97%B6%E8%AF%BB%E5%88%B0%E4%BA%86%E8%B0%81%E7%9A%84%E5%B1%9E%E6%80%A7"><span class="toc-num">14</span> <span class="toc-text">父类构造时读到了谁的属性</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><p>好久没写博客，失踪人口回归。一直觉得不能为了写博客硬写点什么，总得碰到一件忍不住想记下来的事。这次是 Kotlin Academy 发来的一封邮件。题目看着短，结果嘛，挺鬼畜的。</p>
+<p>下面这 14 道题来自 <a href="https://github.com/angryziber/kotlin-puzzlers">Kotlin Puzzlers</a>。先猜，再点选项看解析。能一眼看穿第三题的，我佩服你。</p>
 <span id="more"></span>
 
-<hr>
-<h3 id="Contravariance-逆变"><a href="#Contravariance-逆变" class="headerlink" title="Contravariance (逆变)"></a>Contravariance (逆变)</h3><p><strong>Level：Beginner</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Wrapper</span>&lt;<span class="type">in T</span>&gt;</span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> instanceVariableOne: Wrapper&lt;<span class="built_in">Nothing</span>&gt; = Wrapper&lt;Any&gt;() <span class="comment">//Line A</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> instanceVariableTwo: Wrapper&lt;Any&gt; = Wrapper&lt;<span class="built_in">Nothing</span>&gt;() <span class="comment">//Line B</span></span><br></pre></td></tr></table></figure>
+<h2 id="Kotlin-puzzlers"><a href="#Kotlin-puzzlers" class="headerlink" title="Kotlin puzzlers"></a>Kotlin puzzlers</h2><p>这次用 Kotlin/JVM 2.3.20 和 JDK 17 重新跑了一遍。题目彼此独立，选项中的连续输出省略了换行。第 2、7、11 题专门考编译错误。</p>
 
-<p><strong>What does it display? Some possibilities:</strong></p>
-<p>a. Both lines A and B compile.</p>
-<p>b. Lines A and B do not compile.</p>
-<p>c. Line A compiles;Line B does not.</p>
-<p>d. Line B compiles;Line A does not.</p>
-<blockquote>
-<p>Author：Allan Caine</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>c. 2</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>Elvis operator(猫王操作符，我脑补)，比<code>+</code>具有更低优先级的操作符，所以 <code>+</code>会先被计算，</p>
-<p>即 sum &#x3D; x ?: ( 0 + y) &#x3D; x ?: 3  &#x3D;  2, 使用小括号可以正确计算。</p>
-</blockquote>
-<hr>
-<h3 id="Interface-delegation-and-data-classes"><a href="#Interface-delegation-and-data-classes" class="headerlink" title="Interface delegation and data classes"></a>Interface delegation and data classes</h3><p><strong>Level：Expert</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Container</span>(</span><br><span class="line">	<span class="keyword">val</span> name: String,</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">val</span> items: List&lt;<span class="built_in">Int</span>&gt;</span><br><span class="line">) : List&lt;<span class="built_in">Int</span>&gt; <span class="keyword">by</span> items</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> (name, items) = Container(<span class="string">&quot;Kotlin&quot;</span>, listOf(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>))</span><br><span class="line">    println(<span class="string">&quot;Hello <span class="variable">$name</span>, <span class="variable">$items</span>&quot;</span>)</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h3 id="01-Elvis-和加法谁先结合"><span class="old-anchor" id="Order-of-nullable-operators-（猫王操作符的优先级-重要提示"></span><a href="#01-Elvis-和加法谁先结合" class="headerlink" title="01　Elvis 和加法谁先结合"></a>01　Elvis 和加法谁先结合</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> x: <span class="built_in">Int</span>? = <span class="number">2</span></span><br><span class="line">    <span class="keyword">val</span> y: <span class="built_in">Int</span> = <span class="number">3</span></span><br><span class="line">    <span class="keyword">val</span> sum = x ?: <span class="number">0</span> + y</span><br><span class="line"></span><br><span class="line">    println(sum)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<p><strong>What will it print? Some possibilities:</strong></p>
-<p>a. Hello Kotlin,[1, 2, 3]</p>
-<p>b. Hello Kotlin, 1</p>
-<p>c. Hello 1, 2</p>
-<p>d. Hello Kotlin, 2</p>
-<blockquote>
-<p>Author: Nikolas Havrikov</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>c. Line A compiles;Line B does not.</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p><code>Wrapper&lt;in T&gt;</code> 中的<code>T</code>是逆变的。 <code>Wrapper </code>的类型应该与<code>T</code>的子类型相反，即 <code>super T</code>。</p>
-<p>因为<code>Nothing</code>是<code>Any</code>的子类型(注:Nothing 是其他所有类型的子类型)，所以<code>Wrapper&lt;Any&gt;</code> 是<code>Wrapper&lt;Nothing&gt;</code>的子类型。</p>
-<p>Line A compiles。他将一个子类型赋值给超类。</p>
-<p>Line B does not compile。 他将一个超类赋值给子类。</p>
-</blockquote>
-<hr>
-<h3 id="WTF-with-labels"><a href="#WTF-with-labels" class="headerlink" title="WTF with labels"></a>WTF with labels</h3><p><strong>Level：Advanced</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> j = <span class="symbol">wtf@</span>&#123; n: <span class="built_in">Int</span> -&gt;</span><br><span class="line">        <span class="symbol">wtf@</span>(<span class="symbol">wtf@</span>n + <span class="symbol">wtf@</span><span class="number">2</span>)</span><br><span class="line">    &#125;(<span class="number">10</span>)</span><br><span class="line">    print(j)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>What does it display? Some possibilities:</strong></p>
-<p>a. It won’t compile</p>
-<p>b. 10</p>
-<p>c. 2</p>
-<p>d. 12</p>
-<blockquote>
-<p>Author: Dmitry Kandaloy</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>d. Hello Kotlin, 2</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p><code>private val items</code>使<code>Container.component2()</code> 私有化。</p>
-<p><code>public List&lt;T&gt;.component2()</code>定义在kotlin-stdlib中的扩展函数。</p>
-<p><code>Container</code>用by delegation的方式实现了接口<code>List&lt;Int&gt;</code>，因此调用了上面的扩展函数。</p>
-<p>所以，(name, items)解构后第二个参数就是伪代码就是listOf(1, 2, 3).component2()</p>
-<p>你可以在JB的issue tracker中找到以下讨论：</p>
-<p><a href="https://youtrack.jetbrains.com/issue/KT-24308">https://youtrack.jetbrains.com/issue/KT-24308</a></p>
-</blockquote>
-<hr>
-<h3 id="Return-in-Function-literal"><a href="#Return-in-Function-literal" class="headerlink" title="Return in Function literal"></a>Return in Function literal</h3><p><strong>Level：Beginner</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">f1</span><span class="params">()</span></span> &#123;</span><br><span class="line">    (<span class="number">1.</span><span class="number">.4</span>).forEach&#123;</span><br><span class="line">        <span class="keyword">if</span> (it == <span class="number">2</span>) <span class="keyword">return</span></span><br><span class="line">        println(it)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">f2</span><span class="params">()</span></span> &#123;</span><br><span class="line">    (<span class="number">1.</span><span class="number">.4</span>).forEach(<span class="function"><span class="title">fun</span><span class="params">(it)</span></span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (it == <span class="number">2</span>) <span class="keyword">return</span></span><br><span class="line">        println(it)</span><br><span class="line">    &#125;)</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    f1()</span><br><span class="line">    f2()</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>What does it display? Some possibilities:</strong></p>
-<p>a. 134134</p>
-<p>b. 1134</p>
-<p>c. 1341</p>
-<p>d. Doesn’t compile.</p>
-<blockquote>
-<p>Author: Marcin Moskala</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>d. 12</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>哈哈哈，这就是一个很普通的lambda表达式加上一堆的label啦。别想多</p>
-</blockquote>
-<hr>
-<h3 id="Int-plus-plus"><a href="#Int-plus-plus" class="headerlink" title="Int plus-plus"></a>Int plus-plus</h3><p><strong>Level：Beginner</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    <span class="keyword">var</span> i = <span class="number">0</span></span><br><span class="line">    println(i.inc())</span><br><span class="line">    println(i.inc())</span><br><span class="line"></span><br><span class="line">    <span class="keyword">var</span> j = <span class="number">0</span></span><br><span class="line">    println(j++)</span><br><span class="line">    println(++j)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>What does it display? Some possibilities:</strong></p>
-<p>a. 0, 1, 0, 1</p>
-<p>b. 0, 1, 0, 2</p>
-<p>c. 1, 1, 0, 2</p>
-<p>d. 1, 2, 0, 2</p>
-<blockquote>
-<p>Author: Dmitry Kandalov</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>b. 1134</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>当我们想要在lambda表达式中使用<code>return</code>即从闭包返回的时候，我们需要使用label标签，譬如<code>return@forEach</code>.</p>
-<p>因为<code>for-each</code>是内联函数同时允许非局部返回，所以<code>return</code>就会结束<code>f1</code>方法。</p>
-</blockquote>
-<hr>
-<h3 id="Function-names"><a href="#Function-names" class="headerlink" title="Function names"></a>Function names</h3><p><strong>Level：Expert</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> ``<span class="params">()</span></span> &#123;&#125;</span><br><span class="line"><span class="function"><span class="keyword">fun</span> ` `<span class="params">()</span></span> &#123;&#125;</span><br><span class="line"><span class="function"><span class="keyword">fun</span> `everything works.`<span class="params">()</span></span> &#123;&#125;</span><br><span class="line"><span class="function"><span class="keyword">fun</span> `1/1/ <span class="keyword">is</span> ok; 1/0 <span class="keyword">is</span> an error`<span class="params">()</span></span>&#123;&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>Which functions have acceptable names? Some possibilities:</strong></p>
-<p>a. ok; ok; ok; ok</p>
-<p>b. error; ok; ok;  error;</p>
-<p>c. error; ok; error; error;</p>
-<p>d. error; error; error; error;</p>
-<blockquote>
-<p>Author: Dmitry Kandalov</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>c. 1, 1, 0, 2</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>前缀++（++j）增加数值并且返回增加后新的值，但是后缀++（i++）虽然同样增加数值但<strong>它返回的是未增加老的值</strong>。</p>
-<p>本题带有迷惑的地方是kotlin函数<code>inc()</code>的前缀和后缀.详细请看</p>
-<p><a href="https://www.kotlincn.net/docs/reference/operator-overloading.html#%E9%80%92%E5%A2%9E%E4%B8%8E%E9%80%92%E5%87%8F">递增和递减</a></p>
-</blockquote>
-<hr>
-<h3 id="Receivers-wars"><a href="#Receivers-wars" class="headerlink" title="Receivers wars"></a>Receivers wars</h3><p><strong>Level：Advanced</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(<span class="string">&quot;Top-level rule&quot;</span>)</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> &#123;</span><br><span class="line">        println(<span class="string">&quot;Extension receiver rule&quot;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Test</span> &#123;</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> &#123;</span><br><span class="line">        println(<span class="string">&quot;Dispatch receiver rule&quot;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> Foo.<span class="title">foo</span><span class="params">()</span></span> &#123;</span><br><span class="line">        println(<span class="string">&quot;Member extension function rule&quot;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> Foo.<span class="title">test</span><span class="params">()</span></span> &#123;</span><br><span class="line">        foo()</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">testFoo</span><span class="params">()</span></span> &#123;</span><br><span class="line">        Foo().test()</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    Test().testFoo()</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>Which does it display? Some possibilities:</strong></p>
-<p>a. Top-level rule</p>
-<p>b. Extension receiver rule</p>
-<p>c. Dispatch receiver rule</p>
-<p>d. Member extension function rule</p>
-<blockquote>
-<p>Author: Marcin Moskalatma</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>c. error; ok; error; error;</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<ol>
-<li>:声明必须要有名字</li>
-<li>:Ok</li>
-<li>和 4. : 命名包含非法字符，”,”  “;” 和 “&#x2F;“</li>
-</ol>
-</blockquote>
-<hr>
-<h3 id="Negative-numbers"><a href="#Negative-numbers" class="headerlink" title="Negative numbers"></a>Negative numbers</h3><p><strong>Level：Advanced</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    println(-<span class="number">1.</span>inc())</span><br><span class="line">    println(<span class="string">&quot;, &quot;</span>)</span><br><span class="line">    println(<span class="number">1</span> + -(<span class="number">1</span>))</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>Which does it display? Some possibilities:</strong></p>
-<p>a. 0, 0</p>
-<p>b. Won’t compile in line 4</p>
-<p>c. 0, 2</p>
-<p>d. -2, 0</p>
-<blockquote>
-<p>Author: Marcin Moskala</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>b. Extension receiver rule</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>当我们有一个扩展接收者(Foo)时，接收者的方法(method)要优先于同class内的其他函数。</p>
-<p>不可能会打印“Member extension function rule”,因为当方法(method)和扩展函数(extension function)有冲突时，方法(method)总是胜利。</p>
-</blockquote>
-<hr>
-<h3 id="Child-apply"><a href="#Child-apply" class="headerlink" title="Child apply"></a>Child apply</h3><p><strong>Level：Advanced</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">Node</span>(<span class="keyword">val</span> name: String) &#123;</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">lookup</span><span class="params">()</span></span> = <span class="string">&quot;lookup in: <span class="variable">$name</span>&quot;</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Example</span>: <span class="type">Node</span>(<span class="string">&quot;container&quot;</span>) &#123;</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">createChild</span><span class="params">(name: <span class="type">String</span>)</span></span>: Node? = Node(name)</span><br><span class="line">    <span class="keyword">val</span> child1 = createChild(<span class="string">&quot;child1&quot;</span>)?.apply &#123;</span><br><span class="line">        println(<span class="string">&quot;child1 <span class="subst">$&#123;lookup()&#125;</span>&quot;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">val</span> child2 = createChild(<span class="string">&quot;child2&quot;</span>).apply &#123;</span><br><span class="line">        println(<span class="string">&quot;child2 <span class="subst">$&#123;lookup()&#125;</span>&quot;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    Example()</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>Which does it display? Some possibilities:</strong></p>
-<p>a. child1 lookup in: child1;child2 lookup in : child2</p>
-<p>b. child1 lookup in: child1;child2 lookup in : container</p>
-<p>c. child1 lookup in: container;child2 lookup in : child2</p>
-<p>d. none of the above</p>
-<blockquote>
-<p>Author: Dmitry Kandalov</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>d. -2, 0</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>这两种情况我们都给<code>Int</code>使用了前缀减(<code>unaryMinus()</code>)操作符，<code>-1</code>和<code>1.unaryMinux()</code>是相等的。这就是为什么<code>1+ -(1)</code>是正常的。</p>
-<p><code>-1.inc()</code>返回 <code>-2</code>是因为<code>inc</code>是先使用的操作符，这表达式和<code>1.inc().unaryMinus()</code>是相等的.</p>
-<p>可以加括号来解决此问题，<code>(-1).inc()</code>。</p>
-</blockquote>
-<hr>
-<h3 id="Subtypes-and-Generics-List"><a href="#Subtypes-and-Generics-List" class="headerlink" title="Subtypes and Generics: List"></a>Subtypes and Generics: List</h3><p><strong>Level：Advanced</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title class_">LinkedList</span>&lt;<span class="type">T</span>&gt;</span><br><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Node</span>&lt;<span class="type">T</span>&gt;(</span><br><span class="line">    <span class="keyword">val</span> payload: T,</span><br><span class="line">    <span class="keyword">var</span> next: LinkedList&lt;T&gt; = EmptyList</span><br><span class="line">) : LinkedList&lt;T&gt;()</span><br><span class="line"><span class="keyword">object</span> EmptyList : LinkedList&lt;<span class="built_in">Nothing</span>&gt;()</span><br></pre></td></tr></table></figure>
-
-<p><strong>Will it compile?If not, what do I need to do? Some possibilities:</strong></p>
-<p>a. Looks great.This code will compile as is.</p>
-<p>b. A sealed class cannot have a type parameter.</p>
-<p>c. Write sealed class LinkedList<in T>.</p>
-<p>d. Write sealed class LinkedList<out T></p>
-<blockquote>
-<p>Author: Allan Caine</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>b. child1 lookup in: child1;child2 lookup in : container</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p><code>createChild</code> 返回一个可空的对象，所以<code>child2</code>的<code>apply </code>的接收者是<code>Node？</code>。</p>
-<p>我们不能在未解包的情况下直接调用<code>lookup</code>.如果想要调用则应该使用<code>this?.lookup()</code>。</p>
-<p>因为没有这样做，编辑器会找他能使用的<code>lookup</code>方法，即<code>Example</code>的上下文的lookup。</p>
-</blockquote>
-<hr>
-<h3 id="Copy"><a href="#Copy" class="headerlink" title="Copy"></a>Copy</h3><p><strong>Level：Advanced</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Container</span>(<span class="keyword">val</span> list: MutableList&lt;String&gt;)</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> list = mutableListOf(<span class="string">&quot;one&quot;</span>, <span class="string">&quot;two&quot;</span>)</span><br><span class="line">    <span class="keyword">val</span> c1 = Container(list)</span><br><span class="line">    <span class="keyword">val</span> c2 = c1.copy()</span><br><span class="line">    list += <span class="string">&quot;oops&quot;</span></span><br><span class="line">    println(c2.list.joinToString())</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>What does it display? Some possibilities:</strong></p>
-<p>a. one, two.</p>
-<p>b. one,two,oops</p>
-<p>c. UnsupportedOperationException</p>
-<p>d. will not compile</p>
-<blockquote>
-<p>Author: Anton Keks</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>d. Write sealed class LinkedList<out T></p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>目前所写的代码不能正确编译。<code>Node&lt;T&gt;</code>的属性<code>next</code>不能给<code>EmptyList</code>的默认值。</p>
-<p><code>LinkedList&lt;T&gt;</code>对于泛型<code>T</code>是不变的。而<code>EmptyList</code>是<code>LinkedList&lt;Nothing&gt;</code>。无论<code>T</code>的类型是什么<code>LinkedList&lt;Nothing&gt;</code>都是唯一类型。</p>
-<p>而只要使<code>LinkedList</code>关于<code>T</code>协变，即使<code>LinkedList&lt;Nothing&gt;</code>是每个<code>LinkedList</code>的子类型，因为<code>Nothing</code>是任意类型的子类型。</p>
-<p>密封类可以有类型参数(type parameters). Kotlin <code>object</code>不能有类型参数(type parameters). 所以b错</p>
-<p>如果LinkedList是逆变的，<code>LinkedList&lt;Nothing&gt;</code>就变成所有LinkedList的父类型。然而本题要求的是子类型</p>
-<p>更多解释可以参考：</p>
-<p><a href="https://blog.kotlin-academy.com/kotlins-nothing-its-usefulness-in-generics-5076a6a457f7">https://blog.kotlin-academy.com/kotlins-nothing-its-usefulness-in-generics-5076a6a457f7</a></p>
-</blockquote>
-<hr>
-<h3 id="Cyclic-object-construction"><a href="#Cyclic-object-construction" class="headerlink" title="Cyclic object construction"></a>Cyclic object construction</h3><p><strong>Level：Expert</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">A</span>(<span class="keyword">val</span> x: Any?)</span><br><span class="line"><span class="keyword">object</span> B : A(C)</span><br><span class="line"><span class="keyword">object</span> C : A(B)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    println(B.x)</span><br><span class="line">    println(C.x)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>What does it print? Some possibilities:</strong></p>
-<p>a. null; null</p>
-<p>b.C@2de80c; null</p>
-<p>c. ExceptionInInitializerError</p>
-<p>d. will not compile</p>
-<blockquote>
-<p>Author: Hiroshi Kurokawa</p>
-</blockquote>
-<p><strong>上题答案：</strong></p>
-<p>b. one,two,oops</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>data class的copy方法是一个浅拷贝(仅复制字段的引用)。使得data class immutable</p>
-<p>来避免此类问题。</p>
-</blockquote>
-<hr>
-<h3 id="Overriding-properties-that-are-used-in-a-parent"><a href="#Overriding-properties-that-are-used-in-a-parent" class="headerlink" title="Overriding properties that are used in a parent"></a>Overriding properties that are used in a parent</h3><p><strong>Level：Expert</strong></p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">Parent</span>(<span class="keyword">open</span> <span class="keyword">val</span> a: String) &#123;</span><br><span class="line">    <span class="keyword">init</span> &#123; print(a) &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Children</span>(<span class="keyword">override</span> <span class="keyword">val</span> a: String): Parent(a)</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> &#123;</span><br><span class="line">    Children(<span class="string">&quot;abc&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>What will it print? Some possibilities:</strong></p>
-<p>a. abc</p>
-<p>b.Unresolved reference: a</p>
-<p>c.Nothing,it won’t compile</p>
-<p>d. null</p>
-<p><strong>上题答案：</strong></p>
-<p>b.C@2de80c; null</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>Singleton对象的初始化顺序是通过尝试按照他们的依赖关系进行拓扑排序来确定的。</p>
-<p>在初始化周期的情况下，完整的拓扑排序是不可能的，并且有可能观察循环中涉及的对象的值为null，</p>
-<p>如果将此值传递给期望不可为空类型的函数，则可能导致异常</p>
-<p>如果A的构造函数取非空的参数，就会抛出异常</p>
-<p><code>B</code> 初始化需要 <code>C</code>，<code>C</code> 初始化需要 <code>B</code>。咦，<code>B</code> 还没初始化完成呢，那么哪来的 <code>B</code> 呢，只能是 <code>null</code> 了啊！ 取自<a href="https://aisia.moe/2017/12/28/kotlin-puzzlers/">夜雀</a>博客</p>
-<p>参考链接：<a href="http://jetbrains.github.io/kotlin-spec/#_singleton_objects">http://jetbrains.github.io/kotlin-spec/#_singleton_objects</a></p>
-</blockquote>
-<p><strong>本题答案：</strong></p>
-<p>d. null</p>
-<p><strong>解析：</strong></p>
-<blockquote>
-<p>这是kotlin的implement已知的最大问题，请看一下java代码</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">class</span> <span class="title class_">Parent</span>&#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> String a;</span><br><span class="line">    <span class="keyword">public</span> String <span class="title function_">getA</span><span class="params">()</span>&#123;</span><br><span class="line">		<span class="keyword">return</span> <span class="built_in">this</span>.a;</span><br><span class="line">    &#125;</span><br><span class="line">    Parent(String a) &#123;</span><br><span class="line">        <span class="built_in">super</span>();</span><br><span class="line">        <span class="built_in">this</span>.a = a;</span><br><span class="line">        System.out.print(<span class="built_in">this</span>.getA());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="keyword">class</span> <span class="title class_">B</span> <span class="keyword">extends</span> <span class="title class_">Parent</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> String a;</span><br><span class="line">    <span class="keyword">public</span> String <span class="title function_">getA</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">this</span>.a;</span><br><span class="line">    &#125;</span><br><span class="line">    B(String a) &#123;</span><br><span class="line">        <span class="built_in">super</span>(a);</span><br><span class="line">        <span class="built_in">this</span>.a = a;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>正如你所看到的，使用<code>getA</code>方法来获得a，唯一的问题是a被重写在<code>Child</code> 它实际上是引用<code>Child</code>里的<code>a</code>，那时候还没被赋值，因为parent总是被先初始化。</p>
-<p>在kotlin&#x2F;js 也有相同的问题，结果是<code>undefined</code>。</p>
-</blockquote>
-<hr>
-<p>题目太多了，也就不全部摘写完了，想看的同学去<a href="https://github.com/angryziber/kotlin-puzzlers/">这里</a>看，好了写完了溜了。</p>
-
-<div class="article-footer fs14">
-    <section id="license">
-      <div class="header"><span>许可协议</span></div>
-      <div class="body"><p>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+<div class="puzzle" data-answer="C">
+<p>会输出什么？<small>出题人 Thomas Nield</small></p>
+<ol type="A"><li>3</li><li>5</li><li>2</li><li>0</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 C</strong>　先给表达式补上括号，得到 <code>x ?: (0 + y)</code>。这里 x 是 2，所以右边根本不会执行。优先级决定表达式怎么分组。如果想让 2 和 3 相加，就写 <code>(x ?: 0) + y</code>。</p></details>
 </div>
-    </section>
+
+
+<h3 id="02-逆变的方向"><span class="old-anchor" id="Contravariance-逆变"></span><a href="#02-逆变的方向" class="headerlink" title="02　逆变的方向"></a>02　逆变的方向</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Wrapper</span>&lt;<span class="type">in T</span>&gt;</span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> instanceVariableOne: Wrapper&lt;<span class="built_in">Nothing</span>&gt; = Wrapper&lt;Any&gt;() <span class="comment">//Line A</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> instanceVariableTwo: Wrapper&lt;Any&gt; = Wrapper&lt;<span class="built_in">Nothing</span>&gt;() <span class="comment">//Line B</span></span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="C">
+<p>哪一行能通过编译？<small>出题人 Nikolas Havrikov</small></p>
+<ol type="A"><li>两行都能编译</li><li>两行都不能编译</li><li>只有 A 能编译</li><li>只有 B 能编译</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 C</strong>　<code>in T</code> 表示逆变。能接收 Any 的对象，也能放在只需要接收 Nothing 的位置。反过来就不行了。把 Wrapper 想成一个消费者会好记很多。</p></details>
+</div>
+
+
+<h3 id="03-解构出来的是列表吗"><span class="old-anchor" id="Interface-delegation-and-data-classes"></span><a href="#03-解构出来的是列表吗" class="headerlink" title="03　解构出来的是列表吗"></a>03　解构出来的是列表吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Container</span>(</span><br><span class="line">    <span class="keyword">val</span> name: String,</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">val</span> items: List&lt;<span class="built_in">Int</span>&gt;</span><br><span class="line">) : List&lt;<span class="built_in">Int</span>&gt; <span class="keyword">by</span> items</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> (name, items) = Container(<span class="string">"Kotlin"</span>, listOf(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>))</span><br><span class="line">    println(<span class="string">"Hello <span class="variable">$name</span>, <span class="variable">$items</span>"</span>)</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="D">
+<p>会输出什么？<small>出题人 Dmitry Kandalov</small></p>
+<ol type="A"><li>Hello Kotlin, [1, 2, 3]</li><li>Hello Kotlin, 1</li><li>Hello 1, 2</li><li>Hello Kotlin, 2</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 D</strong>　这题我最喜欢。数据类为私有属性 items 生成的 component2 在外面不可见。偏偏 Container 又委托实现了 List，于是解构用上了列表的 component2 扩展，取出第二个元素 2。<a href="https://youtrack.jetbrains.com/issue/KT-24308">相关讨论</a>。</p></details>
+</div>
+
+
+<h3 id="04-一串标签到底干了什么"><span class="old-anchor" id="WTF-with-labels"></span><a href="#04-一串标签到底干了什么" class="headerlink" title="04　一串标签到底干了什么"></a>04　一串标签到底干了什么</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> j = <span class="symbol">wtf@</span>{ n: <span class="built_in">Int</span> -&gt;</span><br><span class="line">        <span class="symbol">wtf@</span>(<span class="symbol">wtf@</span>n + <span class="symbol">wtf@</span><span class="number">2</span>)</span><br><span class="line">    }(<span class="number">10</span>)</span><br><span class="line">    print(j)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="D">
+<p>会输出什么？<small>出题人 Marcin Moskala</small></p>
+<ol type="A"><li>编译失败</li><li>10</li><li>2</li><li>12</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 D</strong>　试着把所有 <code>wtf@</code> 删掉。这些标签没有被跳转语句引用，剩下的就是把 10 传给一个加 2 的 Lambda。</p></details>
+</div>
+
+
+<h3 id="05-return-到底退出哪一层"><span class="old-anchor" id="Return-in-Function-literal"></span><a href="#05-return-到底退出哪一层" class="headerlink" title="05　return 到底退出哪一层"></a>05　return 到底退出哪一层</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">f1</span><span class="params">()</span></span> {</span><br><span class="line">    (<span class="number">1.</span><span class="number">.4</span>).forEach{</span><br><span class="line">        <span class="keyword">if</span> (it == <span class="number">2</span>) <span class="keyword">return</span></span><br><span class="line">        println(it)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">f2</span><span class="params">()</span></span> {</span><br><span class="line">    (<span class="number">1.</span><span class="number">.4</span>).forEach(<span class="function"><span class="title">fun</span><span class="params">(it)</span></span> {</span><br><span class="line">        <span class="keyword">if</span> (it == <span class="number">2</span>) <span class="keyword">return</span></span><br><span class="line">        println(it)</span><br><span class="line">    })</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    f1()</span><br><span class="line">    f2()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="B">
+<p>会输出什么？<small>出题人 Dmitry Kandalov</small></p>
+<ol type="A"><li>134134</li><li>1134</li><li>1341</li><li>编译失败</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 B</strong>　按行拼起来看。f1 里 forEach 是内联函数，Lambda 中的裸 return 直接退出 f1。f2 用的是匿名函数，return 只结束本次调用，后面还有 3、4。把 f1 改成 <code>return@forEach</code> 再试一次。</p></details>
+</div>
+
+
+<h3 id="06-调用-inc-会改掉变量吗"><span class="old-anchor" id="Int-plus-plus"></span><a href="#06-调用-inc-会改掉变量吗" class="headerlink" title="06　调用 inc 会改掉变量吗"></a>06　调用 inc 会改掉变量吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">var</span> i = <span class="number">0</span></span><br><span class="line">    println(i.inc())</span><br><span class="line">    println(i.inc())</span><br><span class="line"></span><br><span class="line">    <span class="keyword">var</span> j = <span class="number">0</span></span><br><span class="line">    println(j++)</span><br><span class="line">    println(++j)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="C">
+<p>会输出什么？<small>出题人 Dmitry Kandalov</small></p>
+<ol type="A"><li>0, 1, 0, 1</li><li>0, 1, 0, 2</li><li>1, 1, 0, 2</li><li>1, 2, 0, 2</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 C</strong>　<code>i.inc()</code> 返回新值，两次调用的 i 都还是 0。<code>j++</code> 先取旧值再写回，<code>++j</code> 先写回再取新值。参见<a href="https://kotlinlang.org/docs/operator-overloading.html#increments-and-decrements">递增与递减</a>。</p></details>
+</div>
+
+
+<h3 id="07-反引号能包住哪些函数名"><span class="old-anchor" id="Function-names"></span><a href="#07-反引号能包住哪些函数名" class="headerlink" title="07　反引号能包住哪些函数名"></a>07　反引号能包住哪些函数名</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> ``<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> ` `<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> `everything works.`<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> `1/1/ <span class="keyword">is</span> ok; 1/0 <span class="keyword">is</span> an error`<span class="params">()</span></span>{}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="C">
+<p>分别看这四个声明，哪些能通过编译？<small>出题人 Marcin Moskala</small></p>
+<ol type="A"><li>四个都合法</li><li>第二、三个合法</li><li>只有第二个合法</li><li>四个都不合法</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 C</strong>　以 JVM 为目标。第一个名字为空，第二个名字里有一个空格。第三个含点号，第四个含斜线和分号，后两者都会被编译器拒绝。能编译也别真这么起名。</p></details>
+</div>
+
+
+<h3 id="08-同名函数会调用哪一个"><span class="old-anchor" id="Receivers-wars"></span><a href="#08-同名函数会调用哪一个" class="headerlink" title="08　同名函数会调用哪一个"></a>08　同名函数会调用哪一个</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">    println(<span class="string">"Top-level rule"</span>)</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Extension receiver rule"</span>)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Test</span> {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Dispatch receiver rule"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> Foo.<span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Member extension function rule"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> Foo.<span class="title">test</span><span class="params">()</span></span> {</span><br><span class="line">        foo()</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">testFoo</span><span class="params">()</span></span> {</span><br><span class="line">        Foo().test()</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Test().testFoo()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="B">
+<p>会输出什么？<small>出题人 Marcin Moskala</small></p>
+<ol type="A"><li>Top-level rule</li><li>Extension receiver rule</li><li>Dispatch receiver rule</li><li>Member extension function rule</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 B</strong>　Foo.test 的扩展接收者是 Foo，分派接收者是 Test。这里选中了 Foo 自己的成员函数。编译器还会提醒你，Foo.foo 这个扩展被成员遮蔽了。</p></details>
+</div>
+
+
+<h3 id="09-负号和方法调用"><span class="old-anchor" id="Negative-numbers"></span><a href="#09-负号和方法调用" class="headerlink" title="09　负号和方法调用"></a>09　负号和方法调用</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    print(-<span class="number">1.</span>inc())</span><br><span class="line">    print(<span class="string">", "</span>)</span><br><span class="line">    println(<span class="number">1</span> + -(<span class="number">1</span>))</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="D">
+<p>会输出什么？<small>出题人 Dmitry Kandalov</small></p>
+<ol type="A"><li>0, 0</li><li>编译失败</li><li>0, 2</li><li>-2, 0</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 D</strong>　先看第一个表达式，<code>-1.inc()</code> 相当于 <code>-(1.inc())</code>。想让结果变成 0，需要写成 <code>(-1).inc()</code>。第二个表达式就是 1 加上负 1。</p></details>
+</div>
+
+
+<h3 id="10-apply-里的隐式接收者"><span class="old-anchor" id="Child-apply"></span><a href="#10-apply-里的隐式接收者" class="headerlink" title="10　apply 里的隐式接收者"></a>10　apply 里的隐式接收者</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">Node</span>(<span class="keyword">val</span> name: String) {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">lookup</span><span class="params">()</span></span> = <span class="string">"lookup in: <span class="variable">$name</span>"</span></span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Example</span>: <span class="type">Node</span>(<span class="string">"container"</span>) {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">createChild</span><span class="params">(name: <span class="type">String</span>)</span></span>: Node? = Node(name)</span><br><span class="line">    <span class="keyword">val</span> child1 = createChild(<span class="string">"child1"</span>)?.apply {</span><br><span class="line">        println(<span class="string">"child1 <span class="subst">${lookup()}</span>"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">val</span> child2 = createChild(<span class="string">"child2"</span>).apply {</span><br><span class="line">        println(<span class="string">"child2 <span class="subst">${lookup()}</span>"</span>)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Example()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="B">
+<p>两次 lookup 分别找到了谁？<small>出题人 Allan Caine</small></p>
+<ol type="A"><li>child1 和 child2</li><li>child1 和 container</li><li>container 和 child2</li><li>两次都是 container</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 B</strong>　看两个 lookup 最终找到的名字。第一处用了安全调用，块里的接收者是 Node。第二处直接对 Node? 调用 apply，裸写 lookup() 匹配到了外层 Example 的成员。试试改成 <code>this?.lookup()</code>。</p></details>
+</div>
+
+
+<h3 id="11-空链表能当默认值吗"><span class="old-anchor" id="Subtypes-and-Generics-List"></span><a href="#11-空链表能当默认值吗" class="headerlink" title="11　空链表能当默认值吗"></a>11　空链表能当默认值吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title class_">LinkedList</span>&lt;<span class="type">T</span>&gt;</span><br><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Node</span>&lt;<span class="type">T</span>&gt;(</span><br><span class="line">    <span class="keyword">val</span> payload: T,</span><br><span class="line">    <span class="keyword">var</span> next: LinkedList&lt;T&gt; = EmptyList</span><br><span class="line">) : LinkedList&lt;T&gt;()</span><br><span class="line"><span class="keyword">object</span> EmptyList : LinkedList&lt;<span class="built_in">Nothing</span>&gt;()</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="D">
+<p>要让这段代码通过编译，该怎么改？<small>出题人 Anton Keks</small></p>
+<ol type="A"><li>原样就能编译</li><li>密封类不能带类型参数</li><li>给 T 加 in</li><li>给 T 加 out</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 D</strong>　问题出在 <code>next</code> 的默认值。EmptyList 是 LinkedList&lt;Nothing&gt;，默认不变的类型参数让赋值失败。把基类声明改成 <code>sealed class LinkedList&lt;out T&gt;</code>，协变就允许这里的替换。</p></details>
+</div>
+
+
+<h3 id="12-copy-之后还共享什么"><span class="old-anchor" id="Copy"></span><a href="#12-copy-之后还共享什么" class="headerlink" title="12　copy 之后还共享什么"></a>12　copy 之后还共享什么</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Container</span>(<span class="keyword">val</span> list: MutableList&lt;String&gt;)</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> list = mutableListOf(<span class="string">"one"</span>, <span class="string">"two"</span>)</span><br><span class="line">    <span class="keyword">val</span> c1 = Container(list)</span><br><span class="line">    <span class="keyword">val</span> c2 = c1.copy()</span><br><span class="line">    list += <span class="string">"oops"</span></span><br><span class="line">    println(c2.list.joinToString())</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="B">
+<p>会输出什么？<small>出题人 Hiroshi Kurokawa</small></p>
+<ol type="A"><li>one, two</li><li>one, two, oops</li><li>抛出异常</li><li>编译失败</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 B</strong>　copy() 只做浅拷贝，两份容器仍指向同一个 MutableList。要隔开这次修改，可以写 <code>c1.copy(list = c1.list.toMutableList())</code>。如果元素本身可变，元素对象仍会共享。</p></details>
+</div>
+
+
+<h3 id="13-两个-object-互相引用"><span class="old-anchor" id="Cyclic-object-construction"></span><a href="#13-两个-object-互相引用" class="headerlink" title="13　两个 object 互相引用"></a>13　两个 object 互相引用</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">A</span>(<span class="keyword">val</span> x: Any?)</span><br><span class="line"><span class="keyword">object</span> B : A(C)</span><br><span class="line"><span class="keyword">object</span> C : A(B)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    println(B.x)</span><br><span class="line">    println(C.x)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="B">
+<p>会输出什么？</p>
+<ol type="A"><li>两行都是 null</li><li>一个 C 实例，然后是 null</li><li>初始化异常</li><li>编译失败</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 B</strong>　这里从 B 开始访问。初始化 B 时会用到 C，初始化 C 又反过来读还没准备好的 B。此时 JVM 上观察到 C.x 为 null。对象打印出的哈希后缀每次都可能变化，也别把这个初始化顺序当作跨平台约定。原笔记参考了夜雀的《Kotlin Puzzlers》（2017-12-28，原文暂时无法访问）。</p></details>
+</div>
+
+
+<h3 id="14-父类构造时读到了谁的属性"><span class="old-anchor" id="Overriding-properties-that-are-used-in-a-parent"></span><a href="#14-父类构造时读到了谁的属性" class="headerlink" title="14　父类构造时读到了谁的属性"></a>14　父类构造时读到了谁的属性</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">Parent</span>(<span class="keyword">open</span> <span class="keyword">val</span> a: String) {</span><br><span class="line">    <span class="keyword">init</span> { print(a) }</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Children</span>(<span class="keyword">override</span> <span class="keyword">val</span> a: String): Parent(a)</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Children(<span class="string">"abc"</span>)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<div class="puzzle" data-answer="D">
+<p>会输出什么？</p>
+<ol type="A"><li>abc</li><li>找不到 a</li><li>编译失败</li><li>null</li></ol>
+<details><summary>查看解析</summary><p><strong>答案 D</strong>　父类的 init 在子类属性赋值之前运行，调用的却是子类重写的 getter。这个 JVM 例子里读到的底层字段仍为 null。构造阶段尽量别依赖可被重写的成员。参见<a href="https://kotlinlang.org/docs/inheritance.html#derived-class-initialization-order">派生类初始化顺序</a>。</p></details>
+</div>
+
+<hr>
+<p>题目还有不少，想继续折腾可以去翻<a href="https://github.com/angryziber/kotlin-puzzlers">原题集</a>。好了，写完了，溜了。</p>
+</div>
     
-    <section id="share">
-      <div class="header"><span>分享文章</span></div>
-      <div class="body">
-        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/" /></div>
-        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/b32ef3da1162a.svg" /></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/&title=kotlin academy's trouble - LouisShark&summary=Kotlin puzzlers
-话说已经好久没写blog了呢，又是失踪人口回归，我一直觉得不能强迫自己为了写博客而写博客，总是要为了记录点什么才行，这次我就刚好见到kotlin academy发的邮件，瞥了一眼觉得很多易错的题目蛮好(..."><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/80c07e4dbb303.svg" /></a><a class="social share-item email" href="mailto:?subject=kotlin academy's trouble - LouisShark&amp;body=https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/a1b00e20f425d.svg" /></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/8411ed322ced6.svg" /></a></div>
+      <div class="scoreboard js-only"><span role="status"></span><button type="button" disabled>重新答题</button></div>
+      <script src="/js/quiz.js" defer></script>
+    
+    <div class="post-end">
+      <div class="tags">
         
-        <div class="qrcode" id="qrcode-wechat" style="opacity:0;height:0">
-          <img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/"/>
-        </div>
+          <a href="/tags/kotlin/"># Kotlin</a>
+        
+          <a href="/tags/%E6%98%93%E9%94%99%E9%A2%98/"># 易错题</a>
         
       </div>
-    </section>
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
     </div>
-</article>
-<div class="related-wrap" id="read-next"><section class="body"><div class="item" id="prev"></div><div class="item" id="next"><div class="note">较早文章</div><a href="/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/">Kotlin的柯里化</a></div></section></div>
-
-<div class="related-wrap" id="related-posts">
-    <section class='header'>
-      <div class='title cap theme'>您可能感兴趣的文章</div>
-    </section>
-    <section class='body'>
-    <div class="related-posts"><a class="item" href="/2017/06/23/AppCompatActivity的作用分析/" title="AppCompatActivity的作用分析"><span class="title">AppCompatActivity的作用分析</span><span class="excerpt">AppCompatActivity的作用分析
-对于v7包下的AppCompatActivity，我是比较晚入的android(并不知道是不是坑)，所以一开始就用的as创建项目就很奇怪为什么我的activity自动继承了AppCompa...</span></a></div></section></div>
-
-
-  <div class="related-wrap md-text" id="comments">
-    <section class='header cmt-title cap theme'>
-      <p>快来参与讨论吧~</p>
-
-    </section>
-    <section class='body cmt-body beaudar'>
+    <nav class="neighbors" aria-label="文章导航">
       
-
-<svg class="loading" style="vertical-align:middle;fill:currentColor;overflow:hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg>
-
-<div id="beaudar" repo="LouisShark/blog_comment" issue-term="pathname" theme="preferred-color-scheme" input-position="top" comment-order="desc" loading="false" branch="main"></div>
-
-    </section>
-  </div>
-
-
-
-<footer class="page-footer footnote"><hr><div class="text"><p>本站由 <a href="/">LouisShark</a> 使用 <a href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.28.1">Stellar 1.28.1</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。<br><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span></p>
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-</div></footer>
-<div class="main-mask" onclick="sidebar.dismiss()"></div></div><aside class="l_right">
-<div class="widgets">
-
-
-
-<widget class="widget-wrapper toc" id="data-toc" collapse="false"><div class="widget-header dis-select"><span class="name">本文目录</span><a class="cap-action" onclick="sidebar.toggleTOC()" ><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></a></div><div class="widget-body"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Kotlin-puzzlers"><span class="toc-text">Kotlin puzzlers</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Order-of-nullable-operators-%EF%BC%88%E7%8C%AB%E7%8E%8B%E6%93%8D%E4%BD%9C%E7%AC%A6%E7%9A%84%E4%BC%98%E5%85%88%E7%BA%A7-%E9%87%8D%E8%A6%81%E6%8F%90%E7%A4%BA"><span class="toc-text">Order of nullable operators （猫王操作符的优先级 重要提示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Contravariance-%E9%80%86%E5%8F%98"><span class="toc-text">Contravariance (逆变)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Interface-delegation-and-data-classes"><span class="toc-text">Interface delegation and data classes</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#WTF-with-labels"><span class="toc-text">WTF with labels</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Return-in-Function-literal"><span class="toc-text">Return in Function literal</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Int-plus-plus"><span class="toc-text">Int plus-plus</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Function-names"><span class="toc-text">Function names</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Receivers-wars"><span class="toc-text">Receivers wars</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Negative-numbers"><span class="toc-text">Negative numbers</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Child-apply"><span class="toc-text">Child apply</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Subtypes-and-Generics-List"><span class="toc-text">Subtypes and Generics: List</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Copy"><span class="toc-text">Copy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Cyclic-object-construction"><span class="toc-text">Cyclic object construction</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Overriding-properties-that-are-used-in-a-parent"><span class="toc-text">Overriding properties that are used in a parent</span></a></li></ol></li></ol></li></ol></div><div class="widget-footer">
-
-<a class="top" onclick="util.scrollTop()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0-4.714 0-7.071 1.464-8.536C4.93 2 7.286 2 12 2c4.714 0 7.071 0 8.535 1.464C22 4.93 22 7.286 22 12c0 4.714 0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 15.5l3-3l3 3m-6-4l3-3l3 3"/></g></svg><span>回到顶部</span></a><a class="buttom" onclick="util.scrollComment()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.46 1.25h3.08c1.603 0 2.86 0 3.864.095c1.023.098 1.861.3 2.6.752a5.75 5.75 0 0 1 1.899 1.899c.452.738.654 1.577.752 2.6c.095 1.004.095 2.261.095 3.865v1.067c0 1.141 0 2.036-.05 2.759c-.05.735-.153 1.347-.388 1.913a5.75 5.75 0 0 1-3.112 3.112c-.805.334-1.721.408-2.977.43a10.81 10.81 0 0 0-.929.036c-.198.022-.275.054-.32.08c-.047.028-.112.078-.224.232c-.121.166-.258.396-.476.764l-.542.916c-.773 1.307-2.69 1.307-3.464 0l-.542-.916a10.605 10.605 0 0 0-.476-.764c-.112-.154-.177-.204-.224-.232c-.045-.026-.122-.058-.32-.08c-.212-.023-.49-.03-.93-.037c-1.255-.021-2.171-.095-2.976-.429A5.75 5.75 0 0 1 1.688 16.2c-.235-.566-.338-1.178-.389-1.913c-.049-.723-.049-1.618-.049-2.76v-1.066c0-1.604 0-2.86.095-3.865c.098-1.023.3-1.862.752-2.6a5.75 5.75 0 0 1 1.899-1.899c.738-.452 1.577-.654 2.6-.752C7.6 1.25 8.857 1.25 10.461 1.25M6.739 2.839c-.914.087-1.495.253-1.959.537A4.25 4.25 0 0 0 3.376 4.78c-.284.464-.45 1.045-.537 1.96c-.088.924-.089 2.11-.089 3.761v1c0 1.175 0 2.019.046 2.685c.045.659.131 1.089.278 1.441a4.25 4.25 0 0 0 2.3 2.3c.515.214 1.173.294 2.429.316h.031c.398.007.747.013 1.037.045c.311.035.616.104.909.274c.29.17.5.395.682.645c.169.232.342.525.538.856l.559.944a.52.52 0 0 0 .882 0l.559-.944c.196-.331.37-.624.538-.856c.182-.25.392-.476.682-.645c.293-.17.598-.24.909-.274c.29-.032.639-.038 1.037-.045h.032c1.255-.022 1.913-.102 2.428-.316a4.25 4.25 0 0 0 2.3-2.3c.147-.352.233-.782.278-1.441c.046-.666.046-1.51.046-2.685v-1c0-1.651 0-2.837-.089-3.762c-.087-.914-.253-1.495-.537-1.959a4.25 4.25 0 0 0-1.403-1.403c-.464-.284-1.045-.45-1.96-.537c-.924-.088-2.11-.089-3.761-.089h-3c-1.651 0-2.837 0-3.762.089" clip-rule="evenodd"/><path fill="currentColor" d="M9 11a1 1 0 1 1-2 0a1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><span>参与讨论</span></a></div></widget>
-</div></aside><div class='float-panel blur'>
-  <button type='button' style='display:none' class='laptop-only rightbar-toggle mobile' onclick='sidebar.rightbar()'>
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
-  </button>
-  <button type='button' style='display:none' class='mobile-only leftbar-toggle mobile' onclick='sidebar.leftbar()'>
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"/><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"/></g></svg>
-  </button>
-</div>
-</div><div class="scripts">
-<script type="text/javascript">
-  const ctx = {
-    date_suffix: {
-      just: `刚刚`,
-      min: `分钟前`,
-      hour: `小时前`,
-      day: `天前`,
-    },
-    root : `/`,
-  };
-
-  // required plugins (only load if needs)
-  if (`local_search`) {
-    ctx.search = {};
-    ctx.search.service = `local_search`;
-    if (ctx.search.service == 'local_search') {
-      let service_obj = Object.assign({}, `{"field":"all","path":"/search.json","content":true,"sort":"-date"}`);
-      ctx.search[ctx.search.service] = service_obj;
-    }
-  }
-  const def = {
-    avatar: `https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png`,
-    cover: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg`,
-  };
-  const deps = {
-    jquery: `https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js`,
-    marked: `https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js`
-  }
-  
-
-</script>
-
-<script type="text/javascript">
-  const utils = {
-    // 懒加载 css https://github.com/filamentgroup/loadCSS
-    css: (href, before, media, attributes) => {
-      var doc = window.document;
-      var ss = doc.createElement("link");
-      var ref;
-      if (before) {
-        ref = before;
-      } else {
-        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
-        ref = refs[refs.length - 1];
-      }
-      var sheets = doc.styleSheets;
-      if (attributes) {
-        for (var attributeName in attributes) {
-          if (attributes.hasOwnProperty(attributeName)) {
-            ss.setAttribute(attributeName, attributes[attributeName]);
-          }
-        }
-      }
-      ss.rel = "stylesheet";
-      ss.href = href;
-      ss.media = "only x";
-      function ready(cb) {
-        if (doc.body) {
-          return cb();
-        }
-        setTimeout(function () {
-          ready(cb);
-        });
-      }
-      ready(function () {
-        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
-      });
-      var onloadcssdefined = function (cb) {
-        var resolvedHref = ss.href;
-        var i = sheets.length;
-        while (i--) {
-          if (sheets[i].href === resolvedHref) {
-            return cb();
-          }
-        }
-        setTimeout(function () {
-          onloadcssdefined(cb);
-        });
-      };
-      function loadCB() {
-        if (ss.addEventListener) {
-          ss.removeEventListener("load", loadCB);
-        }
-        ss.media = media || "all";
-      }
-      if (ss.addEventListener) {
-        ss.addEventListener("load", loadCB);
-      }
-      ss.onloadcssdefined = onloadcssdefined;
-      onloadcssdefined(loadCB);
-      return ss;
-    },
-
-    js: (src, opt) => new Promise((resolve, reject) => {
-      var script = document.createElement('script');
-      if (src.startsWith('/')){
-        src = ctx.root + src.substring(1);
-      }
-      script.src = src;
-      if (opt) {
-        for (let key of Object.keys(opt)) {
-          script[key] = opt[key]
-        }
-      } else {
-        // 默认异步，如果需要同步，第二个参数传入 {} 即可
-        script.async = true
-      }
-      script.onerror = reject
-      script.onload = script.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        script.onload = script.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(script)
-    }),
-
-    jq: (fn) => {
-      if (typeof jQuery === 'undefined') {
-        utils.js(deps.jquery).then(fn)
-      } else {
-        fn()
-      }
-    },
+        <a href="/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/"><small>下一篇</small>Kotlin 的柯里化</a>
+      
+    </nav>
     
-    onLoading: (el) => {
-      if (el) {
-        $(el).append('<div class="loading-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"/></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"/><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/></path></g></svg></div>');
-      }
-    },
-    onLoadSuccess: (el) => {
-      if (el) {
-        $(el).find('.loading-wrap').remove();
-      }
-    },
-    onLoadFailure: (el) => {
-      if (el) {
-        $(el).find('.loading-wrap svg').remove();
-        $(el).find('.loading-wrap').append('<svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" d="M12 3L21 20H3L12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="60;0"/></path><path stroke-dasharray="6" stroke-dashoffset="6" d="M12 10V14"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" values="6;0"/></path></g><circle cx="12" cy="17" r="1" fill="currentColor" fill-opacity="0"><animate fill="freeze" attributeName="fill-opacity" begin="0.8s" dur="0.4s" values="0;1"/></circle></svg>');
-        $(el).find('.loading-wrap').addClass('error');
-      }
-    },
-    request: (el, url, callback, onFailure) => {
-      let retryTimes = 3;
-      utils.onLoading(el);
-      function req() {
-        return new Promise((resolve, reject) => {
-          let status = 0; // 0 等待 1 完成 2 超时
-          let timer = setTimeout(() => {
-            if (status === 0) {
-              status = 2;
-              timer = null;
-              reject('请求超时');
-              if (retryTimes == 0) {
-                onFailure();
-              }
-            }
-          }, 5000);
-          fetch(url).then(function(response) {
-            if (status !== 2) {
-              clearTimeout(timer);
-              resolve(response);
-              timer = null;
-              status = 1;
-            }
-            if (response.ok) {
-              return response.json();
-            }
-            throw new Error('Network response was not ok.');
-          }).then(function(data) {
-            retryTimes = 0;
-            utils.onLoadSuccess(el);
-            callback(data);
-          }).catch(function(error) {
-            if (retryTimes > 0) {
-              retryTimes -= 1;
-              setTimeout(() => {
-                req();
-              }, 5000);
-            } else {
-              utils.onLoadFailure(el);
-              onFailure();
-            }
-          });
-        });
-      }
-      req();
-    },
-  };
-</script>
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment"
+        data-branch="main" data-issue="11">
+        <div class="discussion-bar">
+          <h2 id="comments-title">文章讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues/11" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="文章目录">
+      <h2>文章目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Kotlin-puzzlers"><span class="toc-text">Kotlin puzzlers</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#01-Elvis-%E5%92%8C%E5%8A%A0%E6%B3%95%E8%B0%81%E5%85%88%E7%BB%93%E5%90%88"><span class="toc-num">01</span> <span class="toc-text">Elvis 和加法谁先结合</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#02-%E9%80%86%E5%8F%98%E7%9A%84%E6%96%B9%E5%90%91"><span class="toc-num">02</span> <span class="toc-text">逆变的方向</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#03-%E8%A7%A3%E6%9E%84%E5%87%BA%E6%9D%A5%E7%9A%84%E6%98%AF%E5%88%97%E8%A1%A8%E5%90%97"><span class="toc-num">03</span> <span class="toc-text">解构出来的是列表吗</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#04-%E4%B8%80%E4%B8%B2%E6%A0%87%E7%AD%BE%E5%88%B0%E5%BA%95%E5%B9%B2%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-num">04</span> <span class="toc-text">一串标签到底干了什么</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#05-return-%E5%88%B0%E5%BA%95%E9%80%80%E5%87%BA%E5%93%AA%E4%B8%80%E5%B1%82"><span class="toc-num">05</span> <span class="toc-text">return 到底退出哪一层</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#06-%E8%B0%83%E7%94%A8-inc-%E4%BC%9A%E6%94%B9%E6%8E%89%E5%8F%98%E9%87%8F%E5%90%97"><span class="toc-num">06</span> <span class="toc-text">调用 inc 会改掉变量吗</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#07-%E5%8F%8D%E5%BC%95%E5%8F%B7%E8%83%BD%E5%8C%85%E4%BD%8F%E5%93%AA%E4%BA%9B%E5%87%BD%E6%95%B0%E5%90%8D"><span class="toc-num">07</span> <span class="toc-text">反引号能包住哪些函数名</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#08-%E5%90%8C%E5%90%8D%E5%87%BD%E6%95%B0%E4%BC%9A%E8%B0%83%E7%94%A8%E5%93%AA%E4%B8%80%E4%B8%AA"><span class="toc-num">08</span> <span class="toc-text">同名函数会调用哪一个</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#09-%E8%B4%9F%E5%8F%B7%E5%92%8C%E6%96%B9%E6%B3%95%E8%B0%83%E7%94%A8"><span class="toc-num">09</span> <span class="toc-text">负号和方法调用</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#10-apply-%E9%87%8C%E7%9A%84%E9%9A%90%E5%BC%8F%E6%8E%A5%E6%94%B6%E8%80%85"><span class="toc-num">10</span> <span class="toc-text">apply 里的隐式接收者</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#11-%E7%A9%BA%E9%93%BE%E8%A1%A8%E8%83%BD%E5%BD%93%E9%BB%98%E8%AE%A4%E5%80%BC%E5%90%97"><span class="toc-num">11</span> <span class="toc-text">空链表能当默认值吗</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#12-copy-%E4%B9%8B%E5%90%8E%E8%BF%98%E5%85%B1%E4%BA%AB%E4%BB%80%E4%B9%88"><span class="toc-num">12</span> <span class="toc-text">copy 之后还共享什么</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#13-%E4%B8%A4%E4%B8%AA-object-%E4%BA%92%E7%9B%B8%E5%BC%95%E7%94%A8"><span class="toc-num">13</span> <span class="toc-text">两个 object 互相引用</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#14-%E7%88%B6%E7%B1%BB%E6%9E%84%E9%80%A0%E6%97%B6%E8%AF%BB%E5%88%B0%E4%BA%86%E8%B0%81%E7%9A%84%E5%B1%9E%E6%80%A7"><span class="toc-num">14</span> <span class="toc-text">父类构造时读到了谁的属性</span></a>
+      
+    </li>
+  
+</ol>
 
-<script>
-  const sidebar = {
-    leftbar: () => {
-      if (l_body) {
-        l_body.toggleAttribute('leftbar');
-        l_body.removeAttribute('rightbar');
-      }
-    },
-    rightbar: () => {
-      if (l_body) {
-        l_body.toggleAttribute('rightbar');
-        l_body.removeAttribute('leftbar');
-      }
-    },
-    dismiss: () => {
-      if (l_body) {
-        l_body.removeAttribute('leftbar');
-        l_body.removeAttribute('rightbar');
-      }
-    },
-    toggleTOC: () => {
-      document.querySelector('#data-toc').classList.toggle('collapse');
-    }
-  }
-</script>
-
-<!-- required -->
-<script src="/js/main.js?v=1.28.1" async></script>
-
-<script type="text/javascript">
-  const applyTheme = (theme) => {
-    if (theme === 'auto') {
-      document.documentElement.removeAttribute('data-theme')
-    } else {
-      document.documentElement.setAttribute('data-theme', theme)
-    }
-
-    applyThemeToGiscus(theme)
-  }
-
-  const applyThemeToGiscus = (theme) => {
-    theme = theme === 'auto' ? 'preferred_color_scheme' : theme
-
-    const cmt = document.getElementById('giscus')
-    if (cmt) {
-      // This works before giscus load.
-      cmt.setAttribute('data-theme', theme)
-    }
-
-    const iframe = document.querySelector('#comments > section.giscus > iframe')
-    if (iframe) {
-      // This works after giscus loaded.
-      const src = iframe.src
-      const newSrc = src.replace(/theme=[\w]+/, `theme=${theme}`)
-      iframe.src = newSrc
-    }
-  }
-
-  const switchTheme = () => {
-    // light -> dark -> auto -> light -> ...
-    const currentTheme = document.documentElement.getAttribute('data-theme')
-    let newTheme;
-    switch (currentTheme) {
-      case 'light':
-        newTheme = 'dark'
-        break
-      case 'dark':
-        newTheme = 'auto'
-        break
-      default:
-        newTheme = 'light'
-    }
-    applyTheme(newTheme)
-    window.localStorage.setItem('Stellar.theme', newTheme)
-
-    const messages = {
-      light: `切换到浅色模式`,
-      dark: `切换到深色模式`,
-      auto: `切换到跟随系统配色`,
-    }
-    hud?.toast?.(messages[newTheme])
-  }
-
-  (() => {
-    // Apply user's preferred theme, if any.
-    const theme = window.localStorage.getItem('Stellar.theme')
-    if (theme !== null) {
-      applyTheme(theme)
-    }
-  })()
-</script>
+    </li>
+  
+</ol>
 
 
-<!-- optional -->
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/atom.xml">RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI 作品…" autocomplete="off" aria-label="搜索文章、项目或 AI 作品" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面">AI 作品</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI 作品" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI 作品" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="PromptCraft  HTML GPT 系统提示词合集与研究笔记" data-group="项目">chatgpt_system_prompt</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
 
-  <script>
-  function loadBeaudar() {
-    const els = document.querySelectorAll("#comments #beaudar");
-    if (els.length === 0) return;
-    els.forEach((el, i) => {
-      try {
-        el.innerHTML = '';
-      } catch (error) {
-        console.error(error);
-      }
-      var script = document.createElement('script');
-      script.src = 'https://beaudar.lipk.org/client.js';
-      script.async = true;
-      for (let key of Object.keys(el.attributes)) {
-        let attr = el.attributes[key];
-        if (['class', 'id'].includes(attr.name) === false) {
-          script.setAttribute(attr.name, attr.value);
-        }
-      }
-      el.appendChild(script);
-    });
-  }
-  window.addEventListener('DOMContentLoaded', (event) => {
-      loadBeaudar();
-  });
-</script>
-
-
-
-
-<script defer>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    ctx.services = Object.assign({}, JSON.parse(`{"mdrender":{"js":"/js/services/mdrender.js"},"siteinfo":{"js":"/js/services/siteinfo.js","api":null},"ghinfo":{"js":"/js/services/ghinfo.js"},"sites":{"js":"/js/services/sites.js"},"friends":{"js":"/js/services/friends.js"},"timeline":{"js":"/js/services/timeline.js"},"fcircle":{"js":"/js/services/fcircle.js"},"weibo":{"js":"/js/services/weibo.js"},"memos":{"js":"/js/services/memos.js"}}`));
-    for (let id of Object.keys(ctx.services)) {
-      const js = ctx.services[id].js;
-      if (id == 'siteinfo') {
-        ctx.cardlinks = document.querySelectorAll('a.link-card[cardlink]');
-        if (ctx.cardlinks?.length > 0) {
-          utils.js(js, { defer: true }).then(function () {
-            setCardLink(ctx.cardlinks);
-          });
-        }
-      } else {
-        const els = document.getElementsByClassName(`ds-${id}`);
-        if (els?.length > 0) {
-          utils.jq(() => {
-            if (id == 'timeline' || 'memos' || 'marked') {
-              utils.js(deps.marked).then(function () {
-                utils.js(js, { defer: true });
-              });
-            } else {
-              utils.js(js, { defer: true });
-            }
-          });
-        }
-      }
-    }
-  });
-</script>
-
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    ctx.search = {
-      path: `/search.json`,
-    }
-    utils.js('/js/search/local-search.js', { defer: true });
-  });
-</script><script>
-  window.FPConfig = {
-    delay: 0,
-    ignoreKeywords: [],
-    maxRPS: 5,
-    hoverDelay: 25
-  };
-</script>
-<script defer src="https://cdn.bootcdn.net/ajax/libs/flying-pages/2.1.2/flying-pages.min.js"></script><script defer src="https://cdn.bootcdn.net/ajax/libs/vanilla-lazyload/17.8.4/lazyload.min.js"></script>
-<script>
-  // https://www.npmjs.com/package/vanilla-lazyload
-  // Set the options globally
-  // to make LazyLoad self-initialize
-  window.lazyLoadOptions = {
-    elements_selector: ".lazy",
-  };
-  // Listen to the initialization event
-  // and get the instance of LazyLoad
-  window.addEventListener(
-    "LazyLoad::Initialized",
-    function (event) {
-      window.lazyLoadInstance = event.detail.instance;
-    },
-    false
-  );
-  document.addEventListener('DOMContentLoaded', function () {
-    window.lazyLoadInstance?.update();
-  });
-</script><script>
-  ctx.fancybox = {
-    selector: `.timenode p>img`,
-    css: `https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.22/fancybox/fancybox.min.css`,
-    js: `https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.22/fancybox/fancybox.umd.min.js`
-  };
-  var selector = '[data-fancybox]:not(.error)';
-  if (ctx.fancybox.selector) {
-    selector += `, ${ctx.fancybox.selector}`
-  }
-  var needFancybox = document.querySelectorAll(selector).length !== 0;
-  if (!needFancybox) {
-    const els = document.getElementsByClassName('ds-memos');
-    if (els != undefined && els.length > 0) {
-      needFancybox = true;
-    }
-  }
-  if (needFancybox) {
-    utils.css(ctx.fancybox.css);
-    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
-      Fancybox.bind(selector, {
-        hideScrollbar: false,
-        Thumbs: {
-          autoStart: false,
-        },
-        caption: (fancybox, slide) => {
-          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
-        }
-      });
-    })
-  }
-</script>
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    const swiper_api = document.getElementById('swiper-api');
-    if (swiper_api != undefined) {
-      utils.css(`https://unpkg.com/swiper@10.3.1/swiper-bundle.min.css`);
-      utils.js(`https://unpkg.com/swiper@10.3.1/swiper-bundle.min.js`, { defer: true }).then(function () {
-        const effect = swiper_api.getAttribute('effect') || '';
-        var swiper = new Swiper('.swiper#swiper-api', {
-          slidesPerView: 'auto',
-          spaceBetween: 8,
-          centeredSlides: true,
-          effect: effect,
-          rewind: true,
-          pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-          },
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-          },
-        });
-      })
-    }
-  });
-</script>
-<link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css" integrity="sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0" crossorigin="anonymous">
-<script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js" integrity="sha384-PwRUT/YqbnEjkZO0zZxNqcxACrXe+j766U2amXcgMg5457rve2Y7I6ZJSm2A0mS4" crossorigin="anonymous"></script>
-<script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"onload="renderMathInElement(document.body);"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    window.codeElements = document.querySelectorAll('.code');
-    if (window.codeElements.length > 0) {
-      ctx.copycode = {
-        default_text: `Copy`,
-        success_text: `Copied`,
-        toast: `复制成功`,
-      };
-      utils.js('/js/plugins/copycode.js');
-    }
-  });
-</script>
-
-
-<!-- inject -->
-
-</div></body></html>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

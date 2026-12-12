@@ -1,705 +1,391 @@
 
-<!DOCTYPE html><html lang="zh-CN">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.28.1" theme-name="Stellar" theme-version="1.28.1">
-  
-  <meta name="generator" content="Hexo 7.2.0">
-  <meta http-equiv='x-dns-prefetch-control' content='on' />
-  
-  <meta name="renderer" content="webkit">
-  <meta name="force-rendering" content="webkit">
-  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
-  <meta name="HandheldFriendly" content="True" >
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
-  
-  <title>ffmpeg知识点 - LouisShark</title>
-
-  
-    <meta name="description" content="libavcodec: 用于各种类型声音&#x2F;图像编解码libavutil:  包含一些公共的工具函数libavformat:  包含多种多媒体容器格式的封装丶解封装工具libswscale:  用于视频场景的比例缩放丶色彩映射转换libpostproc:  用于后期效果处理libavdevice:  用于音视频数据采集和渲染等功能的设备相关ibswresample:  用于音频重采样和格">
-<meta property="og:type" content="article">
-<meta property="og:title" content="ffmpeg知识点">
-<meta property="og:url" content="https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/index.html">
-<meta property="og:site_name" content="LouisShark">
-<meta property="og:description" content="libavcodec: 用于各种类型声音&#x2F;图像编解码libavutil:  包含一些公共的工具函数libavformat:  包含多种多媒体容器格式的封装丶解封装工具libswscale:  用于视频场景的比例缩放丶色彩映射转换libpostproc:  用于后期效果处理libavdevice:  用于音视频数据采集和渲染等功能的设备相关ibswresample:  用于音频重采样和格">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2017-05-03T16:00:00.000Z">
-<meta property="article:modified_time" content="2024-03-14T12:24:29.493Z">
-<meta property="article:author" content="LouisShark">
-<meta property="article:tag" content="android">
-<meta property="article:tag" content="ffmpeg">
-<meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>FFmpeg 知识点 · LouisShark</title>
+  <meta name="description" content="给视频换配音、拆帧和转码，附 Windows 下编译 Android 库的旧笔记。">
+  <meta name="author" content="LouisShark">
+  <link rel="canonical" href="https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/">
   
   
+  <meta property="article:published_time" content="2017-05-03T16:00:00.000Z">
+  <meta property="article:modified_time" content="2026-12-11T16:00:00.000Z">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"FFmpeg 知识点","description":"给视频换配音、拆帧和转码，附 Windows 下编译 Android 库的旧笔记。","inLanguage":"zh-CN","mainEntityOfPage":"https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/","author":{"@type":"Person","name":"LouisShark","url":"https://ilouis.me/about/"},"datePublished":"2017-05-03T16:00:00.000Z","dateModified":"2026-12-11T16:00:00.000Z","image":"https://ilouis.me/images/coast.webp"}</script>
   
-  <meta name="keywords" content="android,ffmpeg">
-
-  <!-- feed -->
-  
-    <link rel="alternate" href="/atom.xml" title="LouisShark" type="application/atom+xml">
-  
-
-  <link rel="stylesheet" href="/css/main.css?v=1.28.1">
-
-  
-    <link rel="shortcut icon" href="https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png">
-  
-
-  
-
-  
-</head>
-<body>
-
-<div class="l_body s:aa content tech" id="start" layout="post" ><aside class="l_left"><div class="leftbar-container">
-
-
-<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png" onerror="javascript:this.classList.add('error');this.src='https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png';"></a><a class="title" href="/"><div class="main" ff="title">LouisShark</div><div class="sub cap">博客不定期更新</div></a></div></header>
-
-<div class="nav-area">
-<div class="search-wrapper" id="search-wrapper"><form class="search-form"><a class="search-button" onclick="document.getElementById(&quot;search-input&quot;).focus();"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></a><input type="text" class="search-input" id="search-input" placeholder="站内搜索"></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div>
-
-
-<nav class="menu dis-select"></nav>
-</div>
-<div class="widgets">
-
-
-<widget class="widget-wrapper post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2017/06/23/AppCompatActivity%E7%9A%84%E4%BD%9C%E7%94%A8%E5%88%86%E6%9E%90/"><span class="title">AppCompatActivity的作用分析</span></a><a class="item title" href="/2017/07/05/Mrak-message-parts-that-should-not-be-translated/"><span class="title">Mrak message parts that should not be translated</span></a><a class="item title" href="/2018/06/09/kotlin-academy-s-trouble/"><span class="title">kotlin academy's trouble</span></a><a class="item title" href="/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/"><span class="title">ffmpeg知识点</span></a><a class="item title" href="/2017/10/11/%E6%90%AD%E5%BB%BAngnix/"><span class="title">搭建nginx</span></a><a class="item title" href="/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/"><span class="title">Kotlin的柯里化</span></a><a class="item title" href="/2017/12/12/Binder/"><span class="title">Binder随意记录</span></a><a class="item title" href="/2017/11/07/%E5%87%A0%E5%88%86%E9%92%9F%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AA%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/"><span class="title">几分钟手写一个双向链表</span></a><a class="item title" href="/2017/09/11/C++%E7%BC%96%E7%A8%8B%E9%A3%8E%E6%A0%BC%E7%AC%94%E8%AE%B0/"><span class="title">C++编程风格笔记</span></a><a class="item title" href="/2017/06/14/%E6%BB%91%E5%8A%A8%E5%86%B2%E7%AA%81%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E5%BC%8F/"><span class="title">滑动冲突的解决方式</span></a></div></widget>
-</div>
-
-</div></aside><div class="l_main" id="main">
-
-
-
-
-
-<div class="article banner top">
-  <div class="content">
-    <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
-<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a></div>
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2017-05-03T16:00:00.000Z">2017-05-04</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2024-03-14T12:24:29.493Z">2024-03-14</time></span></div></div></div>
-    
-    <div class="bottom only-title">
-      
-      <div class="text-area">
-        <h1 class="text title"><span>ffmpeg知识点</span></h1>
-        
-      </div>
-    </div>
-    
-  </div>
-  </div><article class="md-text content"><blockquote>
-<p>libavcodec: 用于各种类型声音&#x2F;图像编解码<br>libavutil:  包含一些公共的工具函数<br>libavformat:  包含多种多媒体容器格式的封装丶解封装工具<br>libswscale:  用于视频场景的比例缩放丶色彩映射转换<br>libpostproc:  用于后期效果处理<br>libavdevice:  用于音视频数据采集和渲染等功能的设备相关<br>ibswresample:  用于音频重采样和格式转换等功能<br>libavfilter:  包含多媒体处理常用的滤镜功能</p>
-</blockquote>
-<span id="more"></span>
-<p>ffmpeg的官方网站是：<a href="http://ffmpeg.org/">http://ffmpeg.org/</a><br>编译好的windows可用版本的下载地址（和官网保持同步）：<a href="http://ffmpeg.zeranoe.com/builds/">http://ffmpeg.zeranoe.com/builds/</a></p>
-<p>该网站中的FFMPEG分为3个版本：<em>Static，Shared，Dev</em>。</p>
-<p>前两个版本都可以直接在命令行使用：</p>
-<blockquote>
-<p><strong>Static</strong>：只有3个应用程序：ffmpeg.exe,ffplay.exe,ffprobe.exe。每个exe的体积都很大，相关的Dll都已经被编译到exe里面去了。<br><strong>Shared</strong> : 除了上面那三个exe之外，还有一些Dll，比如avcodec-54.dll之类的。shared里面的exe体积很小，他们运行时到相应的Dll中调用功能。<br><strong>Dev</strong> : 用于开发，里面包含了库文件xxx.lib以及头文件xxx.h，这个版本不包含exe文件。</p>
-</blockquote>
-<p><strong>ffmpeg</strong> :该项目提供的一个工具，可用于格式转换丶解码或电视卡即时编译等。<br><strong>ffprobe</strong> : ffprobe是用于查看文件格式的应用程序。<br><strong>ffplay</strong> ：是一个简单的播放器，使用ffmpeg库解析和解码，通过SDL显示<br><strong>ffserver</strong> ：一个HTTP多媒体即时广播串流服务器。</p>
-<h2 id="常用命令集"><a href="#常用命令集" class="headerlink" title="常用命令集"></a>常用命令集</h2><ol>
-<li><p><strong>获取视频的信息</strong><br>ffmpeg -i video.avi</p>
-</li>
-<li><p><strong>将图片序列合成视频</strong><br>ffmpeg -f image2 -i image%d.jpg video.mpg<br>上面的命令会把当前目录下的图片（名字如：image1.jpg, image2.jpg等..）合成video.mpg</p>
-</li>
-<li><p><strong>将视频分解成图片序列</strong><br>ffmpeg -i video.mpg image%d.jpg<br>上面的命令会生成image1.jpg,image2.jpg…<br>支持的图片格式有：PGM,PPM,PAM,PGMYUV,JPEG,GIF,PNG,TIFF,SGI</p>
-</li>
-<li><p><strong>为视频重新编码以适合在ipod&#x2F;iphone上播放</strong><br>ffmpeg -i source_video.avi input -acodec aac -ab 128kb -vcodec mpeg4 -b 1200kb -mbd 2 -flags +4mv+trell -aic 2 -cmp 2 -subcmp 2 -s 320x180 -title X final_video.mp4<br>说明：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">- 源视频：source_vidro.avi</span><br><span class="line">- 音频编码：aac</span><br><span class="line">- 音频位率：128kb/s</span><br><span class="line">- 视频编码：mpeg4</span><br><span class="line">- 视频位率：1200kb/s</span><br><span class="line">- 视频尺寸：320 X 180</span><br><span class="line">- 生成的视频：final_video.mp4</span><br></pre></td></tr></table></figure></li>
-<li><p><strong>为视频重新编码以适合在PSP上播放</strong><br>ffmpeg -i source_video.avi -b 300 -s 320x240 -vcodec xvid -ab 32 -ar 24000 -acodec aac final_video.np4<br>说明：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">+ 源视频：source_video.avi</span><br><span class="line">+ 音频编码：aac</span><br><span class="line">+ 音频位率：32kb/s</span><br><span class="line">+ 视频编码：xvid</span><br><span class="line">+ 视频位率：1200kb/s</span><br><span class="line">+ 视频尺寸：320 X 180</span><br><span class="line">+ 生成的视频：final_video.mp4</span><br></pre></td></tr></table></figure></li>
-<li><p><strong>从视频抽出声音。并存为Mp3</strong><br>ffmpeg -i source_video.avi -vn -ar44100 -ac 2 -ab 192 -f mp3 sound.mp3<br>说明：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">* 源视频：source_video.avi</span><br><span class="line">* 音频位率：192kb/s</span><br><span class="line">* 输出格式：mp3</span><br><span class="line">* 生成的声音：sound.mp3</span><br></pre></td></tr></table></figure></li>
-<li><p><strong>将wav文件转成Mp3</strong><br>ffmpeg -i son_origine.avi -vn -ar 44100 -ac 2 -ab 192 -f mp3 son_final.mp3</p>
-</li>
-<li><p><strong>将.avi视频转成.mpg</strong><br>ffmpeg -i video_origine.avi video_finale.mpg</p>
-</li>
-<li><p><strong>将.mpg转成.avi</strong><br>ffmpeg -i video_origine.mpg video_finale.avi</p>
-</li>
-<li><p><strong>将.avi转成gif动画（未压缩）</strong><br>ffmpeg -i video_origine.avi gif_anime.gif</p>
-</li>
-<li><p><strong>合成视频和音频</strong><br>ffmpeg -i son.wav -i video_origine.avi video_finale.mpg</p>
-</li>
-<li><p><strong>将.avi转成.flv</strong><br>ffmpeg -i video_origine.avi -ab 56 -ar 44100 -b 200 -r 15 -s 320x240 -f flv video_finale.flv</p>
-</li>
-<li><p><strong>将.avi转成dv</strong><br>ffmpeg -i video_origine.avi -s pal -r pal -aspect 4:3 -ar 48000 -ac 2 video_finale.dv<br>或<br>ffmpeg -i video_origine.avi -target pal-dv video_finale.dv</p>
-</li>
-<li><p><strong>将.avi压缩成divx</strong><br>ffmpeg -i video_origine.avi -s 320x240 -vcodec msmpeg4v2 video_finale.avi</p>
-</li>
-<li><p><strong>将Ogg Theora 压缩成Mpeg dvd</strong><br>ffmpeg -i film_sortie_cinelerra.ogm -s 720x576 -vcodec mpeg2video -acodec mp3 film_terminate.mpg</p>
-</li>
-<li><p><strong>将.avi压缩成SVCD mpeg2</strong><br>NTSC格式：<br>ffmpeg -i video_origine.avi -target ntsc-svcd video_finale.mpg<br>PAL格式：<br>ffmpeg -i video_origine.avi -target pal-svcd video_finale.mpg</p>
-</li>
-<li><p><strong>将.avi压缩成VCD mpeg2</strong><br>NTSC格式：<br>ffmpeg -i video_origine.avi -target ntsc-vcd video_finale.mpg<br>PAL格式：<br>ffmpeg -i video_origine.avi -traget pal-vcd video_finale.mpg</p>
-</li>
-<li><p><strong>多通道编码</strong><br>ffmpeg -i fichierentree -pass 2 -passlogfile ffmpeg2pass fichiersortie-2</p>
-</li>
-<li><p><strong>从flv提取mp3</strong><br>ffmpeg -i source.flv -ab 128k dest.mp3</p>
-</li>
-</ol>
-<p>##win下编译ffmpeg3.3</p>
-<blockquote>
-<ol>
-<li>下载安装MinGW</li>
-<li>下载yasm</li>
-<li>ffmpeg</li>
-</ol>
-</blockquote>
-<ol>
-<li><strong>编辑ffmpeg文件夹下面的configure文件，找到</strong><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">SLIBNAME_WITH_MAJOR=<span class="string">&#x27;$(SLIBNAME).$(LIBMAJOR)&#x27;</span></span><br><span class="line">LIB_INSTALL_EXTRA_CMD=<span class="string">&#x27;$$(RANLIB) &quot;$(LIBDIR)/$(LIBNAME)&quot;&#x27;</span></span><br><span class="line">SLIB_INSTALL_NAME=<span class="string">&#x27;$(SLIBNAME_WITH_VERSION)&#x27;</span></span><br><span class="line">SLIB_INSTALL_LINKS=<span class="string">&#x27;$(SLIBNAME_WITH_MAJOR) $(SLIBNAME)&#x27;</span></span><br><span class="line">将其修改成：</span><br><span class="line">SLIBNAME_WITH_MAJOR=<span class="string">&#x27;$(SLIBPREF)$(FULLNAME)-$(LIBMAJOR)$(SLIBSUF)&#x27;</span></span><br><span class="line">LIB_INSTALL_EXTRA_CMD=<span class="string">&#x27;$$(RANLIB) &quot;$(LIBDIR)/$(LIBNAME)&quot;&#x27;</span></span><br><span class="line">SLIB_INSTALL_NAME=<span class="string">&#x27;$(SLIBNAME_WITH_MAJOR)&#x27;</span></span><br><span class="line">SLIB_INSTALL_LINKS=<span class="string">&#x27;$(SLIBNAME)&#x27;</span></span><br></pre></td></tr></table></figure></li>
-</ol>
-<hr>
-<ol start="2">
-<li><strong>新建build_android.sh文件</strong><br><em>注意</em>：要根据环境配置的前四项，且每行末尾不能有空格。export TMPDIR,NDK,SYSROOT,TOOLCHAIN-cross-prefix 一定有<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">!/bin/bash</span></span><br><span class="line">export TMPDIR=&quot;D:\ffmpeg\tmp&quot;</span><br><span class="line">NDK=D:\/sdk\/ndk-bundle</span><br><span class="line">SYSROOT=$NDK/platforms\/android-24\/arch-arm/</span><br><span class="line">TOOLCHAIN=$NDK/toolchains/arm-linux-androideabi-4.9/prebuilt/windows-x86_64</span><br><span class="line">function build_one &#123;</span><br><span class="line">./configure \</span><br><span class="line">     --prefix=$PREFIX \</span><br><span class="line">     --enable-shared \</span><br><span class="line">     --disable-static \</span><br><span class="line">     --disable-doc \</span><br><span class="line">     --disable-ffmpeg \</span><br><span class="line">     --disable-ffplay \</span><br><span class="line">     --disable-ffprobe \</span><br><span class="line">     --disable-ffserver \</span><br><span class="line">     --disable-avdevice \</span><br><span class="line">     --disable-doc \</span><br><span class="line">     --disable-symver \</span><br><span class="line">     --cross-prefix=$TOOLCHAIN/bin/arm-linux-androideabi- \</span><br><span class="line">     --target-os=linux \</span><br><span class="line">     --arch=arm \</span><br><span class="line">     --enable-cross-compile \</span><br><span class="line">     --sysroot=$SYSROOT \</span><br><span class="line">     --extra-cflags=&quot;-Os -fpic $ADDI_CFLAGS&quot; \</span><br><span class="line">     --extra-ldflags=&quot;$ADDI_LDFLAGS&quot; \</span><br><span class="line">     $ADDITIONAL_CONFIGURE_FLAG</span><br><span class="line">     make clean</span><br><span class="line">     make</span><br><span class="line">     make install</span><br><span class="line"> &#125;</span><br><span class="line"> CPU=arm</span><br><span class="line"> PREFIX=$(pwd)/android/$CPU</span><br><span class="line"> ADDI_CFLAGS=&quot;-marm&quot;</span><br><span class="line"> build_one</span><br></pre></td></tr></table></figure></li>
-</ol>
-<p>然后在MinGW中cd进ffmpeg目录。<br>命令：</p>
-<blockquote>
-<p>chomd 777 .&#x2F;build_android.sh<br>.&#x2F;build_android.sh 开始编译</p>
-</blockquote>
-<p>编译完成后在FFmpeg下会多一个Android文件夹。</p>
-
-<div class="article-footer fs14">
-    <section id="license">
-      <div class="header"><span>许可协议</span></div>
-      <div class="body"><p>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
-</div>
-    </section>
-    
-    <section id="share">
-      <div class="header"><span>分享文章</span></div>
-      <div class="body">
-        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/" /></div>
-        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/b32ef3da1162a.svg" /></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/&title=ffmpeg知识点 - LouisShark&summary=
-libavcodec: 用于各种类型声音&#x2F;图像编解码libavutil:  包含一些公共的工具函数libavformat:  包含多种多媒体容器格式的封装丶解封装工具libswscale:  用于视频场景的比例缩放丶色彩映..."><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/80c07e4dbb303.svg" /></a><a class="social share-item email" href="mailto:?subject=ffmpeg知识点 - LouisShark&amp;body=https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/a1b00e20f425d.svg" /></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/8411ed322ced6.svg" /></a></div>
-        
-        <div class="qrcode" id="qrcode-wechat" style="opacity:0;height:0">
-          <img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/"/>
-        </div>
-        
-      </div>
-    </section>
-    </div>
-</article>
-<div class="related-wrap" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">较新文章</div><a href="/2017/05/08/UI%E4%BA%8B%E4%BB%B6%E4%BC%A0%E9%80%92/">UI事件传递</a></div><div class="item" id="next"><div class="note">较早文章</div><a href="/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/">手动实现arraylist和hashmap</a></div></section></div>
-
-<div class="related-wrap" id="related-posts">
-    <section class='header'>
-      <div class='title cap theme'>您可能感兴趣的文章</div>
-    </section>
-    <section class='body'>
-    <div class="related-posts"><a class="item" href="/2017/06/23/AppCompatActivity的作用分析/" title="AppCompatActivity的作用分析"><span class="title">AppCompatActivity的作用分析</span><span class="excerpt">AppCompatActivity的作用分析
-对于v7包下的AppCompatActivity，我是比较晚入的android(并不知道是不是坑)，所以一开始就用的as创建项目就很奇怪为什么我的activity自动继承了AppCompa...</span></a><a class="item" href="/2017/12/12/Binder/" title="Binder随意记录"><span class="title">Binder随意记录</span><span class="excerpt">[TOC]
-###为何选择Binder
-
-Linux已经拥有管道，system V IPC，socket等IPC手段，却还要依赖Binder来实现进程间通信，说明Binder具有无可比拟的优势。
-####传输性能好Binder的优点之...</span></a><a class="item" href="/2017/09/11/C++编程风格笔记/" title="C++编程风格笔记"><span class="title">C++编程风格笔记</span><span class="excerpt">C++编程风格笔记
-
-定义函数时，参数顺序为：输入参数在前，输出参数在后。
-
-C&#x2F;C++函数参数分为输入参数和输出参数两种，有时输入参数也会输出（值被修改时），输入参数一般传值或常数引用，输出参数或输入&#x2F;输出常数为...</span></a></div></section></div>
-
-
-  <div class="related-wrap md-text" id="comments">
-    <section class='header cmt-title cap theme'>
-      <p>快来参与讨论吧~</p>
-
-    </section>
-    <section class='body cmt-body beaudar'>
-      
-
-<svg class="loading" style="vertical-align:middle;fill:currentColor;overflow:hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg>
-
-<div id="beaudar" repo="LouisShark/blog_comment" issue-term="pathname" theme="preferred-color-scheme" input-position="top" comment-order="desc" loading="false" branch="main"></div>
-
-    </section>
-  </div>
-
-
-
-<footer class="page-footer footnote"><hr><div class="text"><p>本站由 <a href="/">LouisShark</a> 使用 <a href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.28.1">Stellar 1.28.1</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。<br><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span></p>
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-</div></footer>
-<div class="main-mask" onclick="sidebar.dismiss()"></div></div><aside class="l_right">
-<div class="widgets">
-
-
-
-<widget class="widget-wrapper toc" id="data-toc" collapse="false"><div class="widget-header dis-select"><span class="name">本文目录</span><a class="cap-action" onclick="sidebar.toggleTOC()" ><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></a></div><div class="widget-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%9B%86"><span class="toc-text">常用命令集</span></a></li></ol></div><div class="widget-footer">
-
-<a class="top" onclick="util.scrollTop()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0-4.714 0-7.071 1.464-8.536C4.93 2 7.286 2 12 2c4.714 0 7.071 0 8.535 1.464C22 4.93 22 7.286 22 12c0 4.714 0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 15.5l3-3l3 3m-6-4l3-3l3 3"/></g></svg><span>回到顶部</span></a><a class="buttom" onclick="util.scrollComment()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.46 1.25h3.08c1.603 0 2.86 0 3.864.095c1.023.098 1.861.3 2.6.752a5.75 5.75 0 0 1 1.899 1.899c.452.738.654 1.577.752 2.6c.095 1.004.095 2.261.095 3.865v1.067c0 1.141 0 2.036-.05 2.759c-.05.735-.153 1.347-.388 1.913a5.75 5.75 0 0 1-3.112 3.112c-.805.334-1.721.408-2.977.43a10.81 10.81 0 0 0-.929.036c-.198.022-.275.054-.32.08c-.047.028-.112.078-.224.232c-.121.166-.258.396-.476.764l-.542.916c-.773 1.307-2.69 1.307-3.464 0l-.542-.916a10.605 10.605 0 0 0-.476-.764c-.112-.154-.177-.204-.224-.232c-.045-.026-.122-.058-.32-.08c-.212-.023-.49-.03-.93-.037c-1.255-.021-2.171-.095-2.976-.429A5.75 5.75 0 0 1 1.688 16.2c-.235-.566-.338-1.178-.389-1.913c-.049-.723-.049-1.618-.049-2.76v-1.066c0-1.604 0-2.86.095-3.865c.098-1.023.3-1.862.752-2.6a5.75 5.75 0 0 1 1.899-1.899c.738-.452 1.577-.654 2.6-.752C7.6 1.25 8.857 1.25 10.461 1.25M6.739 2.839c-.914.087-1.495.253-1.959.537A4.25 4.25 0 0 0 3.376 4.78c-.284.464-.45 1.045-.537 1.96c-.088.924-.089 2.11-.089 3.761v1c0 1.175 0 2.019.046 2.685c.045.659.131 1.089.278 1.441a4.25 4.25 0 0 0 2.3 2.3c.515.214 1.173.294 2.429.316h.031c.398.007.747.013 1.037.045c.311.035.616.104.909.274c.29.17.5.395.682.645c.169.232.342.525.538.856l.559.944a.52.52 0 0 0 .882 0l.559-.944c.196-.331.37-.624.538-.856c.182-.25.392-.476.682-.645c.293-.17.598-.24.909-.274c.29-.032.639-.038 1.037-.045h.032c1.255-.022 1.913-.102 2.428-.316a4.25 4.25 0 0 0 2.3-2.3c.147-.352.233-.782.278-1.441c.046-.666.046-1.51.046-2.685v-1c0-1.651 0-2.837-.089-3.762c-.087-.914-.253-1.495-.537-1.959a4.25 4.25 0 0 0-1.403-1.403c-.464-.284-1.045-.45-1.96-.537c-.924-.088-2.11-.089-3.761-.089h-3c-1.651 0-2.837 0-3.762.089" clip-rule="evenodd"/><path fill="currentColor" d="M9 11a1 1 0 1 1-2 0a1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><span>参与讨论</span></a></div></widget>
-</div></aside><div class='float-panel blur'>
-  <button type='button' style='display:none' class='laptop-only rightbar-toggle mobile' onclick='sidebar.rightbar()'>
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
-  </button>
-  <button type='button' style='display:none' class='mobile-only leftbar-toggle mobile' onclick='sidebar.leftbar()'>
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"/><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"/></g></svg>
-  </button>
-</div>
-</div><div class="scripts">
-<script type="text/javascript">
-  const ctx = {
-    date_suffix: {
-      just: `刚刚`,
-      min: `分钟前`,
-      hour: `小时前`,
-      day: `天前`,
-    },
-    root : `/`,
-  };
-
-  // required plugins (only load if needs)
-  if (`local_search`) {
-    ctx.search = {};
-    ctx.search.service = `local_search`;
-    if (ctx.search.service == 'local_search') {
-      let service_obj = Object.assign({}, `{"field":"all","path":"/search.json","content":true,"sort":"-date"}`);
-      ctx.search[ctx.search.service] = service_obj;
-    }
-  }
-  const def = {
-    avatar: `https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png`,
-    cover: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg`,
-  };
-  const deps = {
-    jquery: `https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js`,
-    marked: `https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js`
-  }
-  
-
-</script>
-
-<script type="text/javascript">
-  const utils = {
-    // 懒加载 css https://github.com/filamentgroup/loadCSS
-    css: (href, before, media, attributes) => {
-      var doc = window.document;
-      var ss = doc.createElement("link");
-      var ref;
-      if (before) {
-        ref = before;
-      } else {
-        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
-        ref = refs[refs.length - 1];
-      }
-      var sheets = doc.styleSheets;
-      if (attributes) {
-        for (var attributeName in attributes) {
-          if (attributes.hasOwnProperty(attributeName)) {
-            ss.setAttribute(attributeName, attributes[attributeName]);
-          }
-        }
-      }
-      ss.rel = "stylesheet";
-      ss.href = href;
-      ss.media = "only x";
-      function ready(cb) {
-        if (doc.body) {
-          return cb();
-        }
-        setTimeout(function () {
-          ready(cb);
-        });
-      }
-      ready(function () {
-        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
-      });
-      var onloadcssdefined = function (cb) {
-        var resolvedHref = ss.href;
-        var i = sheets.length;
-        while (i--) {
-          if (sheets[i].href === resolvedHref) {
-            return cb();
-          }
-        }
-        setTimeout(function () {
-          onloadcssdefined(cb);
-        });
-      };
-      function loadCB() {
-        if (ss.addEventListener) {
-          ss.removeEventListener("load", loadCB);
-        }
-        ss.media = media || "all";
-      }
-      if (ss.addEventListener) {
-        ss.addEventListener("load", loadCB);
-      }
-      ss.onloadcssdefined = onloadcssdefined;
-      onloadcssdefined(loadCB);
-      return ss;
-    },
-
-    js: (src, opt) => new Promise((resolve, reject) => {
-      var script = document.createElement('script');
-      if (src.startsWith('/')){
-        src = ctx.root + src.substring(1);
-      }
-      script.src = src;
-      if (opt) {
-        for (let key of Object.keys(opt)) {
-          script[key] = opt[key]
-        }
-      } else {
-        // 默认异步，如果需要同步，第二个参数传入 {} 即可
-        script.async = true
-      }
-      script.onerror = reject
-      script.onload = script.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        script.onload = script.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(script)
-    }),
-
-    jq: (fn) => {
-      if (typeof jQuery === 'undefined') {
-        utils.js(deps.jquery).then(fn)
-      } else {
-        fn()
-      }
-    },
-    
-    onLoading: (el) => {
-      if (el) {
-        $(el).append('<div class="loading-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"/></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"/><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/></path></g></svg></div>');
-      }
-    },
-    onLoadSuccess: (el) => {
-      if (el) {
-        $(el).find('.loading-wrap').remove();
-      }
-    },
-    onLoadFailure: (el) => {
-      if (el) {
-        $(el).find('.loading-wrap svg').remove();
-        $(el).find('.loading-wrap').append('<svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" d="M12 3L21 20H3L12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="60;0"/></path><path stroke-dasharray="6" stroke-dashoffset="6" d="M12 10V14"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" values="6;0"/></path></g><circle cx="12" cy="17" r="1" fill="currentColor" fill-opacity="0"><animate fill="freeze" attributeName="fill-opacity" begin="0.8s" dur="0.4s" values="0;1"/></circle></svg>');
-        $(el).find('.loading-wrap').addClass('error');
-      }
-    },
-    request: (el, url, callback, onFailure) => {
-      let retryTimes = 3;
-      utils.onLoading(el);
-      function req() {
-        return new Promise((resolve, reject) => {
-          let status = 0; // 0 等待 1 完成 2 超时
-          let timer = setTimeout(() => {
-            if (status === 0) {
-              status = 2;
-              timer = null;
-              reject('请求超时');
-              if (retryTimes == 0) {
-                onFailure();
-              }
-            }
-          }, 5000);
-          fetch(url).then(function(response) {
-            if (status !== 2) {
-              clearTimeout(timer);
-              resolve(response);
-              timer = null;
-              status = 1;
-            }
-            if (response.ok) {
-              return response.json();
-            }
-            throw new Error('Network response was not ok.');
-          }).then(function(data) {
-            retryTimes = 0;
-            utils.onLoadSuccess(el);
-            callback(data);
-          }).catch(function(error) {
-            if (retryTimes > 0) {
-              retryTimes -= 1;
-              setTimeout(() => {
-                req();
-              }, 5000);
-            } else {
-              utils.onLoadFailure(el);
-              onFailure();
-            }
-          });
-        });
-      }
-      req();
-    },
-  };
-</script>
-
-<script>
-  const sidebar = {
-    leftbar: () => {
-      if (l_body) {
-        l_body.toggleAttribute('leftbar');
-        l_body.removeAttribute('rightbar');
-      }
-    },
-    rightbar: () => {
-      if (l_body) {
-        l_body.toggleAttribute('rightbar');
-        l_body.removeAttribute('leftbar');
-      }
-    },
-    dismiss: () => {
-      if (l_body) {
-        l_body.removeAttribute('leftbar');
-        l_body.removeAttribute('rightbar');
-      }
-    },
-    toggleTOC: () => {
-      document.querySelector('#data-toc').classList.toggle('collapse');
-    }
-  }
-</script>
-
-<!-- required -->
-<script src="/js/main.js?v=1.28.1" async></script>
-
-<script type="text/javascript">
-  const applyTheme = (theme) => {
-    if (theme === 'auto') {
-      document.documentElement.removeAttribute('data-theme')
-    } else {
-      document.documentElement.setAttribute('data-theme', theme)
-    }
-
-    applyThemeToGiscus(theme)
-  }
-
-  const applyThemeToGiscus = (theme) => {
-    theme = theme === 'auto' ? 'preferred_color_scheme' : theme
-
-    const cmt = document.getElementById('giscus')
-    if (cmt) {
-      // This works before giscus load.
-      cmt.setAttribute('data-theme', theme)
-    }
-
-    const iframe = document.querySelector('#comments > section.giscus > iframe')
-    if (iframe) {
-      // This works after giscus loaded.
-      const src = iframe.src
-      const newSrc = src.replace(/theme=[\w]+/, `theme=${theme}`)
-      iframe.src = newSrc
-    }
-  }
-
-  const switchTheme = () => {
-    // light -> dark -> auto -> light -> ...
-    const currentTheme = document.documentElement.getAttribute('data-theme')
-    let newTheme;
-    switch (currentTheme) {
-      case 'light':
-        newTheme = 'dark'
-        break
-      case 'dark':
-        newTheme = 'auto'
-        break
-      default:
-        newTheme = 'light'
-    }
-    applyTheme(newTheme)
-    window.localStorage.setItem('Stellar.theme', newTheme)
-
-    const messages = {
-      light: `切换到浅色模式`,
-      dark: `切换到深色模式`,
-      auto: `切换到跟随系统配色`,
-    }
-    hud?.toast?.(messages[newTheme])
-  }
-
-  (() => {
-    // Apply user's preferred theme, if any.
-    const theme = window.localStorage.getItem('Stellar.theme')
-    if (theme !== null) {
-      applyTheme(theme)
-    }
-  })()
-</script>
-
-
-<!-- optional -->
-
+  <meta property="og:title" content="FFmpeg 知识点 · LouisShark">
+  <meta property="og:description" content="给视频换配音、拆帧和转码，附 Windows 下编译 Android 库的旧笔记。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-  function loadBeaudar() {
-    const els = document.querySelectorAll("#comments #beaudar");
-    if (els.length === 0) return;
-    els.forEach((el, i) => {
-      try {
-        el.innerHTML = '';
-      } catch (error) {
-        console.error(error);
-      }
-      var script = document.createElement('script');
-      script.src = 'https://beaudar.lipk.org/client.js';
-      script.async = true;
-      for (let key of Object.keys(el.attributes)) {
-        let attr = el.attributes[key];
-        if (['class', 'id'].includes(attr.name) === false) {
-          script.setAttribute(attr.name, attr.value);
-        }
-      }
-      el.appendChild(script);
-    });
-  }
-  window.addEventListener('DOMContentLoaded', (event) => {
-      loadBeaudar();
-  });
-</script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/projects/" >项目</a>
+    
+      <a href="/ai/" >AI 作品</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI 作品" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      <h1>FFmpeg 知识点</h1>
+      <div class="post-meta">
+  
+  <time datetime="2017-05-03T16:00:00.000Z"><svg class="icon icon-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>2017-05-04</time>
+  
+    <time datetime="2026-12-11T16:00:00.000Z">更新于 2026-12-12</time>
+  
+  <span><svg class="icon icon-clock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.1"/></svg>4 分钟</span>
+  <span class="topic">音视频</span>
+</div>
+
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>文章目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%85%88%E8%AE%A4%E4%B8%80%E4%B8%8B%E5%B7%A5%E5%85%B7"><span class="toc-text">先认一下工具</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%9B%86"><span class="toc-text">常用命令集</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E7%9C%8B%E6%B8%85%E6%96%87%E4%BB%B6%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88"><span class="toc-text">看清文件里有什么</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%8D%A2%E9%85%8D%E9%9F%B3%EF%BC%8C%E7%94%BB%E9%9D%A2%E4%B8%8D%E5%8A%A8"><span class="toc-text">换配音，画面不动</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%8F%90%E5%8F%96%E5%A3%B0%E9%9F%B3%EF%BC%8C%E9%A1%BA%E4%BE%BF%E5%88%86%E6%B8%85%E5%A4%8D%E5%88%B6%E5%92%8C%E8%BD%AC%E7%A0%81"><span class="toc-text">提取声音，顺便分清复制和转码</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%8B%86%E6%88%90%E5%9B%BE%E7%89%87%EF%BC%8C%E5%86%8D%E6%8B%BC%E5%9B%9E%E5%8E%BB"><span class="toc-text">拆成图片，再拼回去</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E8%BE%93%E5%87%BA%E4%B8%80%E4%B8%AA%E5%B0%8F%E9%A2%84%E8%A7%88"><span class="toc-text">输出一个小预览</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%9C%A8-Windows-%E4%B8%8B%E7%BB%99-Android-%E7%BC%96%E8%AF%91-FFmpeg-3-3"><span class="toc-text">在 Windows 下给 Android 编译 FFmpeg 3.3</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><p>刚开始折腾音视频时，我把 FFmpeg 命令攒了一长串。等到真想给一段录像换个配音，才发现最该记的是两件事，<strong>选哪条流，哪些数据可以原样留下。</strong></p>
+<p>这篇拿一段带声音的视频 <code>input.mp4</code> 和一段配音 <code>voice.wav</code> 来试。最后留着当年在 Windows 上给 Android 编译 FFmpeg 3.3 的笔记。</p>
+<span id="more"></span>
+
+<h2 id="先认一下工具"><a href="#先认一下工具" class="headerlink" title="先认一下工具"></a>先认一下工具</h2><p><a href="https://ffmpeg.org/download.html">官方下载页</a>有源码和 Windows 构建链接。只用命令行时，先确认 <code>ffmpeg</code> 和 <code>ffprobe</code> 能运行。动态链接的版本还要带上配套 DLL。写程序调用库时，才需要对应的头文件和链接库。</p>
+<table>
+<thead>
+<tr>
+<th>工具或库</th>
+<th>用在什么地方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ffprobe</td>
+<td>查看容器、流、时长和编码信息</td>
+</tr>
+<tr>
+<td>ffmpeg</td>
+<td>选流、处理、转码、封装</td>
+</tr>
+<tr>
+<td>ffplay</td>
+<td>快速预览，取决于构建选项</td>
+</tr>
+<tr>
+<td>libavformat</td>
+<td>打开容器，解封装或封装</td>
+</tr>
+<tr>
+<td>libavcodec</td>
+<td>音视频编解码</td>
+</tr>
+<tr>
+<td>libavutil</td>
+<td>时间基、帧、缓冲区等通用工具</td>
+</tr>
+<tr>
+<td>libswscale / libswresample</td>
+<td>图像缩放和像素格式转换 / 音频重采样</td>
+</tr>
+<tr>
+<td>libavfilter / libavdevice</td>
+<td>滤镜处理 / 输入输出设备</td>
+</tr>
+</tbody></table>
+<h2 id="常用命令集"><a href="#常用命令集" class="headerlink" title="常用命令集"></a>常用命令集</h2><h3 id="看清文件里有什么"><a href="#看清文件里有什么" class="headerlink" title="看清文件里有什么"></a>看清文件里有什么</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffprobe -v error -show_entries stream=index,codec_type,codec_name,width,height -of json input.mp4</span><br></pre></td></tr></tbody></table></figure>
+
+<p>先找到视频流和音频流。<code>0:v:0</code> 表示第一个输入的第一条视频流，<code>1:a:0</code> 表示第二个输入的第一条音频流。编号从 0 开始。</p>
+<h3 id="换配音，画面不动"><a href="#换配音，画面不动" class="headerlink" title="换配音，画面不动"></a>换配音，画面不动</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -i voice.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -shortest dubbed.mp4</span><br></pre></td></tr></tbody></table></figure>
+
+<p>这里最容易漏的是 <code>-map</code>。原视频自带音轨，自动选流未必挑到新配音。<code>-c:v copy</code> 直接复制压缩后的视频流，前提是目标容器能容纳这种编码。<code>-shortest</code> 遇到较短的一路结束就收尾，配音短时画面也会被截短。</p>
+<h3 id="提取声音，顺便分清复制和转码"><a href="#提取声音，顺便分清复制和转码" class="headerlink" title="提取声音，顺便分清复制和转码"></a>提取声音，顺便分清复制和转码</h3><p>已知源音轨为 AAC，想保留原来的编码，可以直接放进 M4A。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -map 0:a:0 -c:a copy sound.m4a</span><br></pre></td></tr></tbody></table></figure>
+
+<p>如果播放器只认 MP3，那就转一次。注意 <code>-ar 44100</code> 中间的空格，<code>192k</code> 里那个 k 也别丢。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -map 0:a:0 -ar 44100 -ac 2 -c:a libmp3lame -b:a 192k sound.mp3</span><br><span class="line">ffmpeg -i voice.wav -c:a libmp3lame -b:a 192k voice.mp3</span><br></pre></td></tr></tbody></table></figure>
+
+<h3 id="拆成图片，再拼回去"><a href="#拆成图片，再拼回去" class="headerlink" title="拆成图片，再拼回去"></a>拆成图片，再拼回去</h3><p>在空目录里试，避免旧的连续编号图片混进来。按原帧率 24 fps 的一分钟视频算，光图片就有 1,440 张。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -map 0:v:0 -vsync 0 frame-%04d.png</span><br><span class="line">ffmpeg -framerate 24 -i frame-%04d.png -c:v libx264 -pix_fmt yuv420p frames.mp4</span><br></pre></td></tr></tbody></table></figure>
+
+<p>这里用 FFmpeg 4.4 的 <code>-vsync 0</code>。新版本支持按输出流设置 <code>-fps_mode passthrough</code>。图片序列没带走原音频，也没保存每一帧的时间戳，按固定帧率拼接可变帧率素材时要特别留意时长。</p>
+<h3 id="输出一个小预览"><a href="#输出一个小预览" class="headerlink" title="输出一个小预览"></a>输出一个小预览</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -vf <span class="string">"scale=240:-2"</span> -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac preview.mp4</span><br><span class="line">ffmpeg -i input.mp4 -t 3 -vf <span class="string">"fps=10,scale=240:-1"</span> preview.gif</span><br></pre></td></tr></tbody></table></figure>
+
+<p><code>-2</code> 让缩放后的高度按比例取到 2 的倍数。上面的命令依赖相应的编码器，例如 <code>libx264</code> 和 <code>libmp3lame</code>。我用合成的一秒素材在 macOS 的 FFmpeg 4.4 上核对，换构建时可以先查 <code>ffmpeg -encoders</code>。</p>
+
+<h2 id="在-Windows-下给-Android-编译-FFmpeg-3-3"><span class="old-anchor" id="win下编译ffmpeg3-3"></span><a href="#在-Windows-下给-Android-编译-FFmpeg-3-3" class="headerlink" title="在 Windows 下给 Android 编译 FFmpeg 3.3"></a>在 Windows 下给 Android 编译 FFmpeg 3.3</h2><p>这是 2017 年那次交叉编译的记录。目标是 Android 的 ARM 共享库，电脑上的命令行工具是另一回事。那会儿用 MinGW、Yasm 和带 GCC 4.9 的 NDK，目标 API 24。</p>
+<p>当时为了让打包工具认出 <code>.so</code> 文件，动了 <code>configure</code> 里生成动态库名称的几行，把版本号移到了扩展名前面。在旧环境翻脚本时，可以用下面这几处定位。</p>
+<figure class="highlight makefile"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">SLIBNAME_WITH_MAJOR='<span class="variable">$(SLIBPREF)</span><span class="variable">$(FULLNAME)</span>-<span class="variable">$(LIBMAJOR)</span><span class="variable">$(SLIBSUF)</span>'</span><br><span class="line">SLIB_INSTALL_NAME='<span class="variable">$(SLIBNAME_WITH_MAJOR)</span>'</span><br><span class="line">SLIB_INSTALL_LINKS='<span class="variable">$(SLIBNAME)</span>'</span><br></pre></td></tr></tbody></table></figure>
+
+<p>旧版 <code>build_android.sh</code> 的核心如下，只供对照历史工具链。<code>NDK</code> 指向当年的 NDK 根目录，路径用 Bash 能读的形式。进入源码目录后用 <code>bash build_android.sh</code> 即可。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> -eu</span><br><span class="line">: <span class="string">"<span class="variable">${NDK:?set NDK first}</span>"</span></span><br><span class="line">SYSROOT=<span class="string">"<span class="variable">$NDK</span>/platforms/android-24/arch-arm"</span></span><br><span class="line">TOOLCHAIN=<span class="string">"<span class="variable">$NDK</span>/toolchains/arm-linux-androideabi-4.9/prebuilt/windows-x86_64"</span></span><br><span class="line">./configure --prefix=<span class="string">"<span class="variable">$PWD</span>/android/arm"</span> \</span><br><span class="line">  --enable-shared --disable-static --disable-doc \</span><br><span class="line">  --disable-ffmpeg --disable-ffplay --disable-ffprobe --disable-ffserver \</span><br><span class="line">  --disable-avdevice --disable-symver --enable-cross-compile \</span><br><span class="line">  --cross-prefix=<span class="string">"<span class="variable">$TOOLCHAIN</span>/bin/arm-linux-androideabi-"</span> \</span><br><span class="line">  --target-os=linux --<span class="built_in">arch</span>=arm --sysroot=<span class="string">"<span class="variable">$SYSROOT</span>"</span> \</span><br><span class="line">  --extra-cflags=<span class="string">"-Os -fPIC -marm"</span></span><br><span class="line">make</span><br><span class="line">make install</span><br></pre></td></tr></tbody></table></figure>
+
+<p>今天拿到的 NDK 已经换成 LLVM 工具链。再碰到 <code>arm-linux-androideabi-4.9</code> 目录找不到，先核对 NDK 版本。新的构建从 <a href="https://developer.android.com/ndk/guides/other_build_systems">NDK 交叉编译指南</a>出发，按目标 ABI 和 API 选择 Clang。旧版 Windows 环境这次没有复现。</p>
+<p><a href="https://ffmpeg.org/ffmpeg.html">命令参数速查</a> · <a href="https://github.com/LouisShark/LouisFFmpeg">当时的 LouisFFmpeg 项目</a></p>
+</div>
+    
+    <div class="post-end">
+      <div class="tags">
+        
+          <a href="/tags/android/"># Android</a>
+        
+          <a href="/tags/ffmpeg/"># FFmpeg</a>
+        
+      </div>
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    <nav class="neighbors" aria-label="文章导航">
+      
+        <a href="/2017/05/08/UI%E4%BA%8B%E4%BB%B6%E4%BC%A0%E9%80%92/"><small>上一篇</small>UI 事件传递</a>
+      
+        <a href="/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/"><small>下一篇</small>手动实现 ArrayList 和 HashMap</a>
+      
+    </nav>
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment"
+        data-branch="main" data-issue="6">
+        <div class="discussion-bar">
+          <h2 id="comments-title">文章讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues/6" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="文章目录">
+      <h2>文章目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%85%88%E8%AE%A4%E4%B8%80%E4%B8%8B%E5%B7%A5%E5%85%B7"><span class="toc-text">先认一下工具</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%9B%86"><span class="toc-text">常用命令集</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E7%9C%8B%E6%B8%85%E6%96%87%E4%BB%B6%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88"><span class="toc-text">看清文件里有什么</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%8D%A2%E9%85%8D%E9%9F%B3%EF%BC%8C%E7%94%BB%E9%9D%A2%E4%B8%8D%E5%8A%A8"><span class="toc-text">换配音，画面不动</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%8F%90%E5%8F%96%E5%A3%B0%E9%9F%B3%EF%BC%8C%E9%A1%BA%E4%BE%BF%E5%88%86%E6%B8%85%E5%A4%8D%E5%88%B6%E5%92%8C%E8%BD%AC%E7%A0%81"><span class="toc-text">提取声音，顺便分清复制和转码</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%8B%86%E6%88%90%E5%9B%BE%E7%89%87%EF%BC%8C%E5%86%8D%E6%8B%BC%E5%9B%9E%E5%8E%BB"><span class="toc-text">拆成图片，再拼回去</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E8%BE%93%E5%87%BA%E4%B8%80%E4%B8%AA%E5%B0%8F%E9%A2%84%E8%A7%88"><span class="toc-text">输出一个小预览</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%9C%A8-Windows-%E4%B8%8B%E7%BB%99-Android-%E7%BC%96%E8%AF%91-FFmpeg-3-3"><span class="toc-text">在 Windows 下给 Android 编译 FFmpeg 3.3</span></a>
+      
+    </li>
+  
+</ol>
 
 
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/atom.xml">RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI 作品…" autocomplete="off" aria-label="搜索文章、项目或 AI 作品" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面">AI 作品</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI 作品" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI 作品" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="PromptCraft  HTML GPT 系统提示词合集与研究笔记" data-group="项目">chatgpt_system_prompt</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
 
-
-<script defer>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    ctx.services = Object.assign({}, JSON.parse(`{"mdrender":{"js":"/js/services/mdrender.js"},"siteinfo":{"js":"/js/services/siteinfo.js","api":null},"ghinfo":{"js":"/js/services/ghinfo.js"},"sites":{"js":"/js/services/sites.js"},"friends":{"js":"/js/services/friends.js"},"timeline":{"js":"/js/services/timeline.js"},"fcircle":{"js":"/js/services/fcircle.js"},"weibo":{"js":"/js/services/weibo.js"},"memos":{"js":"/js/services/memos.js"}}`));
-    for (let id of Object.keys(ctx.services)) {
-      const js = ctx.services[id].js;
-      if (id == 'siteinfo') {
-        ctx.cardlinks = document.querySelectorAll('a.link-card[cardlink]');
-        if (ctx.cardlinks?.length > 0) {
-          utils.js(js, { defer: true }).then(function () {
-            setCardLink(ctx.cardlinks);
-          });
-        }
-      } else {
-        const els = document.getElementsByClassName(`ds-${id}`);
-        if (els?.length > 0) {
-          utils.jq(() => {
-            if (id == 'timeline' || 'memos' || 'marked') {
-              utils.js(deps.marked).then(function () {
-                utils.js(js, { defer: true });
-              });
-            } else {
-              utils.js(js, { defer: true });
-            }
-          });
-        }
-      }
-    }
-  });
-</script>
-
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    ctx.search = {
-      path: `/search.json`,
-    }
-    utils.js('/js/search/local-search.js', { defer: true });
-  });
-</script><script>
-  window.FPConfig = {
-    delay: 0,
-    ignoreKeywords: [],
-    maxRPS: 5,
-    hoverDelay: 25
-  };
-</script>
-<script defer src="https://cdn.bootcdn.net/ajax/libs/flying-pages/2.1.2/flying-pages.min.js"></script><script defer src="https://cdn.bootcdn.net/ajax/libs/vanilla-lazyload/17.8.4/lazyload.min.js"></script>
-<script>
-  // https://www.npmjs.com/package/vanilla-lazyload
-  // Set the options globally
-  // to make LazyLoad self-initialize
-  window.lazyLoadOptions = {
-    elements_selector: ".lazy",
-  };
-  // Listen to the initialization event
-  // and get the instance of LazyLoad
-  window.addEventListener(
-    "LazyLoad::Initialized",
-    function (event) {
-      window.lazyLoadInstance = event.detail.instance;
-    },
-    false
-  );
-  document.addEventListener('DOMContentLoaded', function () {
-    window.lazyLoadInstance?.update();
-  });
-</script><script>
-  ctx.fancybox = {
-    selector: `.timenode p>img`,
-    css: `https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.22/fancybox/fancybox.min.css`,
-    js: `https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.22/fancybox/fancybox.umd.min.js`
-  };
-  var selector = '[data-fancybox]:not(.error)';
-  if (ctx.fancybox.selector) {
-    selector += `, ${ctx.fancybox.selector}`
-  }
-  var needFancybox = document.querySelectorAll(selector).length !== 0;
-  if (!needFancybox) {
-    const els = document.getElementsByClassName('ds-memos');
-    if (els != undefined && els.length > 0) {
-      needFancybox = true;
-    }
-  }
-  if (needFancybox) {
-    utils.css(ctx.fancybox.css);
-    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
-      Fancybox.bind(selector, {
-        hideScrollbar: false,
-        Thumbs: {
-          autoStart: false,
-        },
-        caption: (fancybox, slide) => {
-          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
-        }
-      });
-    })
-  }
-</script>
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    const swiper_api = document.getElementById('swiper-api');
-    if (swiper_api != undefined) {
-      utils.css(`https://unpkg.com/swiper@10.3.1/swiper-bundle.min.css`);
-      utils.js(`https://unpkg.com/swiper@10.3.1/swiper-bundle.min.js`, { defer: true }).then(function () {
-        const effect = swiper_api.getAttribute('effect') || '';
-        var swiper = new Swiper('.swiper#swiper-api', {
-          slidesPerView: 'auto',
-          spaceBetween: 8,
-          centeredSlides: true,
-          effect: effect,
-          rewind: true,
-          pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-          },
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-          },
-        });
-      })
-    }
-  });
-</script>
-<link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css" integrity="sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0" crossorigin="anonymous">
-<script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js" integrity="sha384-PwRUT/YqbnEjkZO0zZxNqcxACrXe+j766U2amXcgMg5457rve2Y7I6ZJSm2A0mS4" crossorigin="anonymous"></script>
-<script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"onload="renderMathInElement(document.body);"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    window.codeElements = document.querySelectorAll('.code');
-    if (window.codeElements.length > 0) {
-      ctx.copycode = {
-        default_text: `Copy`,
-        success_text: `Copied`,
-        toast: `复制成功`,
-      };
-      utils.js('/js/plugins/copycode.js');
-    }
-  });
-</script>
-
-
-<!-- inject -->
-
-</div></body></html>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

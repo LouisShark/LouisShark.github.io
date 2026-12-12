@@ -1,1060 +1,277 @@
 
-<!DOCTYPE html><html lang="zh-CN">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.28.1" theme-name="Stellar" theme-version="1.28.1">
-  
-  <meta name="generator" content="Hexo 7.2.0">
-  <meta http-equiv='x-dns-prefetch-control' content='on' />
-  
-  <meta name="renderer" content="webkit">
-  <meta name="force-rendering" content="webkit">
-  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
-  <meta name="HandheldFriendly" content="True" >
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
-  
-  <title>手动实现arraylist和hashmap - LouisShark</title>
-
-  
-    <meta name="description" content="这是第一篇博客，我准备先将最近学习的笔记记录下来，数据结构最基础也最难吧，大佬就别看了。。。    Arraylist  public class LouisArraylist&lt;E&gt; &#123;  int size;  Object[] array;  private static final int MIN_CAPACITY_INCREMENT &#x3D; 12;  public Loui">
-<meta property="og:type" content="article">
-<meta property="og:title" content="手动实现arraylist和hashmap">
-<meta property="og:url" content="https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/index.html">
-<meta property="og:site_name" content="LouisShark">
-<meta property="og:description" content="这是第一篇博客，我准备先将最近学习的笔记记录下来，数据结构最基础也最难吧，大佬就别看了。。。    Arraylist  public class LouisArraylist&lt;E&gt; &#123;  int size;  Object[] array;  private static final int MIN_CAPACITY_INCREMENT &#x3D; 12;  public Loui">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2017-05-02T08:37:26.000Z">
-<meta property="article:modified_time" content="2017-05-02T09:51:55.000Z">
-<meta property="article:author" content="LouisShark">
-<meta property="article:tag" content="数据结构">
-<meta property="article:tag" content="java">
-<meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>手动实现 ArrayList 和 HashMap · LouisShark</title>
+  <meta name="description" content="博客的第一篇，从最基础的数组和散列表开始写起。">
+  <meta name="author" content="LouisShark">
+  <link rel="canonical" href="https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/">
   
   
+  <meta property="article:published_time" content="2017-05-02T08:37:26.000Z">
+  <meta property="article:modified_time" content="2026-12-11T16:00:00.000Z">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"手动实现 ArrayList 和 HashMap","description":"博客的第一篇，从最基础的数组和散列表开始写起。","inLanguage":"zh-CN","mainEntityOfPage":"https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/","author":{"@type":"Person","name":"LouisShark","url":"https://ilouis.me/about/"},"datePublished":"2017-05-02T08:37:26.000Z","dateModified":"2026-12-11T16:00:00.000Z","image":"https://ilouis.me/images/coast.webp"}</script>
   
-  <meta name="keywords" content="数据结构,java">
-
-  <!-- feed -->
-  
-    <link rel="alternate" href="/atom.xml" title="LouisShark" type="application/atom+xml">
-  
-
-  <link rel="stylesheet" href="/css/main.css?v=1.28.1">
-
-  
-    <link rel="shortcut icon" href="https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png">
-  
-
-  
-
-  
-</head>
-<body>
-
-<div class="l_body s:aa content tech" id="start" layout="post" ><aside class="l_left"><div class="leftbar-container">
-
-
-<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png" onerror="javascript:this.classList.add('error');this.src='https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png';"></a><a class="title" href="/"><div class="main" ff="title">LouisShark</div><div class="sub cap">博客不定期更新</div></a></div></header>
-
-<div class="nav-area">
-<div class="search-wrapper" id="search-wrapper"><form class="search-form"><a class="search-button" onclick="document.getElementById(&quot;search-input&quot;).focus();"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></a><input type="text" class="search-input" id="search-input" placeholder="站内搜索"></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div>
-
-
-<nav class="menu dis-select"></nav>
-</div>
-<div class="widgets">
-
-
-<widget class="widget-wrapper post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2017/06/23/AppCompatActivity%E7%9A%84%E4%BD%9C%E7%94%A8%E5%88%86%E6%9E%90/"><span class="title">AppCompatActivity的作用分析</span></a><a class="item title" href="/2017/07/05/Mrak-message-parts-that-should-not-be-translated/"><span class="title">Mrak message parts that should not be translated</span></a><a class="item title" href="/2018/06/09/kotlin-academy-s-trouble/"><span class="title">kotlin academy's trouble</span></a><a class="item title" href="/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/"><span class="title">ffmpeg知识点</span></a><a class="item title" href="/2017/10/11/%E6%90%AD%E5%BB%BAngnix/"><span class="title">搭建nginx</span></a><a class="item title" href="/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/"><span class="title">Kotlin的柯里化</span></a><a class="item title" href="/2017/12/12/Binder/"><span class="title">Binder随意记录</span></a><a class="item title" href="/2017/11/07/%E5%87%A0%E5%88%86%E9%92%9F%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AA%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/"><span class="title">几分钟手写一个双向链表</span></a><a class="item title" href="/2017/09/11/C++%E7%BC%96%E7%A8%8B%E9%A3%8E%E6%A0%BC%E7%AC%94%E8%AE%B0/"><span class="title">C++编程风格笔记</span></a><a class="item title" href="/2017/06/14/%E6%BB%91%E5%8A%A8%E5%86%B2%E7%AA%81%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E5%BC%8F/"><span class="title">滑动冲突的解决方式</span></a></div></widget>
-</div>
-
-</div></aside><div class="l_main" id="main">
-
-
-
-
-
-<div class="article banner top">
-  <div class="content">
-    <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
-<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a></div>
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2017-05-02T08:37:26.000Z">2017-05-02</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2017-05-02T09:51:55.000Z">2017-05-02</time></span></div></div></div>
-    
-    <div class="bottom only-title">
-      
-      <div class="text-area">
-        <h1 class="text title"><span>手动实现arraylist和hashmap</span></h1>
-        
-      </div>
-    </div>
-    
-  </div>
-  </div><article class="md-text content"><pre><code>这是第一篇博客，我准备先将最近学习的笔记记录下来，数据结构最基础也最难吧，大佬就别看了。。。
-</code></pre>
-<hr>
-<ol>
-<li><p>Arraylist</p>
-<pre><code> public class LouisArraylist&lt;E&gt; &#123;
- int size;
- Object[] array;
- private static final int MIN_CAPACITY_INCREMENT = 12;
- public LouisArraylist(int capacity)&#123;
-     if(capacity&lt;0)&#123;
-     throw new IllegalArgumentException();
- &#125;
-     array = new Object[capacity];
- &#125;
-
- public LouisArraylist()&#123;
-     array = new Object[0];
- &#125;
-
- public LouisArraylist(Collection&lt;? extends E&gt; collection)&#123;
-     Object[] a = collection.toArray();
-     if(a.getClass()!=Object[].class)&#123;
-         Object[] newArray = new Object[a.length];
-         System.arraycopy(a, 0, newArray, 0, a.length);
-         a = newArray;
-     &#125;
-     array = a;
-     size = a.length;
- &#125;
-
- /**
-  * 扩容
- * 
- */
- private static int newCapacity(int currentCapacity)&#123;
-     int increment =   (currentCapacity&lt;MIN_CAPACITY_INCREMENT/2)?MIN_CAPACITY_INCREMENT
-             :currentCapacity&gt;&gt;1;
-     return currentCapacity+increment;
- &#125;
-
- /**
- * 增加
- */
- public boolean add(E object)&#123;
-     Object[] a = array;
-     int s = size;
-     if(s == a.length)&#123;
-         //需要扩容了
-         Object[] newArray = new Object[newCapacity(s)];
-         System.arraycopy(a, 0, newArray, 0, s);
-         array = a = newArray;
-     &#125;
-     a[s] = object;
-     size = s + 1;
-     return true;
- &#125;
-</code></pre>
-</li>
-</ol>
-<span id="more"></span>
-<pre><code>    public int size()&#123;
-        return size;
-    &#125;
-
-    public boolean isEmpty()&#123;
-        return size==0;
-    &#125;
-
-    /**
-    * 查找首次出现元素的下标
-    */
-    public int indexOf(Object object)&#123;
-        Object[] a = array;
-        int s = size;
-        if(object!=null)&#123;
-            for(int i = 0;i&lt;s;i++)&#123;
-                if(object.equals(a[i]))&#123;
-                    return i;
-                &#125;
-            &#125;
-        &#125;else&#123;
-            for(int i = 0;i&lt;s;i++)&#123;
-                if(a[i] == null)&#123;
-                    return i;
-                &#125;
-            &#125;
-        &#125;
-        return -1;
-    &#125;
-
-    public int lastIndexOf(Object object)&#123;
-        Object[] a = array;
-        int s = size;
-        if(object!=null)&#123;
-            for(int i = s -1;i &gt;= 0;i--)&#123;
-                if(object.equals(a[i]))&#123;
-                    return i;
-                &#125;
-            &#125;
-        &#125;else&#123;
-            for(int i = s -1;i &gt;= 0;i--)&#123;
-                if(a[i] == null)&#123;
-                    return i;
-                &#125;
-            &#125;   
-        &#125;
-        return -1;
-    &#125;
-
-    /**
-     * 删除某个元素
-    */
-    public E remove(int index)&#123;
-        Object [] a = array;
-        int s = size;
-        if(index &gt;= s)&#123;
-            throw new IndexOutOfBoundsException();
-        &#125;
-        E e = (E) a[index];
-        System.arraycopy(a, index+1, a, index, --s-index);
-        a[s] = null;
-        size = s;
-        return e;
-    &#125;
-
-    /**
-     * 删除某个元素
-    */
-    public boolean remove(Object object)&#123;
-        Object[] a = array;
-        int s = size;
-        if (object == null) &#123;
-            for (int i = 0; i &lt; size; i++) &#123;
-                if (a[i] == null) &#123;
-                    remove(i);
-                    return true;
-                &#125;
-            &#125;
-        &#125; else &#123;
-            for (int i = 0; i &lt; size; i++) &#123;
-                if (a[i].equals(object)) &#123;
-                    remove(i);
-                    return true;
-                &#125;
-            &#125;
-        &#125;
-        return false;
-    &#125;
-
-    public E set(int index,E object)&#123;
-        Object[] a = array;
-        if(index&gt;size)&#123;
-            throw new IndexOutOfBoundsException();
-        &#125;
-        E e = (E) a[index];
-        a[index] = object;
-        return e;
-    &#125;
-
-    /**
-    * 获取
-    */
-    public E get(int index)&#123;
-        Object[] a = array;
-        if(index&gt;size)&#123;
-            throw new IndexOutOfBoundsException();
-        &#125;
-        E e = (E) a[index];
-        return e;
-    &#125;
-&#125;
-</code></pre>
-<p><strong>代码已经说明的很清楚了，我就不多说什么了，知道底层是数组实现就ok了</strong></p>
-<ol start="2">
-<li>HashMap</li>
-</ol>
-<p>public class LouisHashMap&lt;K, V&gt; {</p>
-<pre><code>private int size;
-private static final int MINIMUN_CAPACITY = 1 &lt;&lt; 2;
-private static final int MAXNIMUN_CAPACITY = 1 &lt;&lt; 30;
-//阈值
-private int threshhold;
-//用于强制扩容,因为比minimun还小
-private static final Map.Entry[] EMPTY_TABLE = new LouisEntry[MINIMUN_CAPACITY &gt;&gt; 1];
-private LouisEntry&lt;K, V&gt;[] table; //核心数组
-LouisEntry&lt;K, V&gt; entryOrNullKey;  //空键entry
-
-public LouisHashMap() &#123;
-    table = (LouisEntry&lt;K, V&gt;[]) EMPTY_TABLE;
-    threshhold = -1;
-&#125;
-public LouisHashMap(int capacity) &#123;
-    if (capacity &lt; 0) &#123;
-        throw new IllegalArgumentException(&quot;capacity :&quot; + capacity);
-    &#125; else if (capacity == 0) &#123;
-        table = (LouisEntry&lt;K, V&gt;[]) EMPTY_TABLE;
-        threshhold = -1;
-        return;
-    &#125; else if (capacity &lt; MINIMUN_CAPACITY &amp;&amp; capacity &gt; 0)&#123;
-        capacity = MINIMUN_CAPACITY;
-    &#125; else if (capacity &gt; MAXNIMUN_CAPACITY) &#123;
-        capacity = MAXNIMUN_CAPACITY;
-    &#125; else &#123;
-        capacity = roundUpToPowerOfTwo(capacity);
-    &#125;
-    makeTable(capacity);
-
-&#125;
-
-/**
- * 添加
- * @param key
- * @param value
- * @return
- */
-public V put(K key, V value) &#123;
-    if (key == null) &#123;
-        return putValueForNullKey(value);
-    &#125;
-    int hash = sencondaryHash(key.hashCode());
-    LouisEntry&lt;K, V&gt;[] tab = table;
-    //将一个很散列的值 位与一个索引大小，会取得0~索引的值
-    int index = hash &amp; (table.length - 1);
-    //先检查是否存在相同的键
-    for (LouisEntry&lt;K, V&gt; e = tab[index]; e != null; e = e.next) &#123;
-        //键相同hash值一定相同， hash相同键不一定相同
-        if (e.hash == hash &amp;&amp; key.equals(e.getKey())) &#123;
-            V oldValue = e.getValue();
-            e.setValue(value);
-            return oldValue;
-        &#125;
-    &#125;
-    //没有覆盖直接插入元素
-    if (size++ &gt; threshhold) &#123;
-        //创建一个新的容量的数组
-        tab = doubleCapacity();
-        index = hash &amp; (tab.length - 1);
-    &#125;
-    addNewEntry(key, value, hash, index);
-    return null;
-&#125;
-
-private void addNewEntry(K key, V value, int hash, int index) &#123;
-    //将新创建的entry加在链表头，一句代码解决两个事情，放头部，放容易查询也容易
-    table[index] = new LouisEntry&lt;&gt;(key, value, hash, table[index]);
-&#125;
-
-/**
- * get
- * @return
- */
-public V get(Object key) &#123;
-    if (key == null) &#123;
-        LouisEntry&lt;K, V&gt; e = entryOrNullKey;
-        return e == null ? null : e.getValue();
-    &#125;
-    int hash = sencondaryHash(key.hashCode());
-    LouisEntry&lt;K, V&gt;[] tab = table;
-    int index = hash &amp; (tab.length - 1);
-    for (LouisEntry&lt;K, V&gt; entry = tab[index]; entry != null; entry = entry.next) &#123;
-        K ekey = entry.key;
-        //比较时，先比较对象值是否相等，在比较属性值是否相等，增加效率
-       if (ekey == key || (entry.hash == hash &amp;&amp; key.equals(ekey))) &#123;
-           return entry.value;
-       &#125;
-    &#125;
-    return null;
-&#125;
-/**
- * 双倍扩容
- * @return
- */
-private LouisEntry&lt;K, V&gt;[] doubleCapacity() &#123;
-    LouisEntry&lt;K, V&gt;[] oldTable = table;
-    int oldCapacity = oldTable.length;
-    if (oldCapacity == MAXNIMUN_CAPACITY) &#123;
-        return oldTable;
-    &#125;
-    //2的幂次方
-    int newCapacity = oldCapacity &lt;&lt; 1;
-    System.out.println(&quot;扩容：&quot; + size);
-    LouisEntry&lt;K, V&gt;[] newTable = makeTable(newCapacity);
-    if (size == 0) &#123;
-        return newTable;
-    &#125;
-    //开始重新散列
-    for (int j = 0; j &lt; oldTable.length; j++) &#123;
-        LouisEntry&lt;K, V&gt; e = oldTable[j]; //拿到每个键值对
-        if (e == null) &#123;
-            continue; //因为每个索引不一定有值，hash
-        &#125;
-        // 与上面   int index = hash &amp; (table.length - 1);会出现两组数据，一种还在远处，一种去到length的位置
-        int highBit = e.hash &amp; oldCapacity;
-        LouisEntry&lt;K, V&gt; broken = null;
-        //位或 运算最多是原值的两倍，重新一次散列
-        newTable[j | highBit] = e;
-        for (LouisEntry&lt;K, V&gt; n = e.next; n != null; e = n, n = n.next) &#123;
-            //n 为当前遍历的元素， e为前一个
-            int nextHighBit = n.hash &amp; oldCapacity;
-            if (nextHighBit != highBit) &#123;
-                if (broken == null) &#123;
-                    int nextNewIndex = j | nextHighBit; //新的索引的位置
-                    newTable[nextNewIndex] = n;
-                &#125; else &#123;
-                    broken.next = n;
-                &#125;
-                broken = e;
-                highBit = nextHighBit;
-            &#125;
-        &#125;
-        if (broken != null) &#123;
-            broken.next = null;
-        &#125;
-
-    &#125;
-    return newTable;
-&#125;
-
-/**
- * hashMap键的hash算法
- * @param h
- * @return
- */
-private int sencondaryHash(int h) &#123;
-    h ^= (h&gt;&gt;&gt;20)^(h&gt;&gt;&gt;12);
-    return h^(h&gt;&gt;&gt;7)^(h&gt;&gt;&gt;4);
-&#125;
-
-/**
- * 放空键的键值对
- * @param value
- * @return
- */
-private V putValueForNullKey(V value) &#123;
-    LouisEntry&lt;K, V&gt; entry = entryOrNullKey;
-    if (entry == null) &#123;
-        addNewEntryForNullKey(value);
-        size++;
-        return null;
-    &#125; else&#123;
-        V oldValue = entry.getValue();
-        entry.setValue(value);
-        return oldValue;
-    &#125;
-&#125;
-
-private void addNewEntryForNullKey(V value) &#123;
-    entryOrNullKey = new LouisEntry&lt;K, V&gt;(null, value, 0, null);
-&#125;
-
-/**
- * 根据容量创建核心数组
- * @param capacity
- */
-private LouisEntry&lt;K, V&gt;[] makeTable(int capacity) &#123;
-    LouisEntry&lt;K, V&gt;[] newTable = new LouisEntry[capacity];
-    table = newTable;
-    threshhold = (capacity &gt;&gt;&gt; 2) + (capacity &gt;&gt;&gt; 1);
-    return newTable;
-&#125;
-
-private int roundUpToPowerOfTwo(int i) &#123;
-    i--;
-    i |= i &gt;&gt;&gt; 1; //  i = i | (i &gt;&gt;&gt; 1) 让所有的位都变成 1 ， 最后在加 1，就可以被2整除
-    i |= i &gt;&gt;&gt; 2;
-    i |= i &gt;&gt;&gt; 4;
-    i |= i &gt;&gt;&gt; 8;
-    i |= i &gt;&gt;&gt; 16;
-    return i + 1;
-&#125;
-
-public int getSize() &#123;
-    return size;
-&#125;
-
-/**
- * 键值对类
- * @param &lt;K&gt;
- * @param &lt;V&gt;
- */
-static class LouisEntry&lt;K, V&gt; implements Map.Entry&lt;K, V&gt; &#123;
-    final int hash;
-    final K key;    //此处用final 只赋值一次，因为key是唯一的
-    V value;
-    LouisEntry&lt;K, V&gt; next;
-    public LouisEntry(K key, V value, int hash, LouisEntry&lt;K, V&gt; next) &#123;
-        this.key = key;
-        this.value = value;
-        this.hash = hash;
-        this.next = next;
-    &#125;
-    @Override
-    public K getKey() &#123;
-        return key;
-    &#125;
-
-    @Override
-    public V getValue() &#123;
-        return value;
-    &#125;
-
-    @Override
-    public V setValue(V value) &#123;
-        V oldValue = this.value;
-        this.value = value;
-        return oldValue;
-    &#125;
-
-    @Override
-    public int hashCode() &#123;
-        // ^ 异或运算使结果更加散列，相同为0
-        return (key == null ? 0 :key.hashCode()) ^ (value == null ? 0 : value.hashCode());
-    &#125;
-&#125;
-</code></pre>
-<p>}</p>
-<p><strong>第一次写博客，注释也很多了，兄弟们自己将就看吧。</strong></p>
-
-<div class="article-footer fs14">
-    <section id="license">
-      <div class="header"><span>许可协议</span></div>
-      <div class="body"><p>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
-</div>
-    </section>
-    
-    <section id="share">
-      <div class="header"><span>分享文章</span></div>
-      <div class="body">
-        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/" /></div>
-        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/b32ef3da1162a.svg" /></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/&title=手动实现arraylist和hashmap - LouisShark&summary=这是第一篇博客，我准备先将最近学习的笔记记录下来，数据结构最基础也最难吧，大佬就别看了。。。
-
-
-
-Arraylist
- public class LouisArraylist&lt;E&gt; &#123;
- int size;
- ..."><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/80c07e4dbb303.svg" /></a><a class="social share-item email" href="mailto:?subject=手动实现arraylist和hashmap - LouisShark&amp;body=https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/a1b00e20f425d.svg" /></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/8411ed322ced6.svg" /></a></div>
-        
-        <div class="qrcode" id="qrcode-wechat" style="opacity:0;height:0">
-          <img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/"/>
-        </div>
-        
-      </div>
-    </section>
-    </div>
-</article>
-<div class="related-wrap" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">较新文章</div><a href="/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/">ffmpeg知识点</a></div><div class="item" id="next"></div></section></div>
-
-<div class="related-wrap" id="related-posts">
-    <section class='header'>
-      <div class='title cap theme'>您可能感兴趣的文章</div>
-    </section>
-    <section class='body'>
-    <div class="related-posts"><a class="item" href="/2017/11/07/几分钟手写一个双向链表/" title="几分钟手写一个双向链表"><span class="title">几分钟手写一个双向链表</span><span class="excerpt">
-链表和顺序表
-
-
-首先，对比一下顺序表和链表
-
-顺序表
-
-优点：尾插效率高，支持随机访问
-缺点：中间插入或者删除效率低
-应用：ArrayList  ..
-
-
-单链表
-
-优点： 头插，中间插，删除效率高
-缺点：不支持随机访问
-应用场景...</span></a><a class="item" href="/2017/06/23/AppCompatActivity的作用分析/" title="AppCompatActivity的作用分析"><span class="title">AppCompatActivity的作用分析</span><span class="excerpt">AppCompatActivity的作用分析
-对于v7包下的AppCompatActivity，我是比较晚入的android(并不知道是不是坑)，所以一开始就用的as创建项目就很奇怪为什么我的activity自动继承了AppCompa...</span></a></div></section></div>
-
-
-  <div class="related-wrap md-text" id="comments">
-    <section class='header cmt-title cap theme'>
-      <p>快来参与讨论吧~</p>
-
-    </section>
-    <section class='body cmt-body beaudar'>
-      
-
-<svg class="loading" style="vertical-align:middle;fill:currentColor;overflow:hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg>
-
-<div id="beaudar" repo="LouisShark/blog_comment" issue-term="pathname" theme="preferred-color-scheme" input-position="top" comment-order="desc" loading="false" branch="main"></div>
-
-    </section>
-  </div>
-
-
-
-<footer class="page-footer footnote"><hr><div class="text"><p>本站由 <a href="/">LouisShark</a> 使用 <a href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.28.1">Stellar 1.28.1</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。<br><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span></p>
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-</div></footer>
-<div class="main-mask" onclick="sidebar.dismiss()"></div></div><aside class="l_right">
-</aside><div class='float-panel blur'>
-  <button type='button' style='display:none' class='laptop-only rightbar-toggle mobile' onclick='sidebar.rightbar()'>
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
-  </button>
-  <button type='button' style='display:none' class='mobile-only leftbar-toggle mobile' onclick='sidebar.leftbar()'>
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"/><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"/></g></svg>
-  </button>
-</div>
-</div><div class="scripts">
-<script type="text/javascript">
-  const ctx = {
-    date_suffix: {
-      just: `刚刚`,
-      min: `分钟前`,
-      hour: `小时前`,
-      day: `天前`,
-    },
-    root : `/`,
-  };
-
-  // required plugins (only load if needs)
-  if (`local_search`) {
-    ctx.search = {};
-    ctx.search.service = `local_search`;
-    if (ctx.search.service == 'local_search') {
-      let service_obj = Object.assign({}, `{"field":"all","path":"/search.json","content":true,"sort":"-date"}`);
-      ctx.search[ctx.search.service] = service_obj;
-    }
-  }
-  const def = {
-    avatar: `https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png`,
-    cover: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg`,
-  };
-  const deps = {
-    jquery: `https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js`,
-    marked: `https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js`
-  }
-  
-
-</script>
-
-<script type="text/javascript">
-  const utils = {
-    // 懒加载 css https://github.com/filamentgroup/loadCSS
-    css: (href, before, media, attributes) => {
-      var doc = window.document;
-      var ss = doc.createElement("link");
-      var ref;
-      if (before) {
-        ref = before;
-      } else {
-        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
-        ref = refs[refs.length - 1];
-      }
-      var sheets = doc.styleSheets;
-      if (attributes) {
-        for (var attributeName in attributes) {
-          if (attributes.hasOwnProperty(attributeName)) {
-            ss.setAttribute(attributeName, attributes[attributeName]);
-          }
-        }
-      }
-      ss.rel = "stylesheet";
-      ss.href = href;
-      ss.media = "only x";
-      function ready(cb) {
-        if (doc.body) {
-          return cb();
-        }
-        setTimeout(function () {
-          ready(cb);
-        });
-      }
-      ready(function () {
-        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
-      });
-      var onloadcssdefined = function (cb) {
-        var resolvedHref = ss.href;
-        var i = sheets.length;
-        while (i--) {
-          if (sheets[i].href === resolvedHref) {
-            return cb();
-          }
-        }
-        setTimeout(function () {
-          onloadcssdefined(cb);
-        });
-      };
-      function loadCB() {
-        if (ss.addEventListener) {
-          ss.removeEventListener("load", loadCB);
-        }
-        ss.media = media || "all";
-      }
-      if (ss.addEventListener) {
-        ss.addEventListener("load", loadCB);
-      }
-      ss.onloadcssdefined = onloadcssdefined;
-      onloadcssdefined(loadCB);
-      return ss;
-    },
-
-    js: (src, opt) => new Promise((resolve, reject) => {
-      var script = document.createElement('script');
-      if (src.startsWith('/')){
-        src = ctx.root + src.substring(1);
-      }
-      script.src = src;
-      if (opt) {
-        for (let key of Object.keys(opt)) {
-          script[key] = opt[key]
-        }
-      } else {
-        // 默认异步，如果需要同步，第二个参数传入 {} 即可
-        script.async = true
-      }
-      script.onerror = reject
-      script.onload = script.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        script.onload = script.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(script)
-    }),
-
-    jq: (fn) => {
-      if (typeof jQuery === 'undefined') {
-        utils.js(deps.jquery).then(fn)
-      } else {
-        fn()
-      }
-    },
-    
-    onLoading: (el) => {
-      if (el) {
-        $(el).append('<div class="loading-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"/></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"/><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/></path></g></svg></div>');
-      }
-    },
-    onLoadSuccess: (el) => {
-      if (el) {
-        $(el).find('.loading-wrap').remove();
-      }
-    },
-    onLoadFailure: (el) => {
-      if (el) {
-        $(el).find('.loading-wrap svg').remove();
-        $(el).find('.loading-wrap').append('<svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" d="M12 3L21 20H3L12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="60;0"/></path><path stroke-dasharray="6" stroke-dashoffset="6" d="M12 10V14"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" values="6;0"/></path></g><circle cx="12" cy="17" r="1" fill="currentColor" fill-opacity="0"><animate fill="freeze" attributeName="fill-opacity" begin="0.8s" dur="0.4s" values="0;1"/></circle></svg>');
-        $(el).find('.loading-wrap').addClass('error');
-      }
-    },
-    request: (el, url, callback, onFailure) => {
-      let retryTimes = 3;
-      utils.onLoading(el);
-      function req() {
-        return new Promise((resolve, reject) => {
-          let status = 0; // 0 等待 1 完成 2 超时
-          let timer = setTimeout(() => {
-            if (status === 0) {
-              status = 2;
-              timer = null;
-              reject('请求超时');
-              if (retryTimes == 0) {
-                onFailure();
-              }
-            }
-          }, 5000);
-          fetch(url).then(function(response) {
-            if (status !== 2) {
-              clearTimeout(timer);
-              resolve(response);
-              timer = null;
-              status = 1;
-            }
-            if (response.ok) {
-              return response.json();
-            }
-            throw new Error('Network response was not ok.');
-          }).then(function(data) {
-            retryTimes = 0;
-            utils.onLoadSuccess(el);
-            callback(data);
-          }).catch(function(error) {
-            if (retryTimes > 0) {
-              retryTimes -= 1;
-              setTimeout(() => {
-                req();
-              }, 5000);
-            } else {
-              utils.onLoadFailure(el);
-              onFailure();
-            }
-          });
-        });
-      }
-      req();
-    },
-  };
-</script>
-
-<script>
-  const sidebar = {
-    leftbar: () => {
-      if (l_body) {
-        l_body.toggleAttribute('leftbar');
-        l_body.removeAttribute('rightbar');
-      }
-    },
-    rightbar: () => {
-      if (l_body) {
-        l_body.toggleAttribute('rightbar');
-        l_body.removeAttribute('leftbar');
-      }
-    },
-    dismiss: () => {
-      if (l_body) {
-        l_body.removeAttribute('leftbar');
-        l_body.removeAttribute('rightbar');
-      }
-    },
-    toggleTOC: () => {
-      document.querySelector('#data-toc').classList.toggle('collapse');
-    }
-  }
-</script>
-
-<!-- required -->
-<script src="/js/main.js?v=1.28.1" async></script>
-
-<script type="text/javascript">
-  const applyTheme = (theme) => {
-    if (theme === 'auto') {
-      document.documentElement.removeAttribute('data-theme')
-    } else {
-      document.documentElement.setAttribute('data-theme', theme)
-    }
-
-    applyThemeToGiscus(theme)
-  }
-
-  const applyThemeToGiscus = (theme) => {
-    theme = theme === 'auto' ? 'preferred_color_scheme' : theme
-
-    const cmt = document.getElementById('giscus')
-    if (cmt) {
-      // This works before giscus load.
-      cmt.setAttribute('data-theme', theme)
-    }
-
-    const iframe = document.querySelector('#comments > section.giscus > iframe')
-    if (iframe) {
-      // This works after giscus loaded.
-      const src = iframe.src
-      const newSrc = src.replace(/theme=[\w]+/, `theme=${theme}`)
-      iframe.src = newSrc
-    }
-  }
-
-  const switchTheme = () => {
-    // light -> dark -> auto -> light -> ...
-    const currentTheme = document.documentElement.getAttribute('data-theme')
-    let newTheme;
-    switch (currentTheme) {
-      case 'light':
-        newTheme = 'dark'
-        break
-      case 'dark':
-        newTheme = 'auto'
-        break
-      default:
-        newTheme = 'light'
-    }
-    applyTheme(newTheme)
-    window.localStorage.setItem('Stellar.theme', newTheme)
-
-    const messages = {
-      light: `切换到浅色模式`,
-      dark: `切换到深色模式`,
-      auto: `切换到跟随系统配色`,
-    }
-    hud?.toast?.(messages[newTheme])
-  }
-
-  (() => {
-    // Apply user's preferred theme, if any.
-    const theme = window.localStorage.getItem('Stellar.theme')
-    if (theme !== null) {
-      applyTheme(theme)
-    }
-  })()
-</script>
-
-
-<!-- optional -->
-
+  <meta property="og:title" content="手动实现 ArrayList 和 HashMap · LouisShark">
+  <meta property="og:description" content="博客的第一篇，从最基础的数组和散列表开始写起。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-  function loadBeaudar() {
-    const els = document.querySelectorAll("#comments #beaudar");
-    if (els.length === 0) return;
-    els.forEach((el, i) => {
-      try {
-        el.innerHTML = '';
-      } catch (error) {
-        console.error(error);
-      }
-      var script = document.createElement('script');
-      script.src = 'https://beaudar.lipk.org/client.js';
-      script.async = true;
-      for (let key of Object.keys(el.attributes)) {
-        let attr = el.attributes[key];
-        if (['class', 'id'].includes(attr.name) === false) {
-          script.setAttribute(attr.name, attr.value);
-        }
-      }
-      el.appendChild(script);
-    });
-  }
-  window.addEventListener('DOMContentLoaded', (event) => {
-      loadBeaudar();
-  });
-</script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/projects/" >项目</a>
+    
+      <a href="/ai/" >AI 作品</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI 作品" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      <h1>手动实现 ArrayList 和 HashMap</h1>
+      <div class="post-meta">
+  
+  <time datetime="2017-05-02T08:37:26.000Z"><svg class="icon icon-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>2017-05-02</time>
+  
+    <time datetime="2026-12-11T16:00:00.000Z">更新于 2026-12-12</time>
+  
+  <span><svg class="icon icon-clock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.1"/></svg>6 分钟</span>
+  <span class="topic">数据结构</span>
+</div>
+
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>文章目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#ArrayList"><span class="toc-text">ArrayList</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#HashMap"><span class="toc-text">HashMap</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E7%95%99%E4%B8%80%E9%81%93%E8%87%AA%E6%B5%8B%E9%A2%98"><span class="toc-text">留一道自测题</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><p>这是我的第一篇博客。最近在啃数据结构，光看源码总觉得自己懂了，一合上电脑就说不清。干脆手写两个平时用得最多的集合，看看在哪儿会卡住。</p>
+<p>先给自己出道题。一个数组能装 12 个元素，现在只放了 3 个。读下标 3 会发生什么？</p>
+<span id="more"></span>
 
 
+<h2 id="ArrayList"><span class="old-anchor" id="Arraylist"></span><a href="#ArrayList" class="headerlink" title="ArrayList"></a>ArrayList</h2><p>如果直接读底层数组，多半拿到一个 <code>null</code>。但从列表的角度看，目前只有下标 0、1、2，读 3 就该报越界。<strong>容量是有几个格子，长度是已经用了几个。</strong> 原来那版代码在这里少写了一个等号。</p>
+<p>我这里选了一个简单的扩容策略。容量很小时一次多给 12 个格子，之后每次多给一半。追加通常只写一个格子，偶尔要搬整个数组，平摊下来一次是 O(1)。删除中间的元素则要把后面的集体往前挪，再把末尾空出来的引用清掉。</p>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.Arrays;</span><br><span class="line"><span class="keyword">import</span> java.util.Collection;</span><br><span class="line"><span class="keyword">import</span> java.util.Objects;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">LouisArraylist</span>&lt;E&gt; {</span><br><span class="line">    <span class="keyword">private</span> <span class="type">int</span> size;</span><br><span class="line">    <span class="keyword">private</span> Object[] array;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">int</span> <span class="variable">MIN_CAPACITY_INCREMENT</span> <span class="operator">=</span> <span class="number">12</span>;</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">LouisArraylist</span><span class="params">()</span> {</span><br><span class="line">        <span class="built_in">this</span>(<span class="number">0</span>);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">LouisArraylist</span><span class="params">(<span class="type">int</span> capacity)</span> {</span><br><span class="line">        <span class="keyword">if</span> (capacity &lt; <span class="number">0</span>) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalArgumentException</span>();</span><br><span class="line">        array = <span class="keyword">new</span> <span class="title class_">Object</span>[capacity];</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">LouisArraylist</span><span class="params">(Collection&lt;? extends E&gt; collection)</span> {</span><br><span class="line">        array = collection.toArray();</span><br><span class="line">        size = array.length;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">boolean</span> <span class="title function_">add</span><span class="params">(E value)</span> {</span><br><span class="line">        <span class="keyword">if</span> (size == array.length) {</span><br><span class="line">            <span class="type">int</span> <span class="variable">delta</span> <span class="operator">=</span> size &lt; MIN_CAPACITY_INCREMENT / <span class="number">2</span></span><br><span class="line">                    ? MIN_CAPACITY_INCREMENT : size / <span class="number">2</span>;</span><br><span class="line">            array = Arrays.copyOf(array, Math.addExact(size, delta));</span><br><span class="line">        }</span><br><span class="line">        array[size++] = value;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">int</span> <span class="title function_">size</span><span class="params">()</span> { <span class="keyword">return</span> size; }</span><br><span class="line">    <span class="keyword">public</span> <span class="type">boolean</span> <span class="title function_">isEmpty</span><span class="params">()</span> { <span class="keyword">return</span> size == <span class="number">0</span>; }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">int</span> <span class="title function_">indexOf</span><span class="params">(Object value)</span> {</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; size; i++) {</span><br><span class="line">            <span class="keyword">if</span> (Objects.equals(value, array[i])) <span class="keyword">return</span> i;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">int</span> <span class="title function_">lastIndexOf</span><span class="params">(Object value)</span> {</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> size - <span class="number">1</span>; i &gt;= <span class="number">0</span>; i--) {</span><br><span class="line">            <span class="keyword">if</span> (Objects.equals(value, array[i])) <span class="keyword">return</span> i;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="meta">@SuppressWarnings("unchecked")</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">E</span> <span class="title function_">get</span><span class="params">(<span class="type">int</span> index)</span> {</span><br><span class="line">        <span class="keyword">if</span> (index &lt; <span class="number">0</span> || index &gt;= size) {</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IndexOutOfBoundsException</span>(<span class="string">"index = "</span> + index);</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">return</span> (E) array[index];</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">E</span> <span class="title function_">set</span><span class="params">(<span class="type">int</span> index, E value)</span> {</span><br><span class="line">        <span class="type">E</span> <span class="variable">old</span> <span class="operator">=</span> get(index);</span><br><span class="line">        array[index] = value;</span><br><span class="line">        <span class="keyword">return</span> old;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">E</span> <span class="title function_">remove</span><span class="params">(<span class="type">int</span> index)</span> {</span><br><span class="line">        <span class="type">E</span> <span class="variable">old</span> <span class="operator">=</span> get(index);</span><br><span class="line">        <span class="type">int</span> <span class="variable">count</span> <span class="operator">=</span> size - index - <span class="number">1</span>;</span><br><span class="line">        System.arraycopy(array, index + <span class="number">1</span>, array, index, count);</span><br><span class="line">        array[--size] = <span class="literal">null</span>;</span><br><span class="line">        <span class="keyword">return</span> old;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">boolean</span> <span class="title function_">remove</span><span class="params">(Object value)</span> {</span><br><span class="line">        <span class="type">int</span> <span class="variable">index</span> <span class="operator">=</span> indexOf(value);</span><br><span class="line">        <span class="keyword">if</span> (index &lt; <span class="number">0</span>) <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">        remove(index);</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p>还有个坑。往 <code>LouisArraylist&lt;Integer&gt;</code> 里放一个 <code>null</code>，再放两个 7，执行 <code>remove(Integer.valueOf(7))</code>，应该删掉第一个 7。要是写成 <code>array[i].equals(value)</code>，还没找到 7 就已经在第一个格子上崩了。换成 <code>Objects.equals</code> 可以顺手处理两边的空值。</p>
+<p>要是写成 <code>remove(7)</code> 呢？这次 Java 选的是接收 <code>int</code> 的重载，删下标 7，当然越界。</p>
+<h2 id="HashMap"><a href="#HashMap" class="headerlink" title="HashMap"></a>HashMap</h2><p>这次我想弄清楚两个问题。不同的键挤进同一个格子怎么办？数组变长以后，为什么原来能找到的键突然找不到了？</p>
+<p>我用数组存每个桶的链表头。拿到键先算哈希，再用 <code>hash &amp; (capacity - 1)</code> 定位桶。这个办法要求容量是 2 的幂。进了桶还得挨个比对键，碰到相同的就覆盖值，不能把长度也加一。</p>
+<p>举个栗子。假设混合后的哈希是 5，容量为 4 时，<code>5 &amp; 3</code> 得到 1。容量翻倍后，<code>5 &amp; 7</code> 得到 5。如果扩容时只把旧数组复制过去，下次去 5 号桶当然扑空。</p>
+<figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> java.util.Objects;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">LouisHashMap</span>&lt;K, V&gt; {</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">int</span> <span class="variable">MAX_CAPACITY</span> <span class="operator">=</span> <span class="number">1</span> &lt;&lt; <span class="number">30</span>;</span><br><span class="line">    <span class="keyword">private</span> <span class="type">int</span> size;</span><br><span class="line">    <span class="keyword">private</span> <span class="type">int</span> threshold;</span><br><span class="line">    <span class="keyword">private</span> LouisEntry&lt;K, V&gt;[] table;</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">LouisHashMap</span><span class="params">()</span> { <span class="built_in">this</span>(<span class="number">4</span>); }</span><br><span class="line"></span><br><span class="line">    <span class="type">public</span> <span class="title function_">LouisHashMap</span><span class="params">(<span class="type">int</span> capacity)</span> {</span><br><span class="line">        <span class="keyword">if</span> (capacity &lt; <span class="number">0</span>) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalArgumentException</span>();</span><br><span class="line">        <span class="type">int</span> <span class="variable">length</span> <span class="operator">=</span> <span class="number">4</span>;</span><br><span class="line">        <span class="keyword">while</span> (length &lt; capacity &amp;&amp; length &lt; MAX_CAPACITY) length &lt;&lt;= <span class="number">1</span>;</span><br><span class="line">        makeTable(length);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="meta">@SuppressWarnings("unchecked")</span></span><br><span class="line">    <span class="keyword">private</span> <span class="type">void</span> <span class="title function_">makeTable</span><span class="params">(<span class="type">int</span> capacity)</span> {</span><br><span class="line">        table = (LouisEntry&lt;K, V&gt;[]) <span class="keyword">new</span> <span class="title class_">LouisEntry</span>&lt;?, ?&gt;[capacity];</span><br><span class="line">        threshold = capacity - capacity / <span class="number">4</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="type">int</span> <span class="title function_">secondaryHash</span><span class="params">(Object key)</span> {</span><br><span class="line">        <span class="type">int</span> <span class="variable">h</span> <span class="operator">=</span> Objects.hashCode(key);</span><br><span class="line">        <span class="keyword">return</span> h ^ (h &gt;&gt;&gt; <span class="number">16</span>);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="type">LouisEntry</span>&lt;K, V&gt; <span class="title function_">find</span><span class="params">(Object key, <span class="type">int</span> hash)</span> {</span><br><span class="line">        <span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> hash &amp; (table.length - <span class="number">1</span>);</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">LouisEntry</span>&lt;K, V&gt; <span class="variable">e</span> <span class="operator">=</span> table[i]; e != <span class="literal">null</span>; e = e.next) {</span><br><span class="line">            <span class="keyword">if</span> (e.hash == hash &amp;&amp; Objects.equals(key, e.key)) <span class="keyword">return</span> e;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">V</span> <span class="title function_">put</span><span class="params">(K key, V value)</span> {</span><br><span class="line">        <span class="type">int</span> <span class="variable">hash</span> <span class="operator">=</span> secondaryHash(key);</span><br><span class="line">        <span class="type">LouisEntry</span>&lt;K, V&gt; <span class="variable">entry</span> <span class="operator">=</span> find(key, hash);</span><br><span class="line">        <span class="keyword">if</span> (entry != <span class="literal">null</span>) {</span><br><span class="line">            <span class="type">V</span> <span class="variable">old</span> <span class="operator">=</span> entry.value;</span><br><span class="line">            entry.value = value;</span><br><span class="line">            <span class="keyword">return</span> old;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">if</span> (size &gt;= threshold &amp;&amp; table.length &lt; MAX_CAPACITY) {</span><br><span class="line">            doubleCapacity();</span><br><span class="line">        }</span><br><span class="line">        <span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> hash &amp; (table.length - <span class="number">1</span>);</span><br><span class="line">        table[i] = <span class="keyword">new</span> <span class="title class_">LouisEntry</span>&lt;&gt;(key, value, hash, table[i]);</span><br><span class="line">        size++;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">V</span> <span class="title function_">get</span><span class="params">(Object key)</span> {</span><br><span class="line">        <span class="type">LouisEntry</span>&lt;K, V&gt; <span class="variable">entry</span> <span class="operator">=</span> find(key, secondaryHash(key));</span><br><span class="line">        <span class="keyword">return</span> entry == <span class="literal">null</span> ? <span class="literal">null</span> : entry.value;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="type">int</span> <span class="title function_">getSize</span><span class="params">()</span> { <span class="keyword">return</span> size; }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="type">void</span> <span class="title function_">doubleCapacity</span><span class="params">()</span> {</span><br><span class="line">        <span class="type">LouisEntry</span>&lt;K, V&gt;[] <span class="variable">old</span> <span class="operator">=</span> table;</span><br><span class="line">        makeTable(old.length &lt;&lt; <span class="number">1</span>);</span><br><span class="line">        <span class="keyword">for</span> (LouisEntry&lt;K, V&gt; head : old) {</span><br><span class="line">            <span class="type">LouisEntry</span>&lt;K, V&gt; <span class="variable">e</span> <span class="operator">=</span> head;</span><br><span class="line">            <span class="keyword">while</span> (e != <span class="literal">null</span>) {</span><br><span class="line">                <span class="comment">// 先保存后继，否则接到新桶时就找不到旧链表的下一项了。</span></span><br><span class="line">                <span class="type">LouisEntry</span>&lt;K, V&gt; <span class="variable">next</span> <span class="operator">=</span> e.next;</span><br><span class="line">                <span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> e.hash &amp; (table.length - <span class="number">1</span>);</span><br><span class="line">                e.next = table[i];</span><br><span class="line">                table[i] = e;</span><br><span class="line">                e = next;</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="keyword">class</span> <span class="title class_">LouisEntry</span>&lt;K, V&gt; {</span><br><span class="line">        <span class="keyword">final</span> <span class="type">int</span> hash;</span><br><span class="line">        <span class="keyword">final</span> K key;</span><br><span class="line">        V value;</span><br><span class="line">        LouisEntry&lt;K, V&gt; next;</span><br><span class="line"></span><br><span class="line">        LouisEntry(K key, V value, <span class="type">int</span> hash, LouisEntry&lt;K, V&gt; next) {</span><br><span class="line">            <span class="built_in">this</span>.key = key;</span><br><span class="line">            <span class="built_in">this</span>.value = value;</span><br><span class="line">            <span class="built_in">this</span>.hash = hash;</span><br><span class="line">            <span class="built_in">this</span>.next = next;</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p>空键也可以进 0 号桶，跟哈希为 0 的其他键一起排队。<code>get</code> 返回 <code>null</code> 既可能是没找到，也可能是存的值本来就为空。正式实现里还可以用 <code>containsKey</code> 区分。</p>
+<h2 id="留一道自测题"><a href="#留一道自测题" class="headerlink" title="留一道自测题"></a>留一道自测题</h2><p>从容量 4 开始，依次放入键 1、5、9，然后再给 5 赋一次值，最后放入 13。每一步的长度是多少？</p>
+<p>这里最容易漏掉重复的键。答案是 <strong>1、2、3、3、4</strong>。最后一次才扩容，原来挤在 1 号桶里的键分到了 1 和 5 两个桶里。</p>
+<p>两段代码分别存成 <code>LouisArraylist.java</code> 和 <code>LouisHashMap.java</code>，这里只实现了便于观察的几个操作。所有键都挤到一个桶里时，这个简版散列表的查找会退化到 O(n)。要看完整契约，可以对照 JDK 的 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html">ArrayList</a> 和 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashMap.html">HashMap</a>。</p>
+</div>
+    
+    <div class="post-end">
+      <div class="tags">
+        
+          <a href="/tags/java/"># Java</a>
+        
+          <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/"># 数据结构</a>
+        
+      </div>
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    <nav class="neighbors" aria-label="文章导航">
+      
+        <a href="/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/"><small>上一篇</small>FFmpeg 知识点</a>
+      
+    </nav>
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment"
+        data-branch="main" data-issue="8">
+        <div class="discussion-bar">
+          <h2 id="comments-title">文章讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues/8" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="文章目录">
+      <h2>文章目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#ArrayList"><span class="toc-text">ArrayList</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#HashMap"><span class="toc-text">HashMap</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E7%95%99%E4%B8%80%E9%81%93%E8%87%AA%E6%B5%8B%E9%A2%98"><span class="toc-text">留一道自测题</span></a>
+      
+    </li>
+  
+</ol>
 
 
-<script defer>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    ctx.services = Object.assign({}, JSON.parse(`{"mdrender":{"js":"/js/services/mdrender.js"},"siteinfo":{"js":"/js/services/siteinfo.js","api":null},"ghinfo":{"js":"/js/services/ghinfo.js"},"sites":{"js":"/js/services/sites.js"},"friends":{"js":"/js/services/friends.js"},"timeline":{"js":"/js/services/timeline.js"},"fcircle":{"js":"/js/services/fcircle.js"},"weibo":{"js":"/js/services/weibo.js"},"memos":{"js":"/js/services/memos.js"}}`));
-    for (let id of Object.keys(ctx.services)) {
-      const js = ctx.services[id].js;
-      if (id == 'siteinfo') {
-        ctx.cardlinks = document.querySelectorAll('a.link-card[cardlink]');
-        if (ctx.cardlinks?.length > 0) {
-          utils.js(js, { defer: true }).then(function () {
-            setCardLink(ctx.cardlinks);
-          });
-        }
-      } else {
-        const els = document.getElementsByClassName(`ds-${id}`);
-        if (els?.length > 0) {
-          utils.jq(() => {
-            if (id == 'timeline' || 'memos' || 'marked') {
-              utils.js(deps.marked).then(function () {
-                utils.js(js, { defer: true });
-              });
-            } else {
-              utils.js(js, { defer: true });
-            }
-          });
-        }
-      }
-    }
-  });
-</script>
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/atom.xml">RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI 作品…" autocomplete="off" aria-label="搜索文章、项目或 AI 作品" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面">AI 作品</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI 作品" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI 作品" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="PromptCraft  HTML GPT 系统提示词合集与研究笔记" data-group="项目">chatgpt_system_prompt</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
 
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    ctx.search = {
-      path: `/search.json`,
-    }
-    utils.js('/js/search/local-search.js', { defer: true });
-  });
-</script><script>
-  window.FPConfig = {
-    delay: 0,
-    ignoreKeywords: [],
-    maxRPS: 5,
-    hoverDelay: 25
-  };
-</script>
-<script defer src="https://cdn.bootcdn.net/ajax/libs/flying-pages/2.1.2/flying-pages.min.js"></script><script defer src="https://cdn.bootcdn.net/ajax/libs/vanilla-lazyload/17.8.4/lazyload.min.js"></script>
-<script>
-  // https://www.npmjs.com/package/vanilla-lazyload
-  // Set the options globally
-  // to make LazyLoad self-initialize
-  window.lazyLoadOptions = {
-    elements_selector: ".lazy",
-  };
-  // Listen to the initialization event
-  // and get the instance of LazyLoad
-  window.addEventListener(
-    "LazyLoad::Initialized",
-    function (event) {
-      window.lazyLoadInstance = event.detail.instance;
-    },
-    false
-  );
-  document.addEventListener('DOMContentLoaded', function () {
-    window.lazyLoadInstance?.update();
-  });
-</script><script>
-  ctx.fancybox = {
-    selector: `.timenode p>img`,
-    css: `https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.22/fancybox/fancybox.min.css`,
-    js: `https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.22/fancybox/fancybox.umd.min.js`
-  };
-  var selector = '[data-fancybox]:not(.error)';
-  if (ctx.fancybox.selector) {
-    selector += `, ${ctx.fancybox.selector}`
-  }
-  var needFancybox = document.querySelectorAll(selector).length !== 0;
-  if (!needFancybox) {
-    const els = document.getElementsByClassName('ds-memos');
-    if (els != undefined && els.length > 0) {
-      needFancybox = true;
-    }
-  }
-  if (needFancybox) {
-    utils.css(ctx.fancybox.css);
-    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
-      Fancybox.bind(selector, {
-        hideScrollbar: false,
-        Thumbs: {
-          autoStart: false,
-        },
-        caption: (fancybox, slide) => {
-          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
-        }
-      });
-    })
-  }
-</script>
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    const swiper_api = document.getElementById('swiper-api');
-    if (swiper_api != undefined) {
-      utils.css(`https://unpkg.com/swiper@10.3.1/swiper-bundle.min.css`);
-      utils.js(`https://unpkg.com/swiper@10.3.1/swiper-bundle.min.js`, { defer: true }).then(function () {
-        const effect = swiper_api.getAttribute('effect') || '';
-        var swiper = new Swiper('.swiper#swiper-api', {
-          slidesPerView: 'auto',
-          spaceBetween: 8,
-          centeredSlides: true,
-          effect: effect,
-          rewind: true,
-          pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-          },
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-          },
-        });
-      })
-    }
-  });
-</script>
-<link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css" integrity="sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0" crossorigin="anonymous">
-<script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js" integrity="sha384-PwRUT/YqbnEjkZO0zZxNqcxACrXe+j766U2amXcgMg5457rve2Y7I6ZJSm2A0mS4" crossorigin="anonymous"></script>
-<script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"onload="renderMathInElement(document.body);"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    window.codeElements = document.querySelectorAll('.code');
-    if (window.codeElements.length > 0) {
-      ctx.copycode = {
-        default_text: `Copy`,
-        success_text: `Copied`,
-        toast: `复制成功`,
-      };
-      utils.js('/js/plugins/copycode.js');
-    }
-  });
-</script>
-
-
-<!-- inject -->
-
-</div></body></html>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

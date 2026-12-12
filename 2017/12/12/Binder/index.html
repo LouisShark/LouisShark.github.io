@@ -1,763 +1,447 @@
 
-<!DOCTYPE html><html lang="zh-CN">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.28.1" theme-name="Stellar" theme-version="1.28.1">
-  
-  <meta name="generator" content="Hexo 7.2.0">
-  <meta http-equiv='x-dns-prefetch-control' content='on' />
-  
-  <meta name="renderer" content="webkit">
-  <meta name="force-rendering" content="webkit">
-  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
-  <meta name="HandheldFriendly" content="True" >
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
-  
-  <title>Binder随意记录 - LouisShark</title>
-
-  
-    <meta name="description" content="[TOC] ###为何选择Binder  Linux已经拥有管道，system V IPC，socket等IPC手段，却还要依赖Binder来实现进程间通信，说明Binder具有无可比拟的优势。 ####传输性能好Binder的优点之一就是，复杂数据类型传递可以复用内存。  socket：是一个通用接口，导致其传输效率低，开销大，主要用在跨网络的进程间通信和本机上进程间的低速通信。 管道和消息队列">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Binder随意记录">
-<meta property="og:url" content="https://ilouis.me/2017/12/12/Binder/index.html">
-<meta property="og:site_name" content="LouisShark">
-<meta property="og:description" content="[TOC] ###为何选择Binder  Linux已经拥有管道，system V IPC，socket等IPC手段，却还要依赖Binder来实现进程间通信，说明Binder具有无可比拟的优势。 ####传输性能好Binder的优点之一就是，复杂数据类型传递可以复用内存。  socket：是一个通用接口，导致其传输效率低，开销大，主要用在跨网络的进程间通信和本机上进程间的低速通信。 管道和消息队列">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2017-12-12T09:42:15.000Z">
-<meta property="article:modified_time" content="2017-12-18T01:39:09.000Z">
-<meta property="article:author" content="LouisShark">
-<meta property="article:tag" content="android">
-<meta property="article:tag" content="Binder">
-<meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Binder 随意记录 · LouisShark</title>
+  <meta name="description" content="Linux 已经有管道和 Socket，Android 为什么还要用 Binder？">
+  <meta name="author" content="LouisShark">
+  <link rel="canonical" href="https://ilouis.me/2017/12/12/Binder/">
   
   
+  <meta property="article:published_time" content="2017-12-12T09:42:15.000Z">
+  <meta property="article:modified_time" content="2026-12-11T16:00:00.000Z">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Binder 随意记录","description":"Linux 已经有管道和 Socket，Android 为什么还要用 Binder？","inLanguage":"zh-CN","mainEntityOfPage":"https://ilouis.me/2017/12/12/Binder/","author":{"@type":"Person","name":"LouisShark","url":"https://ilouis.me/about/"},"datePublished":"2017-12-12T09:42:15.000Z","dateModified":"2026-12-11T16:00:00.000Z","image":"https://ilouis.me/images/coast.webp"}</script>
   
-  <meta name="keywords" content="android,Binder">
-
-  <!-- feed -->
-  
-    <link rel="alternate" href="/atom.xml" title="LouisShark" type="application/atom+xml">
-  
-
-  <link rel="stylesheet" href="/css/main.css?v=1.28.1">
-
-  
-    <link rel="shortcut icon" href="https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png">
-  
-
-  
-
-  
-</head>
-<body>
-
-<div class="l_body s:aa content tech" id="start" layout="post" ><aside class="l_left"><div class="leftbar-container">
-
-
-<header class="header"><div class="logo-wrap"><a class="avatar" href="/about/"><div class="bg" style="opacity:0;background-image:url(https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/avatar/round/rainbow64@3x.webp);"></div><img no-lazy class="avatar" src="https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png" onerror="javascript:this.classList.add('error');this.src='https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png';"></a><a class="title" href="/"><div class="main" ff="title">LouisShark</div><div class="sub cap">博客不定期更新</div></a></div></header>
-
-<div class="nav-area">
-<div class="search-wrapper" id="search-wrapper"><form class="search-form"><a class="search-button" onclick="document.getElementById(&quot;search-input&quot;).focus();"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></a><input type="text" class="search-input" id="search-input" placeholder="站内搜索"></form><div id="search-result"></div><div class="search-no-result">没有找到内容！</div></div>
-
-
-<nav class="menu dis-select"></nav>
-</div>
-<div class="widgets">
-
-
-<widget class="widget-wrapper post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2017/06/23/AppCompatActivity%E7%9A%84%E4%BD%9C%E7%94%A8%E5%88%86%E6%9E%90/"><span class="title">AppCompatActivity的作用分析</span></a><a class="item title" href="/2017/07/05/Mrak-message-parts-that-should-not-be-translated/"><span class="title">Mrak message parts that should not be translated</span></a><a class="item title" href="/2018/06/09/kotlin-academy-s-trouble/"><span class="title">kotlin academy's trouble</span></a><a class="item title" href="/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/"><span class="title">ffmpeg知识点</span></a><a class="item title" href="/2017/10/11/%E6%90%AD%E5%BB%BAngnix/"><span class="title">搭建nginx</span></a><a class="item title" href="/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/"><span class="title">Kotlin的柯里化</span></a><a class="item title" href="/2017/12/12/Binder/"><span class="title">Binder随意记录</span></a><a class="item title" href="/2017/11/07/%E5%87%A0%E5%88%86%E9%92%9F%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AA%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/"><span class="title">几分钟手写一个双向链表</span></a><a class="item title" href="/2017/09/11/C++%E7%BC%96%E7%A8%8B%E9%A3%8E%E6%A0%BC%E7%AC%94%E8%AE%B0/"><span class="title">C++编程风格笔记</span></a><a class="item title" href="/2017/06/14/%E6%BB%91%E5%8A%A8%E5%86%B2%E7%AA%81%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E5%BC%8F/"><span class="title">滑动冲突的解决方式</span></a></div></widget>
-</div>
-
-</div></aside><div class="l_main" id="main">
-
-
-
-
-
-<div class="article banner top">
-  <div class="content">
-    <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
-<span class="sep"></span><a class="cap breadcrumb" href="/">文章</a></div>
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2017-12-12T09:42:15.000Z">2017-12-12</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2017-12-18T01:39:09.000Z">2017-12-18</time></span></div></div></div>
-    
-    <div class="bottom only-title">
+  <meta property="og:title" content="Binder 随意记录 · LouisShark">
+  <meta property="og:description" content="Linux 已经有管道和 Socket，Android 为什么还要用 Binder？">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/2017/12/12/Binder/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
       
-      <div class="text-area">
-        <h1 class="text title"><span>Binder随意记录</span></h1>
-        
-      </div>
-    </div>
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/projects/" >项目</a>
+    
+      <a href="/ai/" >AI 作品</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI 作品" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
     
   </div>
-  </div><article class="md-text content"><p>[TOC]</p>
-<p>###为何选择Binder</p>
-<hr>
-<p>Linux已经拥有管道，system V IPC，socket等IPC手段，却还要依赖Binder来实现进程间通信，说明Binder具有无可比拟的优势。</p>
-<p>####传输性能好<br>Binder的优点之一就是，复杂数据类型传递可以复用内存。</p>
-<ul>
-<li>socket：是一个通用接口，导致其传输效率低，开销大，主要用在跨网络的进程间通信和本机上进程间的低速通信。</li>
-<li>管道和消息队列：因为采用存储转发方式，所以至少需要拷贝2次数据，效率低。</li>
-<li>共享内存：虽然在传输时没有拷贝数据，但其控制机制复杂。</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th align="left">IPC</th>
-<th align="right">数据拷贝次数</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">共享内存</td>
-<td align="right">0</td>
-</tr>
-<tr>
-<td align="left">Binder</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td align="left">Socket&#x2F;管道&#x2F;消息队列</td>
-<td align="right">2</td>
-</tr>
-</tbody></table>
-<p>####安全性高<br>传统IPC没有任何安全措施，完全以来上层协议来确保。首先传统IPC的接收方无法获得对方进程可靠的UID&#x2F;PID（用户ID&#x2F;进程ID），从而无法鉴别对方身份。</p>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      <h1>Binder 随意记录</h1>
+      <div class="post-meta">
+  
+  <time datetime="2017-12-12T09:42:15.000Z"><svg class="icon icon-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>2017-12-12</time>
+  
+    <time datetime="2026-12-11T16:00:00.000Z">更新于 2026-12-12</time>
+  
+  <span><svg class="icon icon-clock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.1"/></svg>6 分钟</span>
+  <span class="topic">Android</span>
+</div>
+
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>文章目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%BA%E4%BD%95%E9%80%89%E6%8B%A9-Binder"><span class="toc-text">为何选择 Binder</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BC%A0%E8%BE%93%E6%80%A7%E8%83%BD%E5%A5%BD"><span class="toc-text">传输性能好</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%AE%89%E5%85%A8%E6%80%A7%E9%AB%98"><span class="toc-text">安全性高</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%98%93%E7%94%A8%E6%80%A7"><span class="toc-text">易用性</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Binder-%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-text">Binder 总体架构</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#ServiceManager-%E4%B8%8E%E5%AE%9E%E5%90%8D-Binder"><span class="toc-text">ServiceManager 与实名 Binder</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Client-%E8%8E%B7%E5%BE%97%E5%AE%9E%E5%90%8D-Binder-%E7%9A%84%E5%BC%95%E7%94%A8"><span class="toc-text">Client 获得实名 Binder 的引用</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Client-%E4%B8%8E-Server-%E9%80%9A%E8%AE%AF"><span class="toc-text">Client 与 Server 通讯</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Binder-%E7%9A%84%E7%BA%BF%E7%A8%8B%E7%AE%A1%E7%90%86"><span class="toc-text">Binder 的线程管理</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%BD%93%E5%B9%B4%E8%AF%BB%E6%BA%90%E7%A0%81%E7%95%99%E4%B8%8B%E7%9A%84%E5%87%A0%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="toc-text">当年读源码留下的几个问题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%9B%9B%E5%A4%A7%E7%BB%84%E4%BB%B6%E9%87%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E4%B8%A4%E4%B8%AA%E6%8E%A5%E5%8F%A3"><span class="toc-text">四大组件里常见的两个接口</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#BC%E3%80%81BR-%E5%92%8C%E4%BC%A0%E8%BF%87%E5%8E%BB%E7%9A%84%E5%AF%B9%E8%B1%A1"><span class="toc-text">BC、BR 和传过去的对象</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%AF%B9%E9%9D%A2%E6%8C%82%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="toc-text">对面挂了怎么办</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E8%83%BD%E4%B8%8D%E8%83%BD%E4%BC%A0%E4%B8%80%E5%BC%A0-2-MB-%E7%9A%84-Bitmap"><span class="toc-text">能不能传一张 2 MB 的 Bitmap</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><p>Linux 已经有管道、Socket 和共享内存，Android 为什么还要折腾 Binder？</p>
+<p>我刚读这块源码时，一会儿跟进 Java，一会儿又掉到 C++ 和驱动里，翻了半天，只记住一个 0 号句柄。后来我试着只跟一件事，应用想找一个系统服务，拿到它的引用，再调用一次方法。好多名字就对上了。</p>
 <span id="more"></span>
 
-<p>Android为每个安装好的应用程序分配了自己的UID，故进程的UID是鉴别进程身份的重要标志。可靠的身份标识只有IPC机制本身在内核中添加。</p>
-<p>传统IPC访问接入点是开放的，无法建立私有通道，Binder可以使用匿名Binder建立私密通道，别的进程就无法通过穷举或猜测等任何方式获得该Binder的引用，向该Binder发送请求。</p>
-<h4 id="易用性"><a href="#易用性" class="headerlink" title="易用性"></a>易用性</h4><hr>
-<p>Binder使用的是C&#x2F;S通信方式，一个进程可以开启服务专门负责处理某个模块的业务，多个进程可以作为Client同时向Server发起请求。</p>
-<p>使用了面向对象的设计，发起一次binder call 就像在调用本地方法一样简单。</p>
-<p><strong>一次拷贝？</strong></p>
-<p>当Client向Server发送数据时，Client会先从自己的进程空间把通信数据拷贝到内核空间，因为Server和内核共享数据，所以不在需要重新拷贝数据，而是直接通过内存地址的偏移量直接获取到数据地址。总体来说拷贝了一次。</p>
-<p>Server和内核空间之所以能够共享一块空间数据主要是通过<code>binder_mmap</code>来实现的。它的主要功能是在内核的虚拟地址空间申请一块和用户虚拟内存相同大小的内存，然后在申请一个page大小的内存，将它映射到内核虚拟地址空间和用户虚拟内存空间，从而实现了用户空间缓存和内核空间缓冲同步的功能。</p>
-<h4 id="Binder总体架构"><a href="#Binder总体架构" class="headerlink" title="Binder总体架构"></a>Binder总体架构</h4><hr>
-<p>在Android系统中，运行在内核空间的，负责各个用户进程通过Binder通信的内核模块叫做Binder驱动，Binder驱动虽然默默无闻，确是通信的核心，尽管叫“驱动”，实际上和硬件设备没有任何关系，只是实现方式和设备驱动程序是一样的。</p>
-<blockquote>
-<p>面向对象思想的引入将进程间通信转化为通过对某个Binder对象的引用调用该对象的方法，而其独特之处在与Binder对象是一个可以跨进程引用的对象，他的实体位于一个进程中，而他的引用确遍布系统的各个进程中。最诱人的是这个引用和java里引用一样既可以是强类型，也可以是弱类型，而且从一个进程传给其他进程，让大家都能访问同一个server，就像讲一个对象或引用赋值给另一个引用一样。Binder模糊了进程边界，淡化了进程间通信过程。整个系统仿佛运行于同一个面向对象的程序之中。形形色色的Binder对象以及星罗棋布的引用仿佛粘连各个应用程序的胶水。</p>
-</blockquote>
-<p><strong>首先Binder分为Binder对象和Binder驱动</strong>，即Binder驱动就是主要的内核模块，而这个Binder对象是通讯的载体，可以自由的通过Bidner驱动自由穿梭任意进程。所以客户端或者服务器就可以把数据放入Binder对象里，然后进行调用和通讯。类似胞吞胞吐。</p>
-<p><strong>Binder框架定义了四个角色：</strong>Server，Client，ServiceManager以及Binder驱动。</p>
-<blockquote>
-<p>Server进程里的Binder对象指的是Binder本地对象，Client里面的对象指的是Binder代理对象；在Binder对象进行跨进程传递的时候，Binder驱动会自动完成这两种类型的转换；因此Binder驱动必然保存每一个跨进程的Binder对象的相关信息；在驱动中，Binder本地对象的代表是一个是一个叫做<code>binder_node</code>的数据结构，Binder代理对象 是用<code>binder_ref</code>代表的；有得地方把Binder本地对象直接称作Binder实体，把Binder代理对象直接称作 Binder引用（句柄）。</p>
-</blockquote>
-<h4 id="ServiceManager与实名Binder"><a href="#ServiceManager与实名Binder" class="headerlink" title="ServiceManager与实名Binder"></a>ServiceManager与实名Binder</h4><hr>
-<blockquote>
-<p>ServiceManager是一个进程，Server是另一个进程，Server向SM中注册Binder必然会涉及到进程间通信。当前实现的是进程间通信却又要用到进程间通信，就好像蛋孵出鸡的前提却是鸡孵蛋。Binder的实现比较巧妙，预先创造一只鸡来孵蛋：SM和其他进程间同样采用Binder通信，SM是Server端，有自己的Binder对象（实体），其他进程都是Client，需要通过这个Binder的引用来实现Binder的注册，查询和获取。SM提供的Binder比较特殊，他没有名字也不需要注册，当一个进程使用<code>BINDER_SET_CONTEXT_MGR</code>命令将自己注册在SM时Binder驱动会自动为他创建Binder实体（这就是预先造好的鸡）。其次这个Binder的引用在所有Client中都固定为0而无须通过其他手段获得。也就是说，一个Server若要向SM注册自己Binder就必需通过0这个引用号和SM的Binder通信。类比网络通信，0号引用就好比域名服务器的地址，你必须预先手工或动态配置好。</p>
-</blockquote>
-<ul>
-<li>首先，Server在自己的进程中向Binder驱动申请创建一个Server的Binder实体。</li>
-<li>Binder驱动为这个Server创建位于内核中的Binder实体节点以及Binder的引用。（在Binder驱动中创建一块内存）</li>
-<li>然后Server通过<strong>0</strong>这个引用号和SM的的Binder通信 将名字和新建的引用打包传递给SM（实体没有传给SM），通知SM注册一个名叫XXX的Server。</li>
-<li>SM收到数据包后，从中取出Server名字和引用，填入一张查找表中。</li>
-</ul>
-<p>Server初始化的时候，SM做了以下操作：</p>
-<ol>
-<li>为binder分配128k的内存</li>
-<li>通知binder驱动，使自身成为binder驱动的“DNS”</li>
-<li>维护一个监听Server的死循环，并且维护持有所有Server句柄的svclist</li>
-<li>添加Server的时候，进行权限，内存（充足）进行判断，如果没有添加过则将Server添加至svclist。</li>
-</ol>
-<h4 id="Client获得实名Binder的引用"><a href="#Client获得实名Binder的引用" class="headerlink" title="Client获得实名Binder的引用"></a>Client获得实名Binder的引用</h4><hr>
-<blockquote>
-<p>Server向SM注册了Binder引用及其名字后，Client就可以通过名字获取该Binder的引用了。Client也利用保留的0号引用向SM请求访问某个Binder：我申请获得名字叫张三的Binder的引用。SM收到这个连接请求，从请求数据包里获得Binder的名字，在查找表里找到该名字对应的条目，从条目中取出Binder的引用，将该引用作为回复发送给发起请求的Client。从面向对象的角度，这个Binder对象 现在有两个引用：一个位于SM中，一个位于发送请求的Client中。如果接下来有更多的Client请求该binder，系统中就会有更多的引用指向该Binder，就像Java里一个对象存在多个引用一样。而且类似的这些指向Binder的引用是强类型，从而确保只要有引用Binder实体就不会被释放掉。</p>
-</blockquote>
-<h4 id="Client与Server通讯"><a href="#Client与Server通讯" class="headerlink" title="Client与Server通讯"></a>Client与Server通讯</h4><hr>
-<blockquote>
-<p>client向SM发送申请服务Server的请求，那么SM就可以在查找表中找到该Service的Binder引用。并把Binder引用（BpBinder）返回给Client，此时Client便可以通过这个引用向Server（间接）发起调用，Binder引用将参数包装然后交给驱动并获取Server的调用结果。</p>
-</blockquote>
-<h4 id="Binder的线程管理"><a href="#Binder的线程管理" class="headerlink" title="Binder的线程管理"></a>Binder的线程管理</h4><hr>
-<p>每个binder的Server进程会创建很多线程来处理Binder请求，可以简单的理解为创建了一个Binder的线程池（虽然实际上并不完全是这样简单的线程管理方式），而真正管理这些线程并不是由这个Server端来管理的，而是由Binder驱动进行管理的。</p>
-<p>一个进程的Binder线程数默认最大是16，超过的请求会被阻塞等待空闲的Binder线程。你做进程间通信时处理并发问题就会有一个底，比如使用<code>ContentProvider</code>时，你就很清楚他的CRUD方法只能同时有16个线程在跑。（应用与ContentProvider为不同进程时）。</p>
-<h4 id="四大组件中常见的2个binder服务是？"><a href="#四大组件中常见的2个binder服务是？" class="headerlink" title="四大组件中常见的2个binder服务是？"></a>四大组件中常见的2个binder服务是？</h4><p>一个是实现了IActivityManager接口的ActivityManagerNative，ActivityManagerService是他的子类，提供了AMS中的所有服务，从APP调用binder call到AMS都是同步的，APP需要阻塞等待AMS执行完毕。</p>
-<p>一个是实现了IApplicationThread接口的ApplicationThreadNative，ActivityThread中的内部类ApplicationThread是他的子类，AMS可以发起异步请求到APP，不需要等待APP执行完成。</p>
-<ul>
-<li>BpBinder：Binder的代理对象，内部有一个成员变量mHandle，记录着远侧滑盖服务对象的handle</li>
-<li>BBinder：Binder本地服务对象</li>
-</ul>
-<h5 id="binder-ref与binder-node有什么区别"><a href="#binder-ref与binder-node有什么区别" class="headerlink" title="binder_ref与binder_node有什么区别"></a>binder_ref与binder_node有什么区别</h5><ul>
-<li>binder_ref与binder_node都存在于内核空间</li>
-<li>binder_node是实体对象、binder_ref是引用对象</li>
-<li>binder_node被binder_ref引用，binder_ref被BpBinder引用</li>
-</ul>
-<h5 id="应用如何获取和添加Binder服务"><a href="#应用如何获取和添加Binder服务" class="headerlink" title="应用如何获取和添加Binder服务"></a>应用如何获取和添加Binder服务</h5><p>获取与添加Binder服务的操作是交给大管家<code>ServiceManager</code>实现的；ServiceManager进程启动后会通过binder_loop睡眠等待客户端的请求，如果进程被客户端唤醒就会调用svcmgr_handler来处理获取或者添加服务的请求</p>
-<p>ServiceManager也是一种Binder服务，当应用获取ServiceManager服务的代理时，它的handle句柄固定为0，所以才不需要去查找，</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">static</span> IServiceManager <span class="title function_">getIServiceManager</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (sServiceManager != <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> sServiceManager;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// Find the service manager</span></span><br><span class="line">    sServiceManager = ServiceManagerNative.asInterface(BinderInternal.getContextObject());</span><br><span class="line">    <span class="keyword">return</span> sServiceManager;</span><br><span class="line">&#125;</span><br><span class="line">sp&lt;IBinder&gt; ProcessState::getContextObject(const sp&lt;IBinder&gt;&amp; <span class="comment">/*caller*/</span>)</span><br><span class="line">&#123;</span><br><span class="line"> <span class="keyword">return</span> getStrongProxyForHandle(<span class="number">0</span>);  </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h5 id="Binder协议中BC-与BR-开头的协议都有什么区别？"><a href="#Binder协议中BC-与BR-开头的协议都有什么区别？" class="headerlink" title="Binder协议中BC_与BR_开头的协议都有什么区别？"></a>Binder协议中BC_与BR_开头的协议都有什么区别？</h5><ul>
-<li>BC_：全称Binder Command，进程发送给Binder驱动数据时携带的协议</li>
-<li>BR_：全程Binder Return，Binder驱动发送给进程数据时携带的协议</li>
-</ul>
-<h5 id="Binder服务在调用期间抛出了RuntimeException异常，服务端会Crash吗"><a href="#Binder服务在调用期间抛出了RuntimeException异常，服务端会Crash吗" class="headerlink" title="Binder服务在调用期间抛出了RuntimeException异常，服务端会Crash吗"></a>Binder服务在调用期间抛出了RuntimeException异常，服务端会Crash吗</h5><p>服务端不会Crash，RuntimeException被Binder服务端线程捕捉，随后将异常信息写入到reply中，发回Binder客户端进程，最后客户端binder线程会抛出这个异常，如果没有捕捉到这个RuntimeException，那么Binder客户端进程会Crash。</p>
-<h5 id="客户端调用Binder接口后抛出的DeadObjectException是什么意思？"><a href="#客户端调用Binder接口后抛出的DeadObjectException是什么意思？" class="headerlink" title="客户端调用Binder接口后抛出的DeadObjectException是什么意思？"></a>客户端调用Binder接口后抛出的DeadObjectException是什么意思？</h5><p>之所以抛出DeadObjectException最常见的原因是Binder服务端进程已经死亡。客户端进行binder调用时，Binder驱动发现服务端进程不能回应请求，那么就会抛出异常给客户端。</p>
-<p>还有一些比较生僻的原因，比如服务端此时的缓存内存空间（1016k）已经被占满了，Binder驱动就认为服务端此时并不能处理这个调用，那么就会在C++层抛出DeadObjectException到Java层。</p>
-<h5 id="Binder驱动加载过程中有哪些重要的步骤？"><a href="#Binder驱动加载过程中有哪些重要的步骤？" class="headerlink" title="Binder驱动加载过程中有哪些重要的步骤？"></a>Binder驱动加载过程中有哪些重要的步骤？</h5><ul>
-<li>binder_init：初始化Binder驱动环境，内核工作队列、文件系统节点、misc设备等</li>
-<li>binder_open：打开Binder设备，获取Binder驱动的文件描述符（fd）</li>
-<li>binder_mmap：将用户进程地址空间映射到Binder驱动设备内存。这也是Binder能够实现一次拷贝以来的根本。</li>
-<li>binder_ioctl：Binder的驱动的核心功能，用来进行数据读写操作</li>
-</ul>
-<h5 id="Binder的死亡通知机制的作用是什么，如何实现？"><a href="#Binder的死亡通知机制的作用是什么，如何实现？" class="headerlink" title="Binder的死亡通知机制的作用是什么，如何实现？"></a>Binder的死亡通知机制的作用是什么，如何实现？</h5><p>Binder服务端进程死亡后，依赖着Binder实体对象的客户端代理对象也会失效。当Binder服务无效时，驱动程序会发送死亡通知给各个已注册服务的客户端进程，以方便客户端做些销毁之类的操作。</p>
-<p>思维通知机制最常用在APP和AMS服务，是典型的C&#x2F;S架构，当APP端的进程死亡后，其ApplicationThreadNative会被销毁，随后Binder驱动会发出死亡通知给AMS，方便清理已经失效的四大组件及应用进程信息。</p>
-<p>binder驱动的加载阶段会打开&#x2F;dev&#x2F;driver文件，当服务端的进程死亡后，系统会进入清理阶段，关闭所有与进程相关联的资源，这其中就包含了关闭&#x2F;dev&#x2F;driver文件描述符的操作，随后就会调用到Binder驱动的binder_release方法，结果层层调用最后会调用到binderDied这个回调方法。如果APP进程之前注册并实现过DeathRecipient这个接口，此时APP就能对Server进程的死亡做出处理。</p>
-<h5 id="bindService所绑定的“服务概念和Binder中的服务Server有什么区别”"><a href="#bindService所绑定的“服务概念和Binder中的服务Server有什么区别”" class="headerlink" title="bindService所绑定的“服务概念和Binder中的服务Server有什么区别”"></a>bindService所绑定的“服务概念和Binder中的服务Server有什么区别”</h5><p>bindService绑定的服务所指的是四大组件中的Service；调用context.bindService方法可以让Activity与Service形成一种“绑定”的概念。这个概念是在Android Framework定义，形成“绑定”的关系之后，Activity除了能够和Service进行通信之外，他们所在的进程存活状态也会相关联。<strong>注意，这个Service不确定是运行在本地还是远端，大部分情况下我们调用<code>startService</code>只是用来启动一个在本地定义的Service组件。当使用<code>bindService</code>时，一般是需要调用Service通过onBind返回的Binder服务接口，以此实现Activity与Service之间的通信。</strong></p>
-<p>Binder服务则是一个真正的C&#x2F;S架构中的服务端角色。这个服务需要继承Binder类并实现一套服务接口才能生效。我们常见的ActivityManagerService正是一个继承了Binder类并运行在system_server的服务，用来提供四大组件以及进程方面的服务。</p>
-<p>注意，调用bindService后，Service.onBind方法会返回Binder服务Stub对象，然后APP会在AMS进行登记，然后经过层层调用才会在Binder客户端调用<code>onConnected</code>方法，如果Binder客户端和其服务端在同一个进程，客户端拿到的应该还是Stub对象，如果不在同一进程中，客户端拿到的应该是Binder服务的Proxy对象。</p>
-<p>本质上，bindService锁绑定的服务和Binder的服务属于同一类，他们实现进程间通信的原理都是借助了Binder这一套机制。</p>
-<h5 id="writeStrongBinder与readStrongBinder的作用和原理"><a href="#writeStrongBinder与readStrongBinder的作用和原理" class="headerlink" title="writeStrongBinder与readStrongBinder的作用和原理"></a>writeStrongBinder与readStrongBinder的作用和原理</h5><p>主要作用是实现两个进程之间的双工通信。还是以APP客户端的ApplicationThread和system_server服务端的ActivityManagerService这两个Binder服务来举例子，这两个服务的接口的大致模式都相同。</p>
-<h5 id="每个进程最多存在多少个Binder线程，这些线程都被占满后会导致什么问题？"><a href="#每个进程最多存在多少个Binder线程，这些线程都被占满后会导致什么问题？" class="headerlink" title="每个进程最多存在多少个Binder线程，这些线程都被占满后会导致什么问题？"></a>每个进程最多存在多少个Binder线程，这些线程都被占满后会导致什么问题？</h5><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// --frameworks/nativebs/binder/ProcessState.cpp</span></span><br><span class="line">#define DEFAULT_MAX_BINDER_THREADS <span class="number">15</span></span><br><span class="line"><span class="keyword">static</span> <span class="type">int</span> <span class="title function_">open_driver</span><span class="params">()</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="type">int</span> <span class="variable">fd</span> <span class="operator">=</span> open(<span class="string">&quot;/dev/binder&quot;</span>, O_RDWR);</span><br><span class="line">    <span class="keyword">if</span> (fd &gt;= <span class="number">0</span>) &#123;</span><br><span class="line">...</span><br><span class="line">        <span class="type">size_t</span> <span class="variable">maxThreads</span> <span class="operator">=</span> DEFAULT_MAX_BINDER_THREADS;</span><br><span class="line">        result = ioctl(fd, BINDER_SET_MAX_THREADS, &amp;maxThreads);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> fd;</span><br><span class="line">&#125;	</span><br></pre></td></tr></table></figure>
-<p>Binder线程池中的线程数量是在Binder驱动初始化时被定义的，进程池中的线程个数上限为15个，加上主Binder线程，一共最大能存在16个binder线程；</p>
-<p>当binder线程都在执行工作时，也就是当出现线程饥饿的时候，从别的进程调用的binder请求如果是同步的话，会在todo队列中阻塞等待，直到线程池中有空闲的binder进程来处理请求。</p>
-<h5 id="binder传输数据的最大限制是多少，占满后会导致什么问题"><a href="#binder传输数据的最大限制是多少，占满后会导致什么问题" class="headerlink" title="binder传输数据的最大限制是多少，占满后会导致什么问题"></a>binder传输数据的最大限制是多少，占满后会导致什么问题</h5><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// --frameworks/nativebs/binder/ProcessState.cpp</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> BINDER_VM_SIZE ((1*1024*1024) - (4096 *2))</span></span><br><span class="line">ProcessState::<span class="built_in">ProcessState</span>()</span><br><span class="line">    : <span class="built_in">mDriverFD</span>(<span class="built_in">open_driver</span>())</span><br><span class="line">    , <span class="built_in">mVMStart</span>(MAP_FAILED)</span><br><span class="line">    , <span class="built_in">mThreadCountLock</span>(PTHREAD_MUTEX_INITIALIZER)</span><br><span class="line">    , <span class="built_in">mThreadCountDecrement</span>(PTHREAD_COND_INITIALIZER)</span><br><span class="line">    , <span class="built_in">mExecutingThreadsCount</span>(<span class="number">0</span>)</span><br><span class="line">    , <span class="built_in">mMaxThreads</span>(DEFAULT_MAX_BINDER_THREADS)</span><br><span class="line">    , <span class="built_in">mManagesContexts</span>(<span class="literal">false</span>)</span><br><span class="line">    , <span class="built_in">mBinderContextCheckFunc</span>(<span class="literal">NULL</span>)</span><br><span class="line">    , <span class="built_in">mBinderContextUserData</span>(<span class="literal">NULL</span>)</span><br><span class="line">    , <span class="built_in">mThreadPoolStarted</span>(<span class="literal">false</span>)</span><br><span class="line">    , <span class="built_in">mThreadPoolSeq</span>(<span class="number">1</span>)</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// mmap the binder, providing a chunk of virtual address space to receive transactions.</span></span><br><span class="line">    mVMStart = <span class="built_in">mmap</span>(<span class="number">0</span>, BINDER_VM_SIZE, PROT_READ, MAP_PRIVATE | MAP_NORESERVE, mDriverFD, <span class="number">0</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>在调用mmap时会指定Binder内存缓冲区的大小为1016k；当服务端的内存缓冲区被Binder进程占用满后，Binder驱动不会在处理binder调用并在c++层抛出DeadObjectException到binder客户端。<br><strong>同步空间是1016k，异步空间只有他的一半，也就是508k</strong>。</p>
-<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// --kernel/msm-3.18/drivers/staging/android/binder_alloc.c</span></span><br><span class="line"><span class="keyword">struct</span> <span class="title class_">binder_buffer</span> *<span class="built_in">binder_alloc_new_buf</span>(<span class="keyword">struct</span> binder_alloc *alloc,</span><br><span class="line">                    <span class="type">size_t</span> data_size,</span><br><span class="line">                    <span class="type">size_t</span> offsets_size,</span><br><span class="line">                    <span class="type">size_t</span> extra_buffers_size,</span><br><span class="line">                    <span class="type">int</span> is_async)</span><br><span class="line">&#123;</span><br><span class="line">...</span><br><span class="line"><span class="keyword">if</span> (is_async &amp;&amp;</span><br><span class="line">    <span class="comment">// 当Binder缓存空间不足时将会出现异常，Binder驱动不再会派发这个binder请求</span></span><br><span class="line">    alloc-&gt;free_async_space &lt; size + <span class="built_in">sizeof</span>(<span class="keyword">struct</span> binder_buffer)) &#123;</span><br><span class="line">    <span class="built_in">binder_alloc_debug</span>(BINDER_DEBUG_BUFFER_ALLOC,</span><br><span class="line">             <span class="string">&quot;%d: binder_alloc_buf size %zd failed, no async space left\n&quot;</span>,</span><br><span class="line">              alloc-&gt;pid, size);</span><br><span class="line">    eret = <span class="built_in">ERR_PTR</span>(-ENOSPC);</span><br><span class="line">    <span class="keyword">goto</span> error_unlock;</span><br><span class="line">&#125;</span><br><span class="line">error_unlock:</span><br><span class="line"><span class="built_in">mutex_unlock</span>(&amp;alloc-&gt;mutex);</span><br><span class="line"><span class="keyword">return</span> eret;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<h5 id="Binder驱动什么时候释放缓冲区的内存"><a href="#Binder驱动什么时候释放缓冲区的内存" class="headerlink" title="Binder驱动什么时候释放缓冲区的内存"></a>Binder驱动什么时候释放缓冲区的内存</h5><p>是在binder call之后，调用Parcel.recycle来完成释放内存的。</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">startActivity</span><span class="params">(IApplicationThread caller, String callingPackage, Intent intent,</span></span><br><span class="line"><span class="params">        String resolvedType, IBinder resultTo, String resultWho, <span class="type">int</span> requestCode,</span></span><br><span class="line"><span class="params">        <span class="type">int</span> startFlags, ProfilerInfo profilerInfo, Bundle options)</span> <span class="keyword">throws</span> RemoteException &#123;</span><br><span class="line">    <span class="type">Parcel</span> <span class="variable">data</span> <span class="operator">=</span> Parcel.obtain();</span><br><span class="line">    <span class="type">Parcel</span> <span class="variable">reply</span> <span class="operator">=</span> Parcel.obtain();</span><br><span class="line">    mRemote.transact(START_ACTIVITY_TRANSACTION, data, reply, <span class="number">0</span>);</span><br><span class="line">    reply.recycle();</span><br><span class="line">    data.recycle();</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h5 id="为什么使用广播传输2MB的Bitmap会跑异常，而使用AIDL生成的Binder接口传输Bitmap就不会抛异常呢？"><a href="#为什么使用广播传输2MB的Bitmap会跑异常，而使用AIDL生成的Binder接口传输Bitmap就不会抛异常呢？" class="headerlink" title="为什么使用广播传输2MB的Bitmap会跑异常，而使用AIDL生成的Binder接口传输Bitmap就不会抛异常呢？"></a>为什么使用广播传输2MB的Bitmap会跑异常，而使用AIDL生成的Binder接口传输Bitmap就不会抛异常呢？</h5><p>通过Binder直接传输Bitmap，如果bitmap的大小大于128k，那么传输Bitmap内容的方式就会使用ashmem，Binder只需要负责传输ashmem的fd到服务端即可。这种Binder+ashmem的方式在Android中很常见，比如四大组件的ContentProvider.query方法，从Provider中查找的数据通常会超过1016k这个限制，使用ashmem不仅能突破这个限制，还有提高大量数据传输的效率</p>
-<p>使用广播来传输跨进程传输数据的话则不一样，bitmap是被填入到Bundle中，随后以Parcelable的序列化方式传输到AMS的，如果Bundle数据量大于800k，就会抛出TrasnactionTooLargeException的异常</p>
-<p>依据Bitmap是否过大来使用ashmem还是Binder的方式传输内容的逻辑在native层的Bitmap_createFromParcel。</p>
-<h5 id="应用程序为什么支持Binder通信，直接可以使用四大组件呢"><a href="#应用程序为什么支持Binder通信，直接可以使用四大组件呢" class="headerlink" title="应用程序为什么支持Binder通信，直接可以使用四大组件呢?"></a>应用程序为什么支持Binder通信，直接可以使用四大组件呢?</h5><p>所有应用的进程都是通过调用AMS.startProcessLocked方法来fork Zygote进程创建的；Zygote在启动时会在preloadClasses中预先加载上千个类，而在fork子进程时，这些操作就不需要在做了，大大节约了子进程的启动时间。</p>
-<p>应用进程的Binder驱动初始化的操作正是在zygote fork自身之后做的。system_server与zygote的通信使用socket，之所以不使用binder的原因很简单，socket的使用对于写这个功能的工程师来说更简单。</p>
-<p>在zygote进程的初始化操作完成后，zygote会通过socket返回给system_server pid，随后AMS会将pid和应用的Application进行绑定。也就是说在应用调用Application.onCreate之前，binder驱动的初始化就已经完成了，所以直接就可以使用Binder来通信。</p>
+<h2 id="为何选择-Binder"><span class="old-anchor" id="为何选择Binder"></span><a href="#为何选择-Binder" class="headerlink" title="为何选择 Binder"></a>为何选择 Binder</h2><h3 id="传输性能好"><a href="#传输性能好" class="headerlink" title="传输性能好"></a>传输性能好</h3><p>常听到一句话，Binder 只拷贝一次。它说的是跨进程事务里，驱动能把发送方的数据复制到映射给接收进程的缓冲区。接收方可以直接读取这块映射，省去再从内核缓冲区往自己的缓冲区复制一遍。</p>
+<p>这个「一次」有边界。把对象写进 <code>Parcel</code>、在另一端重建对象、返回结果，都各有成本。共享内存、Socket 的实现和使用方式也不同，光列一张拷贝次数表，没法判断一个业务用哪种最快。</p>
+<h3 id="安全性高"><a href="#安全性高" class="headerlink" title="安全性高"></a>安全性高</h3><p>处理跨进程请求时，服务端可以通过 <code>Binder.getCallingUid()</code> 取得调用方的身份，再决定它有没有权限做这件事。不要直接相信调用参数里自己填的 UID。需要把工作交给另一个线程时，在原调用上下文里先把必要的身份检查做完。</p>
+<h3 id="易用性"><a href="#易用性" class="headerlink" title="易用性"></a>易用性</h3><p>拿到接口后，代码看起来像一次普通的方法调用。AIDL 生成的代理和桩负责把方法参数写进 <code>Parcel</code>、发出事务、在另一端还原请求。写起来很像本地调用，等待、并发和对端消失却都是实打实的问题。</p>
 
-<div class="article-footer fs14">
-    <section id="license">
-      <div class="header"><span>许可协议</span></div>
-      <div class="body"><p>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+<h2 id="Binder-总体架构"><span class="old-anchor" id="Binder总体架构"></span><a href="#Binder-总体架构" class="headerlink" title="Binder 总体架构"></a>Binder 总体架构</h2><p><span class="old-anchor" id="binder-ref与binder-node有什么区别"></span></p>
+<p>先把角色放到一张图里。这里讨论的是跨进程、通过名字查找系统服务的场景。</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">服务进程 ── 注册名字和引用 ──→ ServiceManager</span><br><span class="line">客户端   ── 按名字查找 ─────→ ServiceManager</span><br><span class="line">客户端   ←─ 返回服务引用 ──── ServiceManager</span><br><span class="line"></span><br><span class="line">客户端代理 ⇄ Binder 驱动 ⇄ 服务端本地对象</span><br></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>本地对象对应服务实现，原生层会见到 <code>BBinder</code>。</li>
+<li>远端代理代表别的进程里的对象，<code>BpBinder</code> 持有句柄。</li>
+<li>驱动里的 <code>binder_node</code> 表示一个 Binder 实体，<code>binder_ref</code> 记录某个进程对它的引用。句柄要放在所在进程里理解，不是服务的全局编号。</li>
+</ul>
+
+<h3 id="ServiceManager-与实名-Binder"><span class="old-anchor" id="ServiceManager与实名Binder"></span><a href="#ServiceManager-与实名-Binder" class="headerlink" title="ServiceManager 与实名 Binder"></a>ServiceManager 与实名 Binder</h3><p>注册服务需要先找到 ServiceManager，找 ServiceManager 又要找谁？当初就是这只鸡和这颗蛋把我绕晕了。</p>
+<p><span class="old-anchor" id="Binder驱动加载过程中有哪些重要的步骤？"></span></p>
+<p>驱动给一个 Binder 上下文里的管理者留了特殊入口。客户端可以通过句柄 0 找到它。老版本原生代码里看到 <code>getStrongProxyForHandle(0)</code>，那个 0 就是线索。系统服务的注册受权限和系统策略约束。</p>
+
+<h3 id="Client-获得实名-Binder-的引用"><span class="old-anchor" id="Client获得实名Binder的引用"></span><a href="#Client-获得实名-Binder-的引用" class="headerlink" title="Client 获得实名 Binder 的引用"></a>Client 获得实名 Binder 的引用</h3><p><span class="old-anchor" id="应用如何获取和添加Binder服务"></span></p>
+<p>服务端把名字和对象交给 ServiceManager。客户端按名字查询，拿到的是自己能使用的引用。对普通应用来说，更常见的入口是 <code>getSystemService</code>，拿到的也可能是框架封装好的管理类。</p>
+
+<h3 id="Client-与-Server-通讯"><span class="old-anchor" id="Client与Server通讯"></span><a href="#Client-与-Server-通讯" class="headerlink" title="Client 与 Server 通讯"></a>Client 与 Server 通讯</h3><p>客户端已经有服务引用之后，后面的每次调用不用再请 ServiceManager 转发。代理打包参数，通过驱动把事务发到目标进程，服务端的桩解析参数并调用实现。</p>
+<p><span class="old-anchor" id="bindService所绑定的“服务概念和Binder中的服务Server有什么区别”"></span></p>
+<p><span class="old-anchor" id="应用程序为什么支持Binder通信，直接可以使用四大组件呢"></span></p>
+<p>应用里用 <code>bindService</code> 绑定的 Service 又是另一层概念。Android 管理组件的生命周期，连接建立后，客户端在 <code>onServiceConnected</code> 收到服务提供的 <code>IBinder</code>。这跟往全局的系统服务表里登记名字是两件事。</p>
+
+<h2 id="Binder-的线程管理"><span class="old-anchor" id="Binder的线程管理"></span><a href="#Binder-的线程管理" class="headerlink" title="Binder 的线程管理"></a>Binder 的线程管理</h2><p>跨进程同步调用会等对方返回。远端可以从线程池挑线程处理，多个请求可能同时访问一份状态。同一个进程里拿到本地接口时，调用也可能就发生在当前线程。</p>
+<p><span class="old-anchor" id="每个进程最多存在多少个Binder线程，这些线程都被占满后会导致什么问题？"></span></p>
+<p>以前我在源码里看到 <code>DEFAULT_MAX_BINDER_THREADS</code> 等于 15，加上启动线程就把 16 当成所有进程的上限。这个推论不成立。线程池的配置、主动加入池子的线程和嵌套调用都会改变实际情况。不能据此认定一个 ContentProvider 一定能同时跑 16 个请求。</p>
+<p>还有件更容易踩的事，A 同步调用 B，B 在处理期间反过来调用 A。原线程可能被重入。跨进程调用前尽量把锁放开，否则一次看上去很普通的回调就可能让双方互相等。可以接着看 <a href="https://source.android.com/docs/core/architecture/ipc/binder-threading">AOSP 的 Binder 线程模型</a>。</p>
+
+<h2 id="当年读源码留下的几个问题"><span class="old-anchor" id="四大组件中常见的2个binder服务是？"></span><a href="#当年读源码留下的几个问题" class="headerlink" title="当年读源码留下的几个问题"></a>当年读源码留下的几个问题</h2><h3 id="四大组件里常见的两个接口"><a href="#四大组件里常见的两个接口" class="headerlink" title="四大组件里常见的两个接口"></a>四大组件里常见的两个接口</h3><p><code>IActivityManager</code> 是应用与 ActivityManagerService 通信的重要接口，<code>IApplicationThread</code> 用于系统向应用进程发出调度请求。旧资料里的 <code>ActivityManagerNative</code>、<code>ApplicationThreadNative</code> 是当时的实现名，换系统版本时从接口名往下找更容易。</p>
+<p>同步还是异步要看具体方法。<a href="https://developer.android.com/develop/background-work/services/aidl">跨进程的 <code>oneway</code></a> 调用不等待服务方法执行完毕，也不保证工作已经成功完成。</p>
+
+<h3 id="BC、BR-和传过去的对象"><span class="old-anchor" id="Binder协议中BC-与BR-开头的协议都有什么区别？"></span><a href="#BC、BR-和传过去的对象" class="headerlink" title="BC、BR 和传过去的对象"></a>BC、BR 和传过去的对象</h3><p><span class="old-anchor" id="writeStrongBinder与readStrongBinder的作用和原理"></span></p>
+<p>翻驱动时，<code>BC_</code> 开头的命令从用户空间送往驱动，<code>BR_</code> 开头的返回消息由驱动送回用户空间。<code>writeStrongBinder</code> 和 <code>readStrongBinder</code> 传递的是 Binder 引用。服务实现留在原来的进程里。</p>
+
+<h3 id="对面挂了怎么办"><span class="old-anchor" id="客户端调用Binder接口后抛出的DeadObjectException是什么意思？"></span><a href="#对面挂了怎么办" class="headerlink" title="对面挂了怎么办"></a>对面挂了怎么办</h3><p><span class="old-anchor" id="Binder的死亡通知机制的作用是什么，如何实现？"></span></p>
+<p>收到 <a href="https://developer.android.com/reference/android/os/DeadObjectException">DeadObjectException</a> 时，远端进程可能已经退出，也可能是底层 Binder 调用失败。先丢掉无法继续使用的连接和关联状态，再根据业务重新绑定。可以用 <a href="https://developer.android.com/reference/android/os/IBinder">linkToDeath</a> 观察远端对象死亡，也要处理注册监听时对端已经退出的情况。</p>
+<p><span class="old-anchor" id="Binder服务在调用期间抛出了RuntimeException异常，服务端会Crash吗"></span></p>
+<p>同步调用可以通过回复带回部分异常信息。异步调用没有这条回复路径。不要把「服务端抛异常，客户端一定原样收到」当成接口约定。</p>
+<h3 id="能不能传一张-2-MB-的-Bitmap"><a href="#能不能传一张-2-MB-的-Bitmap" class="headerlink" title="能不能传一张 2 MB 的 Bitmap"></a>能不能传一张 2 MB 的 Bitmap</h3><p><span class="old-anchor" id="binder传输数据的最大限制是多少，占满后会导致什么问题"></span></p>
+<p>Android 文档写明，Binder 的事务缓冲区目前约为 <strong>1 MB，由该进程所有正在进行的事务共享</strong>。它不是每次调用都能独占的一整块空间。请求和回复都可能太大，多次中等大小的调用也可能一起挤爆它。</p>
+<p><span class="old-anchor" id="Binder驱动什么时候释放缓冲区的内存"></span></p>
+<p>以前我按源码里的页大小算出 1016 KB，又给广播和异步请求各记了一个固定数。那是特定实现细节，拿去当业务阈值就容易出问题。换成 AIDL 也不能保证一张 2 MB 的图能塞进去。图像的内存布局、序列化方式和文件大小本来就可能不同。</p>
+<p><span class="old-anchor" id="为什么使用广播传输2MB的Bitmap会跑异常，而使用AIDL生成的Binder接口传输Bitmap就不会抛异常呢？"></span></p>
+<p>我现在会把大块数据放到文件里，按需传递有读取权限的内容 URI 或文件描述符，Binder 只送控制信息。遇到 <a href="https://developer.android.com/reference/android/os/TransactionTooLargeException">TransactionTooLargeException</a> 也别急着把写操作再发一遍，客户端未必知道请求没到，还是服务端处理完、回复没回来。</p>
+<p>顺着一次调用看下来，最值得记住的还是那三个问题。<strong>引用从哪儿来，代码在哪条线程上跑，失败后这次操作究竟有没有生效？</strong></p>
 </div>
-    </section>
     
-    <section id="share">
-      <div class="header"><span>分享文章</span></div>
-      <div class="body">
-        <div class="link"><input class="copy-area" readonly="true" id="copy-link" value="https://ilouis.me/2017/12/12/Binder/" /></div>
-        <div class="social-wrap dis-select"><a class="social share-item wechat" onclick="util.toggle(&quot;qrcode-wechat&quot)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/b32ef3da1162a.svg" /></a><a class="social share-item weibo" target="_blank" rel="external nofollow noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https://ilouis.me/2017/12/12/Binder/&title=Binder随意记录 - LouisShark&summary=[TOC]
-###为何选择Binder
-
-Linux已经拥有管道，system V IPC，socket等IPC手段，却还要依赖Binder来实现进程间通信，说明Binder具有无可比拟的优势。
-####传输性能好Binder的优点之..."><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/80c07e4dbb303.svg" /></a><a class="social share-item email" href="mailto:?subject=Binder随意记录 - LouisShark&amp;body=https://ilouis.me/2017/12/12/Binder/"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/a1b00e20f425d.svg" /></a><a class="social share-item link" onclick="util.copy(&quot;copy-link&quot;, &quot;复制成功&quot;)"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/8411ed322ced6.svg" /></a></div>
+    <div class="post-end">
+      <div class="tags">
         
-        <div class="qrcode" id="qrcode-wechat" style="opacity:0;height:0">
-          <img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=https://ilouis.me/2017/12/12/Binder/"/>
-        </div>
+          <a href="/tags/Binder/"># Binder</a>
+        
+          <a href="/tags/android/"># Android</a>
         
       </div>
-    </section>
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
     </div>
-</article>
-<div class="related-wrap" id="read-next"><section class="body"><div class="item" id="prev"><div class="note">较新文章</div><a href="/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/">Kotlin的柯里化</a></div><div class="item" id="next"><div class="note">较早文章</div><a href="/2017/11/07/%E5%87%A0%E5%88%86%E9%92%9F%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AA%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/">几分钟手写一个双向链表</a></div></section></div>
-
-<div class="related-wrap" id="related-posts">
-    <section class='header'>
-      <div class='title cap theme'>您可能感兴趣的文章</div>
-    </section>
-    <section class='body'>
-    <div class="related-posts"><a class="item" href="/2017/06/23/AppCompatActivity的作用分析/" title="AppCompatActivity的作用分析"><span class="title">AppCompatActivity的作用分析</span><span class="excerpt">AppCompatActivity的作用分析
-对于v7包下的AppCompatActivity，我是比较晚入的android(并不知道是不是坑)，所以一开始就用的as创建项目就很奇怪为什么我的activity自动继承了AppCompa...</span></a><a class="item" href="/2017/05/04/ffmpeg基础知识和win编译/" title="ffmpeg知识点"><span class="title">ffmpeg知识点</span><span class="excerpt">
-libavcodec: 用于各种类型声音&#x2F;图像编解码libavutil:  包含一些公共的工具函数libavformat:  包含多种多媒体容器格式的封装丶解封装工具libswscale:  用于视频场景的比例缩放丶色彩映...</span></a><a class="item" href="/2017/09/11/C++编程风格笔记/" title="C++编程风格笔记"><span class="title">C++编程风格笔记</span><span class="excerpt">C++编程风格笔记
-
-定义函数时，参数顺序为：输入参数在前，输出参数在后。
-
-C&#x2F;C++函数参数分为输入参数和输出参数两种，有时输入参数也会输出（值被修改时），输入参数一般传值或常数引用，输出参数或输入&#x2F;输出常数为...</span></a></div></section></div>
-
-
-  <div class="related-wrap md-text" id="comments">
-    <section class='header cmt-title cap theme'>
-      <p>快来参与讨论吧~</p>
-
-    </section>
-    <section class='body cmt-body beaudar'>
+    <nav class="neighbors" aria-label="文章导航">
       
-
-<svg class="loading" style="vertical-align:middle;fill:currentColor;overflow:hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2709"><path d="M832 512c0-176-144-320-320-320V128c211.2 0 384 172.8 384 384h-64zM192 512c0 176 144 320 320 320v64C300.8 896 128 723.2 128 512h64z" p-id="2710"></path></svg>
-
-<div id="beaudar" repo="LouisShark/blog_comment" issue-term="pathname" theme="preferred-color-scheme" input-position="top" comment-order="desc" loading="false" branch="main"></div>
-
-    </section>
-  </div>
-
-
-
-<footer class="page-footer footnote"><hr><div class="text"><p>本站由 <a href="/">LouisShark</a> 使用 <a href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.28.1">Stellar 1.28.1</a> 主题创建。<br>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。<br><span id="busuanzi_container_site_pv">本站总访问量<span id="busuanzi_value_site_pv"></span>次</span></p>
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-</div></footer>
-<div class="main-mask" onclick="sidebar.dismiss()"></div></div><aside class="l_right">
-<div class="widgets">
-
-
-
-<widget class="widget-wrapper toc" id="data-toc" collapse="false"><div class="widget-header dis-select"><span class="name">本文目录</span><a class="cap-action" onclick="sidebar.toggleTOC()" ><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></a></div><div class="widget-body"><ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%98%93%E7%94%A8%E6%80%A7"><span class="toc-text">易用性</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Binder%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-text">Binder总体架构</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#ServiceManager%E4%B8%8E%E5%AE%9E%E5%90%8DBinder"><span class="toc-text">ServiceManager与实名Binder</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Client%E8%8E%B7%E5%BE%97%E5%AE%9E%E5%90%8DBinder%E7%9A%84%E5%BC%95%E7%94%A8"><span class="toc-text">Client获得实名Binder的引用</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Client%E4%B8%8EServer%E9%80%9A%E8%AE%AF"><span class="toc-text">Client与Server通讯</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Binder%E7%9A%84%E7%BA%BF%E7%A8%8B%E7%AE%A1%E7%90%86"><span class="toc-text">Binder的线程管理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9B%9B%E5%A4%A7%E7%BB%84%E4%BB%B6%E4%B8%AD%E5%B8%B8%E8%A7%81%E7%9A%842%E4%B8%AAbinder%E6%9C%8D%E5%8A%A1%E6%98%AF%EF%BC%9F"><span class="toc-text">四大组件中常见的2个binder服务是？</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#binder-ref%E4%B8%8Ebinder-node%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB"><span class="toc-text">binder_ref与binder_node有什么区别</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%BA%94%E7%94%A8%E5%A6%82%E4%BD%95%E8%8E%B7%E5%8F%96%E5%92%8C%E6%B7%BB%E5%8A%A0Binder%E6%9C%8D%E5%8A%A1"><span class="toc-text">应用如何获取和添加Binder服务</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#Binder%E5%8D%8F%E8%AE%AE%E4%B8%ADBC-%E4%B8%8EBR-%E5%BC%80%E5%A4%B4%E7%9A%84%E5%8D%8F%E8%AE%AE%E9%83%BD%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="toc-text">Binder协议中BC_与BR_开头的协议都有什么区别？</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#Binder%E6%9C%8D%E5%8A%A1%E5%9C%A8%E8%B0%83%E7%94%A8%E6%9C%9F%E9%97%B4%E6%8A%9B%E5%87%BA%E4%BA%86RuntimeException%E5%BC%82%E5%B8%B8%EF%BC%8C%E6%9C%8D%E5%8A%A1%E7%AB%AF%E4%BC%9ACrash%E5%90%97"><span class="toc-text">Binder服务在调用期间抛出了RuntimeException异常，服务端会Crash吗</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%B0%83%E7%94%A8Binder%E6%8E%A5%E5%8F%A3%E5%90%8E%E6%8A%9B%E5%87%BA%E7%9A%84DeadObjectException%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D%EF%BC%9F"><span class="toc-text">客户端调用Binder接口后抛出的DeadObjectException是什么意思？</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#Binder%E9%A9%B1%E5%8A%A8%E5%8A%A0%E8%BD%BD%E8%BF%87%E7%A8%8B%E4%B8%AD%E6%9C%89%E5%93%AA%E4%BA%9B%E9%87%8D%E8%A6%81%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9F"><span class="toc-text">Binder驱动加载过程中有哪些重要的步骤？</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#Binder%E7%9A%84%E6%AD%BB%E4%BA%A1%E9%80%9A%E7%9F%A5%E6%9C%BA%E5%88%B6%E7%9A%84%E4%BD%9C%E7%94%A8%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%EF%BC%9F"><span class="toc-text">Binder的死亡通知机制的作用是什么，如何实现？</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#bindService%E6%89%80%E7%BB%91%E5%AE%9A%E7%9A%84%E2%80%9C%E6%9C%8D%E5%8A%A1%E6%A6%82%E5%BF%B5%E5%92%8CBinder%E4%B8%AD%E7%9A%84%E6%9C%8D%E5%8A%A1Server%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%E2%80%9D"><span class="toc-text">bindService所绑定的“服务概念和Binder中的服务Server有什么区别”</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#writeStrongBinder%E4%B8%8EreadStrongBinder%E7%9A%84%E4%BD%9C%E7%94%A8%E5%92%8C%E5%8E%9F%E7%90%86"><span class="toc-text">writeStrongBinder与readStrongBinder的作用和原理</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%AF%8F%E4%B8%AA%E8%BF%9B%E7%A8%8B%E6%9C%80%E5%A4%9A%E5%AD%98%E5%9C%A8%E5%A4%9A%E5%B0%91%E4%B8%AABinder%E7%BA%BF%E7%A8%8B%EF%BC%8C%E8%BF%99%E4%BA%9B%E7%BA%BF%E7%A8%8B%E9%83%BD%E8%A2%AB%E5%8D%A0%E6%BB%A1%E5%90%8E%E4%BC%9A%E5%AF%BC%E8%87%B4%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98%EF%BC%9F"><span class="toc-text">每个进程最多存在多少个Binder线程，这些线程都被占满后会导致什么问题？</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#binder%E4%BC%A0%E8%BE%93%E6%95%B0%E6%8D%AE%E7%9A%84%E6%9C%80%E5%A4%A7%E9%99%90%E5%88%B6%E6%98%AF%E5%A4%9A%E5%B0%91%EF%BC%8C%E5%8D%A0%E6%BB%A1%E5%90%8E%E4%BC%9A%E5%AF%BC%E8%87%B4%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98"><span class="toc-text">binder传输数据的最大限制是多少，占满后会导致什么问题</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#Binder%E9%A9%B1%E5%8A%A8%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E9%87%8A%E6%94%BE%E7%BC%93%E5%86%B2%E5%8C%BA%E7%9A%84%E5%86%85%E5%AD%98"><span class="toc-text">Binder驱动什么时候释放缓冲区的内存</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%BF%E7%94%A8%E5%B9%BF%E6%92%AD%E4%BC%A0%E8%BE%932MB%E7%9A%84Bitmap%E4%BC%9A%E8%B7%91%E5%BC%82%E5%B8%B8%EF%BC%8C%E8%80%8C%E4%BD%BF%E7%94%A8AIDL%E7%94%9F%E6%88%90%E7%9A%84Binder%E6%8E%A5%E5%8F%A3%E4%BC%A0%E8%BE%93Bitmap%E5%B0%B1%E4%B8%8D%E4%BC%9A%E6%8A%9B%E5%BC%82%E5%B8%B8%E5%91%A2%EF%BC%9F"><span class="toc-text">为什么使用广播传输2MB的Bitmap会跑异常，而使用AIDL生成的Binder接口传输Bitmap就不会抛异常呢？</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E4%B8%BA%E4%BB%80%E4%B9%88%E6%94%AF%E6%8C%81Binder%E9%80%9A%E4%BF%A1%EF%BC%8C%E7%9B%B4%E6%8E%A5%E5%8F%AF%E4%BB%A5%E4%BD%BF%E7%94%A8%E5%9B%9B%E5%A4%A7%E7%BB%84%E4%BB%B6%E5%91%A2"><span class="toc-text">应用程序为什么支持Binder通信，直接可以使用四大组件呢?</span></a></li></ol></li></ol></div><div class="widget-footer">
-
-<a class="top" onclick="util.scrollTop()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c0-4.714 0-7.071 1.464-8.536C4.93 2 7.286 2 12 2c4.714 0 7.071 0 8.535 1.464C22 4.93 22 7.286 22 12c0 4.714 0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 15.5l3-3l3 3m-6-4l3-3l3 3"/></g></svg><span>回到顶部</span></a><a class="buttom" onclick="util.scrollComment()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.46 1.25h3.08c1.603 0 2.86 0 3.864.095c1.023.098 1.861.3 2.6.752a5.75 5.75 0 0 1 1.899 1.899c.452.738.654 1.577.752 2.6c.095 1.004.095 2.261.095 3.865v1.067c0 1.141 0 2.036-.05 2.759c-.05.735-.153 1.347-.388 1.913a5.75 5.75 0 0 1-3.112 3.112c-.805.334-1.721.408-2.977.43a10.81 10.81 0 0 0-.929.036c-.198.022-.275.054-.32.08c-.047.028-.112.078-.224.232c-.121.166-.258.396-.476.764l-.542.916c-.773 1.307-2.69 1.307-3.464 0l-.542-.916a10.605 10.605 0 0 0-.476-.764c-.112-.154-.177-.204-.224-.232c-.045-.026-.122-.058-.32-.08c-.212-.023-.49-.03-.93-.037c-1.255-.021-2.171-.095-2.976-.429A5.75 5.75 0 0 1 1.688 16.2c-.235-.566-.338-1.178-.389-1.913c-.049-.723-.049-1.618-.049-2.76v-1.066c0-1.604 0-2.86.095-3.865c.098-1.023.3-1.862.752-2.6a5.75 5.75 0 0 1 1.899-1.899c.738-.452 1.577-.654 2.6-.752C7.6 1.25 8.857 1.25 10.461 1.25M6.739 2.839c-.914.087-1.495.253-1.959.537A4.25 4.25 0 0 0 3.376 4.78c-.284.464-.45 1.045-.537 1.96c-.088.924-.089 2.11-.089 3.761v1c0 1.175 0 2.019.046 2.685c.045.659.131 1.089.278 1.441a4.25 4.25 0 0 0 2.3 2.3c.515.214 1.173.294 2.429.316h.031c.398.007.747.013 1.037.045c.311.035.616.104.909.274c.29.17.5.395.682.645c.169.232.342.525.538.856l.559.944a.52.52 0 0 0 .882 0l.559-.944c.196-.331.37-.624.538-.856c.182-.25.392-.476.682-.645c.293-.17.598-.24.909-.274c.29-.032.639-.038 1.037-.045h.032c1.255-.022 1.913-.102 2.428-.316a4.25 4.25 0 0 0 2.3-2.3c.147-.352.233-.782.278-1.441c.046-.666.046-1.51.046-2.685v-1c0-1.651 0-2.837-.089-3.762c-.087-.914-.253-1.495-.537-1.959a4.25 4.25 0 0 0-1.403-1.403c-.464-.284-1.045-.45-1.96-.537c-.924-.088-2.11-.089-3.761-.089h-3c-1.651 0-2.837 0-3.762.089" clip-rule="evenodd"/><path fill="currentColor" d="M9 11a1 1 0 1 1-2 0a1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0a1 1 0 0 1 2 0"/></svg><span>参与讨论</span></a></div></widget>
-</div></aside><div class='float-panel blur'>
-  <button type='button' style='display:none' class='laptop-only rightbar-toggle mobile' onclick='sidebar.rightbar()'>
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
-  </button>
-  <button type='button' style='display:none' class='mobile-only leftbar-toggle mobile' onclick='sidebar.leftbar()'>
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"/><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"/></g></svg>
-  </button>
-</div>
-</div><div class="scripts">
-<script type="text/javascript">
-  const ctx = {
-    date_suffix: {
-      just: `刚刚`,
-      min: `分钟前`,
-      hour: `小时前`,
-      day: `天前`,
-    },
-    root : `/`,
-  };
-
-  // required plugins (only load if needs)
-  if (`local_search`) {
-    ctx.search = {};
-    ctx.search.service = `local_search`;
-    if (ctx.search.service == 'local_search') {
-      let service_obj = Object.assign({}, `{"field":"all","path":"/search.json","content":true,"sort":"-date"}`);
-      ctx.search[ctx.search.service] = service_obj;
-    }
-  }
-  const def = {
-    avatar: `https://b.yzcdn.cn/public_files/288ecad0ce0de2fdd1f0730ba537ef9e.png`,
-    cover: `https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg`,
-  };
-  const deps = {
-    jquery: `https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js`,
-    marked: `https://cdn.bootcdn.net/ajax/libs/marked/4.0.18/marked.min.js`
-  }
-  
-
-</script>
-
-<script type="text/javascript">
-  const utils = {
-    // 懒加载 css https://github.com/filamentgroup/loadCSS
-    css: (href, before, media, attributes) => {
-      var doc = window.document;
-      var ss = doc.createElement("link");
-      var ref;
-      if (before) {
-        ref = before;
-      } else {
-        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
-        ref = refs[refs.length - 1];
-      }
-      var sheets = doc.styleSheets;
-      if (attributes) {
-        for (var attributeName in attributes) {
-          if (attributes.hasOwnProperty(attributeName)) {
-            ss.setAttribute(attributeName, attributes[attributeName]);
-          }
-        }
-      }
-      ss.rel = "stylesheet";
-      ss.href = href;
-      ss.media = "only x";
-      function ready(cb) {
-        if (doc.body) {
-          return cb();
-        }
-        setTimeout(function () {
-          ready(cb);
-        });
-      }
-      ready(function () {
-        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
-      });
-      var onloadcssdefined = function (cb) {
-        var resolvedHref = ss.href;
-        var i = sheets.length;
-        while (i--) {
-          if (sheets[i].href === resolvedHref) {
-            return cb();
-          }
-        }
-        setTimeout(function () {
-          onloadcssdefined(cb);
-        });
-      };
-      function loadCB() {
-        if (ss.addEventListener) {
-          ss.removeEventListener("load", loadCB);
-        }
-        ss.media = media || "all";
-      }
-      if (ss.addEventListener) {
-        ss.addEventListener("load", loadCB);
-      }
-      ss.onloadcssdefined = onloadcssdefined;
-      onloadcssdefined(loadCB);
-      return ss;
-    },
-
-    js: (src, opt) => new Promise((resolve, reject) => {
-      var script = document.createElement('script');
-      if (src.startsWith('/')){
-        src = ctx.root + src.substring(1);
-      }
-      script.src = src;
-      if (opt) {
-        for (let key of Object.keys(opt)) {
-          script[key] = opt[key]
-        }
-      } else {
-        // 默认异步，如果需要同步，第二个参数传入 {} 即可
-        script.async = true
-      }
-      script.onerror = reject
-      script.onload = script.onreadystatechange = function() {
-        const loadState = this.readyState
-        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
-        script.onload = script.onreadystatechange = null
-        resolve()
-      }
-      document.head.appendChild(script)
-    }),
-
-    jq: (fn) => {
-      if (typeof jQuery === 'undefined') {
-        utils.js(deps.jquery).then(fn)
-      } else {
-        fn()
-      }
-    },
+        <a href="/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/"><small>上一篇</small>Kotlin 的柯里化</a>
+      
+        <a href="/2017/11/07/%E5%87%A0%E5%88%86%E9%92%9F%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AA%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/"><small>下一篇</small>几分钟手写一个双向链表</a>
+      
+    </nav>
     
-    onLoading: (el) => {
-      if (el) {
-        $(el).append('<div class="loading-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"/></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"/><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"/></path></g></svg></div>');
-      }
-    },
-    onLoadSuccess: (el) => {
-      if (el) {
-        $(el).find('.loading-wrap').remove();
-      }
-    },
-    onLoadFailure: (el) => {
-      if (el) {
-        $(el).find('.loading-wrap svg').remove();
-        $(el).find('.loading-wrap').append('<svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" d="M12 3L21 20H3L12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.5s" values="60;0"/></path><path stroke-dasharray="6" stroke-dashoffset="6" d="M12 10V14"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.6s" dur="0.2s" values="6;0"/></path></g><circle cx="12" cy="17" r="1" fill="currentColor" fill-opacity="0"><animate fill="freeze" attributeName="fill-opacity" begin="0.8s" dur="0.4s" values="0;1"/></circle></svg>');
-        $(el).find('.loading-wrap').addClass('error');
-      }
-    },
-    request: (el, url, callback, onFailure) => {
-      let retryTimes = 3;
-      utils.onLoading(el);
-      function req() {
-        return new Promise((resolve, reject) => {
-          let status = 0; // 0 等待 1 完成 2 超时
-          let timer = setTimeout(() => {
-            if (status === 0) {
-              status = 2;
-              timer = null;
-              reject('请求超时');
-              if (retryTimes == 0) {
-                onFailure();
-              }
-            }
-          }, 5000);
-          fetch(url).then(function(response) {
-            if (status !== 2) {
-              clearTimeout(timer);
-              resolve(response);
-              timer = null;
-              status = 1;
-            }
-            if (response.ok) {
-              return response.json();
-            }
-            throw new Error('Network response was not ok.');
-          }).then(function(data) {
-            retryTimes = 0;
-            utils.onLoadSuccess(el);
-            callback(data);
-          }).catch(function(error) {
-            if (retryTimes > 0) {
-              retryTimes -= 1;
-              setTimeout(() => {
-                req();
-              }, 5000);
-            } else {
-              utils.onLoadFailure(el);
-              onFailure();
-            }
-          });
-        });
-      }
-      req();
-    },
-  };
-</script>
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment"
+        data-branch="main" data-issue="1">
+        <div class="discussion-bar">
+          <h2 id="comments-title">文章讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues/1" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="文章目录">
+      <h2>文章目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%BA%E4%BD%95%E9%80%89%E6%8B%A9-Binder"><span class="toc-text">为何选择 Binder</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BC%A0%E8%BE%93%E6%80%A7%E8%83%BD%E5%A5%BD"><span class="toc-text">传输性能好</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%AE%89%E5%85%A8%E6%80%A7%E9%AB%98"><span class="toc-text">安全性高</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%98%93%E7%94%A8%E6%80%A7"><span class="toc-text">易用性</span></a>
+      
+    </li>
+  
+</ol>
 
-<script>
-  const sidebar = {
-    leftbar: () => {
-      if (l_body) {
-        l_body.toggleAttribute('leftbar');
-        l_body.removeAttribute('rightbar');
-      }
-    },
-    rightbar: () => {
-      if (l_body) {
-        l_body.toggleAttribute('rightbar');
-        l_body.removeAttribute('leftbar');
-      }
-    },
-    dismiss: () => {
-      if (l_body) {
-        l_body.removeAttribute('leftbar');
-        l_body.removeAttribute('rightbar');
-      }
-    },
-    toggleTOC: () => {
-      document.querySelector('#data-toc').classList.toggle('collapse');
-    }
-  }
-</script>
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Binder-%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-text">Binder 总体架构</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#ServiceManager-%E4%B8%8E%E5%AE%9E%E5%90%8D-Binder"><span class="toc-text">ServiceManager 与实名 Binder</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Client-%E8%8E%B7%E5%BE%97%E5%AE%9E%E5%90%8D-Binder-%E7%9A%84%E5%BC%95%E7%94%A8"><span class="toc-text">Client 获得实名 Binder 的引用</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Client-%E4%B8%8E-Server-%E9%80%9A%E8%AE%AF"><span class="toc-text">Client 与 Server 通讯</span></a>
+      
+    </li>
+  
+</ol>
 
-<!-- required -->
-<script src="/js/main.js?v=1.28.1" async></script>
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Binder-%E7%9A%84%E7%BA%BF%E7%A8%8B%E7%AE%A1%E7%90%86"><span class="toc-text">Binder 的线程管理</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%BD%93%E5%B9%B4%E8%AF%BB%E6%BA%90%E7%A0%81%E7%95%99%E4%B8%8B%E7%9A%84%E5%87%A0%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="toc-text">当年读源码留下的几个问题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%9B%9B%E5%A4%A7%E7%BB%84%E4%BB%B6%E9%87%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E4%B8%A4%E4%B8%AA%E6%8E%A5%E5%8F%A3"><span class="toc-text">四大组件里常见的两个接口</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#BC%E3%80%81BR-%E5%92%8C%E4%BC%A0%E8%BF%87%E5%8E%BB%E7%9A%84%E5%AF%B9%E8%B1%A1"><span class="toc-text">BC、BR 和传过去的对象</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%AF%B9%E9%9D%A2%E6%8C%82%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="toc-text">对面挂了怎么办</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E8%83%BD%E4%B8%8D%E8%83%BD%E4%BC%A0%E4%B8%80%E5%BC%A0-2-MB-%E7%9A%84-Bitmap"><span class="toc-text">能不能传一张 2 MB 的 Bitmap</span></a>
+      
+    </li>
+  
+</ol>
 
-<script type="text/javascript">
-  const applyTheme = (theme) => {
-    if (theme === 'auto') {
-      document.documentElement.removeAttribute('data-theme')
-    } else {
-      document.documentElement.setAttribute('data-theme', theme)
-    }
-
-    applyThemeToGiscus(theme)
-  }
-
-  const applyThemeToGiscus = (theme) => {
-    theme = theme === 'auto' ? 'preferred_color_scheme' : theme
-
-    const cmt = document.getElementById('giscus')
-    if (cmt) {
-      // This works before giscus load.
-      cmt.setAttribute('data-theme', theme)
-    }
-
-    const iframe = document.querySelector('#comments > section.giscus > iframe')
-    if (iframe) {
-      // This works after giscus loaded.
-      const src = iframe.src
-      const newSrc = src.replace(/theme=[\w]+/, `theme=${theme}`)
-      iframe.src = newSrc
-    }
-  }
-
-  const switchTheme = () => {
-    // light -> dark -> auto -> light -> ...
-    const currentTheme = document.documentElement.getAttribute('data-theme')
-    let newTheme;
-    switch (currentTheme) {
-      case 'light':
-        newTheme = 'dark'
-        break
-      case 'dark':
-        newTheme = 'auto'
-        break
-      default:
-        newTheme = 'light'
-    }
-    applyTheme(newTheme)
-    window.localStorage.setItem('Stellar.theme', newTheme)
-
-    const messages = {
-      light: `切换到浅色模式`,
-      dark: `切换到深色模式`,
-      auto: `切换到跟随系统配色`,
-    }
-    hud?.toast?.(messages[newTheme])
-  }
-
-  (() => {
-    // Apply user's preferred theme, if any.
-    const theme = window.localStorage.getItem('Stellar.theme')
-    if (theme !== null) {
-      applyTheme(theme)
-    }
-  })()
-</script>
+    </li>
+  
+</ol>
 
 
-<!-- optional -->
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/atom.xml">RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI 作品…" autocomplete="off" aria-label="搜索文章、项目或 AI 作品" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面">AI 作品</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI 作品" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI 作品" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="PromptCraft  HTML GPT 系统提示词合集与研究笔记" data-group="项目">chatgpt_system_prompt</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
 
-  <script>
-  function loadBeaudar() {
-    const els = document.querySelectorAll("#comments #beaudar");
-    if (els.length === 0) return;
-    els.forEach((el, i) => {
-      try {
-        el.innerHTML = '';
-      } catch (error) {
-        console.error(error);
-      }
-      var script = document.createElement('script');
-      script.src = 'https://beaudar.lipk.org/client.js';
-      script.async = true;
-      for (let key of Object.keys(el.attributes)) {
-        let attr = el.attributes[key];
-        if (['class', 'id'].includes(attr.name) === false) {
-          script.setAttribute(attr.name, attr.value);
-        }
-      }
-      el.appendChild(script);
-    });
-  }
-  window.addEventListener('DOMContentLoaded', (event) => {
-      loadBeaudar();
-  });
-</script>
-
-
-
-
-<script defer>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    ctx.services = Object.assign({}, JSON.parse(`{"mdrender":{"js":"/js/services/mdrender.js"},"siteinfo":{"js":"/js/services/siteinfo.js","api":null},"ghinfo":{"js":"/js/services/ghinfo.js"},"sites":{"js":"/js/services/sites.js"},"friends":{"js":"/js/services/friends.js"},"timeline":{"js":"/js/services/timeline.js"},"fcircle":{"js":"/js/services/fcircle.js"},"weibo":{"js":"/js/services/weibo.js"},"memos":{"js":"/js/services/memos.js"}}`));
-    for (let id of Object.keys(ctx.services)) {
-      const js = ctx.services[id].js;
-      if (id == 'siteinfo') {
-        ctx.cardlinks = document.querySelectorAll('a.link-card[cardlink]');
-        if (ctx.cardlinks?.length > 0) {
-          utils.js(js, { defer: true }).then(function () {
-            setCardLink(ctx.cardlinks);
-          });
-        }
-      } else {
-        const els = document.getElementsByClassName(`ds-${id}`);
-        if (els?.length > 0) {
-          utils.jq(() => {
-            if (id == 'timeline' || 'memos' || 'marked') {
-              utils.js(deps.marked).then(function () {
-                utils.js(js, { defer: true });
-              });
-            } else {
-              utils.js(js, { defer: true });
-            }
-          });
-        }
-      }
-    }
-  });
-</script>
-
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    ctx.search = {
-      path: `/search.json`,
-    }
-    utils.js('/js/search/local-search.js', { defer: true });
-  });
-</script><script>
-  window.FPConfig = {
-    delay: 0,
-    ignoreKeywords: [],
-    maxRPS: 5,
-    hoverDelay: 25
-  };
-</script>
-<script defer src="https://cdn.bootcdn.net/ajax/libs/flying-pages/2.1.2/flying-pages.min.js"></script><script defer src="https://cdn.bootcdn.net/ajax/libs/vanilla-lazyload/17.8.4/lazyload.min.js"></script>
-<script>
-  // https://www.npmjs.com/package/vanilla-lazyload
-  // Set the options globally
-  // to make LazyLoad self-initialize
-  window.lazyLoadOptions = {
-    elements_selector: ".lazy",
-  };
-  // Listen to the initialization event
-  // and get the instance of LazyLoad
-  window.addEventListener(
-    "LazyLoad::Initialized",
-    function (event) {
-      window.lazyLoadInstance = event.detail.instance;
-    },
-    false
-  );
-  document.addEventListener('DOMContentLoaded', function () {
-    window.lazyLoadInstance?.update();
-  });
-</script><script>
-  ctx.fancybox = {
-    selector: `.timenode p>img`,
-    css: `https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.22/fancybox/fancybox.min.css`,
-    js: `https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.22/fancybox/fancybox.umd.min.js`
-  };
-  var selector = '[data-fancybox]:not(.error)';
-  if (ctx.fancybox.selector) {
-    selector += `, ${ctx.fancybox.selector}`
-  }
-  var needFancybox = document.querySelectorAll(selector).length !== 0;
-  if (!needFancybox) {
-    const els = document.getElementsByClassName('ds-memos');
-    if (els != undefined && els.length > 0) {
-      needFancybox = true;
-    }
-  }
-  if (needFancybox) {
-    utils.css(ctx.fancybox.css);
-    utils.js(ctx.fancybox.js, { defer: true }).then(function () {
-      Fancybox.bind(selector, {
-        hideScrollbar: false,
-        Thumbs: {
-          autoStart: false,
-        },
-        caption: (fancybox, slide) => {
-          return slide.triggerEl.alt || slide.triggerEl.dataset.caption || null
-        }
-      });
-    })
-  }
-</script>
-<script>
-  window.addEventListener('DOMContentLoaded', (event) => {
-    const swiper_api = document.getElementById('swiper-api');
-    if (swiper_api != undefined) {
-      utils.css(`https://unpkg.com/swiper@10.3.1/swiper-bundle.min.css`);
-      utils.js(`https://unpkg.com/swiper@10.3.1/swiper-bundle.min.js`, { defer: true }).then(function () {
-        const effect = swiper_api.getAttribute('effect') || '';
-        var swiper = new Swiper('.swiper#swiper-api', {
-          slidesPerView: 'auto',
-          spaceBetween: 8,
-          centeredSlides: true,
-          effect: effect,
-          rewind: true,
-          pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-          },
-          navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-          },
-        });
-      })
-    }
-  });
-</script>
-<link rel="stylesheet" href="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css" integrity="sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0" crossorigin="anonymous">
-<script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js" integrity="sha384-PwRUT/YqbnEjkZO0zZxNqcxACrXe+j766U2amXcgMg5457rve2Y7I6ZJSm2A0mS4" crossorigin="anonymous"></script>
-<script defer src="https://gcore.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"onload="renderMathInElement(document.body);"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    window.codeElements = document.querySelectorAll('.code');
-    if (window.codeElements.length > 0) {
-      ctx.copycode = {
-        default_text: `Copy`,
-        success_text: `Copied`,
-        toast: `复制成功`,
-      };
-      utils.js('/js/plugins/copycode.js');
-    }
-  });
-</script>
-
-
-<!-- inject -->
-
-</div></body></html>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

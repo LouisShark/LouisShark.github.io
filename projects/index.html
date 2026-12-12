@@ -1,0 +1,364 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>开源项目 · LouisShark</title>
+  <meta name="description" content="LouisShark 的个人博客。古法编程的末代信徒，Agent Harness 爱好者。分享手搓的项目和编程笔记，偶尔唠叨点 AI 的闲事。">
+  <meta name="author" content="LouisShark">
+  <link rel="canonical" href="https://ilouis.me/projects/">
+  
+  
+  <meta property="og:title" content="开源项目 · LouisShark">
+  <meta property="og:description" content="LouisShark 的个人博客。古法编程的末代信徒，Agent Harness 爱好者。分享手搓的项目和编程笔记，偶尔唠叨点 AI 的闲事。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilouis.me/projects/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/projects/" aria-current="page">项目</a>
+    
+      <a href="/ai/" >AI 作品</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI 作品" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="wrap subpage projects">
+  <div class="section-bar">
+    <h1>开源项目</h1>
+    <a class="see-more" href="https://github.com/LouisShark" target="_blank" rel="noopener">GitHub <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  
+  <div class="project showcase">
+    <a class="project-link" href="https://github.com/LouisShark/chatgpt_system_prompt" target="_blank" rel="noopener">
+      <span class="byline"><svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg> LouisShark / 个人项目</span>
+      <h2>chatgpt_system_prompt</h2>
+      <p>GPT 系统提示词合集与研究笔记</p>
+      <div class="feature-meta">
+        <span class="stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>10.9k</span>
+        <span>HTML</span>
+        <span>查看源码 <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+      </div>
+    </a>
+  </div>
+  
+  
+    <h2>参与贡献</h2>
+    <div class="project-grid contributions">
+      
+        
+<div class="project">
+  <a class="project-link" href="https://github.com/BerriAI/litellm" rel="noopener" target="_blank" title="https://github.com/BerriAI/litellm">
+    <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M5 1h10v1h1v1h1v1h1v1h1v4h-1v1h1v4h-1v1h1v3H1v-3h1v-1H1v-4h1V9H1V5h1V4h1V3h1V2h1Z"/><path fill="#2585ed" d="M5 2h10v1h1v1h1v1h1v3H2V5h1V4h1V3h1ZM2 10h16v3H2Zm0 5h16v2H2Z"/><path fill="#7fd7ff" d="M5 2h9v1h1v1h1v1H3V4h1V3h1ZM2 6h13v2H2Zm0 5h13v2H2Zm0 5h13v1H2Z"/><path fill="#112950" d="M4 7h5v1H4Zm0 5h5v1H4Zm0 4h5v1H4Z"/><path fill="#f6fbff" d="M5 2h5v1H5ZM2 5h11v1H2Zm0 5h11v1H2Zm0 5h11v1H2Z"/><path fill="#e0ff74" d="M15 6h2v2h-2Zm0 5h2v2h-2Zm0 4h2v2h-2Z"/></svg>
+    <div class="project-copy">
+      <h3><span>BerriAI/</span>litellm</h3>
+      <p>统一接入多家大模型的 AI 网关</p>
+    </div>
+    
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-13" aria-label="65k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>65k</span>
+    
+  </a>
+  
+    <div class="project-details">
+      
+      <span>Python</span>
+      <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener">GitHub <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    
+      <a class="project-story" href="https://github.com/BerriAI/litellm/pull/18414" target="_blank" rel="noopener">#18414 · 修复 Bedrock 工具调用的输入格式 <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    
+      <a class="project-story" href="https://github.com/BerriAI/litellm/pull/10688" target="_blank" rel="noopener">#10688 · 补充推理内容的转换逻辑 <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    
+    
+  
+</div>
+
+      
+        
+<div class="project">
+  <a class="project-link" href="https://github.com/openai/openai-agents-python" rel="noopener" target="_blank" title="https://github.com/openai/openai-agents-python">
+    <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M9 0h2v1h1v2h-1v2h4v1h2v2h2v6h-2v2h-2v1H5v-1H3v-2H1V8h2V6h2V5h4V3H8V1h1Z"/><path fill="#19ac95" d="M5 6h10v1h1v8h-2v1H5v-1H4V7h1ZM2 9h1v4H2Zm15 0h1v4h-1Z"/><path fill="#6bf3cf" d="M5 6h9v1h1v7H4V7h1ZM9 1h2v2H9Z"/><path fill="#f6fbff" d="M5 6h6v1H5Zm-1 1h1v4H4Zm4 7h4v1H8Z"/><path fill="#112950" d="M6 8h8v1h1v3h-1v1H6v-1H5V9h1Z"/><path fill="#acffec" d="M7 9h2v3H7Zm4 0h2v3h-2Z"/></svg>
+    <div class="project-copy">
+      <h3><span>openai/</span>openai-agents-python</h3>
+      <p>OpenAI 的多智能体开发框架</p>
+    </div>
+    
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-13" aria-label="31.2k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>31.2k</span>
+    
+  </a>
+  
+    <div class="project-details">
+      
+      <span>Python</span>
+      <a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener">GitHub <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    
+      <a class="project-story" href="https://github.com/openai/openai-agents-python/pull/483" target="_blank" rel="noopener">#483 · 处理响应中 metadata 为空的情况 <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    
+    
+  
+</div>
+
+      
+    </div>
+  
+    <h2>个人实验</h2>
+    <div class="project-grid experiments">
+      
+        
+<div class="project">
+  <a class="project-link" href="https://github.com/LouisShark/Jbox2dDemo" rel="noopener" target="_blank" title="https://github.com/LouisShark/Jbox2dDemo">
+    <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M9 1h2v1h2v1h2v1h2v1h1v10h-1v1h-2v1h-2v1h-2v1H9v-1H7v-1H5v-1H3v-1H2V5h1V4h2V3h2V2h2Z"/><path fill="#f88324" d="M10 9h2V8h2V7h2V6h1v8h-2v1h-2v1h-2v1h-1Z"/><path fill="#ffc340" d="M3 6h1v1h2v1h2v1h1v8H8v-1H6v-1H4v-1H3Z"/><path fill="#ffe593" d="M9 2h2v1h2v1h2v1h1v1h-3v1h-2v1H9V7H7V6H5V5H4V4h3V3h2Z"/><path fill="#a84d19" d="M6 4h2v1h2v1h2v1h2v4h-2V8h-1V7H9V6H7V5H6Z"/><path fill="#f6fbff" d="M4 8h1v4H4Zm4-5h2v1H8Z"/></svg>
+    <div class="project-copy">
+      <h3>Jbox2dDemo</h3>
+      <p>用 JBox2D 做的二维物理小实验</p>
+    </div>
+    
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-13" aria-label="1 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>1</span>
+    
+  </a>
+  
+    <div class="project-details">
+      <span>个人项目</span>
+      <span>Java</span>
+      <a href="https://github.com/LouisShark/Jbox2dDemo" target="_blank" rel="noopener">GitHub <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    
+    
+  
+</div>
+
+      
+        
+<div class="project">
+  <a class="project-link" href="https://github.com/LouisShark/QQChangeVoice" rel="noopener" target="_blank" title="https://github.com/LouisShark/QQChangeVoice">
+    <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M7 1h6v1h2v1h1v1h1v2h1v4h1v6h-2v1h-2v1h-3V9h3V6h-1V5h-2V4H8v1H6v1H5v3h3v9H5v-1H3v-1H1v-6h1V6h1V4h1V3h1V2h2Z"/><path fill="#e83473" d="M7 2h6v1h2v1h1v2h1v5h1v4h-2v1h-3v-6h3V6h-1V5h-1V4h-2V3H8v1H6v1H5v1H4v4h3v6H4v-1H2v-4h1V6h1V4h1V3h2Z"/><path fill="#ff90b4" d="M7 2h6v1H7ZM4 4h1v2H4ZM3 6h1v4H3Zm-1 5h3v3H2Zm11-1h2v5h-2Zm3 1h2v2h-2Z"/><path fill="#f6fbff" d="M7 2h3v1H7ZM3 11h1v2H3Zm10 0h1v2h-1Z"/></svg>
+    <div class="project-copy">
+      <h3>QQChangeVoice</h3>
+      <p>用 FMOD 实现 QQ 变声效果</p>
+    </div>
+    
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-13" aria-label="3 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>3</span>
+    
+  </a>
+  
+    <div class="project-details">
+      <span>个人项目</span>
+      <span>C</span>
+      <a href="https://github.com/LouisShark/QQChangeVoice" target="_blank" rel="noopener">GitHub <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    
+    
+  
+</div>
+
+      
+        
+<div class="project">
+  <a class="project-link" href="https://github.com/LouisShark/CGifDemo" rel="noopener" target="_blank" title="https://github.com/LouisShark/CGifDemo">
+    <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M14 1h3v2h1v2h-4v1h-4v1h8v10h-1v1H3v-1H2V5h-1V4h4V3h5V2h4Z"/><path fill="#498bc7" d="M3 10h14v6h-1v1H4v-1H3Z"/><path fill="#70d7ff" d="M3 10h13v5H3Z"/><path fill="#f6fbff" d="M3 5h2v1h1v1H4V6H3Zm5-1h2v1h1v1H9V5H8Zm5-1h2v1h1v1h-2V4h-1ZM4 8h2v1H5v1H3V9h1Zm5 0h2v1h-1v1H8V9h1Zm5 0h2v1h-1v1h-2V9h1Z"/><path fill="#112950" d="M9 11h1v1h2v1h1v1h-2v1H9Z"/></svg>
+    <div class="project-copy">
+      <h3>CGifDemo</h3>
+      <p>用 C 在 Android 上播放 GIF 动画</p>
+    </div>
+    
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-13" aria-label="1 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>1</span>
+    
+  </a>
+  
+    <div class="project-details">
+      <span>个人项目</span>
+      <span>C</span>
+      <a href="https://github.com/LouisShark/CGifDemo" target="_blank" rel="noopener">GitHub <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    
+    
+  
+</div>
+
+      
+    </div>
+  
+    <h2>和文章一起读</h2>
+    <div class="project-grid companions">
+      
+        
+<div class="project">
+  <a class="project-link" href="https://github.com/LouisShark/LouisMap" rel="noopener" target="_blank" title="https://github.com/LouisShark/LouisMap">
+    <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M1 5h2V4h2V3h3v1h3v1h2V4h2V3h2V2h2v13h-2v1h-2v1h-2v1h-3v-1H7v-1H5v1H3v1H1Z"/><path fill="#77d794" d="M2 6h2V5h2V4h1v11H4v1H2ZM13 6h2V5h2V4h1v10h-2v1h-2v1h-1Z"/><path fill="#f9d973" d="M7 5h3v1h2v11h-2v-1H7Z"/><path fill="#112950" d="M8 1h4v1h2v5h-1v2h-1v2h-1v2H9v-2H8V9H7V7H6V2h2Z"/><path fill="#ff5b65" d="M8 2h4v1h1v4h-1v1h-1v2H9V8H8V7H7V3h1Z"/><path fill="#f6fbff" d="M9 4h2v2H9Z"/></svg>
+    <div class="project-copy">
+      <h3>LouisMap</h3>
+      <p>用 SVG 手搓 Android 交互地图</p>
+    </div>
+    <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+  </a>
+  
+    <div class="project-details">
+      <span>个人项目</span>
+      <span>Java</span>
+      <a href="https://github.com/LouisShark/LouisMap" target="_blank" rel="noopener">GitHub <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    
+    
+      <a class="project-story" href="/2017/06/02/%E4%BD%BF%E7%94%A8SVG%E6%9D%A5%E5%AE%9E%E7%8E%B0%E5%A4%8D%E6%9D%82%E7%9A%84%E8%87%AA%E5%AE%9A%E4%B9%89View/">博客 · 使用 SVG 来实现复杂的自定义 View <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    
+  
+</div>
+
+      
+        
+<div class="project">
+  <a class="project-link" href="https://github.com/LouisShark/LouisFFmpeg" rel="noopener" target="_blank" title="https://github.com/LouisShark/LouisFFmpeg">
+    <svg class="app" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#112950" d="M4 1h4v1h1v1h1V2h1V1h4v1h1v5h-1v1h-1v2h1V9h2V8h2v10h-2v-1h-2v-1h-1v2H2V8h2V7H3V2h1Z"/><path fill="#8174d8" d="M3 9h10v8H3Zm11 2h2v-1h2v6h-2v-1h-2Z"/><path fill="#b9a3ff" d="M4 2h4v1h1v3H8v1H5V6H4Zm7 0h4v4h-1v1h-3V6h-1V3h1ZM3 9h9v6H3Z"/><path fill="#112950" d="M6 4h1v1H6Zm6 0h1v1h-1Z"/><path fill="#f6fbff" d="M4 10h5v1H4Z"/></svg>
+    <div class="project-copy">
+      <h3>LouisFFmpeg</h3>
+      <p>音视频处理与 FFmpeg 实验</p>
+    </div>
+    <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+  </a>
+  
+    <div class="project-details">
+      <span>个人项目</span>
+      
+      <a href="https://github.com/LouisShark/LouisFFmpeg" target="_blank" rel="noopener">GitHub <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    
+    
+      <a class="project-story" href="/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/">博客 · FFmpeg 知识点 <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    
+  
+</div>
+
+      
+    </div>
+  
+  <section class="calendar" aria-labelledby="calendar-title">
+    <div class="calendar-summary">
+      <h2 id="calendar-title"><svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg> 2026 年的 GitHub 足迹</h2>
+      <span><b>2,771</b> 次贡献 <i>·</i> <b>253</b> 个活跃日</span>
+    </div>
+    <div class="calendar-scroll js-only">
+      <div id="activity" data-year="2026" data-counts="0,0,0,8,4,6,6,12,13,1,0,4,11,5,18,7,0,0,4,9,9,10,10,13,0,9,9,5,7,4,3,0,6,12,6,7,5,2,0,5,13,6,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,8,1,0,11,6,11,9,0,7,0,7,3,5,2,5,7,0,11,6,7,3,3,2,0,2,8,6,4,2,0,3,3,9,6,8,13,0,0,0,3,14,2,4,3,1,7,9,1,5,11,0,9,5,9,8,19,2,3,0,3,0,0,1,0,0,0,0,0,1,6,13,1,0,2,1,8,28,23,0,0,7,0,2,18,8,5,0,7,9,6,8,18,22,1,8,8,24,4,10,1,1,5,8,5,7,2,0,0,2,6,3,4,0,0,0,2,7,4,1,13,0,0,6,0,7,10,3,0,0,4,12,40,7,13,7,0,8,13,24,18,28,7,0,9,5,5,5,0,8,0,5,11,12,0,0,0,0,5,10,10,6,10,1,0,0,8,3,4,2,0,0,3,3,5,10,21,0,0,2,7,3,8,4,0,0,6,8,31,16,3,1,0,13,16,19,51,27,0,0,1,13,16,12,8,1,5,12,9,34,42,3,0,0,18,21,36,4,2,0,0,0,0,0,12,18,2,0,12,25,106,51,22,0,0,17,29,22,65,24,13,0,34,37,38,61,51,0,0,28,27,36,6,6,0,0,8,24,19,7,8,19,0,9,15,14,13,8,0,0,5,10,9,6,0,0,0,6,18,10,22,21,8,1,24,14,13,3,17,6,1" tabindex="0" role="slider"
+        aria-label="每日贡献，用左右方向键按周查看，上下方向键按天查看" aria-valuemin="1" aria-valuemax="347" aria-valuenow="347"></div>
+    </div>
+    <div class="calendar-legend">
+      <span id="date-count">截至 2026-12-13</span>
+      <span class="scale js-only" aria-hidden="true">少<i data-shade="0"></i><i data-shade="1"></i><i data-shade="2"></i><i data-shade="3"></i><i data-shade="4"></i>多</span>
+    </div>
+  </section>
+  <p class="snapshot">贡献和 Star 数取自 <time datetime="2026-12-13">2026-12-13</time> 的 GitHub 公开数据。</p>
+</div>
+<script src="/js/activity.js" defer></script>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/atom.xml">RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI 作品…" autocomplete="off" aria-label="搜索文章、项目或 AI 作品" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面">AI 作品</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI 作品" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI 作品" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="PromptCraft  HTML GPT 系统提示词合集与研究笔记" data-group="项目">chatgpt_system_prompt</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
