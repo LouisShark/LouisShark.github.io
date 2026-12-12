@@ -700,13 +700,13 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
     
       <a href="/projects/" >项目</a>
     
-      <a href="/ai/" >AI 作品</a>
+      <a href="/ai/" >AI Demo</a>
     
       <a href="/about/" >关于</a>
     
   </nav>
   <div class="nav-actions">
-    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI 作品" aria-keyshortcuts="Control+K Meta+K" data-search>
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、项目和 AI Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
       <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
     </a>
     <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
@@ -763,7 +763,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   
   <section class="work-shelf" aria-labelledby="ai-title">
     <div class="section-bar">
-      <h2 id="ai-title">AI 作品<svg class="work-spark" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" shape-rendering="crispEdges">
+      <h2 id="ai-title">AI 测试结果<svg class="work-spark" width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" shape-rendering="crispEdges">
   <path fill="#df8a12" d="M8 3h3v5h2v3h5v3h-5v3h-2v5H8v-5H6v-3H1v-3h5V8h2z"/>
   <path fill="#ffca32" d="M8 2h3v5h2v3h5v3h-5v3h-2v5H8v-5H6v-3H1v-3h5V7h2z"/>
   <path fill="#fff4b1" d="M8 7h2v4H6v-1h2z"/>
@@ -771,7 +771,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   <path fill="#57cde3" d="M21 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
 </svg>
 </h2>
-      <a class="see-more" href="/ai/">全部作品 <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="see-more" href="/ai/">全部 Demo <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
     <div class="work-grid">
       
@@ -1305,17 +1305,17 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
   <div class="search-field">
     <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
-    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI 作品…" autocomplete="off" aria-label="搜索文章、项目或 AI 作品" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <input type="search" maxlength="100" placeholder="搜索文章、项目或 AI Demo…" autocomplete="off" aria-label="搜索文章、项目或 AI Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
     <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
   </div>
   <div id="matches" role="listbox" aria-label="搜索结果"></div>
   <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
   <template id="quick-links">
-    <a href="/ai/" data-group="页面">AI 作品</a>
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">AI 测试结果</a>
     
-      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI 作品" target="_blank" rel="noopener">Purr FM</a>
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="AI Demo" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
     
-      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI 作品" target="_blank" rel="noopener">一张打样</a>
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="AI Demo" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
     
     
       <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="PromptCraft  HTML GPT 系统提示词合集与研究笔记" data-group="项目">chatgpt_system_prompt</a>

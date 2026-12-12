@@ -100,8 +100,8 @@ function announce(message) {
   const list = dialog.querySelector('#matches');
   const quick = Array.from(dialog.querySelector('template').content.querySelectorAll('a'), link => ({
     title: link.textContent, path: link.href, group: link.dataset.group, target: link.target,
-    summary: link.dataset.detail || '', tags: link.dataset.group === 'AI 作品'
-      ? ['AI 作品', link.hostname, link.dataset.detail.split(' · ')[0].replace(/\s/g, '')] : []
+    summary: link.dataset.detail || '', tags: link.dataset.model
+      ? [link.dataset.group, 'AI 测试结果', link.hostname, link.dataset.model.replace(/\s/g, '')] : []
   }));
   const normalize = text => text.normalize('NFKC').toLowerCase();
   let articles = window.offlineArticles;
