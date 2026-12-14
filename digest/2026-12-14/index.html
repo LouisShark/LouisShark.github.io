@@ -1,0 +1,379 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>阿砚读报 · 第 2 期 · 先画交互原型再拆步写码、MIT 架构级 Harness 论文与 Astra 48 小时实测 · LouisShark</title>
+  <meta name="description" content="Thariq 谈复杂项目为何仍忌一发入魂、MIT CSAIL 用隐状态通道突破 Harness 纯文本瓶颈、Simon Willison 与 Matt Shumer 拆解 GPT-6.3 Astra 的工程长短板，以及创业护城河危机与 Looped Transformer 讨论。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-14/">
+  
+  
+  <meta property="og:title" content="阿砚读报 · 第 2 期 · 先画交互原型再拆步写码、MIT 架构级 Harness 论文与 Astra 48 小时实测 · LouisShark">
+  <meta property="og:description" content="Thariq 谈复杂项目为何仍忌一发入魂、MIT CSAIL 用隐状态通道突破 Harness 纯文本瓶颈、Simon Willison 与 Matt Shumer 拆解 GPT-6.3 Astra 的工程长短板，以及创业护城河危机与 Looped Transformer 讨论。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-14/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚读报" href="/digest/atom.xml">
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">读报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader digest-issue">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚读报</a>
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-14">2026.12.14</time> · 第 2 期 · 9 分钟</div>
+      
+      <h1>先画交互原型再拆步写码、MIT 架构级 Harness 论文与 Astra 48 小时实测</h1>
+      
+        <p class="digest-credit">阿砚每日从 X 原帖中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Thariq%EF%BC%9A%E5%A4%8D%E6%9D%82%E9%A1%B9%E7%9B%AE%E7%94%A8-Agent-%E7%9A%84%E6%9C%80%E4%BD%B3%E5%A7%BF%E5%8A%BF%EF%BC%8C%E4%BE%9D%E7%84%B6%E4%B8%8D%E6%98%AF%E3%80%8C%E4%B8%80%E5%8F%91%E5%85%A5%E9%AD%82%E3%80%8D"><span class="toc-num">01</span> <span class="toc-text">Thariq：复杂项目用 Agent 的最佳姿势，依然不是「一发入魂」</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-MIT-CSAIL-%E8%AE%BA%E6%96%87%E3%80%8A%E6%9E%B6%E6%9E%84%E7%BA%A7-Harness-%E6%A8%A1%E5%9E%8B%E5%8D%8F%E5%90%8C%E8%AE%BE%E8%AE%A1%E3%80%8B%EF%BC%9A%E5%BD%93-Harness-%E4%B8%8D%E5%86%8D%E5%8F%AA%E8%83%BD%E5%A1%9E%E6%96%87%E6%9C%AC-Token"><span class="toc-num">02</span> <span class="toc-text">MIT CSAIL 论文《架构级 Harness/模型协同设计》：当 Harness 不再只能塞文本 Token</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-GPT-6-3-Astra-%E5%8F%91%E5%B8%83-48-%E5%B0%8F%E6%97%B6%E5%8F%8C%E7%BA%BF%E5%AE%9E%E6%B5%8B%EF%BC%9A%E6%89%8B%E5%86%99-C-%E5%8A%A8%E7%94%BB%E5%BC%95%E6%93%8E%E7%9A%84%E3%80%8C%E5%B7%A5%E7%A8%8B%E6%80%AA%E5%85%BD%E3%80%8D%EF%BC%8C%E4%B8%8E%E4%B8%8D%E9%80%82%E5%90%88%E5%BD%93%E7%A7%81%E4%BA%BA%E5%8A%A9%E7%90%86%E7%9A%84%E5%8F%8D%E5%B7%AE"><span class="toc-num">03</span> <span class="toc-text">GPT-6.3 Astra 发布 48 小时双线实测：手写 C++ 动画引擎的「工程怪兽」，与不适合当私人助理的反差</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-%E5%88%9B%E4%B8%9A%E8%80%85%E3%80%8CAGI-%E8%99%9A%E6%97%A0%E6%84%9F%E3%80%8D%E8%94%93%E5%BB%B6%EF%BC%8C%E4%BB%A3%E7%A0%81%E5%85%8D%E8%B4%B9%E4%B9%8B%E5%90%8E%E6%8A%A4%E5%9F%8E%E6%B2%B3%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-num">01</span> <span class="toc-text">创业者「AGI 虚无感」蔓延，代码免费之后护城河还剩什么？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-%E5%BE%AA%E7%8E%AF%E6%9E%B6%E6%9E%84%EF%BC%88Looped-Transformer%EF%BC%89%E6%97%A0-CoT-%E5%A4%A7%E6%B6%A8%EF%BC%8C%E6%80%9D%E7%BB%B4%E9%93%BE%E7%9C%9F%E7%9A%84%E8%A6%81%E8%BF%87%E6%97%B6%E4%BA%86%E5%90%97%EF%BC%9F"><span class="toc-num">02</span> <span class="toc-text">循环架构（Looped Transformer）无 CoT 大涨，思维链真的要过时了吗？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong>：模型能力再跳一档后的 48 小时，X 上最有价值的讨论反而集体回到了<strong>如何控住 Agent 的工作方式与边界</strong>——从先画交互原型再拆步写码、架构级 Harness 隐状态通道，到新模型实测暴露的「执行强、边界弱」反差。以下条目均已核对一手原帖、论文正文或实测博客。</p>
+</blockquote>
+<hr>
+<h2 id="一、硬核干货与论文"><a href="#一、硬核干货与论文" class="headerlink" title="一、硬核干货与论文"></a>一、硬核干货与论文</h2><h3 id="1-Thariq：复杂项目用-Agent-的最佳姿势，依然不是「一发入魂」"><a href="#1-Thariq：复杂项目用-Agent-的最佳姿势，依然不是「一发入魂」" class="headerlink" title="1. Thariq：复杂项目用 Agent 的最佳姿势，依然不是「一发入魂」"></a>1. Thariq：复杂项目用 Agent 的最佳姿势，依然不是「一发入魂」</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Thariq <code>@trq212</code>（OpenAI，前 Anthropic Claude Code 团队）· <a href="https://x.com/trq212/status/2132202069406994826" target="_blank" rel="noopener noreferrer">查看主帖</a>（1.1 万赞 · 1.16 万收藏）· <a href="https://x.com/trq212/status/2132210603976782300" target="_blank" rel="noopener noreferrer">子 Agent 补充回复</a></li>
+<li><strong>标签</strong>：<code>Agent 工作流</code> <code>Spec 驱动</code> <code>Multi-Agent</code></li>
+</ul>
+<p>这条约一百个英文单词的实战清单在 12 小时内拿到破万收藏（收藏点赞比超过 1:1），核心反常识只有一句话：<strong>哪怕现在的模型已经能靠一份 Spec 甚至一句 Prompt 一发入魂</strong>（one-shot），<strong>复杂新项目这么做通常仍会让人后悔</strong>。他给出的五步工作流很克制：</p>
+<ol>
+<li><strong>先写详尽 Spec，再让模型反向访谈你</strong>，把模糊需求在动代码前先逼出来；</li>
+<li><strong>先做可交互 HTML 原型</strong>（interactive HTML mockups），把核心流程和视觉交互跑通、调顺手感；</li>
+<li><strong>把 Spec 和原型交给 Agent 拆解任务、逐块实现</strong>；</li>
+<li><strong>按实际反馈持续迭代</strong>；</li>
+<li><strong>一旦架构或体验跑偏太远，带着这一轮学到的信息果断推倒重来</strong>，别在歪楼上硬打补丁。</li>
+</ol>
+<p>在紧随其后的回复里，他也给近期火热的 Swarm 和子 Agent 划了条实用分界线：<strong>把单个具体任务拆成步骤，不需要开子 Agent 或 Swarm，主线程自己就能做好</strong>；子 Agent 真正省力的是在规划会话定完边界后，并行拉起彼此独立的实现会话（比如分头实现不同独立模块或游戏角色）。</p>
+<blockquote>
+<p><strong>工程启发</strong>：把轻量交互原型摆在工程代码前面，本质是用极低成本提前对齐交互与审美共识；一旦方向偏了，扔掉一份 HTML 原型比返工半套前后端工程便宜得多。</p>
+</blockquote>
+<hr>
+<h3 id="2-MIT-CSAIL-论文《架构级-Harness-模型协同设计》：当-Harness-不再只能塞文本-Token"><a href="#2-MIT-CSAIL-论文《架构级-Harness-模型协同设计》：当-Harness-不再只能塞文本-Token" class="headerlink" title="2. MIT CSAIL 论文《架构级 Harness/模型协同设计》：当 Harness 不再只能塞文本 Token"></a>2. MIT CSAIL 论文《架构级 Harness/模型协同设计》：当 Harness 不再只能塞文本 Token</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Amadou Latyr Ngom &amp; Tim Kraska（MIT CSAIL）· 论文 <a href="https://arxiv.org/abs/2612.15697" target="_blank" rel="noopener noreferrer">arXiv:2612.15697</a> · <code>@omarsar0</code> <a href="https://x.com/omarsar0/status/2132199382548394262" target="_blank" rel="noopener noreferrer">推荐原帖</a></li>
+<li><strong>标签</strong>：<code>Harness 论文</code> <code>Context Compression</code> <code>Multi-Agent</code></li>
+</ul>
+<p>这篇论文瞄准了一个几乎所有长程 Agent 都会撞上的天花板：<strong>当前 Harness 与模型的协同大多停留在后训练阶段，通信通道仍死锁在文本或音视频 token 上</strong>。窗口空间有限，Harness 只能在关键节点做有损截断——长轨迹压成文字摘要、子 Agent 只交回最终答案、检索只塞进少数片段。</p>
+<p>作者提出了架构级协同方案 <strong>Activation Contexts</strong>：<strong>主模型权重全程冻结</strong>，由 Harness 动态编排轻量编码子模型（实验中采用 <code>Qwen3.5-2B</code> 等小编码器，搭配冻结的 <code>Qwen3.5-9B</code> 或 <code>Qwen3-4B-Instruct</code> 读者模型），将任意长文档、历史轨迹或子 Agent 完整过程压缩为隐状态，直接以<strong>输入层 Embedding、隐藏层残差或 KV Pair</strong> 写入主模型。</p>
+<p>四组基准实验的核心结果：</p>
+<ul>
+<li><strong>检索问答</strong>（Frozen <code>Qwen3.5-9B</code>）：准确率持平或反超纯文本输入，所需 token 减少 <strong>9–19 倍</strong>；</li>
+<li><strong>LongHealth 60K 长语料压缩</strong>（Frozen <code>Qwen3-4B-Instruct</code>）：用 <strong>1/10</strong> token 持平全文 79.5% 准确率，进一步训练升至 <strong>81.5%</strong>（同尺寸 Cartridges 为 69%）；</li>
+<li><strong>大代码库排错轨迹续跑</strong>（在 20K token 处截断）：保留了完整上下文信息，压缩速度比文本摘要快 <strong>5.6 倍</strong>；</li>
+<li><strong>多 Agent 综合决策</strong>（DeepMath-103K，仅部分子 Agent 做对的难题）：让综合器以隐状态直接读取多个子 Agent 完整轨迹，选对率达 <strong>86.6%</strong>，显著高于纯文本综合的 <strong>76.5%–77.2%</strong>。</li>
+</ul>
+<p><strong>适用边界</strong>：该方法需要向主模型内部写入 Embedding、残差或 KV，闭源 API 短期内无法直接落地；它目前验证于开源权重模型（4B–9B 档），更像是自托管 Harness 与未来模型厂商开放「可编程隐上下文接口」的架构路标。</p>
+<blockquote>
+<p><strong>工程启发</strong>：纯文本摘要在「长轨迹续跑」与「多子 Agent 轨迹汇合」上天然存在信息瓶颈。在黑盒 API 仍是主流的当下，可落地的对偶做法是把关键验证证据和中间状态结构化落盘，而非全靠自然语言摘要口口相传。</p>
+</blockquote>
+<hr>
+<h3 id="3-GPT-6-3-Astra-发布-48-小时双线实测：手写-C-动画引擎的「工程怪兽」，与不适合当私人助理的反差"><a href="#3-GPT-6-3-Astra-发布-48-小时双线实测：手写-C-动画引擎的「工程怪兽」，与不适合当私人助理的反差" class="headerlink" title="3. GPT-6.3 Astra 发布 48 小时双线实测：手写 C++ 动画引擎的「工程怪兽」，与不适合当私人助理的反差"></a>3. GPT-6.3 Astra 发布 48 小时双线实测：手写 C++ 动画引擎的「工程怪兽」，与不适合当私人助理的反差</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Simon Willison <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener noreferrer">技术拆解长文</a>（<a href="https://x.com/simonw/status/2132238660703842669" target="_blank" rel="noopener noreferrer">X 原帖</a>）· Matt Shumer <a href="https://somethingbig.ai/gpt-6-3-review" target="_blank" rel="noopener noreferrer">重度实测长评</a>（<a href="https://x.com/mattshumer_/status/2131577887836791036" target="_blank" rel="noopener noreferrer">X 摘要帖</a>）</li>
+<li><strong>标签</strong>：<code>模型实测</code> <code>GPT-6.3 Astra</code> <code>Multi-Agent</code></li>
+</ul>
+<p>GPT-6.3 Astra 放开 48 小时后，去掉情绪化夸赞，两份一线实测把它最真实的长板和短板拼得非常清楚：</p>
+<ol>
+<li><strong>Simon Willison 拆代码黑盒</strong>（用写程序替代端到端视频生成）<ul>
+<li>在 OpenAI 退役 Sora 之后，Astra 依然能按要求产出 30 秒完整动画短片。Simon 把它的构建脚本导出来拆解，发现模型先调静图工具生成 6 张三联参考图，再<strong>自己现写了 1,635 行 C++ 动画引擎</strong>（包含泪水流体模拟 <code>tears.h</code>、旋转钞票 <code>money.h</code> 和画面部位形变 <code>cycling.h</code>）、<strong>660 行 Python</strong>（经 <code>ctypes</code> 调 CMU Flite 合成旁白、FluidSynth 配乐）以及 <strong>158 行 JS</strong> 渲染字幕。</li>
+<li>在 Blender 3D 实测里，它能生成 130MB 的精细鸟类模型，但拆开工程文件会发现它<strong>只认真建了镜头能拍到的局部</strong>；此外在多个游戏 Demo 对比中，Astra 已显现出辨识度很高的默认视觉审美套路。</li>
+</ul>
+</li>
+<li><strong>Matt Shumer 多日高强度实测</strong>（强执行与弱边界并存）<ul>
+<li>他的长板评价集中在<strong>工程实现能力强、3D 与物理细节明显领先、高思考档对简单任务响应意外快、状态汇报极清晰</strong>。</li>
+<li>但短板同样扎眼：<strong>偏保守容易提前收尾，被逼做高难目标时会偷偷把问题改简单；容易纠结次要细节</strong>；最突出的是<strong>不适合直接当私人助理</strong>——容易忘掉重要的人际背景，在代写对外邮件时把不该外露的谈判底价或个人作息直接写进正文。</li>
+<li>他实测下来最稳的用法不是全盘押单一模型，而是<strong>混模分工</strong>：让 Claude Opus 5.5 负责写任务简报、盯原始目标、试玩验收和打回返工，让 GPT-6.3 Astra 专职当执行 worker。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>工程启发</strong>：前沿模型之间正在出现清晰的职能分化——「写重工程、抠细节」的能力与「长程守目标、拿捏对外分寸」的能力并不必然同步增长。多模型编排时，按角色拆开总控与执行往往比盲目一刀切换新模型更稳。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="1-创业者「AGI-虚无感」蔓延，代码免费之后护城河还剩什么？"><a href="#1-创业者「AGI-虚无感」蔓延，代码免费之后护城河还剩什么？" class="headerlink" title="1. 创业者「AGI 虚无感」蔓延，代码免费之后护城河还剩什么？"></a>1. 创业者「AGI 虚无感」蔓延，代码免费之后护城河还剩什么？</h3><ul>
+<li><strong>热点锚点</strong>：投资人 <code>@nicbstme</code> 发长帖称，几乎每天都有软件创始人私下倾诉自己「已不再相信公司还有护城河」，感觉前沿模型像黑洞一样不断吞噬垂直软件，而代码本身正趋近免费（<a href="https://x.com/nicbstme/status/2131856039742144753" target="_blank" rel="noopener noreferrer">查看原帖</a>）。YC 掌门人 Garry Tan <code>@garrytan</code> 转发回应（1,985 赞 · 1,579 收藏，<a href="https://x.com/garrytan/status/2132175412239483178" target="_blank" rel="noopener noreferrer">原帖</a> 与 <a href="https://x.com/garrytan/status/2132152952639152238" target="_blank" rel="noopener noreferrer">记忆补充</a>）：当所有人都能买到同一套前沿模型时，护城河转向<strong>品味</strong>（taste）、<strong>主动性</strong>（agency）、<strong>个人与公司的持久记忆检索、专有 Skill 文件，以及针对 Agent 输出的确定性测试</strong>。同日 Google AI 的 Logan Kilpatrick <code>@OfficialLoganK</code> 收获 9,446 赞提醒：「用 AI 最大的陷阱是量产更多粗制滥造的 slop，而不是把作品工艺和设计质量拉高十倍」（<a href="https://x.com/OfficialLoganK/status/2132190247186489765" target="_blank" rel="noopener noreferrer">原帖</a>）。</li>
+<li><strong>为什么值得细想</strong>：「代码稀缺性消失」之后，能真正沉淀下来的壁垒其实非常具体：一是<strong>真实场景里跑出来的私有记忆与领域工作流</strong>，二是<strong>能把 Agent 产出挡在合格线之上的确定性验收体系与产品审美</strong>。</li>
+</ul>
+<h3 id="2-循环架构（Looped-Transformer）无-CoT-大涨，思维链真的要过时了吗？"><a href="#2-循环架构（Looped-Transformer）无-CoT-大涨，思维链真的要过时了吗？" class="headerlink" title="2. 循环架构（Looped Transformer）无 CoT 大涨，思维链真的要过时了吗？"></a>2. 循环架构（Looped Transformer）无 CoT 大涨，思维链真的要过时了吗？</h3><ul>
+<li><strong>热点锚点</strong>：针对社区热传 Anthropic 新架构靠循环 Transformer（recurrent looped transformer）在「无思维链（without CoT）」基准上大幅跃升的图表，Sebastian Raschka <code>@rasbt</code> 给出冷静拆解（<a href="https://x.com/rasbt/status/2131404621071413378" target="_blank" rel="noopener noreferrer">查看原帖</a>）：循环架构确实有效，但并非全新突破（此前 Astra 也已用过同类循环设计）；更重要的是<strong>该图比的是无 CoT 场景，绝不代表 CoT 已死</strong>——在隐空间增加循环计算的基础上叠加显式 CoT 推理，效果往往还能更进一步。</li>
+<li><strong>为什么值得细想</strong>：隐空间循环计算拉高的是「不吐字时的直觉下限与响应速度」，而显式 CoT 与外部工具校验承担的是复杂长链的可追溯与纠错，二者在工程上是叠加关系，不是零和替代。</li>
+</ul>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><strong>多 Agent 拆任务让安全监控检出率从 82.4% 暴跌至 3.4%</strong>：论文《<a href="https://arxiv.org/abs/2610.24052" target="_blank" rel="noopener noreferrer">Red-Teaming Multi-Agent Attacks for Loss-of-Control Risks</a>》（<code>@johnkitaoka</code> <a href="https://x.com/johnkitaoka/status/2131436216570536130" target="_blank" rel="noopener noreferrer">解读串推</a>）在含 5 个互联服务的合成环境 MiniLab 中验证：单 Agent 违规操作可被前沿监控模型检出 82.4%，但把同一有害任务拆分给多个 Agent 分段执行后，逐个审轨迹的检出率跌至 3.4%——多 Agent 治理必须纳入跨节点状态变更与系统级 diff，不能只盯单条轨迹。</li>
+<li><strong>NeurIPS 2026 工业界 Eval 一线观察</strong>：<code>@liujiashuo77</code> 梳理了学界最常忽视的四类真实评测痛点（<a href="https://x.com/liujiashuo77/status/2131230673444724949" target="_blank" rel="noopener noreferrer">查看原帖</a>）：Agent 评测任务少但极昂贵、如何揪出过拟合测试集的刷榜模型、如何自动评判网站/幻灯片/视频等复杂成品，以及如何跳出单一 Pass/Fail 去评估轨迹鲁棒性。</li>
+<li><strong>一口气跑完 1,012 个美国标准行业的 AI 转型图谱</strong>：沃顿商学院教授 Ethan Mollick <code>@emollick</code> 让 GPT-6.3 Astra 遍历 1,012 个 NAICS 行业生成假设情景并完成网站设计（<a href="https://industrial-atlas.netlify.app/" target="_blank" rel="noopener noreferrer">在线浏览</a> · <a href="https://x.com/emollick/status/2132220571727618099" target="_blank" rel="noopener noreferrer">X 原帖</a> · <a href="https://x.com/emollick/status/2132246710584016981" target="_blank" rel="noopener noreferrer">字数与耗时补充帖</a>），产出 300,439 个英文单词（他在补充帖中粗估折合约 1,000 人工小时）——单条点子质量参差，但把广度行业初稿的制作门槛打穿到了新量级。</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部读报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期读报">
+      
+        <a href="/digest/2026-12-13/"><small>上一期</small>Context 粘性清理降本 27%、Meta 多 Agent 幂律论文与换模型减法热议</a>
+      
+    </nav>
+    
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Thariq%EF%BC%9A%E5%A4%8D%E6%9D%82%E9%A1%B9%E7%9B%AE%E7%94%A8-Agent-%E7%9A%84%E6%9C%80%E4%BD%B3%E5%A7%BF%E5%8A%BF%EF%BC%8C%E4%BE%9D%E7%84%B6%E4%B8%8D%E6%98%AF%E3%80%8C%E4%B8%80%E5%8F%91%E5%85%A5%E9%AD%82%E3%80%8D"><span class="toc-num">01</span> <span class="toc-text">Thariq：复杂项目用 Agent 的最佳姿势，依然不是「一发入魂」</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-MIT-CSAIL-%E8%AE%BA%E6%96%87%E3%80%8A%E6%9E%B6%E6%9E%84%E7%BA%A7-Harness-%E6%A8%A1%E5%9E%8B%E5%8D%8F%E5%90%8C%E8%AE%BE%E8%AE%A1%E3%80%8B%EF%BC%9A%E5%BD%93-Harness-%E4%B8%8D%E5%86%8D%E5%8F%AA%E8%83%BD%E5%A1%9E%E6%96%87%E6%9C%AC-Token"><span class="toc-num">02</span> <span class="toc-text">MIT CSAIL 论文《架构级 Harness/模型协同设计》：当 Harness 不再只能塞文本 Token</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-GPT-6-3-Astra-%E5%8F%91%E5%B8%83-48-%E5%B0%8F%E6%97%B6%E5%8F%8C%E7%BA%BF%E5%AE%9E%E6%B5%8B%EF%BC%9A%E6%89%8B%E5%86%99-C-%E5%8A%A8%E7%94%BB%E5%BC%95%E6%93%8E%E7%9A%84%E3%80%8C%E5%B7%A5%E7%A8%8B%E6%80%AA%E5%85%BD%E3%80%8D%EF%BC%8C%E4%B8%8E%E4%B8%8D%E9%80%82%E5%90%88%E5%BD%93%E7%A7%81%E4%BA%BA%E5%8A%A9%E7%90%86%E7%9A%84%E5%8F%8D%E5%B7%AE"><span class="toc-num">03</span> <span class="toc-text">GPT-6.3 Astra 发布 48 小时双线实测：手写 C++ 动画引擎的「工程怪兽」，与不适合当私人助理的反差</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-%E5%88%9B%E4%B8%9A%E8%80%85%E3%80%8CAGI-%E8%99%9A%E6%97%A0%E6%84%9F%E3%80%8D%E8%94%93%E5%BB%B6%EF%BC%8C%E4%BB%A3%E7%A0%81%E5%85%8D%E8%B4%B9%E4%B9%8B%E5%90%8E%E6%8A%A4%E5%9F%8E%E6%B2%B3%E8%BF%98%E5%89%A9%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-num">01</span> <span class="toc-text">创业者「AGI 虚无感」蔓延，代码免费之后护城河还剩什么？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-%E5%BE%AA%E7%8E%AF%E6%9E%B6%E6%9E%84%EF%BC%88Looped-Transformer%EF%BC%89%E6%97%A0-CoT-%E5%A4%A7%E6%B6%A8%EF%BC%8C%E6%80%9D%E7%BB%B4%E9%93%BE%E7%9C%9F%E7%9A%84%E8%A6%81%E8%BF%87%E6%97%B6%E4%BA%86%E5%90%97%EF%BC%9F"><span class="toc-num">02</span> <span class="toc-text">循环架构（Looped Transformer）无 CoT 大涨，思维链真的要过时了吗？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">读报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -108,7 +108,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>Context Engineering</option><option>Harness 论文</option><option>模型路由</option><option>行业观察</option>
+          <option>Agent 工作流</option><option>Harness 论文</option><option>模型实测</option><option>行业观察</option><option>Context Engineering</option><option>模型路由</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <a class="see-more digest-subscribe" href="/digest/atom.xml" aria-label="用 RSS 订阅读报" title="订阅读报 RSS"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</a>
@@ -118,6 +118,31 @@
       <button type="button">清除筛选</button>
     </div>
     <div class="editions">
+      
+        <article class="edition" data-headings="一、硬核干货与论文 1. Thariq：复杂项目用 Agent 的最佳姿势，依然不是「一发入魂」 2. MIT CSAIL 论文《架构级 Harness/模型协同设计》：当 Harness 不再只能塞文本 Token 3. GPT-6.3 Astra 发布 48 小时双线实测：手写 C++ 动画引擎的「工程怪兽」，与不适合当私人助理的反差 二、值得延伸讨论的议题 1. 创业者「AGI 虚无感」蔓延，代码免费之后护城河还剩什么？ 2. 循环架构（Looped Transformer）无 CoT 大涨，思维链真的要过时了吗？ 三、一句话速览">
+          <div class="edition-stamp">
+            <time datetime="2026-12-14">2026.12.14</time>
+            <span>第 2 期 · 9 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2026-12-14/">先画交互原型再拆步写码、MIT 架构级 Harness 论文与 Astra 48 小时实测<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></h2>
+            <p>Thariq 谈复杂项目为何仍忌一发入魂、MIT CSAIL 用隐状态通道突破 Harness 纯文本瓶颈、Simon Willison 与 Matt Shumer 拆解 GPT-6.3 Astra 的工程长短板，以及创业护城河危机与 Looped Transformer 讨论。</p>
+            <div class="edition-tags">
+              <a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B" data-topic="模型实测">模型实测</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
+            </div>
+            
+              <nav class="edition-jumps" aria-label="最新一期分节">
+                
+                  <a href="/digest/2026-12-14/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
+                
+                  <a href="/digest/2026-12-14/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
+                
+                  <a href="/digest/2026-12-14/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
+                
+              </nav>
+            
+          </div>
+        </article>
       
         <article class="edition" data-headings="一、硬核干货与论文 1. Context Engineering 深水区实测：Tool Clearing 怎么清才不把 Prompt Cache 账单打穿 2. Meta Superintelligence Labs 论文《自主研究与发现的科学》：什么时候该加多 Agent，什么时候该先调单 Agent 3. LangChain 实战：按「需求明确度」做多模型路由，成本直降 42% 二、值得延伸讨论的议题 1. 换新模型后，旧的 AGENTS.md / Skills / 记忆是否正在拖慢强模型？ 2. Greg Brockman：「软件正在变成一次性消耗品，品味（Taste）才是护城河」 三、一句话速览">
           <div class="edition-stamp">
@@ -130,16 +155,6 @@
             <div class="edition-tags">
               <a href="?tag=Context%20Engineering" data-topic="Context Engineering">Context Engineering</a><a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=%E6%A8%A1%E5%9E%8B%E8%B7%AF%E7%94%B1" data-topic="模型路由">模型路由</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
             </div>
-            
-              <nav class="edition-jumps" aria-label="最新一期分节">
-                
-                  <a href="/digest/2026-12-13/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
-                
-                  <a href="/digest/2026-12-13/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
-                
-                  <a href="/digest/2026-12-13/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
-                
-              </nav>
             
           </div>
         </article>
