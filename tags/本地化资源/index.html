@@ -19,7 +19,14 @@
   <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
   <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
   <link rel="preload" href="/css/shark.css" as="style">
-  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
   <script>
     (() => {
       const root = document.documentElement;
