@@ -271,6 +271,7 @@
     script.src = 'https://beaudar.lipk.org/client.js';
     script.setAttribute('repo', comments.dataset.repo);
     script.setAttribute('branch', comments.dataset.branch);
+    if (comments.dataset.label) script.setAttribute('label', comments.dataset.label);
     if (comments.dataset.issue) {
       script.setAttribute('issue-number', comments.dataset.issue);
     } else {
