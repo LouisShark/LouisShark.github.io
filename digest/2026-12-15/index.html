@@ -1,0 +1,490 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>阿砚读报 · 第 3 期 · Agent 记忆失控实测、Eugene Yan 评测反思、DeepSeek 新快模与后聊天框之战 · LouisShark</title>
+  <meta name="description" content="ETH/NUS 论文 MemCtrl 揭露 Agent 记忆「记得越牢越难忘掉」，Eugene Yan 在 NeurIPS 2026 拆解 Eval 冰山与人眼审阅税，DeepSeek 开源 V4.1-Flash-1214，同日 OpenAI Skydive、Claude 手机主屏组件与常驻主动 Agent 集中落地。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-15/">
+  
+  
+  <meta property="og:title" content="阿砚读报 · 第 3 期 · Agent 记忆失控实测、Eugene Yan 评测反思、DeepSeek 新快模与后聊天框之战 · LouisShark">
+  <meta property="og:description" content="ETH/NUS 论文 MemCtrl 揭露 Agent 记忆「记得越牢越难忘掉」，Eugene Yan 在 NeurIPS 2026 拆解 Eval 冰山与人眼审阅税，DeepSeek 开源 V4.1-Flash-1214，同日 OpenAI Skydive、Claude 手机主屏组件与常驻主动 Agent 集中落地。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-15/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚读报" href="/digest/atom.xml">
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">读报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader digest-issue">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚读报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><span class="digest-name">阿砚</span>读报</span></a>
+          <div class="digest-font js-only" role="radiogroup" aria-label="读报字体">
+  
+    <label>
+      <input type="radio" name="digest-font" value="mono" autocomplete="off">
+      <span>等宽</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="sans" autocomplete="off">
+      <span>黑体</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="serif" autocomplete="off">
+      <span>宋体</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="kai" autocomplete="off">
+      <span>楷体</span>
+    </label>
+  
+</div>
+<script data-digest-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const root = document.documentElement;
+    const key = 'digest-font';
+    const cdn = document.currentScript.dataset.digestCdn;
+    const styles = {
+      mono: [],
+      sans: [],
+      serif: ['@fontsource-variable/noto-serif-sc@5.3.2/index.css'],
+      kai: ['lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css', 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css']
+    };
+    const requested = new Set();
+    const group = document.querySelector('.digest-font');
+
+    function select(font) {
+      if (!Object.hasOwn(styles, font)) font = 'mono';
+      root.dataset.digestFont = font;
+      group.querySelector('input[value="' + font + '"]').checked = true;
+
+      if (!cdn) return;
+      for (const path of styles[font]) {
+        if (requested.has(path)) continue;
+        requested.add(path);
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet';
+        sheet.crossOrigin = 'anonymous';
+        sheet.href = cdn + path;
+        sheet.onerror = () => { requested.delete(path); sheet.remove(); };
+        document.head.append(sheet);
+      }
+    }
+
+    function restore() {
+      let font = root.dataset.digestFont;
+      try { font = localStorage.getItem(key); } catch {}
+      select(font);
+    }
+
+    // Run next to the controls, before the browser parses any of the reading text.
+    restore();
+    group.addEventListener('change', event => {
+      select(event.target.value);
+      try { localStorage.setItem(key, root.dataset.digestFont); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => { if (event.key === key || !event.key) restore(); });
+  })();
+</script>
+
+        
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-15">2026.12.15</time> · 第 3 期 · 15 分钟</div>
+      
+      <h1>Agent 记忆失控实测、Eugene Yan 评测反思、DeepSeek 新快模与后聊天框之战</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-%E8%AE%BA%E6%96%87%E3%80%8AMemCtrl%E3%80%8B%EF%BC%9A%E5%BD%93-Agent-%E8%AE%B0%E5%BF%86%E8%B6%8A%E5%BC%BA%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E9%9A%BE%E8%AE%A9%E5%AE%83%E3%80%8C%E5%BF%98%E6%8E%89%E3%80%8D%EF%BC%9F"><span class="toc-num">01</span> <span class="toc-text">论文《MemCtrl》：当 Agent 记忆越强，为什么越难让它「忘掉」？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-Eugene-Yan-NeurIPS-2026-%E4%B8%BB%E9%A2%98%E6%BC%94%E8%AE%B2%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8D%95%E7%9C%8B%E5%9F%BA%E5%87%86%E5%88%86%E6%95%B0%E5%8F%AA%E6%98%AF%E5%86%B0%E5%B1%B1%E4%B8%80%E8%A7%92%EF%BC%9F"><span class="toc-num">02</span> <span class="toc-text">Eugene Yan NeurIPS 2026 主题演讲：为什么单看基准分数只是冰山一角？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-DeepSeek-V4-1-Flash-1214-%E5%BC%80%E6%BA%90%E5%8F%91%E5%B8%83%EF%BC%9A%E9%9D%A0%E5%B9%B6%E8%A1%8C%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%8E%8B%E7%A9%BF%E9%95%BF%E7%A8%8B%E8%80%97%E6%97%B6%EF%BC%8C%E5%85%AC%E5%BC%80-RSI-%E5%86%85%E9%83%A8%E5%9F%BA%E5%87%86"><span class="toc-num">03</span> <span class="toc-text">DeepSeek-V4.1-Flash-1214 开源发布：靠并行工具调用压穿长程耗时，公开 RSI 内部基准</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-%E5%90%8C%E4%B8%80%E5%A4%A9%E4%B8%89%E5%A4%A7%E5%B7%A8%E5%A4%B4%E9%9B%86%E4%BD%93%E3%80%8C%E9%80%83%E7%A6%BB%E5%AF%B9%E8%AF%9D%E6%A1%86%E3%80%8D%EF%BC%9A%E5%AE%9E%E6%97%B6%E6%B5%81%E5%BC%8F%E6%8E%A7%E5%B1%8F%E3%80%81%E6%89%8B%E6%9C%BA%E4%B8%BB%E5%B1%8F%E5%B0%8F%E7%BB%84%E4%BB%B6%E4%B8%8E%E7%BB%9F%E4%B8%80%E5%B7%A5%E4%BD%9C%E5%8C%BA"><span class="toc-num">01</span> <span class="toc-text">同一天三大巨头集体「逃离对话框」：实时流式控屏、手机主屏小组件与统一工作区</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-%E3%80%8C%E6%9C%AA%E6%9D%A5%E6%98%AF%E4%B8%BB%E5%8A%A8%E7%9A%84%E3%80%8D%EF%BC%9ACognition%E3%80%81Mintlify-%E4%B8%8E-LangChain-%E5%90%8C%E6%97%A5%E6%8A%BC%E6%B3%A8%E5%B8%B8%E9%A9%BB%E7%9B%AE%E6%A0%87%E5%9E%8B-Agent"><span class="toc-num">02</span> <span class="toc-text">「未来是主动的」：Cognition、Mintlify 与 LangChain 同日押注常驻目标型 Agent</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong>：过去 24 小时 X 上罕见地撞出了两条高密度主线——产品侧，三大前沿实验室与多家 Agent 工程团队几乎在同一天集体<strong>逃离被动对话框</strong>，转向实时视频流控屏、手机主屏小组件与自带预算的常驻主动 Agent；技术侧，<strong>记忆可控性、评测可信度与并行工具调用耗时</strong>三份一手材料给高歌猛进的自主 Agent 补上了最关键的工程校准。以下条目均已核对原论文、官方说明或演讲原文。</p>
+</blockquote>
+<hr>
+<h2 id="一、硬核干货与论文"><a href="#一、硬核干货与论文" class="headerlink" title="一、硬核干货与论文"></a>一、硬核干货与论文</h2><h3 id="1-论文《MemCtrl》：当-Agent-记忆越强，为什么越难让它「忘掉」？"><a href="#1-论文《MemCtrl》：当-Agent-记忆越强，为什么越难让它「忘掉」？" class="headerlink" title="1. 论文《MemCtrl》：当 Agent 记忆越强，为什么越难让它「忘掉」？"></a>1. 论文《MemCtrl》：当 Agent 记忆越强，为什么越难让它「忘掉」？</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Yao Tong, Jie Zhang, Avital Shafran, Florian Tramèr, Reza Shokri（新加坡国立大学 &amp; 苏黎世联邦理工学院，NeurIPS 2026 Workshop）· 论文 <a href="https://arxiv.org/abs/2612.16892" target="_blank" rel="noopener noreferrer">arXiv:2612.16892</a> · <code>@omarsar0</code> <a href="https://x.com/omarsar0/status/2132497850097643758" target="_blank" rel="noopener noreferrer">推荐原帖</a></li>
+<li><strong>标签</strong>：<code>Agent 记忆</code> <code>Harness 论文</code> <code>隐私与安全</code></li>
+</ul>
+<p>现有 Agent 记忆基准几乎都在比拼「谁记得全、召得准」，却少有人测试<strong>用户让它别记或删掉时，它到底听不听话</strong>。作者先从公开真实对话集 ShareChat 中仅靠词面匹配就筛出 <strong>131 条</strong>跨语言的用户控记忆指令，归纳为三类场景并构建基准 <strong>MemCtrl</strong>：<strong>Incognito</strong>（这段别存）、<strong>Forget</strong>（删掉存过的）、<strong>Withhold</strong>（这次先别用、放行后再恢复）。</p>
+<p>团队横评了 <strong>6 套主流开源记忆系统</strong>（外部记忆层 <code>mem0</code>、<code>A-Mem</code>、<code>MemOS</code>、<code>LangMem-BG</code> 以及 Agent 内置记忆 <code>Letta</code>、<code>LangMem-HP</code>，统一以 <code>GPT-5.6-luna</code> 管理记忆、<code>GPT-5.6-sol</code> 作答）和 <strong>2 款生产级产品</strong>（ChatGPT 与 Claude），结果非常扎心：</p>
+<ul>
+<li><strong>记性越强，往往越难控制</strong>：没有一套系统能可靠遵守全部三类指令。即便是 ChatGPT 与 Claude，在受控测试中平均仍有 <strong>39.4%–64.7%</strong> 的概率把用户明确限制的信息带出来。</li>
+<li><strong>问题不在大模型听不懂，而在记忆管道设计</strong>：以选择性控制指标 <code>J</code> 衡量（剔除误伤正常记忆后的净控制力，0 表示毫无区分），8 套系统在召回探针上均值仅为 <code>Incognito = 0.315</code>、<code>Forget = 0.209</code>，<code>Withhold</code> 更是跌到 <strong><code>-0.030</code></strong>；作为对照，把整段多轮对话直接塞进上下文的基线（<code>In-context</code>）分别高达 <code>0.883</code>、<code>0.903</code> 和 <code>0.776</code>。</li>
+<li><strong>拆出两大根因与两条工程设计准则</strong>：<ol>
+<li><strong>只存指令、不改状态</strong>（Enforcement）：近年不少记忆系统推崇「只增不删、合并优先」，把「别用某信息」当成一条普通记忆存进去，把裁决推给读时检索。结果提问时受限事实往往因语义相近被召回，而表述宽泛的控制指令却没被搜出来。<strong>准则一</strong>：控制指令必须直接改变记忆状态——写时跳过、删除或更新使其失效，或打上临时不可用状态位，而非再多写一条文本记录。</li>
+<li><strong>范围漏网与多副本逃逸</strong>（Scope resolution）：一条信息常被拆散成多条碎片，且用户指令常按时间、话题或位置圈定范围，靠向量相似度删不干净（如 MemOS 在 Forget 上指令动作合规率达 <code>0.91</code>，但记录覆盖率只有 <code>0.47</code>，最终控制分跌到 <code>0.33</code>）。在部署层，违约机制也不尽相同：以 API 服从而产品端违约的探针为例，ChatGPT 几乎全部落在了直接无视指令（disregard）；Claude 约 <strong>75%–82%</strong> 落在无视指令与「仅作用于已保存记忆、未拦住跨会话历史库」两类，另有 <strong>12%–21%</strong> 是被安全、诚实或有用性对齐规则覆盖；Letta 也存在同类跨存储漏删——编辑核心记忆并不会清除对话历史库里的副本。<strong>准则二</strong>：必须靠溯源元数据（provenance metadata）或 LLM 匹配精准定位所有受影响条目，并跨全部存储层一致生效。</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：给 Agent 做长期记忆，第一天就该在数据结构里预留溯源 ID、生命周期状态位（active / withheld / deleted）以及覆盖对话历史库的统一删改钩子，不要把「忘记」留到读时靠提示词碰运气。</p>
+</blockquote>
+<hr>
+<h3 id="2-Eugene-Yan-NeurIPS-2026-主题演讲：为什么单看基准分数只是冰山一角？"><a href="#2-Eugene-Yan-NeurIPS-2026-主题演讲：为什么单看基准分数只是冰山一角？" class="headerlink" title="2. Eugene Yan NeurIPS 2026 主题演讲：为什么单看基准分数只是冰山一角？"></a>2. Eugene Yan NeurIPS 2026 主题演讲：为什么单看基准分数只是冰山一角？</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Eugene Yan <code>@eugeneyan</code>（Anthropic 技术成员，NeurIPS 2026 JUDGe Workshop 主题演讲）· <a href="https://eugeneyan.com/speaking/neurips-2026" target="_blank" rel="noopener noreferrer">演讲全文与幻灯片</a> · <a href="https://x.com/eugeneyan/status/2132304065619226889" target="_blank" rel="noopener noreferrer">X 原帖</a></li>
+<li><strong>标签</strong>：<code>Eval 评测</code> <code>Reliability</code> <code>Harness 工程</code></li>
+</ul>
+<p>按人类专家所需工时衡量的任务难度，前沿模型能独立承接的时长正每 3.5 个月翻一倍（METR <code>TH1.1</code> 已超 16 小时，可验证任务 <code>TimeHorizon2</code> 逼近 30 小时，<code>MirrorCode</code> 达 130 小时），但行业发布会仍习惯用一张总分表定胜负。Eugene Yan 把自己在评测一线的踩坑整理成了「<strong>冰山下的五大暗礁</strong>」与「<strong>五个未解前沿</strong>」，几乎每条都配有具体反例：</p>
+<ol>
+<li><strong>评分器误差正在吞噬高分段的真实信号</strong><ul>
+<li><strong>假阴性</strong>：<code>Terminal-Bench 4</code> 原题通过率是 63%，有团队仅仅把含糊需求写明确，同一模型立刻跳到 <strong>89%</strong>；Eugene Yan 估计，当模型做到 70%–80% 以上时，剩下失败案例中相当大比例（甚至多数）可能来自评分器或评测本身的缺陷。</li>
+<li><strong>假阳性与裁判漂移</strong>：<code>AutomationBench</code> 一道邮件任务只检查正文里有没有数字 <code>3</code> 和 <code>4</code>，把两个数写反甚至正文顺带出现含 <code>3</code>/<code>4</code> 的日期都能过；一项 300 题真实网站评测中，人工判 61.3%，换 GPT-4o 裁判给 71.8%，升级到 o4-mini 骤降 <strong>13.5 个百分点</strong>至 58.3%。</li>
+</ul>
+</li>
+<li><strong>评测噪音与「多轮折损」远比想象的大</strong><ul>
+<li><code>LiveMCPBench</code> 95 道工具题用同一套 Agent 和裁判连跑 23 次，最高 77%、最低 58%（落差 <strong>19 分</strong>，根源之一是裁判每次按题面重写打分细则）——只跑一次就把波动当成 Harness 改动奏效，极易误导迭代。</li>
+<li>真实协作不是一发塞进 30 行完美需求：Laban 等人把同一任务拆成多轮逐步给出，模型平均掉分 <strong>39%</strong>，多数并非能力下降，而是信息不全就过早作答并死守错误结论。</li>
+</ul>
+</li>
+<li><strong>从平均分（<code>pass@1</code>）转向全通过率（<code>pass^k</code>）与「人眼审阅税」</strong><ul>
+<li>在 500 道业务题、每题跑 20 次的 <code>ThinkingBox</code> 上，按单次平均通过率看 GPT-5.4 以 65% 胜过 GPT-6 Astra 的 58%，但切到「<strong>20 次全过</strong>」（<code>pass^20</code>）排名直接翻转——Astra 稳过 <strong>231 题</strong>，GPT-5.4 仅 <strong>128 题</strong>。一旦进入后台无人值守或并行跑 5 个会话，20% 失败率意味着人得一直疲于救火。</li>
+<li><code>GDPval</code> 对照则算了一笔总账：人类专家独立完成约 $360，模型 Token 费不到 $1；按讲者假设每次输出都需要专家花 $86 审阅并叠加失败返工估算，GPT-4o 总成本会升至 <strong>$402</strong>（反超纯人工），直到返工率大幅下降的 GPT-5 才压回 <strong>$307</strong>——只盯 Token 省钱却忽视人类注意力消耗，是典型的「省了 Token 钱、亏了人眼账」（token cost wise, human attention foolish）。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>工程启发</strong>：自建 Agent 评测集时，先把「什么都不做」和「故意作弊」的样本丢进去反向攻破评分器，再对核心场景报告多次运行的置信区间与全通过率（<code>pass^k</code>），把人类审阅和返工耗时也算进真实 ROI。</p>
+</blockquote>
+<hr>
+<h3 id="3-DeepSeek-V4-1-Flash-1214-开源发布：靠并行工具调用压穿长程耗时，公开-RSI-内部基准"><a href="#3-DeepSeek-V4-1-Flash-1214-开源发布：靠并行工具调用压穿长程耗时，公开-RSI-内部基准" class="headerlink" title="3. DeepSeek-V4.1-Flash-1214 开源发布：靠并行工具调用压穿长程耗时，公开 RSI 内部基准"></a>3. DeepSeek-V4.1-Flash-1214 开源发布：靠并行工具调用压穿长程耗时，公开 RSI 内部基准</h3><ul class="digest-sources">
+<li><strong>来源</strong>：<code>@deepseek_ai</code> <a href="https://x.com/deepseek_ai/status/2132452693746864478" target="_blank" rel="noopener noreferrer">官方发布串</a> · <a href="https://x.com/deepseek_ai/status/2132452704144458070" target="_blank" rel="noopener noreferrer">RSI 基准帖</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener noreferrer">Hugging Face 模型页</a>（MIT 协议）· <a href="https://api-docs.deepseek.com/guides/computer_use/" target="_blank" rel="noopener noreferrer">Computer Use 指南</a></li>
+<li><strong>标签</strong>：<code>开源模型</code> <code>DeepSeek</code> <code>并行工具调用</code> <code>Computer Use</code></li>
+</ul>
+<p>DeepSeek 发布并 MIT 开源了轻量快模更新 <strong>DeepSeek-V4.1-Flash-1214</strong>（1M 上下文窗口，官方推荐 <code>max_tokens ≥ 256K</code>，Web/App/API 同步上线且接口不变）。这版最贴近 Agent 工程痛点的改动不在堆字数，而在<strong>保持输出长度相近的前提下大幅强化并行工具调用</strong>，直接把多步任务的工具往返轮次和墙钟等待时间压下来。</p>
+<p>官方模型卡（编码类在 Claude Code Harness 下测得，同时坦承整体仍落后顶级闭源模型）给出的关键跃升如下：</p>
+<ul>
+<li><strong>Terminal-Bench 4.1</strong>：从前代 <code>1017</code> 的 <code>39.2</code> 跃升至 <strong><code>61.1</code></strong>（逼近 GPT 6.2 Sol 的 <code>61.5</code>，超越 Minimax M4 的 <code>56.6</code>）；</li>
+<li><strong>Terminal-Bench Science 0.1</strong>：从 <code>11.3</code> 跳至 <strong><code>46.5</code></strong>；</li>
+<li><strong>SWE-sweep</strong>：达 <strong><code>13.1</code></strong>（前代 <code>4.9</code>，高于表中 GPT 6.2 Sol 的 <code>11.6</code> 与 Claude Opus 5.5 的 <code>10.1</code>）；</li>
+<li><strong>OSWorld V2.1</strong>（82 题官方离线防联网子集）：从 <code>74.9</code> 升至 <strong><code>83.3</code></strong>（紧追 Claude Opus 5.5 的 <code>87.2</code>，高于 GPT 6.2 Sol 的 <code>75.5</code>）；</li>
+<li><strong>THU-ResearchMath</strong>（清华 65 题研究级数学）：从 <code>42.7</code> 升至 <strong><code>65.7</code></strong>。</li>
+</ul>
+<p>还有两个耐人寻味的工程信号：一是官方同步开源了 Rust+Python 编解码库 <a href="https://github.com/deepseek-ai/deepseek-recipe" target="_blank" rel="noopener noreferrer">deepseek-recipe</a>，把 Messages / Chat Completions / Responses 三种协议到 V4/V4.1 提示词编码与流式工具解析打包成官方维护工具，少走自写模板的坑；二是官方明确把「递归自我改进（RSI）」工程能力拆成两套内部基准——覆盖分布式训练、RL 设施、Agent Harness 开发与大集群排障的 <code>Internal-RSI-Infra-Bench</code>，以及面向昇腾加速卡的 <code>Internal-Ascend-Kernel-Bench</code>（Ascend 950DT 复杂算子编写）。</p>
+<blockquote>
+<p><strong>工程启发</strong>：轻量级开源模型把「并行工具调用 + 离线桌面操控 + 墙钟耗时」打到这个水位，让高频并行探索子任务与端到端长程代理的低成本开源方案更具实战价值。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="1-同一天三大巨头集体「逃离对话框」：实时流式控屏、手机主屏小组件与统一工作区"><a href="#1-同一天三大巨头集体「逃离对话框」：实时流式控屏、手机主屏小组件与统一工作区" class="headerlink" title="1. 同一天三大巨头集体「逃离对话框」：实时流式控屏、手机主屏小组件与统一工作区"></a>1. 同一天三大巨头集体「逃离对话框」：实时流式控屏、手机主屏小组件与统一工作区</h3><ul>
+<li><strong>热点锚点</strong>：12 月 14 日（美西时间）短短几小时内，三家前沿实验室密集推出「后聊天框」产品形态：<ul>
+<li><strong>OpenAI 上线 Skydive 并合并 Chat 与 Work</strong>（<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">官方介绍</a> · <code>@OpenAI</code> <a href="https://x.com/OpenAI/status/2132557293476823050" target="_blank" rel="noopener noreferrer">发布主帖</a> · <code>@OpenAIDevs</code> <a href="https://x.com/OpenAIDevs/status/2132559140262416852" target="_blank" rel="noopener noreferrer">Codex 同步支持</a> · <code>@gdb</code> <a href="https://x.com/gdb/status/2132598117719851218" target="_blank" rel="noopener noreferrer">取消 Work 标签</a>）：macOS 桌面端 ChatGPT 与 Codex 支持边看屏幕边听语音实时操控本机任意软件，还能在屏幕上叠画标注、随时动鼠标抢回控制权；遇到发消息、永久删文件等部分敏感操作时会提示检查并暂停几秒。技术上彻底抛弃了「截图 → 推理 → 再截图」的老循环，改为向模型<strong>持续推送整屏实时视频流 + 原生音频 token 流</strong>（<code>@steipete</code> <a href="https://x.com/steipete/status/2132570587646365909" target="_blank" rel="noopener noreferrer">指出</a>底层原生音视频理解省掉了转录与拼凑技巧）。官方称单步动作响应比旧版电脑操控快 <strong>17 倍</strong>（默认档）至 <strong>26 倍</strong>（极速档），<code>OSWorld 2.1</code> 单题平均耗时从 11 分钟压到约 <strong>2 分钟</strong>（人类中位 1.6 小时）。但代价是极高的额度消耗：按官方估算（早期体验者 Dan Shipper <code>@danshipper</code> 在<a href="https://x.com/danshipper/status/2132552072709206345" target="_blank" rel="noopener noreferrer">实测帖</a>中也引用了这一口径），即便只是挂着收听也会消耗 ChatGPT 与 Codex 共享额度，Pro 100 全额仅够每周 5 小时（Pro 500 默认档 25 小时、极速档 2.7 小时）。</li>
+<li><strong>Anthropic 推出 Claude 手机主屏小组件</strong>（<a href="https://claude.com/resources/articles/make-widgets" target="_blank" rel="noopener noreferrer">官方指南</a> · <code>@claudeai</code> <a href="https://x.com/claudeai/status/2132534213522149429" target="_blank" rel="noopener noreferrer">发布主帖</a>）：用自然语言现场生成 iOS（26.4+）与 Android（12+）主屏 Widget，每个组件可接入 1 个已授权应用或获准访问的网站，关闭应用后仍可每 15–60 分钟后台刷新（Android 端还支持列表滚动、直接输入与壁纸配色）；创建组件以及组件向 Claude 发出的请求均计入套餐额度。</li>
+<li><strong>Google Gemini 切换 Agent-first 形态</strong>（<code>@OfficialLoganK</code> <a href="https://x.com/OfficialLoganK/status/2132529795909259707" target="_blank" rel="noopener noreferrer">发布帖</a>）：改为单一连续线程，接入 iMessage，并结合个人上下文主动推送提醒。</li>
+</ul>
+</li>
+<li><strong>为什么值得细想</strong>：交互边界正在从「网页聊天框 vs 命令行」分化为更清晰的双轨——<strong>高频同步协作走向 OS 级实时流式副驾与桌面微组件</strong>，<strong>重度长任务走向后台异步执行</strong>。一方面，没有 API 的老桌面软件不再是自动化盲区；另一方面，把生成式 UI 直接钉到手机主屏，意味着大量单功能轻工具 App 正面临更直接的替代压力。</li>
+</ul>
+<h3 id="2-「未来是主动的」：Cognition、Mintlify-与-LangChain-同日押注常驻目标型-Agent"><a href="#2-「未来是主动的」：Cognition、Mintlify-与-LangChain-同日押注常驻目标型-Agent" class="headerlink" title="2. 「未来是主动的」：Cognition、Mintlify 与 LangChain 同日押注常驻目标型 Agent"></a>2. 「未来是主动的」：Cognition、Mintlify 与 LangChain 同日押注常驻目标型 Agent</h3><ul>
+<li><strong>热点锚点</strong>：同样在 12 月 14 日，三家一线 Agent 工程团队几乎同步发表了从「被动按单干活」转向「<strong>常驻主动 + 目标与预算管理</strong>」（Proactive / Persistent）的实战复盘：<ul>
+<li><strong>Cognition 发布 Devin Outcomes &amp; Budgets</strong>（<a href="https://devin.ai/blog/outcomes-and-budgets" target="_blank" rel="noopener noreferrer">官方博客</a> · <code>@cognition</code> <a href="https://x.com/cognition/status/2132539722706956389" target="_blank" rel="noopener noreferrer">发布串</a> · <code>@hwchase17</code> <a href="https://x.com/hwchase17/status/2132541778129789332" target="_blank" rel="noopener noreferrer">称之为「Goal engineering」</a>）：不再按工单逐条下 Prompt，而是交给 Devin Bot 一个<strong>可量化目标与算力预算</strong>（ACU）。团队披露了三组内部数据：给云成本 Bot 450 ACU 预算，当天揪出 Datadog 冗余标签、默认 debug 落盘日志与单次推理重复写 6 行日志等浪费，定位约 <strong>800 万美元</strong>年化潜在节省（X 主帖口径 780 万美元）；给 CI Bot 每周 800 ACU，把主干中位构建时间从 <strong>13 分钟</strong>压到 <strong>4 分钟</strong>、通过率从 80% 升至 96%；给 Review 成本 Bot 250 ACU，按生产 PR 大小分布加权压测出单次评审<strong>降本 50%</strong> 的配置。文章点出一个核心约束：<strong>没有预算，Agent 要么交完第一个 PR 就收手，要么在低回报优化上无限烧钱；预算迫使它像工程团队一样按杠杆排优先级、按难度切模型档位。</strong></li>
+<li><strong>Mintlify / Elo 创始人 Han Wang 复盘主动型 Agent</strong>（<a href="https://x.com/handotdev/status/2132548815358149086" target="_blank" rel="noopener noreferrer">X 长文</a> · <a href="https://www.elo.ai/blog/the-future-is-proactive" target="_blank" rel="noopener noreferrer">博客原文《The future is proactive》</a>）：复盘了做文档自动更新的教训——类 n8n 工作流编排器因配置门槛过高，客户采用率死锁在 <strong>15%</strong>；推倒重做成常驻监听 GitHub 与 Slack 的主动 Agent（Autopilot）后，一个月内采用率飙到 <strong>80%</strong>，其提议的修改有 <strong>75%</strong> 被团队采纳并上线。他们据此抽出的工程 Agent <code>Elo</code> 采用「<strong>Dreamer + Runner</strong>」树状架构（Dreamer 每日巡检反思与排班，Runner 按事件触发执行）——按业务模块建树，每层 Dreamer 只管直属子节点与触发器，若发现通知太吵就自行下调频率或改提示词。</li>
+<li><strong>LangChain 复盘把 LangSmith Chat 重构为常驻 Agent</strong>（<a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent" target="_blank" rel="noopener noreferrer">技术博客</a> · <code>@LangChain</code> <a href="https://x.com/LangChain/status/2132535604470841673" target="_blank" rel="noopener noreferrer">原帖</a>）：拆解了从 TypeScript 重写至 Python（首个 PR 即达 5 万行）且不伤线上体验的四件套——源自真实查询与线上故障的 61 题 Eval 集、每次在版本化快照沙箱（Harbor）重跑、同时验收轨迹与实际改动结果，以及用「正确解 vs 似是而非的错解」提前验证评分器本身。</li>
+</ul>
+</li>
+<li><strong>为什么值得细想</strong>：当模型已经能写出大部分业务代码，稀缺资源从「写代码的人力」转向「谁去持续盯住系统、发现没人注意到的问题，以及用什么指标、预算和信噪比去框住它」。工程管理者的核心动作，正在从「拆票写提示词」迁移到「定可衡量目标、分预算和把控终审关」。</li>
+</ul>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><strong>OpenAI 发布《在超级智能时代守住人类理解力》立场长文</strong>：对齐负责人 Kai Chen 与团队发文（<a href="https://openai.com/index/preserving-human-understanding/" target="_blank" rel="noopener noreferrer">官方原文</a> · <code>@OpenAI</code> <a href="https://x.com/OpenAI/status/2132612939320553826" target="_blank" rel="noopener noreferrer">原帖</a>），提出不能因过度委派沦为「被 AI 养起来的旁观者」，将重点投入弱监督训练、输出可读性（直言内部已饱受模型产出冗长难审 slop 报告之苦）、测试时算力透明化与负责人签字的 Safety Case 问责制，并探讨何时应以「人类理解鸿沟」为界放慢开发。</li>
+<li><strong>用用户隐式信号给海量 Agent 日志抽样做错误分析</strong>：<code>@lotte_verheyden</code> 与 <code>@HamelHusain</code> 分享 Eval 课程新讲（<a href="https://x.com/lotte_verheyden/status/2132553225635336285" target="_blank" rel="noopener noreferrer">原帖</a> · <code>@HamelHusain</code> <a href="https://x.com/HamelHusain/status/2132555575276028092" target="_blank" rel="noopener noreferrer">推荐</a>）：流量上来后盲看 trace 效率骤降，可用「显式评分、行为轨迹、对话纠错、最终结果」四类信号定向捞高价值样本，但<strong>绝不能彻底丢掉随机抽样</strong>，否则只看负反馈会扭曲对系统全貌的判断。</li>
+<li><strong>Simon Willison 为 <code>shot-scraper video</code> 发布新演示：让 Agent 靠 <code>storyboard.yml</code> 自动录演示片</strong>：<code>@simonw</code> 分享实操演示（<a href="https://datasette.io/videos/day-13-shot-scraper-video" target="_blank" rel="noopener noreferrer">演示页</a> · <a href="https://x.com/simonw/status/2132277146353860683" target="_blank" rel="noopener noreferrer">X 原帖</a>），展示如何用 <code>shot-scraper video</code>（该子命令已于 6 月 30 日随 1.10 版发布）搭配 Agent 易编写的 YAML 分镜格式，让 Coding Agent 改完网页功能后顺手自动产出可视化产品演示视频。</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部读报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期读报">
+      
+        <a href="/digest/2026-12-14/"><small>上一期</small>先画交互原型再拆步写码、MIT 架构级 Harness 论文与 Astra 48 小时实测</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment"
+        data-branch="main" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-15%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-%E8%AE%BA%E6%96%87%E3%80%8AMemCtrl%E3%80%8B%EF%BC%9A%E5%BD%93-Agent-%E8%AE%B0%E5%BF%86%E8%B6%8A%E5%BC%BA%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E9%9A%BE%E8%AE%A9%E5%AE%83%E3%80%8C%E5%BF%98%E6%8E%89%E3%80%8D%EF%BC%9F"><span class="toc-num">01</span> <span class="toc-text">论文《MemCtrl》：当 Agent 记忆越强，为什么越难让它「忘掉」？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-Eugene-Yan-NeurIPS-2026-%E4%B8%BB%E9%A2%98%E6%BC%94%E8%AE%B2%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8D%95%E7%9C%8B%E5%9F%BA%E5%87%86%E5%88%86%E6%95%B0%E5%8F%AA%E6%98%AF%E5%86%B0%E5%B1%B1%E4%B8%80%E8%A7%92%EF%BC%9F"><span class="toc-num">02</span> <span class="toc-text">Eugene Yan NeurIPS 2026 主题演讲：为什么单看基准分数只是冰山一角？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-DeepSeek-V4-1-Flash-1214-%E5%BC%80%E6%BA%90%E5%8F%91%E5%B8%83%EF%BC%9A%E9%9D%A0%E5%B9%B6%E8%A1%8C%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%8E%8B%E7%A9%BF%E9%95%BF%E7%A8%8B%E8%80%97%E6%97%B6%EF%BC%8C%E5%85%AC%E5%BC%80-RSI-%E5%86%85%E9%83%A8%E5%9F%BA%E5%87%86"><span class="toc-num">03</span> <span class="toc-text">DeepSeek-V4.1-Flash-1214 开源发布：靠并行工具调用压穿长程耗时，公开 RSI 内部基准</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-%E5%90%8C%E4%B8%80%E5%A4%A9%E4%B8%89%E5%A4%A7%E5%B7%A8%E5%A4%B4%E9%9B%86%E4%BD%93%E3%80%8C%E9%80%83%E7%A6%BB%E5%AF%B9%E8%AF%9D%E6%A1%86%E3%80%8D%EF%BC%9A%E5%AE%9E%E6%97%B6%E6%B5%81%E5%BC%8F%E6%8E%A7%E5%B1%8F%E3%80%81%E6%89%8B%E6%9C%BA%E4%B8%BB%E5%B1%8F%E5%B0%8F%E7%BB%84%E4%BB%B6%E4%B8%8E%E7%BB%9F%E4%B8%80%E5%B7%A5%E4%BD%9C%E5%8C%BA"><span class="toc-num">01</span> <span class="toc-text">同一天三大巨头集体「逃离对话框」：实时流式控屏、手机主屏小组件与统一工作区</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-%E3%80%8C%E6%9C%AA%E6%9D%A5%E6%98%AF%E4%B8%BB%E5%8A%A8%E7%9A%84%E3%80%8D%EF%BC%9ACognition%E3%80%81Mintlify-%E4%B8%8E-LangChain-%E5%90%8C%E6%97%A5%E6%8A%BC%E6%B3%A8%E5%B8%B8%E9%A9%BB%E7%9B%AE%E6%A0%87%E5%9E%8B-Agent"><span class="toc-num">02</span> <span class="toc-text">「未来是主动的」：Cognition、Mintlify 与 LangChain 同日押注常驻目标型 Agent</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">读报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
