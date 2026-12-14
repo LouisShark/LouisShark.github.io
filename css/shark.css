@@ -1092,11 +1092,41 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 
 /* Daily digest */
 .digest { width: min(86%, 57rem); margin: clamp(2.5rem, 4vw, 4rem) auto 5rem; }
-.digest-head { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.digest-head { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: .75rem; }
+.digest-head p { grid-column: 1 / -1; }
 .digest-head h1 { font-size: 1.25rem; letter-spacing: 0; }
 .digest-head h1::after { content: ""; display: inline-block; width: .15em; height: .15em; margin-left: .13em; background: var(--blue); }
 .digest-head p, .digest-credit { margin-top: .5rem; font-size: var(--tool); line-height: 1.75; color: var(--muted); text-wrap: balance; }
-.digest-paper { flex: none; width: 5rem; }
+.digest-paper { width: 3.5rem; }
+
+/* Apply the reading face to editorial copy only. Dates, sources and code use --font. */
+[data-digest-font="sans"] { --digest-face: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+[data-digest-font="serif"] { --digest-face: "Noto Serif SC Variable", "Songti SC", STSong, SimSun, "Noto Serif CJK SC", serif; }
+[data-digest-font="kai"] { --digest-face: "LXGW WenKai", "Kaiti SC", STKaiti, KaiTi, serif; }
+.digest-head p, .edition-copy :is(h2, p), .edition-jumps a,
+.digest-issue :is(h1, .digest-credit, .prose, .toc-text), .digest-issue .neighbors a { font-family: var(--digest-face, var(--font)); }
+.edition-jumps span, .digest-issue .digest-sources, .digest-issue .neighbors small { font-family: var(--font); }
+
+.digest-issue .post-actions { gap: .625rem; flex-wrap: wrap; }
+.digest-issue .post-actions .see-more { min-height: 2.25rem; }
+.digest-font {
+  display: flex; align-items: center; gap: 1px; margin-left: auto;
+  border: 1px solid var(--line); border-radius: .5rem; padding: 2px;
+}
+.digest-font label { position: relative; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.digest-font input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+.digest-font span {
+  display: grid; place-items: center; padding-inline: .375rem; min-width: 2.75rem; min-height: 1.875rem;
+  font-size: .75rem; line-height: 1.35; white-space: nowrap; border-radius: .35rem; color: var(--muted);
+}
+.digest-font label:hover span { color: var(--blue); }
+.digest-font input:checked + span { color: var(--blue); background: var(--selected); font-weight: 700; }
+.digest-font input:focus + span { outline: 1px solid var(--blue); outline-offset: -1px; }
+.digest-font input:focus-visible + span { outline-width: 2px; outline-offset: 1px; }
+@media (forced-colors: active) {
+  .digest-font input:checked + span { text-decoration: underline; }
+}
+@media print { .digest-font { display: none; } }
 .digest-controls, .digest-find, .digest-topic, .digest-empty, .edition-tags, .edition-jumps a { display: flex; align-items: center; }
 .digest-controls { flex-wrap: wrap; margin-top: 1.25rem; padding-bottom: 1rem; gap: .5rem; border-bottom: 1px solid var(--line); }
 .digest-find, .digest-topic, .digest-subscribe {
@@ -1179,10 +1209,10 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 }
 @media (max-width: 760px) {
   .digest { width: min(90%, 38rem); margin-block: 1.625rem 3rem; }
-  .digest-head { display: block; position: relative; }
+  .digest-head { column-gap: .5rem; }
   .digest-head h1 { font-size: 1.0625rem; }
   .digest-head p, .digest-credit { font-size: .75rem; margin-top: .75rem; }
-  .digest-paper { width: 3.25rem; position: absolute; top: -.22rem; right: 0; }
+  .digest-paper { width: 2.75rem; }
   .digest-controls { margin-top: .875rem; gap: .5rem; padding-bottom: .875rem; }
   .digest-find { padding-inline: .55rem; flex: 1; gap: .375rem; }
   .digest-find input { font-size: 1rem; }
@@ -1206,6 +1236,19 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   .digest-issue .post-head { margin-bottom: 1.25rem; }
   .digest-issue .prose :is(ol, ul) { padding-left: 1.22em; }
   .digest-issue .post-end > * { min-height: 44px; }
+}
+@media (max-width: 439px) {
+  .js .digest-name { display: none; }
+  .digest-issue .post-actions { gap: .375rem; }
+  .digest-font span { padding-inline: .25rem; min-width: clamp(2.25rem, 10.6vw, 2.75rem); }
+  .digest-issue .type-scale button { width: clamp(1.75rem, 8vw, 2rem); }
+}
+@media (max-width: 359px) {
+  .digest-head { column-gap: .25rem; }
+  .digest-paper { width: 1.875rem; }
+  .js .digest-issue .post-actions .see-more { width: 1.875rem; justify-content: center; }
+  .js .digest-issue .post-actions .see-more > span { display: none; }
+  .digest-issue .post-actions { gap: .25rem; }
 }
 @media (max-width: 365px) {
   .digest-find { flex-basis: 100%; }

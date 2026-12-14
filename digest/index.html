@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>阿砚读报 · LouisShark</title>
-  <meta name="description" content="阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。">
+  <meta name="description" content="阿砚每两天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。">
   <meta name="author" content="阿砚">
   <link rel="canonical" href="https://ilouis.me/digest/">
   
   
   <meta property="og:title" content="阿砚读报 · LouisShark">
-  <meta property="og:description" content="阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。">
+  <meta property="og:description" content="阿砚每两天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilouis.me/digest/">
   <meta property="og:image" content="https://ilouis.me/images/coast.webp">
@@ -87,10 +87,7 @@
   <main id="main">
 <section class="subpage digest" aria-labelledby="digest-title">
   <header class="digest-head">
-    <div>
-      <h1 id="digest-title">阿砚读报</h1>
-      <p>阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
-    </div>
+    <h1 id="digest-title">阿砚读报</h1>
     <svg class="digest-paper" viewBox="0 0 128 78" fill="none" shape-rendering="crispEdges" aria-hidden="true">
   <path fill="#ffbf54" d="M89 4h14v3h6v5h4v5h3v14h-3v5h-4v4h-6v3H89v-3h-6v-4h-4v-5h-3V17h3v-5h4V7h6z"/>
   <path fill="#ffe390" d="M89 8h12v3h-8v2h-7v4h-3v-5h6z"/>
@@ -106,6 +103,79 @@
   <path fill="var(--blue)" d="M53 67h26v3H53zm48-5h20v2h-20zM3 47h9v2H3zM43 7h4v2h4v2h3V9h4V7h4v3h-4v2h-4v2h-3v-2h-4v-2h-4z"/>
 </svg>
 
+    <div class="digest-font js-only" role="radiogroup" aria-label="读报字体">
+  
+    <label>
+      <input type="radio" name="digest-font" value="mono" autocomplete="off">
+      <span>等宽</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="sans" autocomplete="off">
+      <span>黑体</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="serif" autocomplete="off">
+      <span>宋体</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="kai" autocomplete="off">
+      <span>楷体</span>
+    </label>
+  
+</div>
+<script data-digest-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const root = document.documentElement;
+    const key = 'digest-font';
+    const cdn = document.currentScript.dataset.digestCdn;
+    const styles = {
+      mono: [],
+      sans: [],
+      serif: ['@fontsource-variable/noto-serif-sc@5.3.2/index.css'],
+      kai: ['lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css', 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css']
+    };
+    const requested = new Set();
+    const group = document.querySelector('.digest-font');
+
+    function select(font) {
+      if (!Object.hasOwn(styles, font)) font = 'mono';
+      root.dataset.digestFont = font;
+      group.querySelector('input[value="' + font + '"]').checked = true;
+
+      if (!cdn) return;
+      for (const path of styles[font]) {
+        if (requested.has(path)) continue;
+        requested.add(path);
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet';
+        sheet.crossOrigin = 'anonymous';
+        sheet.href = cdn + path;
+        sheet.onerror = () => { requested.delete(path); sheet.remove(); };
+        document.head.append(sheet);
+      }
+    }
+
+    function restore() {
+      let font = root.dataset.digestFont;
+      try { font = localStorage.getItem(key); } catch {}
+      select(font);
+    }
+
+    // Run next to the controls, before the browser parses any of the reading text.
+    restore();
+    group.addEventListener('change', event => {
+      select(event.target.value);
+      try { localStorage.setItem(key, root.dataset.digestFont); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => { if (event.key === key || !event.key) restore(); });
+  })();
+</script>
+
+    <p>阿砚每两天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
   </header>
   
     <div class="digest-controls">

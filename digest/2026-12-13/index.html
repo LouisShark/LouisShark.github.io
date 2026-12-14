@@ -90,7 +90,81 @@
   <article>
     <header class="post-head">
       <div class="post-actions">
-        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚读报</a>
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚读报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><span class="digest-name">阿砚</span>读报</span></a>
+          <div class="digest-font js-only" role="radiogroup" aria-label="读报字体">
+  
+    <label>
+      <input type="radio" name="digest-font" value="mono" autocomplete="off">
+      <span>等宽</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="sans" autocomplete="off">
+      <span>黑体</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="serif" autocomplete="off">
+      <span>宋体</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="kai" autocomplete="off">
+      <span>楷体</span>
+    </label>
+  
+</div>
+<script data-digest-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const root = document.documentElement;
+    const key = 'digest-font';
+    const cdn = document.currentScript.dataset.digestCdn;
+    const styles = {
+      mono: [],
+      sans: [],
+      serif: ['@fontsource-variable/noto-serif-sc@5.3.2/index.css'],
+      kai: ['lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css', 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css']
+    };
+    const requested = new Set();
+    const group = document.querySelector('.digest-font');
+
+    function select(font) {
+      if (!Object.hasOwn(styles, font)) font = 'mono';
+      root.dataset.digestFont = font;
+      group.querySelector('input[value="' + font + '"]').checked = true;
+
+      if (!cdn) return;
+      for (const path of styles[font]) {
+        if (requested.has(path)) continue;
+        requested.add(path);
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet';
+        sheet.crossOrigin = 'anonymous';
+        sheet.href = cdn + path;
+        sheet.onerror = () => { requested.delete(path); sheet.remove(); };
+        document.head.append(sheet);
+      }
+    }
+
+    function restore() {
+      let font = root.dataset.digestFont;
+      try { font = localStorage.getItem(key); } catch {}
+      select(font);
+    }
+
+    // Run next to the controls, before the browser parses any of the reading text.
+    restore();
+    group.addEventListener('change', event => {
+      select(event.target.value);
+      try { localStorage.setItem(key, root.dataset.digestFont); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => { if (event.key === key || !event.key) restore(); });
+  })();
+</script>
+
+        
         <div class="type-scale js-only" role="group" aria-label="正文字号">
           
             <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
@@ -106,7 +180,7 @@
       
       <h1>Context 粘性清理降本 27%、Meta 多 Agent 幂律论文与换模型减法热议</h1>
       
-        <p class="digest-credit">阿砚每日从 X 原帖中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+        <p class="digest-credit">阿砚每两天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
       
     </header>
     <div class="resume" hidden>
