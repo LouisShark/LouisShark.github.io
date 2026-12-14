@@ -111,7 +111,15 @@
           <option>Agent 工作流</option><option>Harness 论文</option><option>模型实测</option><option>行业观察</option><option>Context Engineering</option><option>模型路由</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
-      <a class="see-more digest-subscribe" href="/digest/atom.xml" aria-label="用 RSS 订阅读报" title="订阅读报 RSS"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</a>
+      <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
+      <noscript><a class="see-more" href="/digest/atom.xml">订阅读报 RSS</a></noscript>
+      <section id="digest-rss" class="digest-rss" aria-labelledby="digest-rss-title" hidden>
+        <h2 id="digest-rss-title">用 RSS 订阅阿砚读报</h2>
+        <a href="/digest/atom.xml">查看 Atom 源 ↗</a>
+        <p>在阅读器里选择「添加订阅」，粘贴下面的地址，就能直接读到每期全文。</p>
+        <input type="text" aria-label="读报订阅地址" value="https://ilouis.me/digest/atom.xml" readonly>
+        <button type="button">复制订阅地址</button>
+      </section>
     </div>
     <div class="digest-empty" hidden>
       <p role="status">没有找到匹配的读报。</p>
@@ -223,5 +231,6 @@
 </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -1,6 +1,35 @@
 'use strict';
 
 (() => {
+  const subscribe = document.querySelector('.digest-subscribe');
+  const panel = document.getElementById('digest-rss');
+  if (!panel) return;
+  const address = panel.querySelector('input');
+
+  function showSubscription(open) {
+    panel.hidden = !open;
+    subscribe.setAttribute('aria-expanded', String(open));
+  }
+  subscribe.addEventListener('click', () => showSubscription(panel.hidden));
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      showSubscription(false);
+      subscribe.focus();
+    }
+  });
+  panel.querySelector('button').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.value);
+      announce('已复制订阅地址');
+    } catch {
+      address.focus();
+      address.select();
+      announce('请手动复制选中的订阅地址');
+    }
+  });
+})();
+
+(() => {
   const search = document.querySelector('.digest-find input');
   const topics = document.querySelector('.digest-topic select');
   const empty = document.querySelector('.digest-empty');

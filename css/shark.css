@@ -1111,7 +1111,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 .digest-head p { margin-top: .48rem; font-size: .91rem; line-height: 1.75; color: var(--muted); text-wrap: balance; }
 .digest-paper { flex: none; width: 7rem; }
 .digest-controls, .digest-find, .digest-topic, .digest-empty, .edition-tags, .edition-jumps a { display: flex; align-items: center; }
-.digest-controls { margin-top: 1.9rem; padding-bottom: 1.1rem; gap: .7rem; border-bottom: 1px solid var(--line); }
+.digest-controls { flex-wrap: wrap; margin-top: 1.9rem; padding-bottom: 1.1rem; gap: .7rem; border-bottom: 1px solid var(--line); }
 .digest-find, .digest-topic { min-width: 0; height: 2.45rem; border-radius: .48rem; padding: 0 .8rem; gap: .5rem; color: var(--muted); background: var(--tint); }
 .digest-find:focus-within, .digest-topic:focus-within { outline: 2px solid var(--blue); }
 .digest-find input, .digest-topic select { width: 100%; height: 100%; min-width: 0; font: inherit; font-size: .875rem; color: var(--ink); outline: 0; }
@@ -1120,8 +1120,17 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 .digest-topic { position: relative; max-width: 38%; padding: 0; }
 .digest-topic select { appearance: none; border: 0; padding: 0 2.2rem 0 .9rem; background: transparent; cursor: pointer; text-overflow: ellipsis; }
 .digest-topic .icon { pointer-events: none; position: absolute; right: .7rem; }
-.digest-subscribe { margin-left: auto; min-height: 2.45rem; font-size: .85rem; white-space: nowrap; }
-.digest-subscribe .icon { color: var(--blue); }
+.digest-subscribe { margin-left: auto; min-height: 44px; font-size: .875rem; color: var(--blue); white-space: nowrap; }
+.digest-rss {
+  flex: 0 0 100%; min-width: 0; padding: 1rem; border-radius: .6rem; background: var(--tint);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .55rem;
+}
+.digest-rss h2 { font-size: 1.05rem; font-weight: 600; }
+.digest-rss a { font-size: .82rem; color: var(--blue); }
+.digest-rss p { grid-column: 1 / -1; color: var(--text); font-size: .875rem; line-height: 1.65; }
+.digest-rss input, .digest-rss button { min-width: 0; min-height: 44px; padding-inline: .75rem; border-radius: .4rem; }
+.digest-rss input { background: var(--paper); border: 1px solid var(--line); font: 500 1rem var(--display); }
+.digest-rss button { background: var(--blue); color: var(--paper); font-size: .925rem; }
 .digest-empty { margin-block: 2.5rem; gap: 1rem; color: var(--muted); }
 .digest-empty button { color: var(--blue); }
 .edition { display: grid; grid-template-columns: 7.5rem minmax(0,1fr); gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
@@ -1185,7 +1194,9 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   .digest-find, .digest-topic { height: 2.75rem; }
   .digest-find input, .digest-topic select { font-size: 1rem; color: var(--text); }
   .digest-find input::placeholder { font-size: .86rem; }
-  .digest-subscribe { font-size: 0; justify-content: center; width: 2.15rem; min-height: 44px; }
+  .digest-rss { padding: .9rem; }
+  .digest-rss input, .digest-rss button { grid-column: 1 / -1; }
+  .digest-rss input { font-size: clamp(.81rem, 4vw, 1rem); padding-inline: .5rem; }
   .digest-subscribe .icon { font-size: 1rem; }
   .edition { grid-template-columns: 1fr; gap: .5rem; padding: 1.2rem 0; }
   .edition:only-child { border-bottom: 0; }
@@ -1212,5 +1223,9 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   .digest-issue .prose .digest-sources { font-size: max(.85em, .78rem); letter-spacing: 0; }
   .digest-issue .prose > blockquote:first-child { padding: .8em .95em; }
   .digest-issue .post-end > * { min-height: 44px; }
+}
+@media (max-width: 365px) {
+  .digest-find { flex-basis: 100%; }
+  .digest-topic { max-width: 58%; }
 }
 /* pages:end */
