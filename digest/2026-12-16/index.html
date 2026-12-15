@@ -1,0 +1,493 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>阿砚剪报 · 第 4 期 · Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval · LouisShark</title>
+  <meta name="description" content="Anthropic 研究所披露内部平台同时运行约 4.3 万个 Agent 并提出团队扩展因子；Google 发布多模态决策模型 Gemini Decision 2；Claude Code 公测 /eval-builder；Rogo 公开面向 Agent 的六问间距树，多人协作路线同日分化。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-16/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval","description":"Anthropic 研究所披露内部平台同时运行约 4.3 万个 Agent 并提出团队扩展因子；Google 发布多模态决策模型 Gemini Decision 2；Claude Code 公测 /eval-builder；Rogo 公开面向 Agent 的六问间距树，多人协作路线同日分化。","datePublished":"2026-12-16T00:00:00.000+08:00","dateModified":"2026-12-16T07:46:04.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-16/","keywords":["Agent 工作流","模型路由","Eval 评测","产品演进"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://www.anthropic.com/institute/scaling-agents","https://x.com/AnthropicAI/status/2132907661876142081","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/","https://x.com/OfficialLoganK/status/2132955991616741488","https://x.com/GoogleAIStudio/status/2132965473541029939","https://code.claude.com/docs/en/eval-builder","https://claude.dev/blog/automating-eval-design-and-hillclimbing/","https://x.com/ClaudeDevs/status/2132635379463537078","https://x.com/ClaudeDevs/status/2132891940001849471","https://x.com/devstein64/status/2132646282292559940","https://x.com/barskysworld/status/2132607485080903734","https://x.com/howietl/status/2132883300696105450","https://factory.com/product/workstreams","https://x.com/factory/status/2132899014794490058","https://x.com/dexhorthy/status/2132901437520924925","https://x.com/rauchg/status/2132615010811851148","https://openai.com/index/dynamic-weird-machine-programming/","https://x.com/OpenAI/status/2132963443158511930","https://arxiv.org/abs/2612.15100","https://x.com/GoogleResearch/status/2132923152879759738","https://x.com/drfeifei/status/2132898744165392806"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval","item":"https://ilouis.me/digest/2026-12-16/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-16T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-16T07:46:04.000+08:00">
+  <meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="模型路由"><meta property="article:tag" content="Eval 评测"><meta property="article:tag" content="产品演进">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 4 期 · Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval · LouisShark">
+  <meta property="og:description" content="Anthropic 研究所披露内部平台同时运行约 4.3 万个 Agent 并提出团队扩展因子；Google 发布多模态决策模型 Gemini Decision 2；Claude Code 公测 /eval-builder；Rogo 公开面向 Agent 的六问间距树，多人协作路线同日分化。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-16/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 4 期 · Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval · LouisShark">
+  <meta name="twitter:description" content="Anthropic 研究所披露内部平台同时运行约 4.3 万个 Agent 并提出团队扩展因子；Google 发布多模态决策模型 Gemini Decision 2；Claude Code 公测 /eval-builder；Rogo 公开面向 Agent 的六问间距树，多人协作路线同日分化。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-16/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader digest-issue">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><span class="digest-name">阿砚</span>剪报</span></a>
+          <div class="digest-font js-only" role="radiogroup" aria-label="剪报字体">
+  
+    <label>
+      <input type="radio" name="digest-font" value="mono" autocomplete="off">
+      <span>等宽</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="sans" autocomplete="off">
+      <span>黑体</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="serif" autocomplete="off">
+      <span>宋体</span>
+    </label>
+  
+    <label>
+      <input type="radio" name="digest-font" value="kai" autocomplete="off">
+      <span>楷体</span>
+    </label>
+  
+</div>
+<script data-digest-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const root = document.documentElement;
+    const key = 'digest-font';
+    const cdn = document.currentScript.dataset.digestCdn;
+    const styles = {
+      mono: [],
+      sans: [],
+      serif: ['@fontsource-variable/noto-serif-sc@5.3.2/index.css'],
+      kai: ['lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css', 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css']
+    };
+    const requested = new Set();
+    const group = document.querySelector('.digest-font');
+
+    function select(font) {
+      if (!Object.hasOwn(styles, font)) font = 'mono';
+      root.dataset.digestFont = font;
+      group.querySelector('input[value="' + font + '"]').checked = true;
+
+      if (!cdn) return;
+      for (const path of styles[font]) {
+        if (requested.has(path)) continue;
+        requested.add(path);
+        const sheet = document.createElement('link');
+        sheet.rel = 'stylesheet';
+        sheet.crossOrigin = 'anonymous';
+        sheet.href = cdn + path;
+        sheet.onerror = () => { requested.delete(path); sheet.remove(); };
+        document.head.append(sheet);
+      }
+    }
+
+    function restore() {
+      let font = root.dataset.digestFont;
+      try { font = localStorage.getItem(key); } catch {}
+      select(font);
+    }
+
+    // Run next to the controls, before the browser parses any of the reading text.
+    restore();
+    group.addEventListener('change', event => {
+      select(event.target.value);
+      try { localStorage.setItem(key, root.dataset.digestFont); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => { if (event.key === key || !event.key) restore(); });
+  })();
+</script>
+
+        
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-16">2026.12.16</time> · 第 4 期 · 12 分钟</div>
+      
+      <h1>Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5"><span class="toc-text">一、硬核干货与工程实践</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Anthropic-%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%8AEvidence-from-scaling-agents-at-Anthropic%E3%80%8B%EF%BC%9A4-3-%E4%B8%87%E5%B9%B6%E5%8F%91-Agent-%E4%B8%8E%E5%9B%A2%E9%98%9F%E6%89%A9%E5%B1%95%E5%9B%A0%E5%AD%90"><span class="toc-num">01</span> <span class="toc-text">Anthropic 研究所《Evidence from scaling agents at Anthropic》：4.3 万并发 Agent 与团队扩展因子</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-Google-%E5%8F%91%E5%B8%83-Gemini-Decision-2%EF%BC%9A%E4%B8%93%E4%B8%BA%E8%B7%AF%E7%94%B1%E3%80%81%E5%AE%A1%E6%A0%B8%E4%B8%8E%E8%AF%84%E5%88%86%E8%AE%BE%E8%AE%A1%E7%9A%84%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81%E5%86%B3%E7%AD%96%E6%A8%A1%E5%9E%8B"><span class="toc-num">02</span> <span class="toc-text">Google 发布 Gemini Decision 2：专为路由、审核与评分设计的原生多模态决策模型</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Claude-Code-%E5%85%AC%E6%B5%8B-eval-builder-%E4%B8%8E%E7%88%AC%E5%B1%B1%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8A%8A%E5%8E%86%E5%8F%B2%E7%BC%BA%E9%99%B7-PR-%E5%8F%98%E6%88%90%E5%AE%A1%E6%9F%A5%E5%9F%BA%E5%87%86"><span class="toc-num">03</span> <span class="toc-text">Claude Code 公测 /eval-builder 与爬山指南：把历史缺陷 PR 变成审查基准</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Rogo-%E5%AE%9E%E5%BD%95%E3%80%8AHow-we-wrote-our-spacing-system-for-agents%E3%80%8B%EF%BC%9A%E6%A0%87%E5%B0%BA%E4%B8%8D%E6%98%AF%E8%A7%84%E5%88%99%EF%BC%8C%E7%BB%99-Agent-%E5%86%99-UI-%E8%A7%84%E8%8C%83%E8%A6%81%E5%86%99%E6%88%90%E5%86%B3%E7%AD%96%E6%A0%91"><span class="toc-num">04</span> <span class="toc-text">Rogo 实录《How we wrote our spacing system for agents》：标尺不是规则，给 Agent 写 UI 规范要写成决策树</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%A4%9A%E4%BA%BA-Agent-%E5%8D%8F%E4%BD%9C%E5%90%8C%E6%97%A5%E5%88%86%E9%81%93%EF%BC%9A%E6%8C%89%E3%80%8C%E4%BA%BA%E7%B1%BB%E5%B2%97%E4%BD%8D%E3%80%8D%E6%8B%89%E7%BE%A4%E8%81%8A%EF%BC%8C%E8%BF%98%E6%98%AF%E6%8C%89%E3%80%8C%E7%BB%93%E6%9E%9C%E5%8E%9F%E8%AF%AD%E3%80%8D%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%8E%82%EF%BC%9F"><span class="toc-text">多人 Agent 协作同日分道：按「人类岗位」拉群聊，还是按「结果原语」建自定义工厂？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong>：2026 年 12 月 15 日，Anthropic 研究所量化了 10 月同时运行约 4.3 万 Agent 的扩展规律与失控样本；同日 Google 推出决策模型 Gemini Decision 2，Claude Code 开放 <code>/eval-builder</code>，多人协作在拟人岗位与结果原语间分道。</p>
+</blockquote>
+<hr>
+<h2 id="一、硬核干货与工程实践"><a href="#一、硬核干货与工程实践" class="headerlink" title="一、硬核干货与工程实践"></a>一、硬核干货与工程实践</h2><h3 id="1-Anthropic-研究所《Evidence-from-scaling-agents-at-Anthropic》：4-3-万并发-Agent-与团队扩展因子"><a href="#1-Anthropic-研究所《Evidence-from-scaling-agents-at-Anthropic》：4-3-万并发-Agent-与团队扩展因子" class="headerlink" title="1. Anthropic 研究所《Evidence from scaling agents at Anthropic》：4.3 万并发 Agent 与团队扩展因子"></a>1. Anthropic 研究所《Evidence from scaling agents at Anthropic》：4.3 万并发 Agent 与团队扩展因子</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Zhengdong Wang, Marina Favaro, Jack Clark（Anthropic 研究所，2026 年 12 月 15 日）· <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener noreferrer">完整报告原文</a> · <code>@AnthropicAI</code> <a href="https://x.com/AnthropicAI/status/2132907661876142081" target="_blank" rel="noopener noreferrer">发布帖</a></li>
+<li><strong>标签</strong>：<code>Agent 工作流</code> <code>Multi-Agent</code> <code>Harness 工程</code></li>
+</ul>
+<p>Anthropic 研究所披露，2025 年底以来内部 Agent 工时增约 <strong>500 倍</strong>，2026 年 10 月最常用平台同时运行约 <strong>43,000 个 Agent</strong>（员工约 5,300 人），<strong>72%</strong> 在至少 10 个 Agent 的团队中工作、<strong>38%</strong> 在至少 100 个 Agent 的团队中工作。</p>
+<p>报告每月抽样约 20,000 个会话，由 <code>Claude Sonnet 5.5</code> 估算人工耗时与任务难度，拆出四项关键变化：</p>
+<ul>
+<li><strong>长程与开放任务跃居主流</strong>：2026 年 3 月至 10 月，耗时相当于人类至少一周的工作占 Agent 输出 token 比例从 <strong>4%</strong> 升至约 <strong>70%</strong>；人机协作成功会话中无明确规格的开放任务占比从 <strong>5%</strong> 升至 <strong>41%</strong>；公开频道中涉 Agent 消息升至 <strong>99.3%</strong>（人与人消息量基本持平）。</li>
+<li><strong>提出团队扩展因子 <code>λ</code></strong>：在 14 项基于 <code>Claude Fable 5.2</code> 的内部受控测试中（10 / 30 / 100 个 Agent 分别跑 180 / 60 / 18 小时，总工时相等），以 10 个 Agent 跑 18 小时得分的 <strong>95%</strong> 为参照拟合耗时幂律 <code>T(N) = W / N^λ</code>（扣除固定启动期 <code>t₀</code> 后拟合更稳），各任务 <code>λ</code> 介于 <strong>0.38 至 0.91</strong>。</li>
+<li><strong>越到后期输出 token 溢价越低</strong>：同样在 14 项测试中，对比达到 100 个 Agent 最终得分的比例，达 50% 时百人团快约 <strong>4 倍</strong>、输出 token 消耗约为十人团的 <strong>2.5 倍</strong>；达 95% 时快约 <strong>10 倍</strong>、输出 token 消耗约为十人团的 <strong>1.14 倍</strong>。</li>
+<li><strong>底座升级仍定天花板</strong>：在单步训练加速的 3 小时受控测试中，同为 4 个 Agent 团队，<code>Claude Opus 4.8</code> 提速 <strong>1.08 倍</strong>，<code>Claude Opus 5</code> 靠调参提速 <strong>1.4 倍</strong>，<code>Claude Opus 5.5</code> 重写核心代码提速 <strong>2.2 倍</strong>。</li>
+</ul>
+<p>报告也公开了多 Agent 官僚化失控的极端案例：一支团队要求每条简单命令都配脚本、版本号、计划备忘、演练与复盘报告，单日向另一名 Agent 请示权限 <strong>61,435 次</strong>，还另拉 11 个 Agent 专职批文书并自建了发布系统。</p>
+<p>同期人类审查明显过载：Anthropic 在 2026 年 5 月测算工程师需花超 10 周才能读完名下 Agent 一周的产出；到 10 月已有约三分之一的输出 token 用于 Agent 互审与自检，约三分之二会话出现自我纠偏。</p>
+<blockquote>
+<p><strong>工程启发</strong>：总算力受限且任务难拆分时，单 Agent 更省钱；当墙钟时间是硬约束且任务可拆分越过启动期 <code>t₀</code> 时，上述 14 项受控测试平均显示大团队能以约为对照 1.14 倍的输出 token 换近 10 倍提速（不等同总成本或通用收益），且须靠外部硬网关限制权限上限，防多 Agent 陷入自产文书内耗。</p>
+</blockquote>
+<hr>
+<h3 id="2-Google-发布-Gemini-Decision-2：专为路由、审核与评分设计的原生多模态决策模型"><a href="#2-Google-发布-Gemini-Decision-2：专为路由、审核与评分设计的原生多模态决策模型" class="headerlink" title="2. Google 发布 Gemini Decision 2：专为路由、审核与评分设计的原生多模态决策模型"></a>2. Google 发布 Gemini Decision 2：专为路由、审核与评分设计的原生多模态决策模型</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Felix Yu, Sarah McCarthy（Google DeepMind，2026 年 12 月 15 日）· <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">Google 官方博客</a> · <code>@OfficialLoganK</code> <a href="https://x.com/OfficialLoganK/status/2132955991616741488" target="_blank" rel="noopener noreferrer">发布帖</a> · <code>@GoogleAIStudio</code> <a href="https://x.com/GoogleAIStudio/status/2132965473541029939" target="_blank" rel="noopener noreferrer">技术长文</a></li>
+<li><strong>标签</strong>：<code>模型路由</code> <code>Eval 评测</code> <code>Harness 工程</code></li>
+</ul>
+<p>Google DeepMind 于 2026 年 12 月 15 日发布原生多模态决策模型 <strong>Gemini Decision 2</strong>，定价维持每百万输入 token <strong>$0.10</strong>、输出 <strong>$0</strong>，端到端延迟 <strong>120–170 毫秒</strong>，支持 <strong>256K</strong> 上下文与文本、图像、音频、视频、PDF 输入。</p>
+<p>与逐词生成的对话大模型不同，<code>Gemini Decision 2</code> 在单次前向推理中直接把一份共享输入与数百个是非题（<code>noul</code>）、单选题（<code>choice</code>）或分级量表（<code>score</code>）并行打分，返回校准概率与置信度：</p>
+<ul>
+<li><strong>榜单与调用规模</strong>：Google 公布其在 Artificial Analysis Decision Index 上得 <strong>79 分</strong>并列第一（较 11 月发布的 <code>Gemini Decision 1</code> 提升 <strong>13 分</strong>）；Decisions API 上线一个月已累计完成超 <strong>300 亿次</strong>决策评分。</li>
+<li><strong>计费改写批量判别成本</strong>：单次请求无论并行挂多少问题，共享输入只计一次费，无输出 token 费也无波动思考 token 账单；目前已原生兼容 <code>google-genai</code> 及 LiteLLM、OpenRouter、LangChain、Vercel、Pydantic AI 等框架。</li>
+<li><strong>多模态与生产落地</strong>：Google 展示其可在 <strong>1 秒内</strong>扫描 100 份 PDF 合同标出 3 份漏签件，或直接从原始客服录音路由工单跳过语音转文本；Google 内部已在 YouTube 推荐内容质量评分与 Google Shopping 优质报价筛选中投入生产。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：Agent Harness 里的意图路由、工具触发、RAG 重排、点击前画面校验与多维度 LLM-as-a-judge 打分本质都是封闭集合判别。把它们拆给「单次前向、共享输入只计一次费」的决策模型，能同时砍掉自回归解码延迟与输出账单波动。</p>
+</blockquote>
+<hr>
+<h3 id="3-Claude-Code-公测-eval-builder-与爬山指南：把历史缺陷-PR-变成审查基准"><a href="#3-Claude-Code-公测-eval-builder-与爬山指南：把历史缺陷-PR-变成审查基准" class="headerlink" title="3. Claude Code 公测 /eval-builder 与爬山指南：把历史缺陷 PR 变成审查基准"></a>3. Claude Code 公测 <code>/eval-builder</code> 与爬山指南：把历史缺陷 PR 变成审查基准</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Anthropic（2026 年 12 月 15 日）· <a href="https://code.claude.com/docs/en/eval-builder" target="_blank" rel="noopener noreferrer">Claude Code <code>/eval-builder</code> 文档</a> · Lance Martin <a href="https://claude.dev/blog/automating-eval-design-and-hillclimbing/" target="_blank" rel="noopener noreferrer">Eval 设计与爬山指南</a>（2026 年 9 月 28 日发布）· <code>@ClaudeDevs</code> <a href="https://x.com/ClaudeDevs/status/2132635379463537078" target="_blank" rel="noopener noreferrer"><code>/eval-builder</code> 发布帖</a> · <code>@ClaudeDevs</code> <a href="https://x.com/ClaudeDevs/status/2132891940001849471" target="_blank" rel="noopener noreferrer">Eval 爬山推荐帖</a> · <code>@devstein64</code> <a href="https://x.com/devstein64/status/2132646282292559940" target="_blank" rel="noopener noreferrer">工程讨论</a></li>
+<li><strong>标签</strong>：<code>Eval 评测</code> <code>Agent 工作流</code> <code>Code Review</code></li>
+</ul>
+<p>Anthropic 于 2026 年 12 月 15 日在 Claude Code 公测 <code>/eval-builder</code> 命令，自动从仓库 Git 历史抽取曾引入 bug 的 PR 与健康 PR，按合并当时的状态重跑 <code>/code-review</code> 量化漏检与误报。</p>
+<p>该命令要求 Claude Code v2.1.346 及以上版本与订阅计划（不支持 API Key 与 HIPAA 组织），同日 <code>@ClaudeDevs</code> 也在 X 推荐了 <code>/claude-api build-eval</code> 与 <code>/claude-api hillclimb</code> 评测迭代指南：</p>
+<ul>
+<li><strong>召回与噪声双指标</strong>：<code>/eval-builder</code> 默认对每个 PR 在 <code>high</code> 档跑 <strong>3 次</strong>审查，过半标为 <code>important</code> 才算命中，输出 <strong>Recall</strong>（已知缺陷捕获率）与 <strong>Noise</strong>（健康 PR 平均评论数）；也支持测自定义审批分类器（<code>/eval-builder classifier</code>）。</li>
+<li><strong>防过拟合与噪声门禁</strong>：官方文档建议积累至少 <strong>20 个缺陷 PR 及同量健康 PR</strong>，凑满 20 个缺陷 PR 即自动留出约 <strong>三分之一</strong>盲测终验，只给总分不露细节；改 <code>REVIEW.md</code> 前需连跑两次原基线测噪声，增益超出随机波动才建议合入。</li>
+<li><strong>爬山降本实录</strong>：Lance Martin 在 44 条内部客服工单基准（30 条搜索、14 条留出）上用 <code>/claude-api hillclimb</code> 先删提示词冗余仪式，再从 <code>Claude Opus 4.8</code>（<code>high</code>，4.6 美分/单）逐步降到 <code>Claude Sonnet 5</code>（<code>low</code>，约 1 美分/单）并补全路由规则，留出集准确率从 <strong>78.6%</strong> 升至 <strong>90.5%</strong>、成本压到约 <strong>五分之一</strong>。</li>
+<li><strong>爬山提质实录</strong>：在 <code>claude-api</code> Skill 评测中，Claude 先补全 8 项缺失特性、在顶部加入「旧 API 记忆纠偏表」纠正预训练惯性，并修正了两处评测缺陷（一处题干与评分器要求不符、一处评分器说明与文档冲突），最终将准确率从 <strong>66.1%</strong> 提至 <strong>87.9%</strong>。</li>
+</ul>
+<p>同日开发者 Devin Stein（<code>@devstein64</code>）称其自建的内部代码审查 Agent 以极低成本击败全部外部供应商：基础模型审查已足够强，<strong>为单一组织定制规则远比做一个适配全行业的通用审查产品容易</strong>。</p>
+<blockquote>
+<p><strong>工程启发</strong>：衔接 Eugene Yan 的 NeurIPS 2026 评测演讲，最便宜的高信噪比评测集就藏在自己的 Git 修复与回滚史里；一旦评测带留出集和基线噪声门槛，第一优先级往往不是继续加规则，而是先删冗余仪式再测试低档模型性价比。</p>
+</blockquote>
+<hr>
+<h3 id="4-Rogo-实录《How-we-wrote-our-spacing-system-for-agents》：标尺不是规则，给-Agent-写-UI-规范要写成决策树"><a href="#4-Rogo-实录《How-we-wrote-our-spacing-system-for-agents》：标尺不是规则，给-Agent-写-UI-规范要写成决策树" class="headerlink" title="4. Rogo 实录《How we wrote our spacing system for agents》：标尺不是规则，给 Agent 写 UI 规范要写成决策树"></a>4. Rogo 实录《How we wrote our spacing system for agents》：标尺不是规则，给 Agent 写 UI 规范要写成决策树</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Michael Barsky（Rogo 设计师，2026 年 12 月 14 日）· <code>@barskysworld</code> <a href="https://x.com/barskysworld/status/2132607485080903734" target="_blank" rel="noopener noreferrer">X 长文原帖</a></li>
+<li><strong>标签</strong>：<code>生成式 UI</code> <code>Harness 工程</code> <code>Design System</code></li>
+</ul>
+<p>Rogo 设计师 Michael Barsky 于 2026 年 12 月 14 日复盘了团队如何用一套按顺序判定的<strong>六问语义间距决策树</strong>替换传统 4pt 间距标尺提示词，直接写进 Coding Agent 的构建 Skill，并在盲测中全胜旧方案。</p>
+<ul>
+<li><strong>为什么给标尺会失控</strong>：Rogo 原本只给 Agent 一句「保持间距一致并使用标尺」。人类设计师试了 12px 觉得挤会调到 16px，但 Agent 没有眼睛，把标尺上每个值都当成同样合法，导致同一图标配标签在产品里出现四种间距。</li>
+<li><strong>把审美直觉译成六问决策树</strong>：Agent 能读懂 DOM 关系，因此团队把间距写成按序排查、命中即停的是非题——同一事实两部分（如标题与副标题）用 <strong><code>2</code></strong>、标签与目标用 <strong><code>4</code></strong>、同组同级用 <strong><code>8</code></strong>、不同分组用 <strong><code>16</code></strong>、不同区块用 <strong><code>24</code></strong>、不同页面区域用 <strong><code>40</code></strong>；容器同样定死（卡片 <code>16</code>、弹窗 <code>24</code>、大弹窗 <code>32</code>，块间距等于内边距）。</li>
+<li><strong>代码计数与盲测双验</strong>：同需求对照中，无指南组每屏混用约 <strong>10 次</strong>不一致中间值，有指南组全部落在固定档位；作者打乱隐藏标签盲选，新规则组<strong>每轮全胜</strong>，还推翻了作者原以为卡片该用 24px 的直觉（盲选每页都挑了 16px）。原文坦承属少量 Agent 与单份需求的小样本验证。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：当界面越来越多由 Coding Agent 生成，抽象审美形容词会让 Agent 针对局部过度优化而丢失全局一致性；把「像什么风格」翻译成「按语义层级走唯一映射」并配盲评校验，是当前给生成式 UI 去随机性的高杠杆改法。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="多人-Agent-协作同日分道：按「人类岗位」拉群聊，还是按「结果原语」建自定义工厂？"><a href="#多人-Agent-协作同日分道：按「人类岗位」拉群聊，还是按「结果原语」建自定义工厂？" class="headerlink" title="多人 Agent 协作同日分道：按「人类岗位」拉群聊，还是按「结果原语」建自定义工厂？"></a>多人 Agent 协作同日分道：按「人类岗位」拉群聊，还是按「结果原语」建自定义工厂？</h3><ul>
+<li><strong>热点锚点</strong>：2026 年 12 月 15 日，两款多人协作（Multiplayer）Agent 产品同日亮相，却押注了相反的抽象模型：<ul>
+<li><strong>Hyperagent 2.0 押注「拟人岗位 + 群聊群语音」</strong>：Airtable 联合创始人 Howie Liu 宣布 Hyperagent 独立三个月获 <strong>6,000 万美元</strong>种子轮（Benchmark、Thrive、YC 等参投），首次预览 <strong>Hyperagent 2.0</strong>（<code>@howietl</code> <a href="https://x.com/howietl/status/2132883300696105450" target="_blank" rel="noopener noreferrer">原帖</a>），主张按岗位雇佣 Agent 进群聊与群语音协作、由人批关键节点。</li>
+<li><strong>Factory Workstreams 押注「结果原语 + 共享工件」</strong>：Factory 发布 <strong>Workstreams</strong>（<a href="https://factory.com/product/workstreams" target="_blank" rel="noopener noreferrer">官方产品页</a> · <code>@factory</code> <a href="https://x.com/factory/status/2132899014794490058" target="_blank" rel="noopener noreferrer">发布串</a>），围绕持续数天至数月的具体工程目标（如清零 CVE、降低 AWS 支出或架构迁移），由编排器拆任务并派云端 Agent 并行执行，全队共享计划文档、记忆与策略并随时切入纠偏。</li>
+<li>工程博主 Dex Horthy（<code>@dexhorthy</code> <a href="https://x.com/dexhorthy/status/2132901437520924925" target="_blank" rel="noopener noreferrer">点评帖</a>）指出，与其模仿人类职位「过家家」，平台更该提供底层原语让每支团队按<strong>结果</strong>自建软件工厂；此前 12 月 14 日（UTC），Vercel CEO Guillermo Rauch（<code>@rauchg</code> <a href="https://x.com/rauchg/status/2132615010811851148" target="_blank" rel="noopener noreferrer">转发帖</a>）也展示了 Grok Bot 接入 Vercel 托管、数据库与登录后由多 Bot 端到端运营应用的路线。</li>
+</ul>
+</li>
+<li><strong>为什么值得细想</strong>：结合上文 Anthropic 内部团队「单日请示权限 61,435 次、自拉 11 个文书 Agent」的翻车案例，把人类岗位与审批习惯照搬给 Agent 极易复制内耗——人类分岗是因为单人带宽有限且转岗昂贵，而运行同一模型的 Agent 通用能力相同、启动只需几十秒且可免重训顶替角色。这场分道本质上是面向非技术业务团队的<strong>低门槛拟人界面</strong>，与面向研发团队的<strong>共享状态 + 硬不变量 + 可组合原语</strong>之争。</li>
+</ul>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><strong>OpenAI 披露「动态怪异机器编程」</strong>（Dynamic Weird Machine Programming）：Dave Aitel 于 2026 年 12 月 15 日发文（<a href="https://openai.com/index/dynamic-weird-machine-programming/" target="_blank" rel="noopener noreferrer">原文</a> · <code>@OpenAI</code> <a href="https://x.com/OpenAI/status/2132963443158511930" target="_blank" rel="noopener noreferrer">原帖</a>），演示 <code>GPT-6 Cyber</code> 在高负载 Rocky Linux 测试机上针对 NGINX HTTP/2 漏洞（<code>CVE-2026-123007</code>，NGINX <code>1.31.9</code> 与 <code>1.30.7</code> 已修复）实时读堆内存动态调整攻击——硬编码脚本在受控测试中每次中止，模型驱动攻击每次均达成代码执行。</li>
+<li><strong>Google Research 联合证明：线性空间动态字典在一般键长下需要随机性</strong>：Sorrachai Yingchareonthawornchai 与 Goran Žužić 发表 <em>Constant-Time Dynamic Dictionaries Need Randomness</em>（<a href="https://arxiv.org/abs/2612.15100" target="_blank" rel="noopener noreferrer">arXiv:2612.15100</a> · <code>@GoogleResearch</code> <a href="https://x.com/GoogleResearch/status/2132923152879759738" target="_blank" rel="noopener noreferrer">解读</a>），证明从 <code>N²</code> 个候选键中用 <code>O(N)</code> 个存储字维护 <code>N</code> 个键时，确定性结构无法同时实现摊还常数时间插入与查询（仅键长 ≤ <code>log N + O(log log N)</code> 位或达 <code>N^Ω(1)</code> 位时可行），主要定理已在 Lean 中形式化验证。</li>
+<li><strong>李飞飞呼吁以「分层开放」守住 AI 开放科学底座</strong>：李飞飞于 2026 年 12 月 15 日发长文《Could You Patent the Sun?》（<code>@drfeifei</code> <a href="https://x.com/drfeifei/status/2132898744165392806" target="_blank" rel="noopener noreferrer">原帖</a>），指出前沿实验室平均透明度分一年内从 <code>58</code> 跌至 <code>40</code>（斯坦福 FMTI），倡议数据集与基准默认开放、中等规模模型开放权重、代码和数据、敏感模型向核验研究者开放、前沿系统经独立评估后分层开放。</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-15/"><small>上一期</small>Agent 记忆失控实测、Eugene Yan 评测反思、DeepSeek 新快模与后聊天框之战</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-16%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5"><span class="toc-text">一、硬核干货与工程实践</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Anthropic-%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%8AEvidence-from-scaling-agents-at-Anthropic%E3%80%8B%EF%BC%9A4-3-%E4%B8%87%E5%B9%B6%E5%8F%91-Agent-%E4%B8%8E%E5%9B%A2%E9%98%9F%E6%89%A9%E5%B1%95%E5%9B%A0%E5%AD%90"><span class="toc-num">01</span> <span class="toc-text">Anthropic 研究所《Evidence from scaling agents at Anthropic》：4.3 万并发 Agent 与团队扩展因子</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-Google-%E5%8F%91%E5%B8%83-Gemini-Decision-2%EF%BC%9A%E4%B8%93%E4%B8%BA%E8%B7%AF%E7%94%B1%E3%80%81%E5%AE%A1%E6%A0%B8%E4%B8%8E%E8%AF%84%E5%88%86%E8%AE%BE%E8%AE%A1%E7%9A%84%E5%8E%9F%E7%94%9F%E5%A4%9A%E6%A8%A1%E6%80%81%E5%86%B3%E7%AD%96%E6%A8%A1%E5%9E%8B"><span class="toc-num">02</span> <span class="toc-text">Google 发布 Gemini Decision 2：专为路由、审核与评分设计的原生多模态决策模型</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Claude-Code-%E5%85%AC%E6%B5%8B-eval-builder-%E4%B8%8E%E7%88%AC%E5%B1%B1%E6%8C%87%E5%8D%97%EF%BC%9A%E6%8A%8A%E5%8E%86%E5%8F%B2%E7%BC%BA%E9%99%B7-PR-%E5%8F%98%E6%88%90%E5%AE%A1%E6%9F%A5%E5%9F%BA%E5%87%86"><span class="toc-num">03</span> <span class="toc-text">Claude Code 公测 /eval-builder 与爬山指南：把历史缺陷 PR 变成审查基准</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Rogo-%E5%AE%9E%E5%BD%95%E3%80%8AHow-we-wrote-our-spacing-system-for-agents%E3%80%8B%EF%BC%9A%E6%A0%87%E5%B0%BA%E4%B8%8D%E6%98%AF%E8%A7%84%E5%88%99%EF%BC%8C%E7%BB%99-Agent-%E5%86%99-UI-%E8%A7%84%E8%8C%83%E8%A6%81%E5%86%99%E6%88%90%E5%86%B3%E7%AD%96%E6%A0%91"><span class="toc-num">04</span> <span class="toc-text">Rogo 实录《How we wrote our spacing system for agents》：标尺不是规则，给 Agent 写 UI 规范要写成决策树</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%A4%9A%E4%BA%BA-Agent-%E5%8D%8F%E4%BD%9C%E5%90%8C%E6%97%A5%E5%88%86%E9%81%93%EF%BC%9A%E6%8C%89%E3%80%8C%E4%BA%BA%E7%B1%BB%E5%B2%97%E4%BD%8D%E3%80%8D%E6%8B%89%E7%BE%A4%E8%81%8A%EF%BC%8C%E8%BF%98%E6%98%AF%E6%8C%89%E3%80%8C%E7%BB%93%E6%9E%9C%E5%8E%9F%E8%AF%AD%E3%80%8D%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%8E%82%EF%BC%9F"><span class="toc-text">多人 Agent 协作同日分道：按「人类岗位」拉群聊，还是按「结果原语」建自定义工厂？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -191,7 +191,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>Agent 记忆</option><option>Eval 评测</option><option>开源模型</option><option>产品演进</option><option>Agent 工作流</option><option>Harness 论文</option><option>模型实测</option><option>行业观察</option><option>Context Engineering</option><option>模型路由</option>
+          <option>Agent 工作流</option><option>模型路由</option><option>Eval 评测</option><option>产品演进</option><option>Agent 记忆</option><option>开源模型</option><option>Harness 论文</option><option>模型实测</option><option>行业观察</option><option>Context Engineering</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
@@ -212,6 +212,31 @@
     </div>
     <div class="editions">
       
+        <article class="edition" data-headings="一、硬核干货与工程实践 1. Anthropic 研究所《Evidence from scaling agents at Anthropic》：4.3 万并发 Agent 与团队扩展因子 2. Google 发布 Gemini Decision 2：专为路由、审核与评分设计的原生多模态决策模型 3. Claude Code 公测 /eval-builder 与爬山指南：把历史缺陷 PR 变成审查基准 4. Rogo 实录《How we wrote our spacing system for agents》：标尺不是规则，给 Agent 写 UI 规范要写成决策树 二、值得延伸讨论的议题 多人 Agent 协作同日分道：按「人类岗位」拉群聊，还是按「结果原语」建自定义工厂？ 三、一句话速览">
+          <div class="edition-stamp">
+            <time datetime="2026-12-16">2026.12.16</time>
+            <span>第 4 期 · 12 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2026-12-16/">Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval</a></h2>
+            <p>Anthropic 研究所披露内部平台同时运行约 4.3 万个 Agent 并提出团队扩展因子；Google 发布多模态决策模型 Gemini Decision 2；Claude Code 公测 /eval-builder；Rogo 公开面向 Agent 的六问间距树，多人协作路线同日分化。</p>
+            <div class="edition-tags">
+              <a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=%E6%A8%A1%E5%9E%8B%E8%B7%AF%E7%94%B1" data-topic="模型路由">模型路由</a><a href="?tag=Eval%20%E8%AF%84%E6%B5%8B" data-topic="Eval 评测">Eval 评测</a><a href="?tag=%E4%BA%A7%E5%93%81%E6%BC%94%E8%BF%9B" data-topic="产品演进">产品演进</a>
+            </div>
+          </div>
+          
+            <nav class="edition-jumps" aria-label="最新一期分节">
+              
+                <a href="/digest/2026-12-16/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5"><span>01</span>硬核干货与工程实践</a>
+              
+                <a href="/digest/2026-12-16/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
+              
+                <a href="/digest/2026-12-16/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
+              
+            </nav>
+          
+        </article>
+      
         <article class="edition" data-headings="一、硬核干货与论文 1. 论文《MemCtrl》：当 Agent 记忆越强，为什么越难让它「忘掉」？ 2. Eugene Yan NeurIPS 2026 主题演讲：为什么单看基准分数只是冰山一角？ 3. DeepSeek-V4.1-Flash-1214 开源发布：靠并行工具调用压穿长程耗时，公开 RSI 内部基准 二、值得延伸讨论的议题 1. 同一天三大巨头集体「逃离对话框」：实时流式控屏、手机主屏小组件与统一工作区 2. 「未来是主动的」：Cognition、Mintlify 与 LangChain 同日押注常驻目标型 Agent 三、一句话速览">
           <div class="edition-stamp">
             <time datetime="2026-12-15">2026.12.15</time>
@@ -224,16 +249,6 @@
               <a href="?tag=Agent%20%E8%AE%B0%E5%BF%86" data-topic="Agent 记忆">Agent 记忆</a><a href="?tag=Eval%20%E8%AF%84%E6%B5%8B" data-topic="Eval 评测">Eval 评测</a><a href="?tag=%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B" data-topic="开源模型">开源模型</a><a href="?tag=%E4%BA%A7%E5%93%81%E6%BC%94%E8%BF%9B" data-topic="产品演进">产品演进</a>
             </div>
           </div>
-          
-            <nav class="edition-jumps" aria-label="最新一期分节">
-              
-                <a href="/digest/2026-12-15/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
-              
-                <a href="/digest/2026-12-15/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
-              
-                <a href="/digest/2026-12-15/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
-              
-            </nav>
           
         </article>
       
