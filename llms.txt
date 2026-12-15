@@ -11,7 +11,7 @@
 - [开源项目](https://ilouis.me/projects/)
 - [关于我](https://ilouis.me/about/)
 - [原创订阅](https://ilouis.me/atom.xml)
-- [阿砚读报](https://ilouis.me/digest/)
+- [阿砚剪报](https://ilouis.me/digest/)
 
 ## 原创文章
 
@@ -31,11 +31,11 @@
 - [FFmpeg 知识点](https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/): 给视频换配音、拆帧和转码，附 Windows 下编译 Android 库的旧笔记。
 - [手动实现 ArrayList 和 HashMap](https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/): 博客的第一篇，从最基础的数组和散列表开始写起。
 
-## 阿砚读报
+## 阿砚剪报
 
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
-- [读报全文订阅](https://ilouis.me/digest/atom.xml)
+- [剪报全文订阅](https://ilouis.me/digest/atom.xml)
 - [2026-12-15 · Agent 记忆失控实测、Eugene Yan 评测反思、DeepSeek 新快模与后聊天框之战](https://ilouis.me/digest/2026-12-15/): ETH/NUS 论文 MemCtrl 揭露 Agent 记忆「记得越牢越难忘掉」，Eugene Yan 在 NeurIPS 2026 拆解 Eval 冰山与人眼审阅税，DeepSeek 开源 V4.1-Flash-1214，同日 OpenAI Skydive、Claude 手机主屏组件与常驻主动 Agent 集中落地。
 - [2026-12-15 · Markdown](https://ilouis.me/digest/2026-12-15/index.md)
 - [2026-12-14 · 先画交互原型再拆步写码、MIT 架构级 Harness 论文与 Astra 48 小时实测](https://ilouis.me/digest/2026-12-14/): Thariq 谈复杂项目为何仍忌一发入魂、MIT CSAIL 用隐状态通道突破 Harness 纯文本瓶颈、Simon Willison 与 Matt Shumer 拆解 GPT-6.3 Astra 的工程长短板，以及创业护城河危机与 Looped Transformer 讨论。
