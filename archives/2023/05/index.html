@@ -1,0 +1,190 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2023 年 5 月 · LouisShark</title>
+  <meta name="description" content="LouisShark 的个人博客。古法编程的末代信徒，Agent Harness 爱好者。分享手搓的项目和编程笔记，偶尔唠叨点 AI 的闲事。">
+  <meta name="author" content="LouisShark">
+  <link rel="canonical" href="https://ilouis.me/archives/2023/05/">
+  
+  
+  
+  <meta property="og:title" content="2023 年 5 月 · LouisShark">
+  <meta property="og:description" content="LouisShark 的个人博客。古法编程的末代信徒，Agent Harness 爱好者。分享手搓的项目和编程笔记，偶尔唠叨点 AI 的闲事。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ilouis.me/archives/2023/05/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2023 年 5 月 · LouisShark">
+  <meta name="twitter:description" content="LouisShark 的个人博客。古法编程的末代信徒，Agent Harness 爱好者。分享手搓的项目和编程笔记，偶尔唠叨点 AI 的闲事。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" aria-current="page">归档</a>
+    
+      <a href="/digest/" >读报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main"><div class="narrow subpage archive">
+  <div class="section-bar">
+    <h1>2023 年 5 月</h1>
+    
+      <a class="see-more" href="/archives/">全部归档 <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    
+  </div>
+  <nav class="archive-links" aria-label="文章浏览方式">
+    <a href="/archives/" >全部 15 篇</a>
+    <a href="/categories/">按主题</a>
+    <a href="/tags/">标签</a>
+    <a href="/timeline/">时间线</a>
+  </nav>
+  
+    <h2 class="year"><a href="/archives/2023/">2023</a></h2>
+    
+    
+<a class="archive-line" href="/2023/05/08/are-llm-emergent-abilities-a-mirage/">
+  <time datetime="2023-05-07T20:03:07.000Z">05-08</time>
+  <picture class="thumb" aria-hidden="true">
+  
+    
+      <source type="image/avif" srcset="/images/tiles/13-small.avif">
+    
+    <img src="/images/tiles/13.webp" loading="lazy" decoding="async" fetchpriority="low" alt="">
+  
+</picture>
+
+  <strong>AI 大模型的涌现能力是空中楼阁？</strong><span class="topic">AI</span>
+</a>
+
+  
+  
+</div>
+
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/atom.xml">RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,354 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI 大模型的涌现能力是空中楼阁？ · LouisShark</title>
+  <meta name="description" content="围绕《Are Emergent Abilities of Large Language Models a Mirage?》与 Jason Wei 的回应，从评估指标、坐标轴刻度、采样密度与思维链四个维度讨论大模型涌现能力是不是假象。">
+  <meta name="author" content="LouisShark">
+  <link rel="canonical" href="https://ilouis.me/2023/05/08/are-llm-emergent-abilities-a-mirage/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI 大模型的涌现能力是空中楼阁？","description":"围绕《Are Emergent Abilities of Large Language Models a Mirage?》与 Jason Wei 的回应，从评估指标、坐标轴刻度、采样密度与思维链四个维度讨论大模型涌现能力是不是假象。","datePublished":"2023-05-08T04:03:07.000+08:00","dateModified":"2023-05-08T04:03:07.000+08:00","author":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"mainEntityOfPage":"https://ilouis.me/2023/05/08/are-llm-emergent-abilities-a-mirage/","keywords":["AI","LLM","涌现能力"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp"}</script>
+  
+  <meta property="article:published_time" content="2023-05-08T04:03:07.000+08:00">
+  <meta property="article:modified_time" content="2023-05-08T04:03:07.000+08:00">
+  <meta property="article:tag" content="AI"><meta property="article:tag" content="LLM"><meta property="article:tag" content="涌现能力">
+  
+  <meta property="og:title" content="AI 大模型的涌现能力是空中楼阁？ · LouisShark">
+  <meta property="og:description" content="围绕《Are Emergent Abilities of Large Language Models a Mirage?》与 Jason Wei 的回应，从评估指标、坐标轴刻度、采样密度与思维链四个维度讨论大模型涌现能力是不是假象。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/2023/05/08/are-llm-emergent-abilities-a-mirage/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI 大模型的涌现能力是空中楼阁？ · LouisShark">
+  <meta name="twitter:description" content="围绕《Are Emergent Abilities of Large Language Models a Mirage?》与 Jason Wei 的回应，从评估指标、坐标轴刻度、采样密度与思维链四个维度讨论大模型涌现能力是不是假象。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" >读报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      
+      <h1>AI 大模型的涌现能力是空中楼阁？</h1>
+      
+        <div class="post-meta">
+  
+  <time datetime="2023-05-07T20:03:07.000Z"><svg class="icon icon-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>2023-05-08</time>
+  
+  <span><svg class="icon icon-clock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.1"/></svg>6 分钟</span>
+  <span class="topic">AI</span>
+</div>
+
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>文章目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%B6%8C%E7%8E%B0%E5%85%B6%E5%AE%9E%E4%BE%9D%E8%B5%96%E4%BA%86%E8%AF%84%E4%BC%B0%E7%9A%84%E6%8C%87%E6%A0%87"><span class="toc-text">涌现其实依赖了评估的指标</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%B6%8C%E7%8E%B0%E8%83%BD%E5%8A%9B%E6%98%AF%E6%9B%B2%E7%BA%BF%E5%9B%BE%E6%A8%AA%E7%BA%B5%E5%9D%90%E6%A0%87%E9%97%B4%E9%9A%94%E9%80%89%E6%8B%A9%E7%9A%84%E5%81%87%E8%B1%A1"><span class="toc-text">涌现能力是曲线图横纵坐标间隔选择的假象</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%B6%8C%E7%8E%B0%E6%98%AF%E7%94%B1%E4%BA%8E-x-%E8%BD%B4%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8F%96%E7%82%B9%E4%B8%8D%E8%B6%B3%E9%80%A0%E6%88%90%E7%9A%84"><span class="toc-text">涌现是由于 x 轴的数据取点不足造成的</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%9C%80%E5%90%8E%E4%B8%80%E7%82%B9"><span class="toc-text">最后一点</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="toc-text">参考链接</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p>“Are Emergent Abilities of Large Language Models a Mirage?” 这是前几天发的一篇论文的标题，有点标题党，文中从一些角度论证涌现其实也是线性增长的能力，并没有现在传的那么神乎其神。感性角度上我希望涌现能力是存在的而且是 Further scaling 的，未来数字永生也会存在且能在有生之年到来；理性角度我觉得这篇 paper 还是有一些偏颇且反例不全面，恰巧 Jason Wei 也对此做出了一些回应，简单介绍下，也赞同一定程度的 argue 会促进技术向前发展。</p>
+<p>多提一句，涌现能力的出现其实有重要意义，AI 可能会在某些不为人知（指未被测试到的）的方面在飞速发展，这其实很可怕。</p>
+<p>注：部分内容有个人翻译风格且随意，想了解细节可以看原文。</p>
+</blockquote>
+<h2 id="涌现其实依赖了评估的指标"><a href="#涌现其实依赖了评估的指标" class="headerlink" title="涌现其实依赖了评估的指标"></a>涌现其实依赖了评估的指标</h2><p><strong>正方：</strong></p>
+<p>涌现能力通常出现在「死板」的评估指标上，例如精确匹配或多项选择，这些指标不会给阶段性正确答案评分。例如，多步算术需要在每一步都正确，即使只有一步错误也可能导致答案错误。如果您使用「灵活」的评估指标，例如以对数概率作为评估指标来处理相同的任务，你会发现评估的准确率是线性增长而非显著跃进。</p>
+<p>多篇论文已经证实了这一点。BIG-Bench 的论文表明，对数概率作为指标的准确率在各个规模各个任务上平稳提升（参见下图），还证实了使用像 Token Edit Distance 这样的指标在加法或乘法上的性能结果会呈现出平稳的提升，而不是像最近出现的「涌现热」一般产生跃进式提升。</p>
+<p><img src="/asset/img/are-llm-emergent-abilities-a-mirage/01.png" alt="Log-likelihood per character vs effective parameter count across five tasks"></p>
+<p><strong>反方：</strong></p>
+<p>尽管有一些数据表明使用准确匹配评估指标呈现突显性能的任务在其他评估指标下性能增长较为平滑，但这仍不能反驳涌现的重要性。</p>
+<ol>
+<li>在很多任务中，我们最终还是希望建立 exact match 这样的评估指标，对不同的任务需要选择合适的评估模型。</li>
+<li>关注最能衡量我们关心行为的指标才重要，基准测试过程本质上是一个帮助研究者优化的「函数」。<ul>
+<li>人们问 ChatGPT <code>15 + 23</code> 的答案时，人们希望的答案是 38 而不是其他数字，出现的结果中哪怕 37 比 20 离 38 更近，这些更接近的答案对人们也毫无意义，对他们给出一些过程分对测试完成 task 的能力并无意义。</li>
+</ul>
+</li>
+<li>研究替代指标与我们关心的下游指标（exact match 或 multi choice）之间的关系仍然重要。<ul>
+<li>我们需要找到能帮助提升各种 task 性能曲线的指标，这非常重要，哪怕是临时的替代指标。但是目前还没有实质性的证据表明，exact match 或 multi choice 的指标可以用这种平滑的替代指标取代。并且替代指标是否可以预测 exact match 或 multi choice 类似指标的涌现的性能，目前仍然悬而未决。</li>
+</ul>
+</li>
+<li>使用替代指标（如 cross-entropy loss）导致某些 task 指标平滑但并不意味所有 task 都会发生类似的事情。</li>
+</ol>
+<h2 id="涌现能力是曲线图横纵坐标间隔选择的假象"><a href="#涌现能力是曲线图横纵坐标间隔选择的假象" class="headerlink" title="涌现能力是曲线图横纵坐标间隔选择的假象"></a>涌现能力是曲线图横纵坐标间隔选择的假象</h2><p><strong>正方：</strong></p>
+<p>如果使用对数刻度的 x 轴而不是线性刻度的 x 轴，性能曲线将会平滑。</p>
+<p><strong>反方：</strong></p>
+<p>使用对数刻度来做横坐标合理，但是使用线性刻度来看涌现的表现依旧可行。首先模型是按指数放大而不是线性放大（PaLM model sizes are 8B → 62B → 540B，factor of 8x），其次哪怕是以不太好读的方式画曲线，依旧可以看见从 7B 到 13B 性能有突增。不能简单以小模型的预测曲线来判断大模型。</p>
+<p><img src="/asset/img/are-llm-emergent-abilities-a-mirage/02.png" alt="Linear vs log x-axis scaling curves"></p>
+<p><strong>正方：</strong></p>
+<p>为什么不拟合 log-x 和 linear-y 作为坐标轴？</p>
+<p><strong>反方：</strong></p>
+<p>绘制 log-x 和 linear-y 依旧没问题，但是 log-y 的刻度需要用错误率取代准确率，因为准确率通常是 0，<code>log(0)</code> 是负无穷大。即使这样做，曲线的形状也保持不变。</p>
+<p><img src="/asset/img/are-llm-emergent-abilities-a-mirage/03.png" alt="Log-x and error-rate log-y scaling curves"></p>
+<h2 id="涌现是由于-x-轴的数据取点不足造成的"><a href="#涌现是由于-x-轴的数据取点不足造成的" class="headerlink" title="涌现是由于 x 轴的数据取点不足造成的"></a>涌现是由于 x 轴的数据取点不足造成的</h2><p><strong>正方：</strong></p>
+<p>某种意义上，涌现的定义过于绝对了（大模型的行为无法从小模型中预测），如果对 x 轴（参数数量）进行足够密集的采样，准确率的提升必然是连续或平稳的。好比一个 1000000 参数规模的模型准确率是 50%，而 1000001 参数规模的模型将具有 90% 的准确率。</p>
+<p><strong>反方：</strong></p>
+<p>虽然在理论上是合理的，但是实践中我们并没有这样细粒度的模型。假设我们能做到这样细粒度，并且放大的足够大后，准确率的提升是平稳的而不是突变的，这也仍然是一个值得注意的现象，这说明模型的性能在某些参数的阈值下提升平稳，但在某些阈值下它开始激增，就算我们推断出平稳提升的点，我们也预测不了涌现。</p>
+<h2 id="最后一点"><a href="#最后一点" class="headerlink" title="最后一点"></a>最后一点</h2><p>保持怀疑的态度是好的，但是目前看来在更多的数据支持下涌现已经是一种令人信服的现象了。并且涌现能力导致的大多结果实例都非常可靠。而且我怀疑改变评估指标或可视化性能曲线是否会使这种现象变得平滑或可预测？下文还有两个例子来自 U-shaped scaling 和 GPT-4 的论文。</p>
+<p><img src="/asset/img/are-llm-emergent-abilities-a-mirage/04.png" alt="U-shaped scaling and GPT-4 scaling examples"></p>
+<p>Chain-of-thought 的例子也表明了思维链的激励方式对模型性能的重要性。以思维链的方式回答问题对小模型用处不大，因为他模型参数小自己会把自己搞乱，但是大模型只要 think step by step，效果就是增强很多。</p>
+<p><img src="/asset/img/are-llm-emergent-abilities-a-mirage/05.png" alt="Chain-of-thought prompting vs standard prompting across model scale"></p>
+<p>其实我是更相信 Jason Wei 的说法的，最后他也希望关于 AI 方面的内容可以多一些讨论，也正是这些讨论会帮助大家更了解一些关于 AI 的知识和细节 &amp; 促进科技进步。</p>
+<h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><ul>
+<li><a href="https://arxiv.org/pdf/2304.15004.pdf">Are Emergent Abilities of Large Language Models a Mirage?（arXiv:2304.15004）</a></li>
+<li><a href="https://www.jasonwei.net/blog/common-arguments-regarding-emergent-abilities">Jason Wei Blog: Common Arguments Regarding Emergent Abilities</a></li>
+<li><a href="https://ai.googleblog.com/2022/05/language-models-perform-reasoning-via.html">Chain of Thought（Google AI Blog）</a></li>
+<li><a href="https://arxiv.org/abs/2211.02011">U-shaped scaling（arXiv:2211.02011）</a></li>
+<li><a href="https://arxiv.org/abs/2303.08774">GPT-4 Technical Report（arXiv:2303.08774）</a></li>
+<li><a href="https://openreview.net/pdf?id=yzkSU5zdwD">Emergent Abilities of Large Language Models（OpenReview）</a></li>
+</ul>
+<hr>
+<p><em>本文原发于公众号 WhisperingCode（2023-05-08）。</em></p>
+</div>
+    
+    <div class="post-end">
+      
+        <div class="tags">
+          
+            <a href="/tags/AI/"># AI</a>
+          
+            <a href="/tags/LLM/"># LLM</a>
+          
+            <a href="/tags/%E6%B6%8C%E7%8E%B0%E8%83%BD%E5%8A%9B/"># 涌现能力</a>
+          
+        </div>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="文章导航">
+      
+        <a href="/2023/03/27/try-gpt-now/"><small>下一篇</small>每个人都应该从当下开始尝试 GPT</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment"
+        data-branch="main" data-issue="">
+        <div class="discussion-bar">
+          <h2 id="comments-title">文章讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%222023%2F05%2F08%2Fare-llm-emergent-abilities-a-mirage%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="文章目录">
+      <h2>文章目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%B6%8C%E7%8E%B0%E5%85%B6%E5%AE%9E%E4%BE%9D%E8%B5%96%E4%BA%86%E8%AF%84%E4%BC%B0%E7%9A%84%E6%8C%87%E6%A0%87"><span class="toc-text">涌现其实依赖了评估的指标</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%B6%8C%E7%8E%B0%E8%83%BD%E5%8A%9B%E6%98%AF%E6%9B%B2%E7%BA%BF%E5%9B%BE%E6%A8%AA%E7%BA%B5%E5%9D%90%E6%A0%87%E9%97%B4%E9%9A%94%E9%80%89%E6%8B%A9%E7%9A%84%E5%81%87%E8%B1%A1"><span class="toc-text">涌现能力是曲线图横纵坐标间隔选择的假象</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%B6%8C%E7%8E%B0%E6%98%AF%E7%94%B1%E4%BA%8E-x-%E8%BD%B4%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8F%96%E7%82%B9%E4%B8%8D%E8%B6%B3%E9%80%A0%E6%88%90%E7%9A%84"><span class="toc-text">涌现是由于 x 轴的数据取点不足造成的</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E6%9C%80%E5%90%8E%E4%B8%80%E7%82%B9"><span class="toc-text">最后一点</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%8F%82%E8%80%83%E9%93%BE%E6%8E%A5"><span class="toc-text">参考链接</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/atom.xml">RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

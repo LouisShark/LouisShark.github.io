@@ -1,0 +1,447 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>每个人都应该从当下开始尝试 GPT · LouisShark</title>
+  <meta name="description" content="从涌现能力、校准、数据准备与 Chinchilla 缩放律拆解大语言模型为什么有效，以及 2023 年春关于 AI 商业化与 Switch Transformer 的早期思考。">
+  <meta name="author" content="LouisShark">
+  <link rel="canonical" href="https://ilouis.me/2023/03/27/try-gpt-now/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"每个人都应该从当下开始尝试 GPT","description":"从涌现能力、校准、数据准备与 Chinchilla 缩放律拆解大语言模型为什么有效，以及 2023 年春关于 AI 商业化与 Switch Transformer 的早期思考。","datePublished":"2023-03-27T02:50:28.000+08:00","dateModified":"2023-03-27T02:50:28.000+08:00","author":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"mainEntityOfPage":"https://ilouis.me/2023/03/27/try-gpt-now/","keywords":["AI","GPT","LLM"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp"}</script>
+  
+  <meta property="article:published_time" content="2023-03-27T02:50:28.000+08:00">
+  <meta property="article:modified_time" content="2023-03-27T02:50:28.000+08:00">
+  <meta property="article:tag" content="AI"><meta property="article:tag" content="GPT"><meta property="article:tag" content="LLM">
+  
+  <meta property="og:title" content="每个人都应该从当下开始尝试 GPT · LouisShark">
+  <meta property="og:description" content="从涌现能力、校准、数据准备与 Chinchilla 缩放律拆解大语言模型为什么有效，以及 2023 年春关于 AI 商业化与 Switch Transformer 的早期思考。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/2023/03/27/try-gpt-now/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="每个人都应该从当下开始尝试 GPT · LouisShark">
+  <meta name="twitter:description" content="从涌现能力、校准、数据准备与 Chinchilla 缩放律拆解大语言模型为什么有效，以及 2023 年春关于 AI 商业化与 Switch Transformer 的早期思考。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="LouisShark" href="/atom.xml">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" >读报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <div class="type-scale js-only" role="group" aria-label="正文字号">
+          
+            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
+          
+            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
+          
+            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
+          
+        </div>
+      </div>
+      
+      <h1>每个人都应该从当下开始尝试 GPT</h1>
+      
+        <div class="post-meta">
+  
+  <time datetime="2023-03-26T18:50:28.000Z"><svg class="icon icon-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>2023-03-27</time>
+  
+  <span><svg class="icon icon-clock" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.1"/></svg>8 分钟</span>
+  <span class="topic">AI</span>
+</div>
+
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>文章目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF-Large-Language-Model%EF%BC%9F"><span class="toc-text">什么是 Large Language Model？</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E5%A4%A7%E6%A8%A1%E5%9E%8B%EF%BC%9F"><span class="toc-text">为什么是大模型？</span></a>
+      
+<ol class="toc-child" style="--depth:2">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Emergent-ability%EF%BC%88%E7%BF%BB%E8%AF%91%E6%88%90%E4%B8%AD%E6%96%87%E4%B8%80%E8%88%AC%E5%8F%AB%E6%B6%8C%E5%8A%A8%E6%97%B6%E5%88%BB%EF%BC%89"><span class="toc-text">Emergent ability（翻译成中文一般叫涌动时刻）</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Calibration"><span class="toc-text">Calibration</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%A4%A7%E6%95%B0%E6%8D%AE%E9%87%8F%EF%BC%9F"><span class="toc-text">为什么要大数据量？</span></a>
+      
+<ol class="toc-child" style="--depth:2">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Data-Preparation"><span class="toc-text">Data Preparation</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%9C%A8%E5%9B%BA%E5%AE%9A%E7%9A%84%E8%BF%90%E7%AE%97%E8%B5%84%E6%BA%90%E4%B8%8B%EF%BC%8C%E8%AF%A5%E9%80%89%E6%8B%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B0%8F%E6%95%B0%E6%8D%AE%E9%87%8F-or-%E5%B0%8F%E6%A8%A1%E5%9E%8B%E5%A4%A7%E6%95%B0%E6%8D%AE%E9%87%8F%EF%BC%9F"><span class="toc-text">在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%85%B3%E4%BA%8E-AI-%E7%9A%84%E5%95%86%E4%B8%9A%E5%8C%96"><span class="toc-text">关于 AI 的商业化</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#One-More-Thing"><span class="toc-text">One More Thing</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><h2 id="什么是-Large-Language-Model？"><a href="#什么是-Large-Language-Model？" class="headerlink" title="什么是 Large Language Model？"></a>什么是 Large Language Model？</h2><blockquote>
+<p>大模型 + 大训练数据量 + 算法 &#x3D; 大力出奇迹</p>
+</blockquote>
+<h3 id="为什么是大模型？"><a href="#为什么是大模型？" class="headerlink" title="为什么是大模型？"></a>为什么是大模型？</h3><p>首先说下现在的模型本质上解决的是问答能力，Ask me everything，成为一个所有行业的通才这个是 OpenAI 选择的方向，Transformer 本质上做的是文字接龙的游戏。</p>
+<p>在 LLM 之前也有很多 AI 方向的研究，深度学习（RNN、ANN 等）等各种不同的 AI 子方向，基本上都只能成为某个垂直领域的专才，为什么这次的 LLM 能带来这么大的改变？他的模型有多大？为什么要这么大？</p>
+<h4 id="Emergent-ability（翻译成中文一般叫涌动时刻）"><a href="#Emergent-ability（翻译成中文一般叫涌动时刻）" class="headerlink" title="Emergent ability（翻译成中文一般叫涌动时刻）"></a>Emergent ability（翻译成中文一般叫涌动时刻）</h4><p>以下内容引自 <a href="https://arxiv.org/abs/2206.07682">Emergent Abilities of Large Language Models（arXiv:2206.07682）</a>。</p>
+<p>横坐标表示参数量（10M ～ 100B），纵坐标可以当成文字接龙的准确度（越高越好），random 表示随机乱猜的结果，下图分别有 8 个任务，以下几个模型分属不同公司：</p>
+<ul>
+<li>Google: LaMDA、PaLM</li>
+<li>OpenAI: GPT-3</li>
+<li>DeepMind: Gopher、Chinchilla</li>
+</ul>
+<p>可以看出在 10M-1B 之间，模型的准确率和随机回答差不多，但是<strong>一旦模型参数量达到 10B～20B 这个量级，模型好像突然间顿悟了，回答的准确率直线上升，而且不是只在某些 task 上出现</strong>。</p>
+<p><strong>Ps.</strong> 所以一开始研究的时候可能 10M-1B 之间毫无进展，导致投资人不相信你继续投入会有价值，所以我们需要关注 training 期间的解题过程。</p>
+<p><img src="/asset/img/try-gpt-now/01.png" alt="Emergent Abilities across 8 tasks"></p>
+<p>以上就会得出一个结论，<strong>模型越大，准确率越高</strong>，但是是不是有任务会因为模型越大，结果越差（Inverse Scaling Prize）呢？其实是有的，以前有个有奖活动收集了很多 distractor task，但后来 Google 用 PaLM 证实了当初的结论是因为算力太低，模型数量还太小导致的，当模型的数量大到一定程度后准确率还是会高起来的。</p>
+<p>目前已知的最大的模型就是 One More Thing 中的 Switch Transformer，可以大大减少 inference 的运算资源，并且他的参数量达到了 1.6T，快相当于十倍的 GPT-3 了。</p>
+<h4 id="Calibration"><a href="#Calibration" class="headerlink" title="Calibration"></a>Calibration</h4><p>GPT-3 的时候有很多胡言乱语的情况，其实<strong>大模型是知道自己在胡言乱语的</strong>。</p>
+<p>直译叫校准，大模型每个回答都可以评出一个信心值（模型输出不同结果都会有对应的几率，这个几率可以看成他对这个答案的信心），有篇好像是 Google 的论文发现当模型大到一定程度的时候，信心分数越高，正确率越高，大概是下图如此。</p>
+<p><img src="/asset/img/try-gpt-now/02.png" alt="Model calibration curve"></p>
+<h3 id="为什么要大数据量？"><a href="#为什么要大数据量？" class="headerlink" title="为什么要大数据量？"></a>为什么要大数据量？</h3><p>引用：<a href="https://arxiv.org/abs/2011.04946">arXiv:2011.04946</a>。</p>
+<p>AI 的知识水平可以分为两块，一块是世界知识，一块是语言知识。</p>
+<blockquote>
+<p>举个例子：我被冰块烫了手。</p>
+<p>从语法上来说，这是一句没有语病的话。但是不符合世界的 common sense。</p>
+</blockquote>
+<p>世界的 common sense 就属于世界知识。一个大模型如果训练数据量小，那就相当于一个语法很好但是没有常识的人，只有给他不断 training 世界上的数据，他才是一个真实的人。</p>
+<p><strong>Ps.</strong> 此处会有中文语料的数据问题。也是目前国内爬虫团队面临的问题之一。</p>
+<p><img src="/asset/img/try-gpt-now/03.png" alt="Linguistic vs world knowledge across token scale"></p>
+<p>由上图可以看出 Winograd Coref（一种自然语言理解测试，commonsense 的训练集），在训练数据 token 量在 30B 的时候达到了很好的程度，也就是大模型对这个世界才会有正确的认识，而 10M 差不多对语义和语法的认知就差不多到顶了。</p>
+<h4 id="Data-Preparation"><a href="#Data-Preparation" class="headerlink" title="Data Preparation"></a>Data Preparation</h4><p>那么庞大的数据量不会无脑一股子丢给模型来训练，为了训练效果和效率，会经过一系列的处理，此处引用了 DeepMind 对 Gopher 模型的数据处理过程，其他模型目前也不怎么开源。</p>
+<p><img src="/asset/img/try-gpt-now/04.png" alt="DeepMind Gopher data preparation pipeline"></p>
+<p>里面会去除重复的资料、过滤对训练无关的内容、爬虫文本提取等等处理方式，别看有些操作很基础，不像 HLRF 那样会对结果的提升那么大，但是每一步都最终效果的提升都可能有 1-2 个点。</p>
+<h4 id="在固定的运算资源下，该选择大模型小数据量-or-小模型大数据量？"><a href="#在固定的运算资源下，该选择大模型小数据量-or-小模型大数据量？" class="headerlink" title="在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？"></a>在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</h4><p>引用：</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models（arXiv:2203.15556）</a></li>
+<li><a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback（arXiv:2203.02155）</a></li>
+</ul>
+<p>现实世界中运算资源和数据量也都是有限的，而且算力目前也很难在短时间再上一个档次，所以训练的大模型不会无脑上参数量或者加大数据量，上面那个 paper 的结论是在我们的算力没有提升前，我们需要更多的训练数据量。</p>
+<p><img src="/asset/img/try-gpt-now/05.png" alt="Chinchilla compute-optimal scaling curves"></p>
+<p>第一张图横坐标是模型参数量，越往右越大，纵坐标相当于效果，越低越好。</p>
+<p>第二、三张图横坐标可以看作是算力，纵坐标分别对应参数量和 token 量。</p>
+<p>上图预算的目前（Gopher 当时的算力）最佳效果应该是 63B 的参数 1.4T 的数据量。</p>
+<p>这也是为什么 Meta 开源的模型看起来参数量没那么大的原因，因为我们目前需要的是更大的训练数据量。</p>
+<p>当然也是 DeepMind 做出的实验结论。他们为了验证，又开发了一个 Chinchilla 的小模型（70B），来和 Gopher 这个大模型做对比。</p>
+<p><img src="/asset/img/try-gpt-now/06.png" alt="Parameter counts and training tokens for six language models"></p>
+<p>对应模型量应该 train 的最佳数据量，所以 GPT-3 的数据量远远达不到最佳……</p>
+<p><img src="/asset/img/try-gpt-now/07.png" alt="Chinchilla relative improvement over Gopher"></p>
+<p>蓝色的是 Chinchilla，可以看出在大部分任务情况下都是完胜 Gopher，而我们真的需要一个在所有情况下都是非常资深的人吗？</p>
+<h2 id="关于-AI-的商业化"><a href="#关于-AI-的商业化" class="headerlink" title="关于 AI 的商业化"></a>关于 AI 的商业化</h2><p>有三点思考：</p>
+<ol>
+<li>LLM 大模型本质上还是 API，用户是难以和 API 交互的，所以<strong>未来能做好用户体验的产品还是很有优势</strong>。</li>
+<li>我认为 OpenAI 增加了创业公司的技术风险（依赖外部技术），减少了垂直领域的防护墙（某些当年 NLP 等做的深入并且在垂直领域有所建树的公司）：<ul>
+<li>一般来说，创业公司风险来源于两部分，技术风险 &amp; 市场风险。</li>
+<li>OpenAI 会不会自己下场做产品，某个 A 轮融资的公司在推上问奥特曼为什么抢他们客户，包括最近的 plugins，也干掉了很多独立开发者的应用。</li>
+<li>OpenAI 的接口稳定性还是有所欠缺的，到时候会不会还是需要在宕机的时候用公司自建的模型做 backup。</li>
+</ul>
+</li>
+<li>大模型训练成本会越来越低，只有有独特数据的机构或者公司未来才能做出一些独特的模型，数据飞轮同时依赖正向反馈，提早占据市场的更有优势。</li>
+</ol>
+<p>目前有三种商业模型：</p>
+<ol>
+<li>底层基础建设<ul>
+<li>可以专注于某个垂直领域，深入挖掘行业数据，做出具有行业特色的大模型，同时也能为行业提供解决方案和服务。</li>
+<li>类似云的模式。</li>
+</ul>
+</li>
+<li>应用端</li>
+<li>为 AIGC 行业提供服务的相关企业，实现不同 AI 框架之间能力的转换，例如从 PyTorch 到 TensorFlow 等。</li>
+</ol>
+<h2 id="One-More-Thing"><a href="#One-More-Thing" class="headerlink" title="One More Thing"></a>One More Thing</h2><p>最近有人根据 GPT-4 分析返回的延时，觉得可能 OpenAI 使用了 <code>Switch Transformer</code>。</p>
+<p>Switch Transformer 是一种 Transformer 模型的变体，它的主要特点是使用了一种称为 “Mixture of Experts”（MoE）的机制。这种机制允许模型拥有多个「专家」模块，每个专家模块可以专门处理某类输入。在实践中，Switch Transformer 模型通常包含数百或数千个这样的专家模块。这使得模型可以在保持高计算效率的同时提高模型容量和表达能力。</p>
+<p>在传统的 Transformer 模型中，模型的每一层都会对输入进行处理。然而，在 Switch Transformer 中，输入数据会被路由到一个或多个专家模块进行处理，而不是通过所有的层。这个路由过程由一个称为 “Switch” 的机制控制，该机制决定了每个输入片段应该发送到哪些专家模块进行处理。</p>
+<p>Switch Transformer 的优点之一是它可以极大地扩展模型的规模，同时避免了传统 Transformer 模型的线性计算成本增长。这使得 Switch Transformer 成为大规模自然语言处理任务的理想选择。</p>
+<p>值得注意的是，Switch Transformer 的概念是在 2021 年的论文 <em>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity</em> 中首次提出的。这篇论文由 Google Research 的团队撰写。</p>
+<p>最近还看见 Toolformer，感兴趣的可以找论文看看。</p>
+<p><a href="https://www.cursor.so/">cursor.so</a> 据说集成了 GPT-4，目前可白嫖尝试。</p>
+<hr>
+<p><em>本文原发于公众号 WhisperingCode（2023-03-27），原公众号题图由 Midjourney 生成。</em></p>
+</div>
+    
+    <div class="post-end">
+      
+        <div class="tags">
+          
+            <a href="/tags/AI/"># AI</a>
+          
+            <a href="/tags/GPT/"># GPT</a>
+          
+            <a href="/tags/LLM/"># LLM</a>
+          
+        </div>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="文章导航">
+      
+        <a href="/2023/05/08/are-llm-emergent-abilities-a-mirage/"><small>上一篇</small>AI 大模型的涌现能力是空中楼阁？</a>
+      
+        <a href="/2018/06/09/kotlin-academy-s-trouble/"><small>下一篇</small>Kotlin Academy’s Trouble</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment"
+        data-branch="main" data-issue="">
+        <div class="discussion-bar">
+          <h2 id="comments-title">文章讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%222023%2F03%2F27%2Ftry-gpt-now%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="文章目录">
+      <h2>文章目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF-Large-Language-Model%EF%BC%9F"><span class="toc-text">什么是 Large Language Model？</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E5%A4%A7%E6%A8%A1%E5%9E%8B%EF%BC%9F"><span class="toc-text">为什么是大模型？</span></a>
+      
+<ol class="toc-child" style="--depth:2">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Emergent-ability%EF%BC%88%E7%BF%BB%E8%AF%91%E6%88%90%E4%B8%AD%E6%96%87%E4%B8%80%E8%88%AC%E5%8F%AB%E6%B6%8C%E5%8A%A8%E6%97%B6%E5%88%BB%EF%BC%89"><span class="toc-text">Emergent ability（翻译成中文一般叫涌动时刻）</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Calibration"><span class="toc-text">Calibration</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%A4%A7%E6%95%B0%E6%8D%AE%E9%87%8F%EF%BC%9F"><span class="toc-text">为什么要大数据量？</span></a>
+      
+<ol class="toc-child" style="--depth:2">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Data-Preparation"><span class="toc-text">Data Preparation</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%9C%A8%E5%9B%BA%E5%AE%9A%E7%9A%84%E8%BF%90%E7%AE%97%E8%B5%84%E6%BA%90%E4%B8%8B%EF%BC%8C%E8%AF%A5%E9%80%89%E6%8B%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B0%8F%E6%95%B0%E6%8D%AE%E9%87%8F-or-%E5%B0%8F%E6%A8%A1%E5%9E%8B%E5%A4%A7%E6%95%B0%E6%8D%AE%E9%87%8F%EF%BC%9F"><span class="toc-text">在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%85%B3%E4%BA%8E-AI-%E7%9A%84%E5%95%86%E4%B8%9A%E5%8C%96"><span class="toc-text">关于 AI 的商业化</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#One-More-Thing"><span class="toc-text">One More Thing</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/atom.xml">RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -15,6 +15,8 @@
 
 ## 原创文章
 
+- [AI 大模型的涌现能力是空中楼阁？](https://ilouis.me/2023/05/08/are-llm-emergent-abilities-a-mirage/): 围绕《Are Emergent Abilities of Large Language Models a Mirage?》与 Jason Wei 的回应，从评估指标、坐标轴刻度、采样密度与思维链四个维度讨论大模型涌现能力是不是假象。
+- [每个人都应该从当下开始尝试 GPT](https://ilouis.me/2023/03/27/try-gpt-now/): 从涌现能力、校准、数据准备与 Chinchilla 缩放律拆解大语言模型为什么有效，以及 2023 年春关于 AI 商业化与 Switch Transformer 的早期思考。
 - [Kotlin Academy’s Trouble](https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/): x ?: 0 + y，先算哪边？来试试 14 道 Kotlin 易错题。
 - [Kotlin 的柯里化](https://ilouis.me/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/): 打个日志就要传三个参数？试试拆成三个函数。
 - [Binder 随意记录](https://ilouis.me/2017/12/12/Binder/): Linux 已经有管道和 Socket，Android 为什么还要用 Binder？
