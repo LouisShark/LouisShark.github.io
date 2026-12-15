@@ -245,7 +245,7 @@
   const expand = comments.querySelector('button');
   const thread = document.getElementById('comment-thread');
   const article = new URL(canonical);
-  // Only the canonical origin is allowed to submit by the repository's beaudar.json.
+  // Only the canonical origin is allowed by the repository's utterances.json.
   if (location.origin !== article.origin || !expand) {
     const live = document.createElement('a');
     live.href = new URL('#comments', article).href;
@@ -268,9 +268,8 @@
     // Preserve the editor (and any draft) across collapse and reopen.
     if (thread.hidden || thread.childElementCount) return;
     const script = document.createElement('script');
-    script.src = 'https://beaudar.lipk.org/client.js';
+    script.src = 'https://utteranc.es/client.js';
     script.setAttribute('repo', comments.dataset.repo);
-    script.setAttribute('branch', comments.dataset.branch);
     if (comments.dataset.label) script.setAttribute('label', comments.dataset.label);
     if (comments.dataset.issue) {
       script.setAttribute('issue-number', comments.dataset.issue);
@@ -279,9 +278,6 @@
       script.setAttribute('issue-term', location.pathname === article.pathname ? 'pathname' : article.pathname.slice(1));
     }
     script.setAttribute('theme', document.documentElement.dataset.mode === 'dark' ? 'github-dark' : 'github-light');
-    script.setAttribute('keep-theme', 'false');
-    script.setAttribute('input-position', 'top');
-    script.setAttribute('comment-order', 'desc');
     script.crossOrigin = 'anonymous';
     script.async = true;
     script.onerror = () => {
@@ -293,7 +289,7 @@
   }
   expand.addEventListener('click', loadComments);
   // The client consumes its own OAuth callback and removes the parameter.
-  if (new URLSearchParams(location.search).has('beaudar')) {
+  if (new URLSearchParams(location.search).has('utterances')) {
     loadComments();
     comments.scrollIntoView();
   }

@@ -12,11 +12,19 @@ function announce(message) {
   const root = document.documentElement;
   const toggle = document.querySelector('.switch-mode');
   const media = matchMedia('(prefers-color-scheme: dark)');
+  const thread = document.getElementById('comment-thread');
+  function syncCommentTheme() {
+    thread?.querySelector('.utterances-frame')?.contentWindow?.postMessage({
+      type: 'set-theme', theme: root.dataset.mode === 'dark' ? 'github-dark' : 'github-light'
+    }, 'https://utteranc.es');
+  }
+  // A change during the lazy load can arrive before the frame is listening.
+  thread?.addEventListener('load', event => {
+    if (event.target.matches('.utterances-frame')) syncCommentTheme();
+  }, true);
   function setMode(mode) {
     root.dataset.mode = mode;
-    document.querySelector('#comment-thread .beaudar-frame')?.contentWindow?.postMessage({
-      type: 'set-theme', theme: mode === 'dark' ? 'github-dark' : 'github-light'
-    }, 'https://beaudar.lipk.org');
+    syncCommentTheme();
     toggle.title = mode === 'dark' ? '切换到白天' : '切换到夜晚';
     toggle.setAttribute('aria-label', toggle.title);
   }
