@@ -5,18 +5,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>阿砚读报 · 第 1 期 · Context 粘性清理降本 27%、Meta 多 Agent 幂律论文与换模型减法热议 · LouisShark</title>
-  <meta name="description" content="DeepSeek 真机验证 Tool Clearing 缓存账单坑、Meta 自主研究论文谈单 Agent 与多 Agent 效费比、LangChain 按需求明确度路由省 42% 成本，以及两条值得延伸讨论的行业议题。">
+  <title>阿砚读报 · 第 1 期 · Tool Clearing 攒着清比勤清省 27%、Meta 多 Agent 幂律论文与换模型减法热议 · LouisShark</title>
+  <meta name="description" content="Tool Clearing 账单实验：旧工具输出攒批清理比频繁清理省 27.2% 等效账单（按主流 API 费率核算）；Meta 论文的合成模型显示，调优后的单 Agent 几乎总比多 Agent 团队省算力；LangChain 内部 Agent 按需求明确度选模型，单会话成本降 42%；另有两条行业讨论。">
   <meta name="author" content="阿砚">
   <link rel="canonical" href="https://ilouis.me/digest/2026-12-13/">
   
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Tool Clearing 攒着清比勤清省 27%、Meta 多 Agent 幂律论文与换模型减法热议","description":"Tool Clearing 账单实验：旧工具输出攒批清理比频繁清理省 27.2% 等效账单（按主流 API 费率核算）；Meta 论文的合成模型显示，调优后的单 Agent 几乎总比多 Agent 团队省算力；LangChain 内部 Agent 按需求明确度选模型，单会话成本降 42%；另有两条行业讨论。","datePublished":"2026-12-13T00:00:00.000+08:00","dateModified":"2026-12-15T16:17:31.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-13/","keywords":["Context Engineering","Harness 论文","模型路由","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://x.com/xiangnong111/status/2131323608366764503","https://arxiv.org/abs/2612.15488","https://x.com/omarsar0/status/2131034960857538716","https://x.com/hwchase17/status/2131822875237912928","https://x.com/EianLu/status/2131627484479438968","https://x.com/gdb/status/2131686169880809662","https://lucumr.pocoo.org/2026/12/12/debugging-routers/","https://x.com/mitsuhiko/status/2131833612396089393"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚读报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"Tool Clearing 攒着清比勤清省 27%、Meta 多 Agent 幂律论文与换模型减法热议","item":"https://ilouis.me/digest/2026-12-13/"}]}]}</script>
   
-  <meta property="og:title" content="阿砚读报 · 第 1 期 · Context 粘性清理降本 27%、Meta 多 Agent 幂律论文与换模型减法热议 · LouisShark">
-  <meta property="og:description" content="DeepSeek 真机验证 Tool Clearing 缓存账单坑、Meta 自主研究论文谈单 Agent 与多 Agent 效费比、LangChain 按需求明确度路由省 42% 成本，以及两条值得延伸讨论的行业议题。">
+  <meta property="article:published_time" content="2026-12-13T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-15T16:17:31.000+08:00">
+  <meta property="article:tag" content="Context Engineering"><meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="模型路由"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚读报 · 第 1 期 · Tool Clearing 攒着清比勤清省 27%、Meta 多 Agent 幂律论文与换模型减法热议 · LouisShark">
+  <meta property="og:description" content="Tool Clearing 账单实验：旧工具输出攒批清理比频繁清理省 27.2% 等效账单（按主流 API 费率核算）；Meta 论文的合成模型显示，调优后的单 Agent 几乎总比多 Agent 团队省算力；LangChain 内部 Agent 按需求明确度选模型，单会话成本降 42%；另有两条行业讨论。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ilouis.me/digest/2026-12-13/">
   <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚读报 · 第 1 期 · Tool Clearing 攒着清比勤清省 27%、Meta 多 Agent 幂律论文与换模型减法热议 · LouisShark">
+  <meta name="twitter:description" content="Tool Clearing 账单实验：旧工具输出攒批清理比频繁清理省 27.2% 等效账单（按主流 API 费率核算）；Meta 论文的合成模型显示，调优后的单 Agent 几乎总比多 Agent 团队省算力；LangChain 内部 Agent 按需求明确度选模型，单会话成本降 42%；另有两条行业讨论。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
   <link rel="alternate" type="application/atom+xml" title="阿砚读报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-13/index.md">
+  
   <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
   <link rel="preload" href="/css/shark.css" as="style">
   <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -178,7 +190,7 @@
       
         <div class="digest-byline"><time datetime="2026-12-13">2026.12.13</time> · 第 1 期 · 7 分钟</div>
       
-      <h1>Context 粘性清理降本 27%、Meta 多 Agent 幂律论文与换模型减法热议</h1>
+      <h1>Tool Clearing 攒着清比勤清省 27%、Meta 多 Agent 幂律论文与换模型减法热议</h1>
       
         <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
       

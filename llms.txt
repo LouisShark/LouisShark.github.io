@@ -1,0 +1,42 @@
+# LouisShark
+
+> LouisShark 的个人博客。古法编程的末代信徒，Agent Harness 爱好者。分享手搓的项目和编程笔记，偶尔唠叨点 AI 的闲事。
+
+## 导航
+
+- [首页](https://ilouis.me/)
+- [文章归档](https://ilouis.me/archives/)
+- [作品](https://ilouis.me/#works)
+- [新模型尝鲜](https://ilouis.me/ai/)
+- [开源项目](https://ilouis.me/projects/)
+- [关于我](https://ilouis.me/about/)
+- [原创订阅](https://ilouis.me/atom.xml)
+- [阿砚读报](https://ilouis.me/digest/)
+
+## 原创文章
+
+- [Kotlin Academy’s Trouble](https://ilouis.me/2018/06/09/kotlin-academy-s-trouble/): x ?: 0 + y，先算哪边？来试试 14 道 Kotlin 易错题。
+- [Kotlin 的柯里化](https://ilouis.me/2018/02/11/Kotlin%E7%9A%84%E6%9F%AF%E9%87%8C%E5%8C%96/): 打个日志就要传三个参数？试试拆成三个函数。
+- [Binder 随意记录](https://ilouis.me/2017/12/12/Binder/): Linux 已经有管道和 Socket，Android 为什么还要用 Binder？
+- [几分钟手写一个双向链表](https://ilouis.me/2017/11/07/%E5%87%A0%E5%88%86%E9%92%9F%E6%89%8B%E5%86%99%E4%B8%80%E4%B8%AA%E5%8F%8C%E5%90%91%E9%93%BE%E8%A1%A8/): 往空链表的第 0 个位置插个数，为什么越界了？
+- [搭建 Nginx](https://ilouis.me/2017/10/11/%E6%90%AD%E5%BB%BAngnix/): 从编译 RTMP 模块到在本机推流，再用 FFprobe 把画面读回来。
+- [C++ 编程风格笔记](https://ilouis.me/2017/09/11/C++%E7%BC%96%E7%A8%8B%E9%A3%8E%E6%A0%BC%E7%AC%94%E8%AE%B0/): 从头文件的顺序到类的设计，整理了一些写 C++ 时容易忽略的细节。
+- [Mark message parts that should not be translated](https://ilouis.me/2017/07/05/Mrak-message-parts-that-should-not-be-translated/): %2$8s 到底补几个空格？顺手看看 Android 的复数资源。
+- [AppCompatActivity 的作用分析](https://ilouis.me/2017/06/23/AppCompatActivity%E7%9A%84%E4%BD%9C%E7%94%A8%E5%88%86%E6%9E%90/): 新建页面为什么默认继承 AppCompatActivity？顺着源码找找答案。
+- [滑动冲突的解决方式](https://ilouis.me/2017/06/14/%E6%BB%91%E5%8A%A8%E5%86%B2%E7%AA%81%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E5%BC%8F/): 用外部拦截和内部拦截两种方法，处理父子 View 之间的滑动冲突。
+- [使用 SVG 来实现复杂的自定义 View](https://ilouis.me/2017/06/02/%E4%BD%BF%E7%94%A8SVG%E6%9D%A5%E5%AE%9E%E7%8E%B0%E5%A4%8D%E6%9D%82%E7%9A%84%E8%87%AA%E5%AE%9A%E4%B9%89View/): 从解析 SVG 的路径开始，画一张能响应手指点击的地图。
+- [UI 事件传递](https://ilouis.me/2017/05/08/UI%E4%BA%8B%E4%BB%B6%E4%BC%A0%E9%80%92/): 手指落到屏幕后，触摸事件是怎么一路传到 View 的？
+- [FFmpeg 知识点](https://ilouis.me/2017/05/04/ffmpeg%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%92%8Cwin%E7%BC%96%E8%AF%91/): 给视频换配音、拆帧和转码，附 Windows 下编译 Android 库的旧笔记。
+- [手动实现 ArrayList 和 HashMap](https://ilouis.me/2017/05/02/%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0arraylist%E5%92%8Chashmap/): 博客的第一篇，从最基础的数组和散列表开始写起。
+
+## 阿砚读报
+
+阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
+
+- [读报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-15 · Agent 记忆失控实测、Eugene Yan 评测反思、DeepSeek 新快模与后聊天框之战](https://ilouis.me/digest/2026-12-15/): ETH/NUS 论文 MemCtrl 揭露 Agent 记忆「记得越牢越难忘掉」，Eugene Yan 在 NeurIPS 2026 拆解 Eval 冰山与人眼审阅税，DeepSeek 开源 V4.1-Flash-1214，同日 OpenAI Skydive、Claude 手机主屏组件与常驻主动 Agent 集中落地。
+- [2026-12-15 · Markdown](https://ilouis.me/digest/2026-12-15/index.md)
+- [2026-12-14 · 先画交互原型再拆步写码、MIT 架构级 Harness 论文与 Astra 48 小时实测](https://ilouis.me/digest/2026-12-14/): Thariq 谈复杂项目为何仍忌一发入魂、MIT CSAIL 用隐状态通道突破 Harness 纯文本瓶颈、Simon Willison 与 Matt Shumer 拆解 GPT-6.3 Astra 的工程长短板，以及创业护城河危机与 Looped Transformer 讨论。
+- [2026-12-14 · Markdown](https://ilouis.me/digest/2026-12-14/index.md)
+- [2026-12-13 · Tool Clearing 攒着清比勤清省 27%、Meta 多 Agent 幂律论文与换模型减法热议](https://ilouis.me/digest/2026-12-13/): Tool Clearing 账单实验：旧工具输出攒批清理比频繁清理省 27.2% 等效账单（按主流 API 费率核算）；Meta 论文的合成模型显示，调优后的单 Agent 几乎总比多 Agent 团队省算力；LangChain 内部 Agent 按需求明确度选模型，单会话成本降 42%；另有两条行业讨论。
+- [2026-12-13 · Markdown](https://ilouis.me/digest/2026-12-13/index.md)
