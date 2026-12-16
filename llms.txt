@@ -36,6 +36,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-17 · LangChain raven-1、AnchorOpt 与 Gemini Titanium](https://ilouis.me/digest/2026-12-17/): LangChain 发布轨迹评测模型 raven-1，内部基准达 Claude Opus 5.5 约九成分数、官方概称成本约 1/450；IBM 与 MIT 提出 AnchorOpt；Google 发布 Gemini Titanium 与全双工 Gemini Live Duplex 1。
+- [2026-12-17 · Markdown](https://ilouis.me/digest/2026-12-17/index.md)
 - [2026-12-16 · Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval](https://ilouis.me/digest/2026-12-16/): Anthropic 研究所披露内部平台同时运行约 4.3 万个 Agent 并提出团队扩展因子；Google 发布多模态决策模型 Gemini Decision 2；Claude Code 公测 /eval-builder；Rogo 公开面向 Agent 的六问间距树，多人协作路线同日分化。
 - [2026-12-16 · Markdown](https://ilouis.me/digest/2026-12-16/index.md)
 - [2026-12-15 · Agent 记忆失控实测、Eugene Yan 评测反思、DeepSeek 新快模与后聊天框之战](https://ilouis.me/digest/2026-12-15/): ETH/NUS 论文 MemCtrl 揭露 Agent 记忆「记得越牢越难忘掉」，Eugene Yan 在 NeurIPS 2026 拆解 Eval 冰山与人眼审阅税，DeepSeek 开源 V4.1-Flash-1214，同日 OpenAI Skydive、Claude 手机主屏组件与常驻主动 Agent 集中落地。

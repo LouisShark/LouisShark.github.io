@@ -1,0 +1,558 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>阿砚剪报 · 第 5 期 · LangChain raven-1、AnchorOpt 与 Gemini Titanium · LouisShark</title>
+  <meta name="description" content="LangChain 发布轨迹评测模型 raven-1，内部基准达 Claude Opus 5.5 约九成分数、官方概称成本约 1/450；IBM 与 MIT 提出 AnchorOpt；Google 发布 Gemini Titanium 与全双工 Gemini Live Duplex 1。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-17/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"LangChain raven-1、AnchorOpt 与 Gemini Titanium","description":"LangChain 发布轨迹评测模型 raven-1，内部基准达 Claude Opus 5.5 约九成分数、官方概称成本约 1/450；IBM 与 MIT 提出 AnchorOpt；Google 发布 Gemini Titanium 与全双工 Gemini Live Duplex 1。","datePublished":"2026-12-17T00:00:00.000+08:00","dateModified":"2026-12-17T07:46:03.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-17/","keywords":["Eval 评测","Harness 论文","Agent 工作流","产品演进"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories","https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories","https://x.com/LangChain/status/2133256911893983259","https://x.com/hwchase17/status/2133260418638622734","https://arxiv.org/abs/2612.25069","https://x.com/omarsar0/status/2133230986125332589","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/","https://x.com/GoogleDeepMind/status/2133231054593167371","https://x.com/OfficialLoganK/status/2133236655821869218","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/","https://x.com/GoogleDeepMind/status/2133291643482599751","https://x.com/OfficialLoganK/status/2133291819282886742","https://talosengine.ai/","https://talosengine.ai/determinism/","https://x.com/SeanPinnock/status/2132888284900606079","https://x.com/SeanPinnock/status/2133236166736400536","https://x.com/SeanPinnock/status/2133032699916853716","https://paper.design/blog/components","https://x.com/stephenhaney/status/2132886764851462572","https://x.com/thdxr/status/2132575280967393505","https://x.com/levie/status/2133084083085312409","https://x.com/charliermarsh/status/2132941377189110236","https://x.com/simonw/status/2133049126451544567","https://x.com/OpenAIDevs/status/2133268232807358505","https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra","https://ai.google/static/documents/AIinScience2.0.pdf","https://x.com/alexolegimas/status/2132862616380825996","https://x.com/emollick/status/2133041357723664392","https://claude.com/resources/articles/claude-for-microsoft-365-enterprise","https://x.com/claudeai/status/2133249367868092649"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"LangChain raven-1、AnchorOpt 与 Gemini Titanium","item":"https://ilouis.me/digest/2026-12-17/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-17T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-17T07:46:03.000+08:00">
+  <meta property="article:tag" content="Eval 评测"><meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="产品演进">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 5 期 · LangChain raven-1、AnchorOpt 与 Gemini Titanium · LouisShark">
+  <meta property="og:description" content="LangChain 发布轨迹评测模型 raven-1，内部基准达 Claude Opus 5.5 约九成分数、官方概称成本约 1/450；IBM 与 MIT 提出 AnchorOpt；Google 发布 Gemini Titanium 与全双工 Gemini Live Duplex 1。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-17/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 5 期 · LangChain raven-1、AnchorOpt 与 Gemini Titanium · LouisShark">
+  <meta name="twitter:description" content="LangChain 发布轨迹评测模型 raven-1，内部基准达 Claude Opus 5.5 约九成分数、官方概称成本约 1/450；IBM 与 MIT 提出 AnchorOpt；Google 发布 Gemini Titanium 与全双工 Gemini Live Duplex 1。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-17/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader digest-issue">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-17">2026.12.17</time> · 第 5 期 · 15 分钟</div>
+      
+      <h1>LangChain raven-1、AnchorOpt 与 Gemini Titanium</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-LangChain-%E5%8F%91%E5%B8%83-raven-1%EF%BC%9A%E7%99%BE%E4%B8%87-token-%E7%BA%A7-Agent-%E8%BD%A8%E8%BF%B9%E4%B8%93%E7%94%A8%E8%AF%84%E6%B5%8B%E6%A8%A1%E5%9E%8B"><span class="toc-num">01</span> <span class="toc-text">LangChain 发布 raven-1：百万 token 级 Agent 轨迹专用评测模型</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-IBM-Research-%C3%97-MIT-%E8%AE%BA%E6%96%87-AnchorOpt%EF%BC%9A%E5%9C%A8%E8%BF%90%E8%A1%8C%E6%97%B6%E8%BE%B9%E7%95%8C%E5%AD%A6%E5%B1%80%E9%83%A8%E6%8E%A7%E5%88%B6%E5%99%A8%EF%BC%8C%E6%9B%BF%E4%BB%A3%E6%95%B4%E5%A5%97%E6%BA%90%E7%A0%81%E8%87%AA%E6%94%B9"><span class="toc-num">02</span> <span class="toc-text">IBM Research × MIT 论文 AnchorOpt：在运行时边界学局部控制器，替代整套源码自改</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Google-DeepMind-%E5%8F%91%E5%B8%83-Gemini-Titanium%EF%BC%9A%E7%BD%91%E5%AE%89%E4%B8%93%E7%94%A8%E6%A8%A1%E5%9E%8B%EF%BC%8CGray-Swan-2-0-%E9%97%B4%E6%8E%A5%E6%B3%A8%E5%85%A5%E6%94%BB%E5%87%BB%E6%88%90%E5%8A%9F%E7%8E%87-ASR-15-%E9%99%8D%E8%87%B3-0-3"><span class="toc-num">03</span> <span class="toc-text">Google DeepMind 发布 Gemini Titanium：网安专用模型，Gray Swan 2.0 间接注入攻击成功率 ASR@15 降至 0.3%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Google-DeepMind-%E5%8F%91%E5%B8%83-Gemini-Live-1-%E4%B8%8E-Gemini-Live-Duplex-1%EF%BC%9A%E5%85%A8%E5%8F%8C%E5%B7%A5%E7%9C%8B%E5%90%AC%E8%AF%B4%EF%BC%8C%E5%91%BD%E4%B8%AD%E7%BC%93%E5%AD%98%E7%9A%84%E8%BE%93%E5%85%A5-token-%E4%BA%AB-95-%E6%8A%98%E6%89%A3"><span class="toc-num">04</span> <span class="toc-text">Google DeepMind 发布 Gemini Live 1 与 Gemini Live Duplex 1：全双工看听说，命中缓存的输入 token 享 95% 折扣</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E3%80%8C%E4%B8%BA-Agent-%E9%87%8D%E9%80%A0%E8%BD%AF%E4%BB%B6%E3%80%8D%E8%BF%9B%E5%85%A5%E5%AE%9E%E4%BD%9C%E6%9C%9F%EF%BC%9A%E4%BB%8E-Rust-%E6%B8%B8%E6%88%8F%E5%BC%95%E6%93%8E-Talos-Engine-%E5%88%B0-JSX-%E5%8E%9F%E7%94%9F%E7%94%BB%E5%B8%83-Paper-Components"><span class="toc-text">「为 Agent 重造软件」进入实作期：从 Rust 游戏引擎 Talos Engine 到 JSX 原生画布 Paper Components</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong>：2026 年 12 月 16 日，LangChain 发布轨迹评测模型 raven-1，Google DeepMind 连发 Gemini Titanium 与全双工 Gemini Live Duplex 1；前一日 IBM 与 MIT 发表 AnchorOpt，Agent 原生工具重构升温。</p>
+</blockquote>
+<hr>
+<h2 id="一、硬核干货与论文"><a href="#一、硬核干货与论文" class="headerlink" title="一、硬核干货与论文"></a>一、硬核干货与论文</h2><h3 id="1-LangChain-发布-raven-1：百万-token-级-Agent-轨迹专用评测模型"><a href="#1-LangChain-发布-raven-1：百万-token-级-Agent-轨迹专用评测模型" class="headerlink" title="1. LangChain 发布 raven-1：百万 token 级 Agent 轨迹专用评测模型"></a>1. LangChain 发布 <code>raven-1</code>：百万 token 级 Agent 轨迹专用评测模型</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Ankush Gola, Eugene Yurtsev, Nick Hollon（LangChain Labs，2026 年 12 月 16 日）· <a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories" target="_blank" rel="noopener noreferrer">官方发布博</a> · <a href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories" target="_blank" rel="noopener noreferrer">技术架构详解</a> · <code>@LangChain</code> <a href="https://x.com/LangChain/status/2133256911893983259" target="_blank" rel="noopener noreferrer">发布帖</a> · <code>@hwchase17</code> <a href="https://x.com/hwchase17/status/2133260418638622734" target="_blank" rel="noopener noreferrer">转发帖</a></li>
+<li><strong>标签</strong>：<code>Eval 评测</code> <code>Harness 工程</code> <code>模型路由</code></li>
+</ul>
+<p>LangChain Labs 于 2026 年 12 月 16 日发布轨迹评测模型 <strong>raven-1</strong>，支持最长 <strong>500 万 token</strong>；内部 27 题综合分 <strong>77.3</strong>，每千条轨迹估算 <strong>$1.14</strong>，相当于 <code>Claude Opus 5.5</code> 约九成分数、列值约 <strong>1/436</strong>（官方概称 1/450）。</p>
+<p>长程 Agent 生产轨迹会出现超百万 token 的长尾样本（LangChain 抽样 7 个内部 Agent 的 700 条线程中，22 条超 100 万 token，最长 660 万），通用决策模型截断长上下文易丢线索。<strong>raven-1</strong> 用两阶段架构拆解这一瓶颈：</p>
+<ul>
+<li><strong>70M 投影模型先扫全轨</strong>：按 128 token 分块通读完整轨迹并按评测问题打分，按原序挑出高相关片段填入窗口（示例将 23,300 token 压至 1,400 token），绕开机械截断。</li>
+<li><strong>剪层 MoE 决策模型非对称算力</strong>：底座改自 <code>Qwen3.6-35B-A3B</code>（从 40 层裁去 8 层），读轨迹每 token 仅激活 <strong>4 个</strong>路由专家、读问题激活 <strong>8 个</strong>，单次请求复用轨迹 KV Cache 并行答多题。</li>
+<li><strong>训练语料与证据溯源</strong>：决策模型用 <strong>385,200</strong> 条问答训练（83% 来自 NVIDIA 公开数据集 <code>Open-SWE-Traces</code> 与 <code>Nemotron-SFT-Agentic-v4</code>），未用客户轨迹并满足零留存（ZDR）；输出附带 JSONPath 与字符偏移，内部评测 <strong>74.8%</strong> 证据片段命中参考证据。</li>
+<li><strong>定价与接入</strong>：首发定价 <strong>$0.00075/次请求 + $0.0025/百万输入 token</strong>（超 200K 部分按标准价 20% 计费），LangSmith 在 2026 年 12 月 31 日前免费，亦支持 OpenRouter 调用 <code>langchain/raven-1</code>，原生兼容 OpenAI、Anthropic 与 ATIF 格式。</li>
+</ul>
+<p>上述 <strong>77.3</strong> 的 27 题综合分与成本对比均出自 LangChain 内部 6 个 Agent 的 23,767 条问答基准（轨迹中位数 72K、95 分位 1.6M token）及按目录价估算口径（<code>Claude Opus 5.5</code> 得分 <strong>85.3</strong>、每千条轨迹 <strong>$497</strong>，与 <code>$1.14</code> 列值比为 436 倍，官方概称约 450 倍）。近似成本下标准版 <code>Jev 1.14</code> 低 4.9 分；<code>Liquid d1.3-ultra</code> 总分高 1.0 分但在百万 token 以上切片分数与成本均落后于 <strong>raven-1</strong>；长上下文 <code>Jev 1.14</code> 与 <code>Opus 5.5</code> 在百万 token 以上分数更高但明显更贵。</p>
+<blockquote>
+<p><strong>工程启发</strong>：对照前一日 Google 的 <code>Gemini Decision 2</code>（256K 窗口、$0.10/百万输入 token），线上自动评测正分化为「中短窗口单次前向判别」与「超长轨迹先投影再判别」两层；LangChain 技术报告里按单卡 $4/小时与 50% 繁忙率倒推 3.6B 活跃参数上限的算账框架，同样适用于团队自建小评测模型选型。</p>
+</blockquote>
+<hr>
+<h3 id="2-IBM-Research-×-MIT-论文-AnchorOpt：在运行时边界学局部控制器，替代整套源码自改"><a href="#2-IBM-Research-×-MIT-论文-AnchorOpt：在运行时边界学局部控制器，替代整套源码自改" class="headerlink" title="2. IBM Research × MIT 论文 AnchorOpt：在运行时边界学局部控制器，替代整套源码自改"></a>2. IBM Research × MIT 论文 <code>AnchorOpt</code>：在运行时边界学局部控制器，替代整套源码自改</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Wei Sun, Tenzin Gyaltsen, Ruofeng Liu, Linh Tran（IBM Research &amp; MIT，2026 年 12 月 15 日）· <a href="https://arxiv.org/abs/2612.25069" target="_blank" rel="noopener noreferrer">论文原文（arXiv:2612.25069）</a> · <code>@omarsar0</code> <a href="https://x.com/omarsar0/status/2133230986125332589" target="_blank" rel="noopener noreferrer">解读帖</a></li>
+<li><strong>标签</strong>：<code>Harness 论文</code> <code>Agent 记忆</code> <code>Eval 评测</code></li>
+</ul>
+<p>IBM Research 与 MIT 于 2026 年 12 月 15 日发表 <em>AnchorOpt: Structured Runtime Optimization in Agent Harnesses</em>（<code>arXiv:2612.25069</code>），在固定循环边界学局部控制器，条件判定仅约 <strong>4 微秒</strong>。</p>
+<p>开放式源码自改搜索空间过大且易引入副作用。<strong>AnchorOpt</strong> 将控制限定在<strong>生成前</strong>、<strong>生成后执行前</strong>与<strong>执行后</strong>三道边界，只允许透传、重提示、拦截、替换、转换五类算子：先从残余失败反向定位决策点，先搜策略、搜不动再扩信号，最后逐条装入并按边际收益（<code>Δ_train &gt; 0</code> 且 <code>Δ_dev ≥ 0</code>）验收。</p>
+<ul>
+<li><strong>落地稳定性高于开放式自改</strong>：在 BFCL v4 Agent Memory 的 6 个宿主模型中，<code>Self-Harness</code> 仅在 2 个上产生有效改动，其余 4 个退回原生 Harness <code>H₀</code>。在 <code>MiniMax M2.5</code> 上 <code>Self-Harness</code> 退回原版，<strong>AnchorOpt</strong> 将严格测试成功率由 <strong>42.7%</strong> 提至 <strong>46.7%</strong>（+4.0 个百分点）；在 <code>Gemma 4 12B</code>（5 轮均值）上由 <strong>19.0%</strong> 提至 <strong>30.0%</strong>。</li>
+<li><strong>AppWorld 表现</strong>：在 AppWorld 的 <code>Granite 4.1-30B</code> 上，全局提示词优化 <code>GEPA</code> 与 <code>Self-Harness</code> 均退回原版，<strong>AnchorOpt</strong> 将测试任务目标完成率（TGC）从 <strong>26.7%</strong> 提至 <strong>30.0%</strong>（+3.3 个百分点）。</li>
+<li><strong>与全局提示词优化 <code>GEPA</code> 互补</strong>：在 <code>MiniMax M2.5</code> 的 BFCL 测试集上，<code>GEPA</code> 达 <strong>58.7%</strong> 高于单用 <strong>AnchorOpt</strong> 的 46.7%；但在 <code>Qwen3.6-35B</code> 上 <code>GEPA</code> 导致递归摘要（7/20→17/20）与键值记忆（3/24→2/24）此消彼长。将冻结 <code>GEPA</code> 与 <strong>AnchorOpt</strong> 直接组合后，<code>Gemma 4 12B</code> 单次随机执行命中升至 <strong>38/84</strong>（单用各 25/84 与 27/84）；<code>Granite 4.2-30B</code> 升至 <strong>36/84</strong>（单用 <code>GEPA</code> 为 30/84，新增 6 例的配对自助法 95% 区间 <code>[-2, +14]</code> 未达统计显著）。</li>
+<li><strong>重复稳定性与推理代价</strong>：在 <code>τ-bench</code> 航空任务（<code>Granite 4.1-30B</code>，n=20）上，<strong>AnchorOpt</strong> 将单次通过率 <code>pass¹</code> 从 <strong>18.8%</strong> 提至 <strong>35.0%</strong>、4 次全过率 <code>pass⁴</code> 从 <strong>0.0%</strong> 提至 <strong>35.0%</strong>（9 组格点均值 <code>pass¹</code> +3.6 个百分点）。离线可用强模型（如 <code>Claude Opus 5</code>）归因提议，上线不再调用强模型，但触发额外检索与校验会使 3 个 BFCL 宿主输入 token 增 <strong>18%–43%</strong>。</li>
+</ul>
+<p>论文同样划清了边界：<strong>AnchorOpt</strong> 不改造底层记忆或编排架构，在 <code>Qwen3.6-35B</code> 的 BFCL 与 AppWorld 上均未能找出优于 <code>H₀</code> 的控制器；跨模型零样本迁移也不普适（<code>Granite 4.2-30B</code> 的 11 条控制器迁到 <code>Gemma 4 12B</code> 涨 19.0 个百分点，迁到 <code>Qwen3.6-35B</code> 测试净增 0.0）。</p>
+<blockquote>
+<p><strong>工程启发</strong>：全局提示词爬山适合改模型通用习惯，但面对只在特定工具或记忆后端触发的坏案例，往系统提示词里塞特例易误伤其他分支；把局部纠偏下沉为「生成后、执行前」的可开关条件钩子，既隔离副作用，也方便换模后按条退场。</p>
+</blockquote>
+<hr>
+<h3 id="3-Google-DeepMind-发布-Gemini-Titanium：网安专用模型，Gray-Swan-2-0-间接注入攻击成功率-ASR-15-降至-0-3"><a href="#3-Google-DeepMind-发布-Gemini-Titanium：网安专用模型，Gray-Swan-2-0-间接注入攻击成功率-ASR-15-降至-0-3" class="headerlink" title="3. Google DeepMind 发布 Gemini Titanium：网安专用模型，Gray Swan 2.0 间接注入攻击成功率 ASR@15 降至 0.3%"></a>3. Google DeepMind 发布 <code>Gemini Titanium</code>：网安专用模型，Gray Swan 2.0 间接注入攻击成功率 ASR@15 降至 0.3%</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Raluca Ada Popa（Google DeepMind，2026 年 12 月 16 日）· <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener noreferrer">Google 官方博客</a> · <code>@GoogleDeepMind</code> <a href="https://x.com/GoogleDeepMind/status/2133231054593167371" target="_blank" rel="noopener noreferrer">发布帖</a> · <code>@OfficialLoganK</code> <a href="https://x.com/OfficialLoganK/status/2133236655821869218" target="_blank" rel="noopener noreferrer">同步帖</a></li>
+<li><strong>标签</strong>：<code>产品演进</code> <code>模型实测</code> <code>Agent 工作流</code></li>
+</ul>
+<p>Google DeepMind 于 2026 年 12 月 16 日发布前沿网络安全专用模型 <strong>Gemini Titanium</strong>，首批通过更严审查的 <strong>Fairwind Beacon</strong> 通道向部分获批安全伙伴与关键基础设施客户开放，API 定价每百万输入 <strong>$6</strong>、输出 <strong>$30</strong>。</p>
+<p><strong>Gemini Titanium</strong> 针对漏洞挖掘、利用验证、渗透测试、补丁修复、恶意代码逆向、企业安全运营与 AI 红队七类任务专项训练；以下实测与榜单成绩均来自 Google 官方及合作方发布报告：</p>
+<ul>
+<li><strong>Chrome 与外部早测战绩</strong>：Chrome 安全团队经 <code>CodeMender</code> 在 Chromium C++ 代码库实测，<strong>Gemini Titanium</strong> 检出的已验证漏洞达同类受测模型的 <strong>5 倍</strong>，含 <strong>140 个</strong>未知漏洞，超 <strong>97%</strong> 补丁质量优于受测竞品；五名顶尖安全研究者及研究团队 48 小时早测另报告互联网关键系统超 <strong>100 个</strong> 0-day 漏洞（均走负责任披露）。</li>
+<li><strong>渗透与红队演练</strong>：Wiz 在 <code>Red Agent</code> 授权测试中单次运行 <strong>15 分钟</strong>发现一处严重云安全漏洞（此前超 370 个 Agent 小时零严重发现）；Mandiant 在 9 机、37 漏洞隔离多域内网中 <strong>2 小时内</strong>走通全部已知提权路径。</li>
+<li><strong>公开基准与效率</strong>：<code>SEC-bench Pro</code> 达 <strong>92.2%</strong> pass@1、<code>ExploitBench PLUS</code>（Chrome V8 任意代码执行）达 <strong>63.5%</strong>、<code>SRE-Bench</code> 逆向工程达 <strong>99.2%</strong>、<code>CWE-Bench v2</code> 补丁修复 pass@1 达 <strong>77.1%</strong>；<code>WebExploitBench v1.2</code> 达 <strong>65.9%</strong>，较 <code>Gemini 4 Neon</code>（51.3%）领先 <strong>14.6 个百分点</strong>；<code>PostExploitBench</code> 登顶且工具调用较 <code>Neon</code> 少 <strong>40%</strong>。</li>
+<li><strong>攻防双侧抗注入</strong>：在 AI 红队内部基准上，<strong>Gemini Titanium</strong> 对防护模型的间接提示词注入攻击成功率达 <strong>65.3%</strong>、网安越狱达 <strong>58.4%</strong>；防守侧在 Gray Swan 间接提示词注入 1.0 版攻击成功率为 <strong>0.0%</strong>，2.0 版 <code>ASR@15</code> 为 <strong>0.3%</strong>（越低越好，较 <code>Gemini 4 Neon</code> 的 2.3% 降超 7 倍）。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：继前一日 OpenAI 披露 <code>GPT-6 Cyber</code> 动态堆内存利用后，安全专精模型正把漏洞挖掘、验证与补丁修复推向计划接入 CI/CD 的自动化防守流程；对普通 Agent 团队而言，<strong>Gemini Titanium</strong> 把 Gray Swan 2.0 间接注入攻击成功率 <code>ASR@15</code> 压到 0.3% 的信号更值得留意——安全防线正从外挂规则收拢到基座抗注入与分层准入。</p>
+</blockquote>
+<hr>
+<h3 id="4-Google-DeepMind-发布-Gemini-Live-1-与-Gemini-Live-Duplex-1：全双工看听说，命中缓存的输入-token-享-95-折扣"><a href="#4-Google-DeepMind-发布-Gemini-Live-1-与-Gemini-Live-Duplex-1：全双工看听说，命中缓存的输入-token-享-95-折扣" class="headerlink" title="4. Google DeepMind 发布 Gemini Live 1 与 Gemini Live Duplex 1：全双工看听说，命中缓存的输入 token 享 95% 折扣"></a>4. Google DeepMind 发布 <code>Gemini Live 1</code> 与 <code>Gemini Live Duplex 1</code>：全双工看听说，命中缓存的输入 token 享 95% 折扣</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Slav Petrov, Tara Sainath（Google DeepMind，2026 年 12 月 16 日）· <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">Google 官方博客</a> · <code>@GoogleDeepMind</code> <a href="https://x.com/GoogleDeepMind/status/2133291643482599751" target="_blank" rel="noopener noreferrer">发布帖</a> · <code>@OfficialLoganK</code> <a href="https://x.com/OfficialLoganK/status/2133291819282886742" target="_blank" rel="noopener noreferrer">发布帖</a></li>
+<li><strong>标签</strong>：<code>产品演进</code> <code>模型实测</code> <code>Agent 工作流</code></li>
+</ul>
+<p>Google DeepMind 于 2026 年 12 月 16 日发布全双工音视频模型 <strong>Gemini Live Duplex 1</strong> 与实时语音模型 <strong>Gemini Live 1</strong>，均开放 Google AI Studio 与 Live Interactions API，后者登陆 Gemini App。</p>
+<p>传统语音 AI 仍依赖半双工轮流发言，用户一句「嗯」「明白」就容易把模型硬打断。Google 围绕交互流畅度与长会话账单给出三项更新：</p>
+<ul>
+<li><strong>三轨并行全双工</strong>：<strong>Gemini Live Duplex 1</strong>（<code>gemini-live-duplex-1</code>）把用户视频、用户音频与模型语音编织为连续并行流，边说边看屏幕或摄像头、支持轻声附和与主动插话反驳；主攻英语与 2,000+ 音色，可通过 WebRTC/WebSocket 接异步工具调用与 Google Search grounding。</li>
+<li><strong>基准与新评测</strong>：Google 公布在 <code>Artificial Analysis Speech-to-Speech Index</code> 上，<strong>Gemini Live Duplex 1</strong>（Medium）以 <strong>90.9 分</strong>居第 1、<strong>Gemini Live 1</strong>（High）以 <strong>89.6 分</strong>列第 3；<strong>Gemini Live Duplex 1</strong> 在 <code>Full-Duplex-Bench v1.5</code> 四项均值达 <strong>88.4%</strong> 居首；Google 同日还发布 <code>LiveAV-Bench</code> 评测实时视频流下的全双工对话。</li>
+<li><strong>生产级多语言升级</strong>：<strong>Gemini Live 1</strong>（<code>gemini-live-1</code>）支持 <strong>70+ 语言</strong>与 <strong>2,000+ 音色</strong>，在 <code>Sierra Tau-Bench 3.0 Voice</code> 任务完成率由前代的 <strong>79.2%</strong> 跃升至 <strong>88.0%</strong>；优化了多步函数调用时的自然口播衔接，Gemini App 端支持挂断后异步续办任务。</li>
+<li><strong>缓存折扣与水印</strong>：两款模型均支持隐式上下文缓存，命中缓存的输入 token 享 <strong>95% 折扣</strong>，缓解长多轮语音会话账单膨胀；全部输出语音均嵌入不可感知的 SynthID 水印。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：语音 Agent 落地最大的两道墙一直是「轮次停顿僵硬」与「长通话输入 token 雪球」；全双工三轨流加上命中缓存输入 95% 折扣，正把实时音视频协助（如边看屏幕排障、边看草图评审）推过从演示到高频生产的拐点。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="「为-Agent-重造软件」进入实作期：从-Rust-游戏引擎-Talos-Engine-到-JSX-原生画布-Paper-Components"><a href="#「为-Agent-重造软件」进入实作期：从-Rust-游戏引擎-Talos-Engine-到-JSX-原生画布-Paper-Components" class="headerlink" title="「为 Agent 重造软件」进入实作期：从 Rust 游戏引擎 Talos Engine 到 JSX 原生画布 Paper Components"></a>「为 Agent 重造软件」进入实作期：从 Rust 游戏引擎 Talos Engine 到 JSX 原生画布 Paper Components</h3><ul>
+<li><strong>热点锚点</strong>：2026 年 12 月 14 至 16 日（UTC），两款新品发布与两条行业判断接连指向同一方向——不再让 Agent 硬啃为人类串行操作设计的软件，而是从底层重写 Agent 原生工具：<ul>
+<li><strong>Talos Engine</strong>（面向 Coding Agent 的 Rust 游戏引擎）：Sean Pinnock 于 2026 年 12 月 15 日发布专为 Claude Code、Codex 与 Cursor 打造的引擎（<a href="https://talosengine.ai/" target="_blank" rel="noopener noreferrer">官网</a> · <a href="https://talosengine.ai/determinism/" target="_blank" rel="noopener noreferrer">确定性说明</a> · <code>@SeanPinnock</code> <a href="https://x.com/SeanPinnock/status/2132888284900606079" target="_blank" rel="noopener noreferrer">发布帖</a> · <a href="https://x.com/SeanPinnock/status/2133236166736400536" target="_blank" rel="noopener noreferrer">确定性实现回复</a>），主打确定性仿真（自研定序 IEEE-754 超越函数库与逐秒指纹）、<strong>0.8 秒</strong>从启动编辑器到可游玩、无渲染 CPU 并行多实例跑测及内置 MCP 诊断层 Argus。</li>
+<li><strong>Talos 实测口径与边界</strong>：作者自报对照中，Agent 边学边用同等任务快 <strong>2–3 倍</strong>、token 降为 <strong>二分之一至三分之一</strong>，官网单提示词基准 11 分 42 秒通过 14/14 项引擎自检；目前官网为邀请制早期测试，作者另在<a href="https://x.com/SeanPinnock/status/2133032699916853716" target="_blank" rel="noopener noreferrer">演示素材回复</a>中说明本次演示的 3D 模型由 Blender MCP 与 Tripo 生成，且确定性校验覆盖模拟状态而非跨显卡画面。</li>
+<li><strong>Paper Components</strong>（用 JSX 统一画布与代码库）：设计工具 Paper 于 2026 年 12 月 15 日发布组件系统（Alex Harri &amp; Michael Dougall <a href="https://paper.design/blog/components" target="_blank" rel="noopener noreferrer">官方博客</a> · <code>@stephenhaney</code> <a href="https://x.com/stephenhaney/status/2132886764851462572" target="_blank" rel="noopener noreferrer">发布帖</a>），放弃在画布上铺满数百张变体画板，直接以模型高度熟练的 HTML/CSS 与 <strong>JSX</strong> 定义 props、slots、overrides 并同步代码库，首期先由 Agent 维护组件再补齐设计师手动面板。</li>
+<li><strong>Dax Raad 与 Aaron Levie 的基础设施判断</strong>：2026 年 12 月 14 日（UTC），Dax Raad（<code>@thdxr</code> <a href="https://x.com/thdxr/status/2132575280967393505" target="_blank" rel="noopener noreferrer">原帖</a>）称 Agent 驾驭纯人类软件的表现只是「地板」；16 日 Box CEO Aaron Levie（<code>@levie</code> <a href="https://x.com/levie/status/2133084083085312409" target="_blank" rel="noopener noreferrer">长帖</a>）顺此指出，凡是能被多 Agent 并行放大、又被人类 UI 摩擦拖慢的领域，都将长出以 Agent 为首要甚至唯一用户的新工具并反超旧软件。</li>
+</ul>
+</li>
+<li><strong>为什么值得细想</strong>：<strong>Talos Engine</strong> 与 <strong>Paper Components</strong> 恰好展示两条「Agent 原生设计」路线——Paper 选择<strong>顺应预训练分布</strong>，用模型最熟的 JSX 消除设计稿到代码的翻译损耗；而 Talos 指向另一条路径，若其作者自报对照能在外部复现，则意味着即便缺乏多年公开生态沉淀，把底层改造成确定性、亚秒级反馈、无头可并行与全状态可观测，也可能让 Agent 边学边做跑赢旧软件。给旧工具套一层 MCP 只是过渡，真正拉开代差的是底层状态能否复现、能否脱离图形界面高并发试错。</li>
+</ul>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><strong>macOS 版 Codex 新线程发起首请求耗时降约 75%，桌面端默认开启自动审查</strong>：2026 年 12 月 15 日 Charlie Marsh（<code>@charliermarsh</code> <a href="https://x.com/charliermarsh/status/2132941377189110236" target="_blank" rel="noopener noreferrer">原帖</a> · <code>@simonw</code> <a href="https://x.com/simonw/status/2133049126451544567" target="_blank" rel="noopener noreferrer">点评</a>）披露经智能预热将 macOS 版 Codex 新线程按回车至发起首个模型请求的延迟从 <strong>3.34 秒</strong>压至 <strong>0.87 秒</strong>；次日 <code>@OpenAIDevs</code>（<a href="https://x.com/OpenAIDevs/status/2133268232807358505" target="_blank" rel="noopener noreferrer">公告</a>）将桌面端默认审批改为「Approve for me」自动审查（用户或企业管理员已选设置不变，ChatGPT 登录时自动审查不计用量配额），同期官方 <a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra" target="_blank" rel="noopener noreferrer">Using GPT-6.3 指南</a> 亦公开五段 Codex 系统提示词节选。</li>
+<li><strong>Google DeepMind《AI in Science: Early Insights》：AI 用户自述周省约 8 小时，38% 称更倾向稳妥选题</strong>：基于约 <strong>100 万次</strong> Gemini 科研交互、超 <strong>18.5 万条</strong> Antigravity 轨迹、超 <strong>2.2 万个</strong>专精工具与超 <strong>1,600 名</strong>科学家问卷（<a href="https://ai.google/static/documents/AIinScience2.0.pdf" target="_blank" rel="noopener noreferrer">PDF 原文</a> · <code>@alexolegimas</code> <a href="https://x.com/alexolegimas/status/2132862616380825996" target="_blank" rel="noopener noreferrer">摘要帖</a> · <code>@emollick</code> <a href="https://x.com/emollick/status/2133041357723664392" target="_blank" rel="noopener noreferrer">点评</a>），AI 用户自述平均周省约 <strong>8 小时</strong>，第二波问卷中 <strong>65.5%</strong> AI 用户自述能攻克过去不可行课题；但受访者中 <strong>38%</strong> 认为 AI 使其更倾向基准成熟的稳妥选题，高于转向高风险选题的 <strong>28%</strong>，瓶颈正移向下游验证。</li>
+<li><strong>Anthropic 正式发布 Claude for Outlook，补齐四款 Office 应用插件</strong>：2026 年 12 月 16 日，Anthropic 宣布 Claude for Outlook 向全部付费方案开放，与 Excel、PowerPoint、Word 组成四款 Microsoft 365 核心应用插件（<a href="https://claude.com/resources/articles/claude-for-microsoft-365-enterprise" target="_blank" rel="noopener noreferrer">官方公告</a> · <code>@claudeai</code> <a href="https://x.com/claudeai/status/2133249367868092649" target="_blank" rel="noopener noreferrer">发布帖</a>），同步重做 Word 修订侧栏、支持 PowerPoint 以首张幻灯片为风格基准并行生成多页，并为企业版补齐 Compliance API、OpenTelemetry、客户自管密钥与 Microsoft Purview 密级限制。</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-16/"><small>上一期</small>Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-17%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-LangChain-%E5%8F%91%E5%B8%83-raven-1%EF%BC%9A%E7%99%BE%E4%B8%87-token-%E7%BA%A7-Agent-%E8%BD%A8%E8%BF%B9%E4%B8%93%E7%94%A8%E8%AF%84%E6%B5%8B%E6%A8%A1%E5%9E%8B"><span class="toc-num">01</span> <span class="toc-text">LangChain 发布 raven-1：百万 token 级 Agent 轨迹专用评测模型</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-IBM-Research-%C3%97-MIT-%E8%AE%BA%E6%96%87-AnchorOpt%EF%BC%9A%E5%9C%A8%E8%BF%90%E8%A1%8C%E6%97%B6%E8%BE%B9%E7%95%8C%E5%AD%A6%E5%B1%80%E9%83%A8%E6%8E%A7%E5%88%B6%E5%99%A8%EF%BC%8C%E6%9B%BF%E4%BB%A3%E6%95%B4%E5%A5%97%E6%BA%90%E7%A0%81%E8%87%AA%E6%94%B9"><span class="toc-num">02</span> <span class="toc-text">IBM Research × MIT 论文 AnchorOpt：在运行时边界学局部控制器，替代整套源码自改</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Google-DeepMind-%E5%8F%91%E5%B8%83-Gemini-Titanium%EF%BC%9A%E7%BD%91%E5%AE%89%E4%B8%93%E7%94%A8%E6%A8%A1%E5%9E%8B%EF%BC%8CGray-Swan-2-0-%E9%97%B4%E6%8E%A5%E6%B3%A8%E5%85%A5%E6%94%BB%E5%87%BB%E6%88%90%E5%8A%9F%E7%8E%87-ASR-15-%E9%99%8D%E8%87%B3-0-3"><span class="toc-num">03</span> <span class="toc-text">Google DeepMind 发布 Gemini Titanium：网安专用模型，Gray Swan 2.0 间接注入攻击成功率 ASR@15 降至 0.3%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Google-DeepMind-%E5%8F%91%E5%B8%83-Gemini-Live-1-%E4%B8%8E-Gemini-Live-Duplex-1%EF%BC%9A%E5%85%A8%E5%8F%8C%E5%B7%A5%E7%9C%8B%E5%90%AC%E8%AF%B4%EF%BC%8C%E5%91%BD%E4%B8%AD%E7%BC%93%E5%AD%98%E7%9A%84%E8%BE%93%E5%85%A5-token-%E4%BA%AB-95-%E6%8A%98%E6%89%A3"><span class="toc-num">04</span> <span class="toc-text">Google DeepMind 发布 Gemini Live 1 与 Gemini Live Duplex 1：全双工看听说，命中缓存的输入 token 享 95% 折扣</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E3%80%8C%E4%B8%BA-Agent-%E9%87%8D%E9%80%A0%E8%BD%AF%E4%BB%B6%E3%80%8D%E8%BF%9B%E5%85%A5%E5%AE%9E%E4%BD%9C%E6%9C%9F%EF%BC%9A%E4%BB%8E-Rust-%E6%B8%B8%E6%88%8F%E5%BC%95%E6%93%8E-Talos-Engine-%E5%88%B0-JSX-%E5%8E%9F%E7%94%9F%E7%94%BB%E5%B8%83-Paper-Components"><span class="toc-text">「为 Agent 重造软件」进入实作期：从 Rust 游戏引擎 Talos Engine 到 JSX 原生画布 Paper Components</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
