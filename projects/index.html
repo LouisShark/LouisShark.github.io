@@ -79,6 +79,149 @@
     <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
       <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
     </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
     <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
       <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
     </button>
@@ -303,10 +446,10 @@
   <section class="calendar" aria-labelledby="calendar-title">
     <div class="calendar-summary">
       <h2 id="calendar-title"><svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg> 2026 年的 GitHub 足迹</h2>
-      <span><b>2,813</b> 次贡献 <i>·</i> <b>256</b> 个活跃日</span>
+      <span><b>2,814</b> 次贡献 <i>·</i> <b>256</b> 个活跃日</span>
     </div>
     <div class="calendar-scroll js-only">
-      <div id="activity" data-year="2026" data-counts="0,0,0,8,4,6,6,12,13,1,0,4,11,5,18,7,0,0,4,9,9,10,10,13,0,9,9,5,7,4,3,0,6,12,6,7,5,2,0,5,13,6,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,8,1,0,11,6,11,9,0,7,0,7,3,5,2,5,7,0,11,6,7,3,3,2,0,2,8,6,4,2,0,3,3,9,6,8,13,0,0,0,3,14,2,4,3,1,7,9,1,5,11,0,9,5,9,8,19,2,3,0,3,0,0,1,0,0,0,0,0,1,6,13,1,0,2,1,8,28,23,0,0,7,0,2,18,8,5,0,7,9,6,8,18,22,1,8,8,24,4,10,1,1,5,8,5,7,2,0,0,2,6,3,4,0,0,0,2,7,4,1,13,0,0,6,0,7,10,3,0,0,4,12,40,7,13,7,0,8,13,24,18,28,7,0,9,5,5,5,0,8,0,5,11,12,0,0,0,0,5,10,10,6,10,1,0,0,8,3,4,2,0,0,3,3,5,10,21,0,0,2,7,3,8,4,0,0,6,8,31,16,3,1,0,13,16,19,51,27,0,0,1,13,16,12,8,1,5,12,9,34,42,3,0,0,18,21,36,4,2,0,0,0,0,0,12,18,2,0,12,25,106,51,22,0,0,17,29,22,65,24,13,0,34,37,38,61,51,0,0,28,27,36,6,6,0,0,8,24,19,7,8,19,0,9,15,14,13,8,0,0,5,10,9,6,0,0,0,6,18,10,22,21,8,1,24,14,13,3,17,6,10,14,18,1" tabindex="0" role="slider"
+      <div id="activity" data-year="2026" data-counts="0,0,0,8,4,6,6,12,13,1,0,4,11,5,18,7,0,0,4,9,9,10,10,13,0,9,9,5,7,4,3,0,6,12,6,7,5,2,0,5,13,6,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0,8,1,0,11,6,11,9,0,7,0,7,3,5,2,5,7,0,11,6,7,3,3,2,0,2,8,6,4,2,0,3,3,9,6,8,13,0,0,0,3,14,2,4,3,1,7,9,1,5,11,0,9,5,9,8,19,2,3,0,3,0,0,1,0,0,0,0,0,1,6,13,1,0,2,1,8,28,23,0,0,7,0,2,18,8,5,0,7,9,6,8,18,22,1,8,8,24,4,10,1,1,5,8,5,7,2,0,0,2,6,3,4,0,0,0,2,7,4,1,13,0,0,6,0,7,10,3,0,0,4,12,40,7,13,7,0,8,13,24,18,28,7,0,9,5,5,5,0,8,0,5,11,12,0,0,0,0,5,10,10,6,10,1,0,0,8,3,4,2,0,0,3,3,5,10,21,0,0,2,7,3,8,4,0,0,6,8,31,16,3,1,0,13,16,19,51,27,0,0,1,13,16,12,8,1,5,12,9,34,42,3,0,0,18,21,36,4,2,0,0,0,0,0,12,18,2,0,12,25,106,51,22,0,0,17,29,22,65,24,13,0,34,37,38,61,51,0,0,28,27,36,6,6,0,0,8,24,19,7,8,19,0,9,15,14,13,8,0,0,5,10,9,6,0,0,0,6,18,10,22,21,8,1,24,14,13,3,17,6,10,14,18,2" tabindex="0" role="slider"
         aria-label="每日贡献，用左右方向键按周查看，上下方向键按天查看" aria-valuemin="1" aria-valuemax="350" aria-valuenow="350"></div>
     </div>
     <div class="calendar-legend">

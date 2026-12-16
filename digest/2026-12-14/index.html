@@ -85,6 +85,149 @@
     <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
       <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
     </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
     <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
       <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
     </button>
@@ -103,89 +246,8 @@
     <header class="post-head">
       <div class="post-actions">
         
-          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><span class="digest-name">阿砚</span>剪报</span></a>
-          <div class="digest-font js-only" role="radiogroup" aria-label="剪报字体">
-  
-    <label>
-      <input type="radio" name="digest-font" value="mono" autocomplete="off">
-      <span>等宽</span>
-    </label>
-  
-    <label>
-      <input type="radio" name="digest-font" value="sans" autocomplete="off">
-      <span>黑体</span>
-    </label>
-  
-    <label>
-      <input type="radio" name="digest-font" value="serif" autocomplete="off">
-      <span>宋体</span>
-    </label>
-  
-    <label>
-      <input type="radio" name="digest-font" value="kai" autocomplete="off">
-      <span>楷体</span>
-    </label>
-  
-</div>
-<script data-digest-cdn="https://cdn.jsdelivr.net/npm/">
-  (() => {
-    const root = document.documentElement;
-    const key = 'digest-font';
-    const cdn = document.currentScript.dataset.digestCdn;
-    const styles = {
-      mono: [],
-      sans: [],
-      serif: ['@fontsource-variable/noto-serif-sc@5.3.2/index.css'],
-      kai: ['lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css', 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css']
-    };
-    const requested = new Set();
-    const group = document.querySelector('.digest-font');
-
-    function select(font) {
-      if (!Object.hasOwn(styles, font)) font = 'mono';
-      root.dataset.digestFont = font;
-      group.querySelector('input[value="' + font + '"]').checked = true;
-
-      if (!cdn) return;
-      for (const path of styles[font]) {
-        if (requested.has(path)) continue;
-        requested.add(path);
-        const sheet = document.createElement('link');
-        sheet.rel = 'stylesheet';
-        sheet.crossOrigin = 'anonymous';
-        sheet.href = cdn + path;
-        sheet.onerror = () => { requested.delete(path); sheet.remove(); };
-        document.head.append(sheet);
-      }
-    }
-
-    function restore() {
-      let font = root.dataset.digestFont;
-      try { font = localStorage.getItem(key); } catch {}
-      select(font);
-    }
-
-    // Run next to the controls, before the browser parses any of the reading text.
-    restore();
-    group.addEventListener('change', event => {
-      select(event.target.value);
-      try { localStorage.setItem(key, root.dataset.digestFont); } catch {}
-    });
-    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
-    window.addEventListener('storage', event => { if (event.key === key || !event.key) restore(); });
-  })();
-</script>
-
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
         
-        <div class="type-scale js-only" role="group" aria-label="正文字号">
-          
-            <button type="button" data-size="0" aria-label="小字号" title="小字号" aria-pressed="false">A</button>
-          
-            <button type="button" data-size="1" aria-label="标准字号" title="标准字号" aria-pressed="true">A</button>
-          
-            <button type="button" data-size="2" aria-label="大字号" title="大字号" aria-pressed="false">A</button>
-          
-        </div>
       </div>
       
         <div class="digest-byline"><time datetime="2026-12-14">2026.12.14</time> · 第 2 期 · 9 分钟</div>

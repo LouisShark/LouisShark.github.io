@@ -19,31 +19,29 @@
     } catch { /* Reading also works without storage. */ }
   }
 
-  const sizes = document.querySelectorAll('.type-scale button');
-  function setSize(size) {
-    prose.dataset.size = size;
-    for (const button of sizes) button.setAttribute('aria-pressed', button.dataset.size === size);
-  }
-  const preferredSize = pref('reader-size');
-  setSize(['0', '1', '2'].includes(preferredSize) ? preferredSize : '1');
-  for (const button of sizes) button.addEventListener('click', () => {
-    if (prose.dataset.size === button.dataset.size) return;
+  // Capture the reading line before the shared controls change the typography.
+  const options = document.getElementById('reader-options');
+  const trigger = document.querySelector('.reader-trigger');
+  function keepPlace() {
     const box = prose.getBoundingClientRect();
     // A legacy URL can target a zero-height span inside a heading. Keep that
     // heading in place even when the next paragraph intersects the reading line.
     let anchor = current >= 0 && offsets[current] >= scrollY ? headings[current] : null;
     if (!anchor && box.top < 98 && box.bottom > 98) {
       for (const y of [98, 122, 146]) {
-        anchor = document.elementFromPoint(box.left + box.width / 2, y)?.closest('.prose > *');
+        anchor = document.elementsFromPoint(box.left + box.width / 2, y).find(node => node.matches('.prose > *'));
         if (anchor) break;
       }
     }
-    const before = anchor?.getBoundingClientRect().top;
-    setSize(button.dataset.size);
-    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
-    measure();
-    pref('reader-size', button.dataset.size);
-  });
+    if (!anchor) return;
+    const before = anchor.getBoundingClientRect().top;
+    requestAnimationFrame(() => {
+      window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+      measure();
+    });
+  }
+  options.addEventListener('change', keepPlace, true);
+  options.addEventListener('reset', keepPlace, true);
 
   const resume = document.querySelector('.resume');
   const last = Number(pref(key));
@@ -93,17 +91,19 @@
   }
 
   // Store document coordinates. A frame of scrolling only needs the current scroll offset.
-  let start, span, bottom, offsets, frame;
+  let start, span, end, bottom, offsets, frame;
   function measure() {
     const y = window.scrollY;
     start = prose.getBoundingClientRect().top + y - 72;
     span = range();
+    end = start + prose.clientHeight;
     bottom = document.documentElement.scrollHeight - innerHeight - 1;
     offsets = headings.map(heading => heading.getBoundingClientRect().top + y);
     updatePosition();
   }
   function updatePosition() {
     const y = window.scrollY;
+    if (links.length) trigger.classList.toggle('docked', y >= start && y < end);
     const ratio = (y - start) / span;
     progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ratio)) + ')';
     if (!links.length) return;
