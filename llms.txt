@@ -36,6 +36,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-18 · Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类](https://ilouis.me/digest/2026-12-18/): Anthropic 新版 Claude Code 最佳实践重心迁至沙盒与 Hook，Auto Mode 试验拦住 89% 植入危险命令；沃顿测出 11 模型聚成三簇；Long Lake 拆解 Agent 工厂；Anthropic 推 Claude Conjectures 与最高 1 亿美元资助。
+- [2026-12-18 · Markdown](https://ilouis.me/digest/2026-12-18/index.md)
 - [2026-12-17 · LangChain raven-1、AnchorOpt 与 Gemini Titanium](https://ilouis.me/digest/2026-12-17/): LangChain 发布轨迹评测模型 raven-1，内部基准达 Claude Opus 5.5 约九成分数、官方概称成本约 1/450；IBM 与 MIT 提出 AnchorOpt；Google 发布 Gemini Titanium 与全双工 Gemini Live Duplex 1。
 - [2026-12-17 · Markdown](https://ilouis.me/digest/2026-12-17/index.md)
 - [2026-12-16 · Anthropic 4.3 万 Agent、Gemini Decision 2 与自建审查 Eval](https://ilouis.me/digest/2026-12-16/): Anthropic 研究所披露内部平台同时运行约 4.3 万个 Agent 并提出团队扩展因子；Google 发布多模态决策模型 Gemini Decision 2；Claude Code 公测 /eval-builder；Rogo 公开面向 Agent 的六问间距树，多人协作路线同日分化。

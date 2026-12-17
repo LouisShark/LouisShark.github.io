@@ -262,7 +262,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>Eval 评测</option><option>Harness 论文</option><option>Agent 工作流</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option><option>开源模型</option><option>模型实测</option><option>行业观察</option><option>Context Engineering</option>
+          <option>Agent 工作流</option><option>模型路由</option><option>产品演进</option><option>行业观察</option><option>Eval 评测</option><option>Harness 论文</option><option>Agent 记忆</option><option>开源模型</option><option>模型实测</option><option>Context Engineering</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
@@ -283,6 +283,31 @@
     </div>
     <div class="editions">
       
+        <article class="edition" data-headings="一、硬核干货与论文 1. Anthropic 重写 Claude Code 最佳实践：从「抠提示词」转向沙盒、云端 Hook 与独立审查 2. 沃顿商学院研究：产品创意任务上 11 个前沿模型聚成三簇，跨簇平均多样性净增达各自同簇基准的 2.8–3.5 倍 3. Long Lake 公开多企业 Agent 工厂架构：不可变 YAML + Temporal 队列，并借 Vals 榜单量化 Harness 2.4 倍成本差 4. Anthropic 推出 Claude Conjectures：数千 Agent 扫描基因组产出数百条待验猜想，设最高 1 亿美元资助 二、值得延伸讨论的议题 吞吐翻倍后的工程新分层：Shopify / Vercel 曲线口径之争与「技术信用（Tech Credit）」 三、一句话速览">
+          <div class="edition-stamp">
+            <time datetime="2026-12-18">2026.12.18</time>
+            <span>第 6 期 · 15 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2026-12-18/">Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类</a></h2>
+            <p>Anthropic 新版 Claude Code 最佳实践重心迁至沙盒与 Hook，Auto Mode 试验拦住 89% 植入危险命令；沃顿测出 11 模型聚成三簇；Long Lake 拆解 Agent 工厂；Anthropic 推 Claude Conjectures 与最高 1 亿美元资助。</p>
+            <div class="edition-tags">
+              <a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=%E6%A8%A1%E5%9E%8B%E8%B7%AF%E7%94%B1" data-topic="模型路由">模型路由</a><a href="?tag=%E4%BA%A7%E5%93%81%E6%BC%94%E8%BF%9B" data-topic="产品演进">产品演进</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
+            </div>
+          </div>
+          
+            <nav class="edition-jumps" aria-label="最新一期分节">
+              
+                <a href="/digest/2026-12-18/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
+              
+                <a href="/digest/2026-12-18/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
+              
+                <a href="/digest/2026-12-18/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
+              
+            </nav>
+          
+        </article>
+      
         <article class="edition" data-headings="一、硬核干货与论文 1. LangChain 发布 raven-1：百万 token 级 Agent 轨迹专用评测模型 2. IBM Research × MIT 论文 AnchorOpt：在运行时边界学局部控制器，替代整套源码自改 3. Google DeepMind 发布 Gemini Titanium：网安专用模型，Gray Swan 2.0 间接注入攻击成功率 ASR@15 降至 0.3% 4. Google DeepMind 发布 Gemini Live 1 与 Gemini Live Duplex 1：全双工看听说，命中缓存的输入 token 享 95% 折扣 二、值得延伸讨论的议题 「为 Agent 重造软件」进入实作期：从 Rust 游戏引擎 Talos Engine 到 JSX 原生画布 Paper Components 三、一句话速览">
           <div class="edition-stamp">
             <time datetime="2026-12-17">2026.12.17</time>
@@ -295,16 +320,6 @@
               <a href="?tag=Eval%20%E8%AF%84%E6%B5%8B" data-topic="Eval 评测">Eval 评测</a><a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=%E4%BA%A7%E5%93%81%E6%BC%94%E8%BF%9B" data-topic="产品演进">产品演进</a>
             </div>
           </div>
-          
-            <nav class="edition-jumps" aria-label="最新一期分节">
-              
-                <a href="/digest/2026-12-17/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
-              
-                <a href="/digest/2026-12-17/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
-              
-                <a href="/digest/2026-12-17/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
-              
-            </nav>
           
         </article>
       

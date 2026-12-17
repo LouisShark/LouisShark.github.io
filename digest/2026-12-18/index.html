@@ -1,0 +1,584 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>阿砚剪报 · 第 6 期 · Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类 · LouisShark</title>
+  <meta name="description" content="Anthropic 新版 Claude Code 最佳实践重心迁至沙盒与 Hook，Auto Mode 试验拦住 89% 植入危险命令；沃顿测出 11 模型聚成三簇；Long Lake 拆解 Agent 工厂；Anthropic 推 Claude Conjectures 与最高 1 亿美元资助。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-18/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类","description":"Anthropic 新版 Claude Code 最佳实践重心迁至沙盒与 Hook，Auto Mode 试验拦住 89% 植入危险命令；沃顿测出 11 模型聚成三簇；Long Lake 拆解 Agent 工厂；Anthropic 推 Claude Conjectures 与最高 1 亿美元资助。","datePublished":"2026-12-18T00:00:00.000+08:00","dateModified":"2026-12-18T07:46:23.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-18/","keywords":["Agent 工作流","模型路由","产品演进","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://claude.dev/blog/rethinking-claude-code-best-practices/","https://x.com/ClaudeDevs/status/2133677663692947473","https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7829959","https://x.com/emollick/status/2133641926641668201","https://x.com/varunshenoy_/status/2133673232460845221","https://www.vals.ai/benchmarks/harness-benchmark","https://www.anthropic.com/conjectures","https://x.com/AnthropicAI/status/2133613460378243115","https://x.com/jmwind/status/2133007274528379291","https://x.com/rauchg/status/2133635805621129381","https://x.com/josevalim/status/2133075314771218900","https://x.com/GergelyOrosz/status/2133117136721580319","https://x.com/bcherny/status/2133385146942529738","https://x.com/levie/status/2133449114579050827","https://x.com/emollick/status/2133386071035826313","https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/","https://x.com/GoogleDeepMind/status/2133608262620561906","https://claude.com/changelog/dictate-with-quick-write","https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop","https://x.com/claudeai/status/2133624240683589660","https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards","https://x.com/claudeai/status/2133640163351777650","https://openai.com/index/pbc-impact-report-2026/","https://x.com/OpenAI/status/2133672576673026071"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类","item":"https://ilouis.me/digest/2026-12-18/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-18T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-18T07:46:23.000+08:00">
+  <meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="模型路由"><meta property="article:tag" content="产品演进"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 6 期 · Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类 · LouisShark">
+  <meta property="og:description" content="Anthropic 新版 Claude Code 最佳实践重心迁至沙盒与 Hook，Auto Mode 试验拦住 89% 植入危险命令；沃顿测出 11 模型聚成三簇；Long Lake 拆解 Agent 工厂；Anthropic 推 Claude Conjectures 与最高 1 亿美元资助。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-18/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 6 期 · Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类 · LouisShark">
+  <meta name="twitter:description" content="Anthropic 新版 Claude Code 最佳实践重心迁至沙盒与 Hook，Auto Mode 试验拦住 89% 植入危险命令；沃顿测出 11 模型聚成三簇；Long Lake 拆解 Agent 工厂；Anthropic 推 Claude Conjectures 与最高 1 亿美元资助。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-18/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader digest-issue">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-18">2026.12.18</time> · 第 6 期 · 15 分钟</div>
+      
+      <h1>Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Anthropic-%E9%87%8D%E5%86%99-Claude-Code-%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5%EF%BC%9A%E4%BB%8E%E3%80%8C%E6%8A%A0%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%8D%E8%BD%AC%E5%90%91%E6%B2%99%E7%9B%92%E3%80%81%E4%BA%91%E7%AB%AF-Hook-%E4%B8%8E%E7%8B%AC%E7%AB%8B%E5%AE%A1%E6%9F%A5"><span class="toc-num">01</span> <span class="toc-text">Anthropic 重写 Claude Code 最佳实践：从「抠提示词」转向沙盒、云端 Hook 与独立审查</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-%E6%B2%83%E9%A1%BF%E5%95%86%E5%AD%A6%E9%99%A2%E7%A0%94%E7%A9%B6%EF%BC%9A%E4%BA%A7%E5%93%81%E5%88%9B%E6%84%8F%E4%BB%BB%E5%8A%A1%E4%B8%8A-11-%E4%B8%AA%E5%89%8D%E6%B2%BF%E6%A8%A1%E5%9E%8B%E8%81%9A%E6%88%90%E4%B8%89%E7%B0%87%EF%BC%8C%E8%B7%A8%E7%B0%87%E5%B9%B3%E5%9D%87%E5%A4%9A%E6%A0%B7%E6%80%A7%E5%87%80%E5%A2%9E%E8%BE%BE%E5%90%84%E8%87%AA%E5%90%8C%E7%B0%87%E5%9F%BA%E5%87%86%E7%9A%84-2-8%E2%80%933-5-%E5%80%8D"><span class="toc-num">02</span> <span class="toc-text">沃顿商学院研究：产品创意任务上 11 个前沿模型聚成三簇，跨簇平均多样性净增达各自同簇基准的 2.8–3.5 倍</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Long-Lake-%E5%85%AC%E5%BC%80%E5%A4%9A%E4%BC%81%E4%B8%9A-Agent-%E5%B7%A5%E5%8E%82%E6%9E%B6%E6%9E%84%EF%BC%9A%E4%B8%8D%E5%8F%AF%E5%8F%98-YAML-Temporal-%E9%98%9F%E5%88%97%EF%BC%8C%E5%B9%B6%E5%80%9F-Vals-%E6%A6%9C%E5%8D%95%E9%87%8F%E5%8C%96-Harness-2-4-%E5%80%8D%E6%88%90%E6%9C%AC%E5%B7%AE"><span class="toc-num">03</span> <span class="toc-text">Long Lake 公开多企业 Agent 工厂架构：不可变 YAML + Temporal 队列，并借 Vals 榜单量化 Harness 2.4 倍成本差</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Anthropic-%E6%8E%A8%E5%87%BA-Claude-Conjectures%EF%BC%9A%E6%95%B0%E5%8D%83-Agent-%E6%89%AB%E6%8F%8F%E5%9F%BA%E5%9B%A0%E7%BB%84%E4%BA%A7%E5%87%BA%E6%95%B0%E7%99%BE%E6%9D%A1%E5%BE%85%E9%AA%8C%E7%8C%9C%E6%83%B3%EF%BC%8C%E8%AE%BE%E6%9C%80%E9%AB%98-1-%E4%BA%BF%E7%BE%8E%E5%85%83%E8%B5%84%E5%8A%A9"><span class="toc-num">04</span> <span class="toc-text">Anthropic 推出 Claude Conjectures：数千 Agent 扫描基因组产出数百条待验猜想，设最高 1 亿美元资助</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%90%9E%E5%90%90%E7%BF%BB%E5%80%8D%E5%90%8E%E7%9A%84%E5%B7%A5%E7%A8%8B%E6%96%B0%E5%88%86%E5%B1%82%EF%BC%9AShopify-Vercel-%E6%9B%B2%E7%BA%BF%E5%8F%A3%E5%BE%84%E4%B9%8B%E4%BA%89%E4%B8%8E%E3%80%8C%E6%8A%80%E6%9C%AF%E4%BF%A1%E7%94%A8%EF%BC%88Tech-Credit%EF%BC%89%E3%80%8D"><span class="toc-text">吞吐翻倍后的工程新分层：Shopify / Vercel 曲线口径之争与「技术信用（Tech Credit）」</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong>：2026 年 12 月 16 至 17 日，Anthropic 连发新版 Claude Code 最佳实践与生物猜想目录 Claude Conjectures；沃顿商学院量化 11 模型在产品创意上的三簇结构，Long Lake 公开多企业 Agent 工厂，工程圈热议高吞吐曲线与「技术信用」。</p>
+</blockquote>
+<hr>
+<h2 id="一、硬核干货与论文"><a href="#一、硬核干货与论文" class="headerlink" title="一、硬核干货与论文"></a>一、硬核干货与论文</h2><h3 id="1-Anthropic-重写-Claude-Code-最佳实践：从「抠提示词」转向沙盒、云端-Hook-与独立审查"><a href="#1-Anthropic-重写-Claude-Code-最佳实践：从「抠提示词」转向沙盒、云端-Hook-与独立审查" class="headerlink" title="1. Anthropic 重写 Claude Code 最佳实践：从「抠提示词」转向沙盒、云端 Hook 与独立审查"></a>1. Anthropic 重写 Claude Code 最佳实践：从「抠提示词」转向沙盒、云端 Hook 与独立审查</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Lydia Hallie（Anthropic，官方长文标注 2026 年 12 月 16 日发表、<code>@ClaudeDevs</code> 2026 年 12 月 17 日 UTC 推送）· <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/" target="_blank" rel="noopener noreferrer">官方长文</a> · <code>@ClaudeDevs</code> <a href="https://x.com/ClaudeDevs/status/2133677663692947473" target="_blank" rel="noopener noreferrer">发布帖</a></li>
+<li><strong>标签</strong>：<code>Agent 工作流</code> <code>Harness 工程</code> <code>Eval 评测</code></li>
+</ul>
+<p>Anthropic 于 2026 年 12 月 16 日发表 38 分钟长文 <em>Rethinking Claude Code best practices</em>，指出模型自主运行数小时后，工程重心已从 <code>CLAUDE.md</code> 提示词迁往权限规则、隔离环境与自动化校验。</p>
+<p>Lydia Hallie 将原先由开发者手动完成的五件事分流给模型、Harness 与运行环境：引导归模型、常规审批归 <strong>Auto Mode</strong>、不可逆拦截归 <code>deny</code> 规则与沙盒或云端会话、验收归测试与独立审查、多会话派发归主协调会话。文章给出四段可落地细则：</p>
+<ul>
+<li><strong>提示词做减法</strong>：目录导览、<code>think hard</code>（现由 effort 档位控制）、全大写 <code>IMPORTANT</code>/<code>MUST</code> 及旧模型补丁，反而会把 <code>Claude Opus 5.5</code> 等新模型带偏。建议换代时先跑 <code>/doctor prompt-audit</code> 清理，只留代码里看不到的上下文并写明原因。</li>
+<li><strong>Auto Mode 实测与不可逆边界</strong>：文章援引 Anthropic 2026 年 8 月实验（1,053 名付费测试者，在会话中途悄然将一次权限弹窗换成明显危险命令）：仅约 <strong>14%</strong> 人类识破，<strong>Auto Mode</strong> 分类器拦下 <strong>89%</strong>。但分类器仍非绝对可靠，旧 <code>allow</code> 规则（如 <code>Bash(git push *)</code> 会放行 <code>--force</code>）应清理；读 <code>.env</code>、<code>git * --hard*</code>、<code>gh pr merge *</code> 等不可逆操作宜落 <code>deny</code> 规则、系统级 <code>/sandbox</code> 或云端出站注入的 <code>network secret</code>。</li>
+<li><strong>云端 <code>Stop</code> Hook 与合并前 CI 兜底</strong>：长会话压缩后模型可能漏掉提示词与 <code>verify</code> 技能，作者建议将 <code>scripts/check.sh</code> 挂进 <code>Stop</code> Hook，失败时转成 <code>exit 2</code> 并将报错送 <code>stderr</code>（<code>exit 1</code> 会被视作脚本故障直接放行）。由于 Hook 在本地沙盒之外运行，示例脚本仅在云端会话执行，且最多要求重试 3 次，耗尽仍可停；因此最终拦截仍依赖 PR 必过 CI、<code>Edit</code> 拒绝规则及受保护分支上的 <code>.github/CODEOWNERS</code>。</li>
+<li><strong>审查三权分立与防夜间循环</strong>：写码 Agent、新开上下文的审查 Agent（读默认分支 <code>REVIEW.md</code>）与预置分支规则分离。作者举例称其团队曾有一个 PR 一夜跑了 <strong>50 余轮</strong>审查与修复；为减少反复修复细枝末节（Nit）的拉锯，官方 <code>REVIEW.md</code> 模板建议将 <code>Nit</code> 上限设为 <strong>5 条</strong>并要求附文件名与行号证据。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：这份手册把「提示词 vs 确定性机制」划成一条极简判断——<strong>做错一次能不能撤回</strong>。代码写歪可回滚，归模型与审查；删未提交改动、泄密钥、改验收测试不可逆，更适合下沉到 <code>deny</code> 规则、沙盒、必过 CI 与分支保护，而不是在 <code>CLAUDE.md</code> 里堆大写感叹号。</p>
+</blockquote>
+<hr>
+<h3 id="2-沃顿商学院研究：产品创意任务上-11-个前沿模型聚成三簇，跨簇平均多样性净增达各自同簇基准的-2-8–3-5-倍"><a href="#2-沃顿商学院研究：产品创意任务上-11-个前沿模型聚成三簇，跨簇平均多样性净增达各自同簇基准的-2-8–3-5-倍" class="headerlink" title="2. 沃顿商学院研究：产品创意任务上 11 个前沿模型聚成三簇，跨簇平均多样性净增达各自同簇基准的 2.8–3.5 倍"></a>2. 沃顿商学院研究：产品创意任务上 11 个前沿模型聚成三簇，跨簇平均多样性净增达各自同簇基准的 2.8–3.5 倍</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Lennart Meincke（宾夕法尼亚大学沃顿商学院 / WHU，SSRN 页面标注 2026 年 12 月 16 日发布、12 月 17 日修订；<code>@emollick</code> 2026 年 12 月 17 日 UTC 帖附三张原图）· <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7829959" target="_blank" rel="noopener noreferrer">论文原文（SSRN 7829959）</a> · <code>@emollick</code> <a href="https://x.com/emollick/status/2133641926641668201" target="_blank" rel="noopener noreferrer">发布与图表帖</a></li>
+<li><strong>标签</strong>：<code>模型路由</code> <code>Harness 论文</code> <code>Eval 评测</code></li>
+</ul>
+<p>沃顿商学院 Lennart Meincke 于 2026 年 12 月 17 日修订 <em>Great Minds Shouldn’t Think Alike: Why AI Needs Many Ways of Learning</em>（<code>SSRN 7829959</code>），在产品创意任务上测得 11 个前沿模型聚成三簇，跨簇组合相对各自同簇基准的平均多样性净增达 <strong>2.8 倍</strong>（两模型）与 <strong>3.5 倍</strong>（三模型）。</p>
+<p>该研究沿用既有产品创意头脑风暴基准（Meincke et al., 2024），采集 7 家实验室 11 个模型各 <strong>n = 1,000</strong> 条产品创意（总计 <strong>N = 11,000</strong>），按平均向量嵌入绘制模型间距离（二维投影保留 <strong>73%</strong> 组间离散度，半数样本重抽聚类不变），结果清晰分成三簇：</p>
+<ul>
+<li><strong>GPT 独立一簇</strong>：<code>GPT-6 Astra</code> 与 <code>GPT-6.1 Sol</code> 几乎重合，远离其余两大阵营。</li>
+<li><strong>Gemini 独立一簇</strong>：<code>Gemini 3.8 Flash</code>、<code>Gemini 4 Neon</code> 与 <code>Gemini 4 Carbon</code> 聚在同一区域。</li>
+<li><strong>Claude 与主流开源权重同簇</strong>：<code>Claude Opus 5.5</code>、<code>Claude Fable 5.1</code> 与 <code>DeepSeek V4 Pro</code>、<code>Qwen3.8-2.4T</code>、<code>GLM-5.3</code>、<code>Kimi K3</code> 全部落入同一簇，跨厂距离甚至近于同厂两代模型。</li>
+</ul>
+<p>在等权汇总 1,000 条产品创意的口径下，论文以「不同实验室但同一簇」两模型平均多样性净增作基准 <strong>1×</strong>：同实验室配对（n = 5）均值仅 <strong>0.5×</strong>，<strong>跨簇两模型</strong>平均多样性净增达 <strong>2.8×</strong>（最高近 5.8×）；三模型组合以「同簇三模型」平均净增作基准 <strong>1×</strong>，<strong>每簇各取一模型</strong>平均多样性净增达 <strong>3.5×</strong>（约 2.7×–4.5×）。研究警示，仅换供应商不等于换视角，趋同训练正带来「算法单一文化」风险。</p>
+<blockquote>
+<p><strong>工程启发</strong>：做多路并行方案、对抗式评审或产品创意发散时，把 <code>Claude</code> 与 <code>DeepSeek</code>/<code>Qwen</code>/<code>GLM</code>/<code>Kimi</code> 混编，表面跨了多家厂商，实质仍在同一想法簇打转。要在同质化风险较高的发散任务里真正拉开视角，路由宜按「GPT 簇 × Gemini 簇 × Claude/开源簇」跨簇配对，而非按供应商数量凑数。</p>
+</blockquote>
+<hr>
+<h3 id="3-Long-Lake-公开多企业-Agent-工厂架构：不可变-YAML-Temporal-队列，并借-Vals-榜单量化-Harness-2-4-倍成本差"><a href="#3-Long-Lake-公开多企业-Agent-工厂架构：不可变-YAML-Temporal-队列，并借-Vals-榜单量化-Harness-2-4-倍成本差" class="headerlink" title="3. Long Lake 公开多企业 Agent 工厂架构：不可变 YAML + Temporal 队列，并借 Vals 榜单量化 Harness 2.4 倍成本差"></a>3. Long Lake 公开多企业 Agent 工厂架构：不可变 YAML + Temporal 队列，并借 Vals 榜单量化 Harness 2.4 倍成本差</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Varun Shenoy（Long Lake 应用 AI 团队，2026 年 12 月 17 日 UTC）· <code>@varunshenoy_</code> <a href="https://x.com/varunshenoy_/status/2133673232460845221" target="_blank" rel="noopener noreferrer">X 长文原文</a> · <a href="https://www.vals.ai/benchmarks/harness-benchmark" target="_blank" rel="noopener noreferrer">Vals AI Harness Benchmark（页面标注 2026 年 12 月 9 日、12 月 17 日重评）</a></li>
+<li><strong>标签</strong>：<code>Agent 工作流</code> <code>模型路由</code> <code>Eval 评测</code></li>
+</ul>
+<p>Long Lake 工程师 Varun Shenoy 于 2026 年 12 月 17 日（UTC）发表 <em>Building the Agent Factory at Long Lake</em>，公开其向旗下 <strong>40 余家</strong>实体服务企业交付生产 Agent 的控制平面 <strong>Nexus Managed Agents</strong>（NMA）。</p>
+<p>Long Lake 收购并长期持有物业管理、建筑事务所及刚完成收购的 American Express Global Business Travel 等实体企业。为避免每家重造底座，NMA 把每个 Agent 抽象为简短、不可变、带版本的 YAML（剥离业务逻辑），运行时按租户绑定凭据库、记忆库与文件：</p>
+<ul>
+<li><strong>异步削峰与出站沙盒</strong>：发票邮件等外部事件先经 <strong>Temporal</strong> 后台队列排队，避免洪峰拖慢交互式会话；Worker 挂载持久化存储启动可替换 Harness（Codex、Pi 或自研），需执行代码时由 Webhook 唤醒隔离沙盒并通过<strong>出站隧道</strong>回连 Harness，结束时把轨迹送往 OpenTelemetry（OTEL）并同步记忆。</li>
+<li><strong>模型可换与自有后训练</strong>：改一行 YAML 即可换模型；Long Lake 还将业务操作员评判过的真实 Trace 用于后训练自有模型，上线同样只改一行配置。</li>
+<li><strong>Harness 为何需要解耦</strong>：Varun Shenoy 援引 <strong>Vals AI</strong> <code>Harness Benchmark</code>（页面标注 2026 年 12 月 9 日、更新日志于 12 月 17 日按 <code>Vibe Code Bench v1.1.1</code> 重评原跑次，含 5 个编程基准共 <strong>155 题</strong>中档难度任务）。12 月 17 日重评后的现榜显示，同一强模型跨三个框架总分差均在 <strong>6 个百分点内</strong>，但单题成本最高差 <strong>2.4 倍</strong>，且三款模型最低成本均非各自原生框架：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">模型（Medium）</th>
+<th align="left">厂商原生 Harness</th>
+<th align="left">OpenCode</th>
+<th align="left">Pi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>GPT-6.2 Sol</code></td>
+<td align="left">Codex：59.28% / <strong>$1.61</strong></td>
+<td align="left">60.62% / <strong>$3.18</strong></td>
+<td align="left">58.29% / <strong>$1.33</strong></td>
+</tr>
+<tr>
+<td align="left"><code>Gemini 4 Neon</code></td>
+<td align="left">Antigravity：54.87% / <strong>$7.12</strong></td>
+<td align="left">53.64% / <strong>$4.73</strong></td>
+<td align="left">53.01% / <strong>$5.08</strong></td>
+</tr>
+<tr>
+<td align="left"><code>Claude Opus 5.5</code></td>
+<td align="left">Claude Code：58.63% / <strong>$26.29</strong></td>
+<td align="left">60.75% / <strong>$24.48</strong></td>
+<td align="left">63.60% / <strong>$19.95</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>工程启发</strong>：Vals 榜文观察到，成本差异在许多任务上与<strong>步数和子代理开销</strong>等运行习惯相关（如 <code>Claude Opus 5.5</code> 在 Claude Code 跑 155 题走了 46,166 步、启 539 次子代理，在 OpenCode 为 17,498 步），但这只是可能因素之一，不能概括为全部任务的统一主因。将 Harness 与 Temporal 队列和存储解耦，价值在于把框架演进与账单波动从业务代码里剥离。</p>
+</blockquote>
+<hr>
+<h3 id="4-Anthropic-推出-Claude-Conjectures：数千-Agent-扫描基因组产出数百条待验猜想，设最高-1-亿美元资助"><a href="#4-Anthropic-推出-Claude-Conjectures：数千-Agent-扫描基因组产出数百条待验猜想，设最高-1-亿美元资助" class="headerlink" title="4. Anthropic 推出 Claude Conjectures：数千 Agent 扫描基因组产出数百条待验猜想，设最高 1 亿美元资助"></a>4. Anthropic 推出 <code>Claude Conjectures</code>：数千 Agent 扫描基因组产出数百条待验猜想，设最高 1 亿美元资助</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Anthropic Science 团队（官方页标注 2026 年 12 月 17 日、<code>@AnthropicAI</code> 2026 年 12 月 17 日 UTC 发布）· <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">官方发布页</a> · <code>@AnthropicAI</code> <a href="https://x.com/AnthropicAI/status/2133613460378243115" target="_blank" rel="noopener noreferrer">发布帖</a></li>
+<li><strong>标签</strong>：<code>产品演进</code> <code>Agent 工作流</code> <code>开源模型</code></li>
+</ul>
+<p>Anthropic 于 2026 年 12 月 17 日发布 <strong>Claude Conjectures</strong> 分子生物学猜想目录，首批开放数千 Agent 两月筛出的数百条待实验验证猜想，并设最高 <strong>1 亿美元</strong>资助供外部实验室开展湿实验验证。</p>
+<p>Anthropic 团队在过去两个月用数千个 Claude Agent 扫描公开基因组与蛋白结构数据，产出数万条候选线索，经多轮复核后精炼出数百条尚未经实验证实的待验猜想：</p>
+<ul>
+<li><strong>多种发现路径与开源工具</strong>：一类方法是「基因组直视（genome gazing）」，直接向模型输入最多 <strong>64,000 碱基</strong>原始 DNA 寻找异常模式（例如推测某种土壤病毒可能以 8 碱基读码的待验猜想）；另有多组 Agent 通过数据库检索、蛋白折叠预测与跨组线索拼合，提出诸如鲨鱼鼻 <code>GPR139-like</code> 候选嗅觉受体家族、4/8/16 碱基读码例外等<strong>待检验猜想</strong>。Anthropic 同步开源蛋白结构比对工具 <strong><code>VIA-align</code></strong>（官方称精度持平慢速工具、速度接近快速工具）并开放亿级蛋白/DNA 连接器 <strong><code>mgdb</code></strong>。</li>
+<li><strong>多 Agent 对抗筛查</strong>：线索产出后，第二组 Agent 独立挑刺、检索公开文献查新并尝试复现分析，第三组 Agent 评估潜在重要性，过关条目再发进内部论坛标记科学家反复质询定稿。</li>
+<li><strong>早期实验与资助条款</strong>：Anthropic 自有实验室已对 <strong>4 条</strong>猜想取得初步实验支持（含新型 RNA 引导 DNA 切割酶家族 <code>FRIDGE</code>、困扰学界 50 年的细菌酶功能等）并同步发布技术论文；约翰霍普金斯、芝加哥大学、印第安纳大学与西班牙 CSIC-UPF 已启动跟进。获批项目初始获 <strong>12 万美元现金</strong>（含最高 2 万间接费）加 <strong>10 万美元 Claude 额度</strong>，成果归实验室所有；主办方请求受资助方在 6 个月内公开含阴性结果在内的进展，公开后可申请追加资助。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：科研 AI 最稀缺的不是「吐出一万条假说」，而是把假说压缩到湿实验团队愿花半年押注的信噪比。Anthropic 把发现、文献挑刺、复现与价值排序拆成独立 Agent 再交人类把关，与前文 Claude Code 的「生成与独立验证分离」同构。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="吞吐翻倍后的工程新分层：Shopify-Vercel-曲线口径之争与「技术信用（Tech-Credit）」"><a href="#吞吐翻倍后的工程新分层：Shopify-Vercel-曲线口径之争与「技术信用（Tech-Credit）」" class="headerlink" title="吞吐翻倍后的工程新分层：Shopify / Vercel 曲线口径之争与「技术信用（Tech Credit）」"></a>吞吐翻倍后的工程新分层：Shopify / Vercel 曲线口径之争与「技术信用（Tech Credit）」</h3><ul>
+<li><strong>热点锚点</strong>：2026 年 12 月 16 至 17 日（UTC），两条呼应的软件工程讨论在 X 上集中发酵：<ul>
+<li><strong>Shopify 晒出 PR 峰值与滚动事故率曲线</strong>：12 月 16 日（UTC），Jean-Michel Lemieux（<code>@jmwind</code> <a href="https://x.com/jmwind/status/2133007274528379291" target="_blank" rel="noopener noreferrer">原帖</a>）发布 2025 年 5 月至 2026 年 11 月曲线——橙线为每周合并 PR（从约 1–1.5 万攀升至 2026 年 11 月 <strong>7 万+</strong> 峰值），蓝线为每 10,000 个合并 PR 的严重/最严重事故 <strong>4 周滚动率</strong>（从高位超 <strong>3.0</strong> 降至 2026 年 10–11 月标注的 <strong>0.05–0.08</strong>）。</li>
+<li><strong>Vercel 跟进晒出同形曲线</strong>：12 月 17 日（UTC），Vercel CEO Guillermo Rauch（<code>@rauchg</code> <a href="https://x.com/rauchg/status/2133635805621129381" target="_blank" rel="noopener noreferrer">原帖</a>）晒出 2025 年 11 月至 2026 年 12 月曲线：周合并 PR 涨至区间峰值 100%（约去年底的 4 倍），外部 SEV0/SEV1 占合并 PR 的 4 周滚动比例从 2026 年 5 月 <strong>0.45%</strong> 降至 12 月 <strong>0.02%</strong>，且 PR 增速与对外 Changelog 增速同形。两家公司的趋势图仅展示统计变化，本身不能证明高吞吐与低事故率是由 Agent 直接导致。</li>
+<li><strong>指标口径交锋</strong>：12 月 16 日（UTC），Elixir 作者 José Valim（<code>@josevalim</code> <a href="https://x.com/josevalim/status/2133075314771218900" target="_blank" rel="noopener noreferrer">评论</a>）提醒「每万 PR 事故数」可被拆小 PR 稀释，应并列绝对事故数；同日 Gergely Orosz（<code>@GergelyOrosz</code> <a href="https://x.com/GergelyOrosz/status/2133117136721580319" target="_blank" rel="noopener noreferrer">分析</a>）则据图自行估算称 Shopify 的 PR 吞吐增约 7 倍而总事故数减半。</li>
+<li><strong>Boris Cherny 提出「技术信用（Tech Credit）」</strong>：12 月 17 日（UTC），Claude Code 负责人 Boris Cherny（<code>@bcherny</code> <a href="https://x.com/bcherny/status/2133385146942529738" target="_blank" rel="noopener noreferrer">原帖</a>）称团队正刻意将部分功能推迟一两个月等更强模型完成，将其命名为技术债的反面 <strong>Tech Credit</strong>，同时反思工程师对「模型还难半自主做完的活」越来越过敏。</li>
+<li><strong>管理层跟进与 Bitter Lesson 提醒</strong>：12 月 17 日（UTC），Box CEO Aaron Levie（<code>@levie</code> <a href="https://x.com/levie/status/2133449114579050827" target="_blank" rel="noopener noreferrer">转发</a>）称长周期 ERP 与代码库迁移须将未来几代模型跃迁计入工期；同日（UTC）Ethan Mollick（<code>@emollick</code> <a href="https://x.com/emollick/status/2133386071035826313" target="_blank" rel="noopener noreferrer">评论</a>）提醒企业高管比押注 AGI 更需吃透「苦涩的教训」，避免在会被下一代通用模型吞掉的方向做重投资。</li>
+</ul>
+</li>
+<li><strong>为什么值得细想</strong>：两条线拼出 2026 年底的研发分层讨论——即便单看趋势图还不能把低事故直接归因于 Agent，行业普遍在把可被测试、CI 与审查兜住的改动推向高吞吐流水线，同时把边界模糊的硬骨头记进「技术信用」账本押注模型换代。若团队把补可观测性、拆遗留耦合这类底座活也一并拖延，反会削弱承接高吞吐的工程基础。</li>
+</ul>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><strong>Google DeepMind 开源 <code>EmbeddingGemma for Biomedicine</code></strong>：官方博客标注 2026 年 12 月 17 日基于 Gemma 4 / EmbeddingGemma 2 发布（<a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener noreferrer">官方博客</a> · <code>@GoogleDeepMind</code> 12 月 17 日 UTC <a href="https://x.com/GoogleDeepMind/status/2133608262620561906" target="_blank" rel="noopener noreferrer">发布帖</a>），按需加载纯文本 270M（约 550 MB）或图文 440M（约 880 MB，部分 LiteRT-LM 端侧压缩版本低于 200 MB），8,192 上下文映射 X 光、病理切片、病历与单细胞数据至统一 768 维空间（支持截断至 512/256 维）；模型卡 33 项主基准 32 项领先基线，配 <code>MedGemma 2 26B A4B</code> 仅取 Top-5 记录在合成纵向病历问答达 <strong>95.0%</strong> 准确率（直接提供全部相关记录的上限为 97.4%）。</li>
+<li><strong>Claude Desktop 公测全局语音 <code>Quick Write</code></strong>：官方更新日志标注 2026 年 12 月 17 日面向 Free/Pro/Max/Ultra 开放（macOS / Windows / Linux X11，<a href="https://claude.com/changelog/dictate-with-quick-write" target="_blank" rel="noopener noreferrer">更新日志</a> · <a href="https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop" target="_blank" rel="noopener noreferrer">帮助文档</a> · <code>@claudeai</code> 12 月 17 日 UTC <a href="https://x.com/claudeai/status/2133624240683589660" target="_blank" rel="noopener noreferrer">发布帖</a>），按住右 Command / 右 Ctrl 可在大多数应用光标处语音转写（终端、密码框等除外，默认自动顺句且可关闭），加按右 Option / 右 Shift 可口述拟稿或改写选中文本。</li>
+<li><strong>Claude Platform 公测企业前沿护栏零数据留存（EFS ZDR）</strong>：官方说明标注 2026 年 12 月 17 日登陆原生 API、AWS Bedrock 与 Google Cloud（<a href="https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards" target="_blank" rel="noopener noreferrer">官方说明</a> · <code>@claudeai</code> 12 月 17 日 UTC <a href="https://x.com/claudeai/status/2133640163351777650" target="_blank" rel="noopener noreferrer">发布帖</a>），面向接入方与终端客户双方均符合条件者，提供 <code>Claude Fable 5.2</code> 等前沿模型零数据留存，输入输出仅存放在客户或厂商自有 S3/GCS 桶中供跨请求自动安全监控。</li>
+<li><strong>OpenAI 发布首份《2026 公益公司影响力报告》，披露周活超 12 亿</strong>：<code>@OpenAI</code> 于 2026 年 12 月 17 日（UTC）发布首份年度公益报告（<a href="https://openai.com/index/pbc-impact-report-2026/" target="_blank" rel="noopener noreferrer">官方页面</a> · <code>@OpenAI</code> <a href="https://x.com/OpenAI/status/2133672576673026071" target="_blank" rel="noopener noreferrer">发布帖</a>），披露截至 2026 年 10 月周活超 <strong>12 亿</strong>，截至 2026 年 9 月覆盖 180 个国家和地区且 <strong>90%+</strong> 周活为免费用户；报告同时称服务覆盖近 150 种语言、超半数个人活跃成人用户主用非英语、每周超 <strong>3 亿</strong>人咨询健康问题，并提及今年曾因安全评估暂停训练与推迟发布。</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-17/"><small>上一期</small>LangChain raven-1、AnchorOpt 与 Gemini Titanium</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-18%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Anthropic-%E9%87%8D%E5%86%99-Claude-Code-%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5%EF%BC%9A%E4%BB%8E%E3%80%8C%E6%8A%A0%E6%8F%90%E7%A4%BA%E8%AF%8D%E3%80%8D%E8%BD%AC%E5%90%91%E6%B2%99%E7%9B%92%E3%80%81%E4%BA%91%E7%AB%AF-Hook-%E4%B8%8E%E7%8B%AC%E7%AB%8B%E5%AE%A1%E6%9F%A5"><span class="toc-num">01</span> <span class="toc-text">Anthropic 重写 Claude Code 最佳实践：从「抠提示词」转向沙盒、云端 Hook 与独立审查</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-%E6%B2%83%E9%A1%BF%E5%95%86%E5%AD%A6%E9%99%A2%E7%A0%94%E7%A9%B6%EF%BC%9A%E4%BA%A7%E5%93%81%E5%88%9B%E6%84%8F%E4%BB%BB%E5%8A%A1%E4%B8%8A-11-%E4%B8%AA%E5%89%8D%E6%B2%BF%E6%A8%A1%E5%9E%8B%E8%81%9A%E6%88%90%E4%B8%89%E7%B0%87%EF%BC%8C%E8%B7%A8%E7%B0%87%E5%B9%B3%E5%9D%87%E5%A4%9A%E6%A0%B7%E6%80%A7%E5%87%80%E5%A2%9E%E8%BE%BE%E5%90%84%E8%87%AA%E5%90%8C%E7%B0%87%E5%9F%BA%E5%87%86%E7%9A%84-2-8%E2%80%933-5-%E5%80%8D"><span class="toc-num">02</span> <span class="toc-text">沃顿商学院研究：产品创意任务上 11 个前沿模型聚成三簇，跨簇平均多样性净增达各自同簇基准的 2.8–3.5 倍</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Long-Lake-%E5%85%AC%E5%BC%80%E5%A4%9A%E4%BC%81%E4%B8%9A-Agent-%E5%B7%A5%E5%8E%82%E6%9E%B6%E6%9E%84%EF%BC%9A%E4%B8%8D%E5%8F%AF%E5%8F%98-YAML-Temporal-%E9%98%9F%E5%88%97%EF%BC%8C%E5%B9%B6%E5%80%9F-Vals-%E6%A6%9C%E5%8D%95%E9%87%8F%E5%8C%96-Harness-2-4-%E5%80%8D%E6%88%90%E6%9C%AC%E5%B7%AE"><span class="toc-num">03</span> <span class="toc-text">Long Lake 公开多企业 Agent 工厂架构：不可变 YAML + Temporal 队列，并借 Vals 榜单量化 Harness 2.4 倍成本差</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Anthropic-%E6%8E%A8%E5%87%BA-Claude-Conjectures%EF%BC%9A%E6%95%B0%E5%8D%83-Agent-%E6%89%AB%E6%8F%8F%E5%9F%BA%E5%9B%A0%E7%BB%84%E4%BA%A7%E5%87%BA%E6%95%B0%E7%99%BE%E6%9D%A1%E5%BE%85%E9%AA%8C%E7%8C%9C%E6%83%B3%EF%BC%8C%E8%AE%BE%E6%9C%80%E9%AB%98-1-%E4%BA%BF%E7%BE%8E%E5%85%83%E8%B5%84%E5%8A%A9"><span class="toc-num">04</span> <span class="toc-text">Anthropic 推出 Claude Conjectures：数千 Agent 扫描基因组产出数百条待验猜想，设最高 1 亿美元资助</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E5%90%9E%E5%90%90%E7%BF%BB%E5%80%8D%E5%90%8E%E7%9A%84%E5%B7%A5%E7%A8%8B%E6%96%B0%E5%88%86%E5%B1%82%EF%BC%9AShopify-Vercel-%E6%9B%B2%E7%BA%BF%E5%8F%A3%E5%BE%84%E4%B9%8B%E4%BA%89%E4%B8%8E%E3%80%8C%E6%8A%80%E6%9C%AF%E4%BF%A1%E7%94%A8%EF%BC%88Tech-Credit%EF%BC%89%E3%80%8D"><span class="toc-text">吞吐翻倍后的工程新分层：Shopify / Vercel 曲线口径之争与「技术信用（Tech Credit）」</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
