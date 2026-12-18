@@ -36,6 +36,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-19 · Gemini Helium、Muse Glimmer 1.5 与 Intelligent UI](https://ilouis.me/digest/2026-12-19/): Google DeepMind 发布 Gemini Helium，维持 $1.50/$7.50 原价且默认输出降超四成；Meta 开源 30B Muse Glimmer 1.5；OpenAI 拆解 Intelligent UI，研究员实际作答的 Codex 题仅对 45%。
+- [2026-12-19 · Markdown](https://ilouis.me/digest/2026-12-19/index.md)
 - [2026-12-18 · Claude Code 新最佳实践、Claude Conjectures 与模型想法聚类](https://ilouis.me/digest/2026-12-18/): Anthropic 新版 Claude Code 最佳实践重心迁至沙盒与 Hook，Auto Mode 试验拦住 89% 植入危险命令；沃顿测出 11 模型聚成三簇；Long Lake 拆解 Agent 工厂；Anthropic 推 Claude Conjectures 与最高 1 亿美元资助。
 - [2026-12-18 · Markdown](https://ilouis.me/digest/2026-12-18/index.md)
 - [2026-12-17 · LangChain raven-1、AnchorOpt 与 Gemini Titanium](https://ilouis.me/digest/2026-12-17/): LangChain 发布轨迹评测模型 raven-1，内部基准达 Claude Opus 5.5 约九成分数、官方概称成本约 1/450；IBM 与 MIT 提出 AnchorOpt；Google 发布 Gemini Titanium 与全双工 Gemini Live Duplex 1。
