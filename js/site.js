@@ -24,6 +24,10 @@ function announce(message) {
   }, true);
   function setMode(mode) {
     root.dataset.mode = mode;
+    // A saved or manually selected theme can differ from the OS preference.
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.media = meta.dataset.mode === mode ? 'all' : 'not all';
+    }
     syncCommentTheme();
     toggle.title = mode === 'dark' ? '切换到白天' : '切换到夜晚';
     toggle.setAttribute('aria-label', toggle.title);
