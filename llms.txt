@@ -36,6 +36,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-21 · OpenAI BSD 秩猜想预印本、NVIDIA NOCA 与 Cirrus-Search-35B](https://ilouis.me/digest/2026-12-21/): OpenAI 发布 BSD 秩猜想等 4 篇预印本与 6 项 Lean 4 挑战（尚未经人工审验）；NVIDIA 开源安全框架 NOCA；Google Cloud AI 公布 Cirrus-Search-35B 论文；Reflection AI 公开代码库 RL，Nadella 谈 AI 防御税。
+- [2026-12-21 · Markdown](https://ilouis.me/digest/2026-12-21/index.md)
 - [2026-12-20 · 下代 Opus 将默认拦截 LLM 预训练、INTELLECT-4 与 TinkerBench](https://ilouis.me/digest/2026-12-20/): Anthropic 宣布下代 Opus 将默认拦截外部 LLM 预训练请求；Prime Intellect 开源 284B 模型 INTELLECT-4；Thinking Machines 发布微调基准 TinkerBench；QVAC 开源纯 C++ 引擎 Grid，Capy 公开蜂群实战。
 - [2026-12-20 · Markdown](https://ilouis.me/digest/2026-12-20/index.md)
 - [2026-12-19 · Gemini Helium、Muse Glimmer 1.5 与 Intelligent UI](https://ilouis.me/digest/2026-12-19/): Google DeepMind 发布 Gemini Helium，维持 $1.50/$7.50 原价且默认输出降超四成；Meta 开源 30B Muse Glimmer 1.5；OpenAI 拆解 Intelligent UI，研究员实际作答的 Codex 题仅对 45%。
