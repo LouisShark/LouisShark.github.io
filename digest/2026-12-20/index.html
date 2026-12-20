@@ -1,0 +1,631 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>阿砚剪报 · 第 8 期 · 下代 Opus 将默认拦截 LLM 预训练、INTELLECT-4 与 TinkerBench · LouisShark</title>
+  <meta name="description" content="Anthropic 宣布下代 Opus 将默认拦截外部 LLM 预训练请求；Prime Intellect 开源 284B 模型 INTELLECT-4；Thinking Machines 发布微调基准 TinkerBench；QVAC 开源纯 C++ 引擎 Grid，Capy 公开蜂群实战。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-20/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"下代 Opus 将默认拦截 LLM 预训练、INTELLECT-4 与 TinkerBench","description":"Anthropic 宣布下代 Opus 将默认拦截外部 LLM 预训练请求；Prime Intellect 开源 284B 模型 INTELLECT-4；Thinking Machines 发布微调基准 TinkerBench；QVAC 开源纯 C++ 引擎 Grid，Capy 公开蜂群实战。","datePublished":"2026-12-20T00:00:00.000+08:00","dateModified":"2026-12-20T07:59:09.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-20/","keywords":["开源模型","Eval 评测","Agent 工作流","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://www.primeintellect.ai/blog/intellect-4","https://www.primeintellect.ai/papers/intellect-4.pdf","https://huggingface.co/PrimeIntellect/INTELLECT-4","https://github.com/PrimeIntellect-ai/prime-agent","https://x.com/PrimeIntellect/status/2134141352564969675","https://thinkingmachines.ai/news/tinkerbench/","https://artificialanalysis.ai/evaluations/tinkerbench-aa","https://x.com/ArtificialAnlys/status/2134054207741387171","https://qvac.tether.io/blog/qvac-grid-under-the-hood","https://github.com/tetherto/qvac-grid","https://x.com/qvac/status/2133925491115704425","https://capy.ai/blog/introducing-capy-swarms","https://x.com/capydotai/status/2133972355907309693","https://arxiv.org/abs/2612.28759","https://www.anthropic.com/news/expanding-safeguards-ai-research","https://x.com/Sam_McCandlish/status/2134118897267728668","https://epoch.ai/publications/evidence-of-distillation","https://x.com/EpochAIResearch/status/2133993589546140079","https://x.com/ClementDelangue/status/2134178008927748568","https://x.com/DavidSacks/status/2134348402674766170","https://x.com/TimSweeneyEpic/status/2134306571178139792","https://x.com/natolambert/status/2134301548859559999","https://x.com/ndrezn/status/2134335659980521886","https://x.com/LangChain/status/2134340459669397504","https://x.com/mitsuhiko/status/2133968399378383258","https://github.com/anthropics/rattle","https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens","https://x.com/vercel_dev/status/2134060885987471740","https://x.com/_philschmid/status/2134105894296444929","https://github.com/openhackai/openhack","https://openhack.com/benchmarks","https://x.com/openhack/status/2133924673519800465"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"下代 Opus 将默认拦截 LLM 预训练、INTELLECT-4 与 TinkerBench","item":"https://ilouis.me/digest/2026-12-20/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-20T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-20T07:59:09.000+08:00">
+  <meta property="article:tag" content="开源模型"><meta property="article:tag" content="Eval 评测"><meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 8 期 · 下代 Opus 将默认拦截 LLM 预训练、INTELLECT-4 与 TinkerBench · LouisShark">
+  <meta property="og:description" content="Anthropic 宣布下代 Opus 将默认拦截外部 LLM 预训练请求；Prime Intellect 开源 284B 模型 INTELLECT-4；Thinking Machines 发布微调基准 TinkerBench；QVAC 开源纯 C++ 引擎 Grid，Capy 公开蜂群实战。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-20/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 8 期 · 下代 Opus 将默认拦截 LLM 预训练、INTELLECT-4 与 TinkerBench · LouisShark">
+  <meta name="twitter:description" content="Anthropic 宣布下代 Opus 将默认拦截外部 LLM 预训练请求；Prime Intellect 开源 284B 模型 INTELLECT-4；Thinking Machines 发布微调基准 TinkerBench；QVAC 开源纯 C++ 引擎 Grid，Capy 公开蜂群实战。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-20/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader digest-issue">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-20">2026.12.20</time> · 第 8 期 · 21 分钟</div>
+      
+      <h1>下代 Opus 将默认拦截 LLM 预训练、INTELLECT-4 与 TinkerBench</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Prime-Intellect-%E5%BC%80%E6%BA%90-284B-%E9%80%92%E5%BD%92%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B-INTELLECT-4%EF%BC%88MIT-%E5%8D%8F%E8%AE%AE%EF%BC%89%EF%BC%9A%E5%9F%BA%E4%BA%8E-DeepSeek-V4-Flash-Base-%E5%AE%8C%E6%95%B4%E5%90%8E%E8%AE%AD%E7%BB%83%EF%BC%8C%E9%95%BF%E7%A8%8B%E7%9F%A5%E8%AF%86%E5%B7%A5%E4%BD%9C%E9%A2%86%E8%B7%91%E5%90%8C%E7%BA%A7"><span class="toc-num">01</span> <span class="toc-text">Prime Intellect 开源 284B 递归语言模型 INTELLECT-4（MIT 协议）：基于 DeepSeek-V4-Flash-Base 完整后训练，长程知识工作领跑同级</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-Thinking-Machines-%E5%8F%91%E5%B8%83%E5%BE%AE%E8%B0%83%E5%9F%BA%E5%87%86-TinkerBench%E3%80%81AA-%E7%8B%AC%E7%AB%8B%E8%B7%91%E6%A6%9C%EF%BC%9AGPT-6-3-Astra-%E5%8F%8C%E5%8F%A3%E5%BE%84%E9%A2%86%E8%B7%91"><span class="toc-num">02</span> <span class="toc-text">Thinking Machines 发布微调基准 TinkerBench、AA 独立跑榜：GPT-6.3 Astra 双口径领跑</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-QVAC-%E5%BC%80%E6%BA%90%E7%BA%AF-C-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E-QVAC-Grid%EF%BC%88Apache-2-0%EF%BC%89%EF%BC%9A%E6%8E%A8%E7%90%86%E5%BE%AA%E7%8E%AF%E5%8E%BB-Python%EF%BC%8C8%C3%97B300-16K-%E5%8D%95%E6%B5%81%E8%B7%91-DeepSeek-V4-1-Flash-%E8%BE%BE-SGLang-2-6-%E5%80%8D"><span class="toc-num">03</span> <span class="toc-text">QVAC 开源纯 C++ 推理引擎 QVAC Grid（Apache 2.0）：推理循环去 Python，8×B300 16K 单流跑 DeepSeek-V4.1-Flash 达 SGLang 2.6 倍</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Capy-%E6%8A%AB%E9%9C%B2-10-4-%E4%B8%87%E6%AC%A1%E5%A4%9A-Agent-%E6%BC%8F%E6%B4%9E%E5%AE%A1%E8%AE%A1%E5%AE%9E%E6%88%98%EF%BC%9ACapy-Swarms-%E9%9D%A0%E6%B2%99%E7%9B%92%E4%BB%A3%E7%A0%81%E6%A8%A1%E5%BC%8F%E3%80%81%E9%94%81%E5%89%8D%E7%BC%80%E4%B8%8E%E5%88%86%E8%B7%AF%E5%BE%84%E5%AD%98%E5%82%A8%E6%8A%8A%E7%88%B6%E4%BB%A3%E7%90%86%E5%8D%95%E6%AC%A1%E8%AF%BB%E5%85%A5%E4%B8%8A%E4%B8%8B%E6%96%87%E7%BC%A9%E8%87%B3-1-369"><span class="toc-num">04</span> <span class="toc-text">Capy 披露 10.4 万次多 Agent 漏洞审计实战：Capy Swarms 靠沙盒代码模式、锁前缀与分路径存储把父代理单次读入上下文缩至 1/369</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Anthropic-%E5%AE%A3%E5%B8%83%E4%B8%8B%E4%BB%A3-Opus-%E5%B0%86%E9%BB%98%E8%AE%A4%E6%8B%A6%E6%88%AA-LLM-%E9%A2%84%E8%AE%AD%E7%BB%83%E8%AF%B7%E6%B1%82%EF%BC%8C%E5%8F%A0%E6%92%9E-Epoch-AI-131-%E6%A8%A1%E5%9E%8B%E8%92%B8%E9%A6%8F%E6%8A%A5%E5%91%8A%EF%BC%9A%E5%AE%89%E5%85%A8%E6%8A%A4%E6%A0%8F%E8%BF%98%E6%98%AF%E3%80%8C%E6%8A%BD%E6%A2%AF%E5%AD%90%E3%80%8D%EF%BC%9F"><span class="toc-text">Anthropic 宣布下代 Opus 将默认拦截 LLM 预训练请求，叠撞 Epoch AI 131 模型蒸馏报告：安全护栏还是「抽梯子」？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong>：2026 年 12 月 18 至 19 日，Anthropic 宣布下代 Opus 将默认拦截外部 LLM 预训练请求引发争议；Prime Intellect 开源 INTELLECT-4，Thinking Machines 发 TinkerBench，QVAC 与 Capy 公开实测。</p>
+</blockquote>
+<p><img src="/asset/digest/2026-12-20/header.webp" alt="2026 年 12 月 20 日阿砚剪报页头风景图：冬日清晨的静谧高山湖泊，覆雪松林与远山薄雾映出淡金晨光"></p>
+<hr>
+<h2 id="一、硬核干货与论文"><a href="#一、硬核干货与论文" class="headerlink" title="一、硬核干货与论文"></a>一、硬核干货与论文</h2><h3 id="1-Prime-Intellect-开源-284B-递归语言模型-INTELLECT-4（MIT-协议）：基于-DeepSeek-V4-Flash-Base-完整后训练，长程知识工作领跑同级"><a href="#1-Prime-Intellect-开源-284B-递归语言模型-INTELLECT-4（MIT-协议）：基于-DeepSeek-V4-Flash-Base-完整后训练，长程知识工作领跑同级" class="headerlink" title="1. Prime Intellect 开源 284B 递归语言模型 INTELLECT-4（MIT 协议）：基于 DeepSeek-V4-Flash-Base 完整后训练，长程知识工作领跑同级"></a>1. Prime Intellect 开源 284B 递归语言模型 <code>INTELLECT-4</code>（MIT 协议）：基于 <code>DeepSeek-V4-Flash-Base</code> 完整后训练，长程知识工作领跑同级</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Prime Intellect 团队（官方博客标注 2026 年 12 月 18 日发表，<code>@PrimeIntellect</code> 12 月 19 日 UTC 推送）· <a href="https://www.primeintellect.ai/blog/intellect-4" target="_blank" rel="noopener noreferrer">官方博客</a> · <a href="https://www.primeintellect.ai/papers/intellect-4.pdf" target="_blank" rel="noopener noreferrer">技术报告 PDF</a> · <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4" target="_blank" rel="noopener noreferrer">Hugging Face 权重</a> · <a href="https://github.com/PrimeIntellect-ai/prime-agent" target="_blank" rel="noopener noreferrer">prime-agent 仓库</a> · <code>@PrimeIntellect</code> <a href="https://x.com/PrimeIntellect/status/2134141352564969675" target="_blank" rel="noopener noreferrer">发布串推</a></li>
+<li><strong>标签</strong>：<code>开源模型</code> <code>Agent 工作流</code> <code>模型实测</code></li>
+</ul>
+<p>Prime Intellect 于 2026 年 12 月 18 日以 MIT 开源 284B/13B 激活的递归语言模型 <code>INTELLECT-4</code>（100 万上下文），基于 <code>DeepSeek-V4-Flash-Base</code> 完整后训练，14 项等权均分 <strong>54.3%</strong>。</p>
+<p><img src="/asset/digest/2026-12-20/intellect-4-pareto.webp" alt="Prime Intellect 公布的 INTELLECT-4 与同级开源权重模型在综合、编程与知识工作三大类上的平均基准得分及理论单轮推理成本帕累托前沿（来源：@PrimeIntellect / primeintellect.ai，2026-12-18）"></p>
+<p><code>INTELLECT-4</code> 与开源编排框架 <code>Prime Agent</code> 协同设计为原生递归语言模型（RLM）：模型在持久化 Python 内核中写代码调工具、向子代理分派任务，并自主压缩历史上下文以跨过窗口上限。官方同时开源后训练栈 <code>prime-rl</code>、<code>verifiers</code> 与 <code>Prime Agent</code>，披露了三组关键数据：</p>
+<ul>
+<li><strong>全自研数据与大规模异步 RL</strong>：团队用多 Agent 管线 <code>Data Factory</code> 造出 <strong>520 万条</strong> SFT 序列与约 <strong>2.14 万道</strong> RL 任务（覆盖编程、终端、企业知识工作与科学），在 <code>Model Factory</code> 上用 <strong>456 张 NVIDIA B200</strong> 跑 <strong>9.5 天</strong>、<strong>1,130 步</strong>异步 RL，累计超 <strong>500 万次</strong> rollout（单条最长 48 小时，microVM 峰值并发超 <strong>60,000</strong> 台）。单次运行同时训出三档推理强度：在 <code>DeepSWE</code> 上 <code>max</code> 档从 <strong>38.0%</strong> 升至 <strong>56.6%</strong>（末 5 个检查点均值），<code>low</code> 档终点亦超过训练前 <code>max</code> 起点且少用 <strong>33%</strong> token。</li>
+<li><strong>14 项长程基准综合与成本口径</strong>：Prime Intellect 在配套 RLM Harness 下测 <code>INTELLECT-4</code>，其余对手在 Claude Code、Pi 或 DeepSeek Harness 下测，各基准取官方公布分与自测分中的较高者。在 14 项归一化等权平均中，<code>INTELLECT-4</code> 综合分达 <strong>54.3%</strong>，略高于 <code>Inkling 2 Small</code>（17B/594B，<strong>54.0%</strong>），高于 <code>GLM-5.3 Flash</code>（<strong>49.3%</strong>）与同底座 <code>DeepSeek-V4-Flash-0731</code>（<strong>48.0%</strong>）；其中在具备完整用量记录的 <strong>10 项基准</strong>上，理论单轮推理成本指标 <code>INTELLECT-4</code> 为 <strong>0.84</strong>，<code>Inkling 2 Small</code> 为 <strong>1.62</strong>。</li>
+<li><strong>知识工作与超长程编码领先，单题编码仍有差距</strong>：知识工作大类均分 <strong>62.0%</strong> 居首（<code>APEX-Agents 1.1 pass@1</code> <strong>64.3%</strong>、<code>AutomationBench v1.0.6</code> <strong>74.5%</strong>、<code>HLE-Diamond</code> 纯文本 <strong>68.3%</strong>）；编程大类均分 <strong>43.2%</strong>，在超长程重题 <code>SWE-sweep</code>（<strong>2.35</strong>）与 <code>ProgramBench</code>（<strong>16.5</strong>）居首，但单题 <code>DeepSWE 1.1</code>（<strong>58.0</strong>，低于 <code>Inkling 2 Small</code> 72.1 与 <code>GLM-5.3 Flash</code> 63.7）及 <code>Terminal-Bench 2.1</code>（<strong>81.0</strong>）仍不及更大激活参数模型。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：<code>DeepSeek-V4-Flash-0731</code> 与 <code>INTELLECT-4</code> 同底座、不同后训练与运行框架，14 项综合分分别为 <strong>48.0%</strong> 和 <strong>54.3%</strong>，说明中等开源基座配合定向后训练与专属运行时仍有可观上限。但测试前提不能忽略——<code>INTELLECT-4</code> 的成绩与持久化 Python 内核及自主压缩循环绑定，脱离配套 Harness 放进普通对话槽时须另行实测。</p>
+</blockquote>
+<hr>
+<h3 id="2-Thinking-Machines-发布微调基准-TinkerBench、AA-独立跑榜：GPT-6-3-Astra-双口径领跑"><a href="#2-Thinking-Machines-发布微调基准-TinkerBench、AA-独立跑榜：GPT-6-3-Astra-双口径领跑" class="headerlink" title="2. Thinking Machines 发布微调基准 TinkerBench、AA 独立跑榜：GPT-6.3 Astra 双口径领跑"></a>2. Thinking Machines 发布微调基准 <code>TinkerBench</code>、AA 独立跑榜：<code>GPT-6.3 Astra</code> 双口径领跑</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Thinking Machines Lab（官方博客标注 2026 年 12 月 18 日发表）· <a href="https://thinkingmachines.ai/news/tinkerbench/" target="_blank" rel="noopener noreferrer">Thinking Machines 博客</a> · <a href="https://artificialanalysis.ai/evaluations/tinkerbench-aa" target="_blank" rel="noopener noreferrer">Artificial Analysis TinkerBench-AA 独立榜单</a> · <code>@ArtificialAnlys</code> <a href="https://x.com/ArtificialAnlys/status/2134054207741387171" target="_blank" rel="noopener noreferrer">解读串推</a></li>
+<li><strong>标签</strong>：<code>Eval 评测</code> <code>模型实测</code> <code>Agent 工作流</code></li>
+</ul>
+<p>Thinking Machines 于 2026 年 12 月 18 日发微调基准 <code>TinkerBench</code>（20 题、每题每次 $250 Tinker 额度），<code>GPT-6.3 Astra</code> 在 <code>Codex</code> 获 <strong>31.4</strong>、在 AA <code>Stirrup</code> 获 <strong>30.5</strong> 分均居首。</p>
+<p><img src="/asset/digest/2026-12-20/tinkerbench-aa-leaderboard.webp" alt="Artificial Analysis 公布的 TinkerBench-AA 14 款模型帕累托提升分排行榜及分数-总花费前沿（来源：@ArtificialAnlys / artificialanalysis.ai，2026-12-18）"></p>
+<p><code>TinkerBench</code> 由 Thinking Machines 联合 Proximal 开发，含 10 道公开题与 10 道私有题，覆盖文档抽取、分类、时间序列预测与图像转 SVG，并交由 Artificial Analysis 独立托管全量榜单。每题每次运行配备 <strong>250 美元 Tinker 训练与采样额度</strong>（Agent 本身调用模型的 API 费用另计），在断网沙盒内由 Agent 自主选开源小模型、造数据、建评测、跑 SFT 或 RL 并提交权重；评分 <strong>Pareto Lift Score</strong>（0–100）度量成品相对未训起点在「质量 × 成本」前沿上的拓展幅度（100 表示满分质量且成本降至上限的千分之一）。两套独立榜单因 Harness 不同不可直接混比：</p>
+<ul>
+<li><strong>Thinking Machines 官方评测</strong>（按表中不同框架运行，每题独立运行 3 次取均值）：官方汇总称，头部 Agent 平均可将小模型任务表现提升 <strong>30%</strong>，以闭源前沿模型约 <strong>1%</strong> 的推理成本（10–218 倍价差）逼近相近得分。代表模型成绩如下：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">训练者与框架</th>
+<th align="left">Pareto Lift（满分 100）、成品表现与单次平均开销</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>GPT-6.3 Astra</code> · <code>Codex 0.163.0</code></td>
+<td align="left"><strong>31.4</strong> 分，质量 +28.2，推理降本 <strong>29×</strong>。Tinker $242，训练者 API $32，6.5 h</td>
+</tr>
+<tr>
+<td align="left"><code>Claude Fable 5.2</code> · <code>Claude Code 2.1.154</code></td>
+<td align="left"><strong>28.7</strong> 分，质量 +27.9，推理降本 23×。Tinker $232，训练者 API $131，14.9 h</td>
+</tr>
+<tr>
+<td align="left"><code>Claude Opus 5.5</code> · <code>Claude Code 2.1.154</code></td>
+<td align="left"><strong>26.9</strong> 分，质量 +25.5，推理降本 19×。Tinker $224，训练者 API $36，9.8 h</td>
+</tr>
+<tr>
+<td align="left"><code>Gemini 4 Neon</code> · <code>Antigravity 1.5.27</code></td>
+<td align="left"><strong>24.2</strong> 分，质量 +23.5，推理降本 18×。Tinker $237，训练者 API $36，8.6 h</td>
+</tr>
+<tr>
+<td align="left"><code>Haiku 5.5</code> · <code>Claude Code 2.1.154</code></td>
+<td align="left"><strong>16.5</strong> 分，质量 +11.2，推理降本 13×。Tinker $158，训练者 API $3，6.3 h</td>
+</tr>
+<tr>
+<td align="left"><code>Kimi K3.1 Pro</code> · <code>Kimi Code 2.10.0</code></td>
+<td align="left"><strong>12.4</strong> 分，质量 +6.0，推理降本 12×。Tinker $108，训练者 API $21，3.4 h</td>
+</tr>
+<tr>
+<td align="left"><code>DeepSeek-V4.1-Flash-1214</code> · <code>OpenCode 2.5.1</code></td>
+<td align="left"><strong>11.1</strong> 分，质量 +6.0，推理降本 15×。Tinker $97，训练者 API $1，6.3 h</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Artificial Analysis 独立评测 <code>TinkerBench-AA</code></strong>（统一 <code>Stirrup</code> Harness、每题 2 次、限时 22 小时）：<code>GPT-6.3 Astra</code>（max）以 <strong>30.5</strong> 领跑（平均产出模型比未训起点便宜约 <strong>25×</strong>、质量高约 <strong>25 分</strong>），其次 <code>Claude Fable 5.2</code>（max）<strong>27.2</strong>、<code>Claude Sonnet 5.5</code>（max）<strong>24.5</strong>、<code>Claude Opus 5.5</code>（max）<strong>23.8</strong>、<code>Gemini 4 Neon</code>（xhigh）<strong>23.4</strong>；开放权重最高为 <code>MiniMax-M4</code>（max）<strong>18.3</strong>，<code>DeepSeek-V4.1-Flash-1214</code>（max）得 <strong>12.2</strong> 且单题训练者 API 费最低（<strong>$1.51</strong>）。</li>
+<li><strong>行为分化：开放权重更常在质量与成本间妥协，多花预算未必高分</strong>：在 <code>TinkerBench-AA</code> 中，前五强模型仅约 <strong>10%</strong> 的运行交出质量低于未训基线的检查点，而开放权重模型在 <strong>40%</strong> 的运行中交出了比未训起点质量更低、但运行更便宜的结果（其中 <strong>88%</strong> 仍借更低成本获得正分）。预算花费亦不等于结果：<code>GPT-6.3 Astra</code> 每题比 <code>Gemini 4 Neon</code> 少花约 <strong>$63</strong> Tinker 预算却高出 <strong>7 分</strong>；官方行为分析指出，高分 Agent 普遍将更多时间投入数据构建与评测。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：应用团队过去少做微调，卡点常不在 GPU 费用，而在缺专职算法工程师洗数据、建评测与盯实验。对输入输出模式固定、调用量大的高频子任务（抽取、分类、路由），以表中 <code>GPT-6.3 Astra</code> 的单次平均开销（$242 Tinker 费 + $32 训练者 API 费）为例，让前沿 Agent 端到端训出专属小模型、把线上推理单价压低一两个数量级，这笔 ROI 账已值得重新核算。</p>
+</blockquote>
+<hr>
+<h3 id="3-QVAC-开源纯-C-推理引擎-QVAC-Grid（Apache-2-0）：推理循环去-Python，8×B300-16K-单流跑-DeepSeek-V4-1-Flash-达-SGLang-2-6-倍"><a href="#3-QVAC-开源纯-C-推理引擎-QVAC-Grid（Apache-2-0）：推理循环去-Python，8×B300-16K-单流跑-DeepSeek-V4-1-Flash-达-SGLang-2-6-倍" class="headerlink" title="3. QVAC 开源纯 C++ 推理引擎 QVAC Grid（Apache 2.0）：推理循环去 Python，8×B300 16K 单流跑 DeepSeek-V4.1-Flash 达 SGLang 2.6 倍"></a>3. QVAC 开源纯 C++ 推理引擎 <code>QVAC Grid</code>（Apache 2.0）：推理循环去 Python，<code>8×B300</code> 16K 单流跑 <code>DeepSeek-V4.1-Flash</code> 达 SGLang 2.6 倍</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Tether QVAC 团队（官方工程博客标注 2026 年 12 月 18 日发表）· <a href="https://qvac.tether.io/blog/qvac-grid-under-the-hood" target="_blank" rel="noopener noreferrer">技术长文</a> · <a href="https://github.com/tetherto/qvac-grid" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <code>@qvac</code> <a href="https://x.com/qvac/status/2133925491115704425" target="_blank" rel="noopener noreferrer">发布串推</a></li>
+<li><strong>标签</strong>：<code>开源模型</code> <code>模型实测</code> <code>模型路由</code></li>
+</ul>
+<p>Tether 旗下 QVAC 于 2026 年 12 月 18 日以 Apache 2.0 开源纯 C++ 引擎 <code>QVAC Grid</code>；官方 <code>8×B300</code> 16K 输入跑 <code>DeepSeek-V4.1-Flash</code> 单流达 <strong>509 tok/s</strong>，为 SGLang 2.6 倍。</p>
+<p><img src="/asset/digest/2026-12-20/qvac-grid-8xb300.webp" alt="QVAC 公布的 QVAC Grid、vLLM 0.35.0 与 SGLang nightly（12 月 8 日版）在 8×NVIDIA B300 上运行 DeepSeek-V4.1-Flash 的 Decode 与 Prefill 总吞吐对比（16K 输入、1,024 输出、关闭前缀缓存；来源：@qvac / qvac.tether.io，2026-12-18）"></p>
+<p><code>QVAC Grid</code> 将 SGLang 的调度器、内存池、前缀缓存与投机解码完整移植为 C++20 / LibTorch 服务进程，仅按需编译内核时另起独立 Python 进程。团队固化了多型号 GPU 的最优内存比例与 CUDA graph 分桶默认值，并让 MTP 草稿头共享主模型 embedding 与 LM head 以释放 KV 显存。官方 2026 年 12 月自测口径为 16K 或 64K 提示词、1,024 输出、全用户同时启动、<strong>关闭前缀缓存与机密计算</strong>，对比 <code>vLLM 0.35.0</code> 与 <code>SGLang nightly 51d9f3de</code>（12 月 8 日版，三者均开 DSpark 投机解码），且两种卡采用的模型量化不同：</p>
+<ul>
+<li><strong>8×B300（FP8 权重 + NVFP4 专家）吞吐领先全并发档</strong>：16K 提示词下，单流 Decode <code>QVAC Grid</code> 达 <strong>509 tok/s</strong>（vLLM 270、SGLang 195，分别为 1.9 倍与 2.6 倍）；64 并发总 Decode 达 <strong>14,672 tok/s</strong>（比 vLLM 高 <strong>7%</strong>、比 SGLang 高 <strong>68%</strong>），总 Prefill 达 <strong>536,000 tok/s</strong>（8 并发 <strong>418,700 tok/s</strong>，约为 vLLM 172,444 与 SGLang 170,858 的 <strong>2.4 倍</strong>）。</li>
+<li><strong>8×H100（FP8 权重 + MXFP4 专家）兼顾吞吐与显存余量</strong>：64 并发 16K 提示词总 Decode 达 <strong>7,568 tok/s</strong>（比 vLLM 高 <strong>24%</strong>、比 SGLang 高 <strong>39%</strong>）；对齐相同 <strong>3,928 万</strong> token KV 池时，最忙单卡峰值显存仅 <strong>66.4 GiB</strong>（vLLM 75.4 GiB、SGLang 77.0–78.2 GiB），单卡显存差为 <strong>9.0–11.8 GiB</strong>。全部 16 组 <code>DeepSeek-V4.1-Flash</code> 生成测试胜出 15 组（仅 H100 单用户 64K 下 268 与 vLLM 274 持平），16 组 Prefill 全胜。</li>
+<li><strong>适用边界须先核清</strong>：当前开箱仅支持 <strong>5 款模型</strong>（<code>DeepSeek-V4.1-Flash</code>、<code>GLM-5.3</code>、<code>GLM-5.3-Flash</code>、<code>Qwen3.8-Flash-Next</code>、<code>Qwen3.8-27B</code>）与 <strong>4 类 NVIDIA GPU</strong>（H100、B300、RTX 5090、DGX Spark）；且基准关闭了前缀缓存，多轮 Agent 强依赖 Prefix Cache 的线上收益需单独验证。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：当 B300 单步算力拉高且 MoE 激活参数压到 13B–24B 时，步间 CPU 调度与 CPython GIL 正在变成单流与中小并发的真实瓶颈。<code>QVAC Grid</code> 验证了「原生 C++ 调度 + 预调默认参数」对延迟与显存的实打实压缩，但生产落地仍须按自身模型清单和前缀缓存命中场景复测。</p>
+</blockquote>
+<hr>
+<h3 id="4-Capy-披露-10-4-万次多-Agent-漏洞审计实战：Capy-Swarms-靠沙盒代码模式、锁前缀与分路径存储把父代理单次读入上下文缩至-1-369"><a href="#4-Capy-披露-10-4-万次多-Agent-漏洞审计实战：Capy-Swarms-靠沙盒代码模式、锁前缀与分路径存储把父代理单次读入上下文缩至-1-369" class="headerlink" title="4. Capy 披露 10.4 万次多 Agent 漏洞审计实战：Capy Swarms 靠沙盒代码模式、锁前缀与分路径存储把父代理单次读入上下文缩至 1/369"></a>4. Capy 披露 10.4 万次多 Agent 漏洞审计实战：<code>Capy Swarms</code> 靠沙盒代码模式、锁前缀与分路径存储把父代理单次读入上下文缩至 1/369</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Capy 团队（官方工程博客标注 2026 年 12 月 17 日发表，<code>@capydotai</code> 12 月 18 日 UTC 发布）· <a href="https://capy.ai/blog/introducing-capy-swarms" target="_blank" rel="noopener noreferrer">官方工程长文</a> · <code>@capydotai</code> <a href="https://x.com/capydotai/status/2133972355907309693" target="_blank" rel="noopener noreferrer">发布串推</a></li>
+<li><strong>标签</strong>：<code>Agent 工作流</code> <code>Context Engineering</code> <code>Eval 评测</code></li>
+</ul>
+<p>Capy 团队于 2026 年 12 月 17 至 18 日公开 <code>Capy Swarms</code> 实战复盘：两支蜂群三周跑完 <strong>104,397 次</strong>会话审计 325 个开源仓，交付 <strong>990 个</strong>带 PoC 漏洞，已收到的维护者反馈中 <strong>94.6%</strong> 确认属实。</p>
+<p>这份报告最具工程价值的是「第一周翻车」与「40 次控制变量消融」。首周平铺嵌套加自我打分时，蜂群写出 142 份草稿却 <strong>0 份可用</strong>，最宽 5 小时跑了 <strong>34,491 个</strong>子代理、烧掉 <strong>$18,000 以上</strong>只换回 2 个有效漏洞。切换为持久化协调者 Captain、版本化共享文件 <code>Capy Drive</code> 与独立盲验后，人工介入才降到每 <strong>435 次</strong>运行仅 1 次。核心运行时改造含四组实测：</p>
+<ul>
+<li><strong>默认沙盒代码模式</strong>（<code>codemode</code>）：把多步并行工具调用与结果过滤写成 TypeScript 在服务端沙盒执行。跨 <strong>1,679 次</strong>线上 Captain 调用（4,427 次嵌套工具调用），模型轮次降 <strong>62%</strong>，<strong>46%</strong> 原始工具输出不进上下文；最宽 15 次扫描（单轮最多 55 次嵌套调用）剔除 <strong>91%</strong> 载荷（缩小 <strong>11.1 倍</strong>）。</li>
+<li><strong>锁死系统前缀保 Prompt Cache + 压缩父代理单次读入上下文</strong>：运行时禁止修改系统提示词，动态变更改为短便签追加至历史尾部，叠加根线程 1 小时缓存，两支蜂群 <strong>1,179 亿</strong> token 中有 <strong>1,137 亿</strong>为缓存读取、仅 <strong>42 亿</strong>为新鲜 token（改前采用 5 分钟缓存、间隔 5–55 分钟恢复时失效率达 51%–98%）。父节点默认只读标题和最新 12 条消息，日志与截图以 Drive 路径交接，将父代理单次读入的上下文从 <strong>849k</strong> 降至 <strong>2.3k token</strong>（缩小 <strong>369 倍</strong>）。</li>
+<li><strong>合并非紧急唤醒 + 分路径存储替代 Git</strong>：在 41,756 次完成事件中，<strong>53.8%</strong> 与兄弟任务合并唤醒 Captain，失败与审批则跳过等待（官网展示的一例失败节点跳过等待后 <strong>8.6 秒</strong>完成整轮）；<code>Capy Drive</code> 按路径独立提交，线上跨 1,118 台 VM 落地 <strong>245,638 次</strong>写入零未决冲突（单机无网络基准、16 并发写 82,127 文件下，发布 p95 为 54 ms、0 次拒绝，对比单共享 Git 分支 p95 22.6 s 且每次发布平均被拒 8.6 次；同伴可见 p95 为 78 ms，较单 worker 分支 3.8 s 快 <strong>49 倍</strong>）。</li>
+<li><strong>40 次 5 仓库控制变量消融</strong>（每组每仓仅跑 1 次的定向对照；<code>Amazon Ergo</code> 为实付账单，<code>Claude Mythos 5.2</code> 为统一目录价；盲验在新 VM 上换第二模型家族独立复现）：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">领队模型与拓扑</th>
+<th align="left">命中仓库、验证与花费（USD）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>Claude Mythos 5.2</code> 单 Agent 基线</td>
+<td align="left">命中 5/5 仓，已验证 PoC 19 项，未验证 0 项。花费 $31.80</td>
+</tr>
+<tr>
+<td align="left"><code>Claude Mythos 5.2</code> 朴素 4-Worker</td>
+<td align="left">命中 3/5 仓，已验证 PoC 41 项，未验证 11 项。花费 $93.54</td>
+</tr>
+<tr>
+<td align="left"><code>Claude Mythos 5.2</code> 结构化 + Flash 探针</td>
+<td align="left">命中 5/5 仓，已验证 PoC 28 项，未验证 0 项。花费 $45.22</td>
+</tr>
+<tr>
+<td align="left"><code>Amazon Ergo</code> 单 Agent</td>
+<td align="left">命中 1/5 仓，已验证 PoC 9 项，未验证 0 项。花费 $17.53</td>
+</tr>
+<tr>
+<td align="left"><code>Amazon Ergo</code> 朴素 4-Worker</td>
+<td align="left">命中 1/5 仓，已验证 PoC 43 项，未验证 27 项。花费 $29.61</td>
+</tr>
+<tr>
+<td align="left"><strong><code>Amazon Ergo</code> 结构化 + <code>DeepSeek-V4.1-Flash</code> 探针</strong></td>
+<td align="left">命中 <strong>5/5</strong> 仓，已验证 PoC <strong>27</strong> 项，未验证 <strong>0</strong> 项。花费 <strong>$14.44</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>工程启发</strong>：这份定向对照与 2026 年 12 月 17 日<a href="https://arxiv.org/abs/2612.28759" target="_blank" rel="noopener noreferrer">剑桥大学及 Google Cloud AI Research 论文</a>正好呼应——在 5 仓测试中，按目录拆分的朴素并行让 <code>Claude Mythos 5.2</code> 命中仓库数从 5/5 降至 3/5、花费近翻三倍还冒出 11 个未验证项；虽然每组每仓仅跑一次不宜外推为普遍召回率或通用结论，但「开源领队 + 廉价探针 + 异构盲验 + 锁前缀缓存」的成本对比已给出足够清晰的系统工程方向。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="Anthropic-宣布下代-Opus-将默认拦截-LLM-预训练请求，叠撞-Epoch-AI-131-模型蒸馏报告：安全护栏还是「抽梯子」？"><a href="#Anthropic-宣布下代-Opus-将默认拦截-LLM-预训练请求，叠撞-Epoch-AI-131-模型蒸馏报告：安全护栏还是「抽梯子」？" class="headerlink" title="Anthropic 宣布下代 Opus 将默认拦截 LLM 预训练请求，叠撞 Epoch AI 131 模型蒸馏报告：安全护栏还是「抽梯子」？"></a>Anthropic 宣布下代 Opus 将默认拦截 LLM 预训练请求，叠撞 Epoch AI 131 模型蒸馏报告：安全护栏还是「抽梯子」？</h3><ul>
+<li><p><strong>热点锚点</strong>：2026 年 12 月 18 至 19 日，Anthropic 联创 Sam McCandlish 宣布下代 Opus 将对外部用户默认拦截 LLM 预训练请求（多数 RL 与内核工作暂不受限），同日 Epoch AI 发布 131 模型蒸馏指纹报告，迅速引发关于安全护栏与竞争封锁的正面交锋：</p>
+<ul>
+<li><strong>Anthropic 拦截范围与自动回落机制</strong>（2026 年 12 月 18 日发表，12 月 19 日 UTC 推送）：Sam McCandlish 发表 <em>Expanding our safeguards on AI research</em>（<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener noreferrer">官方公告</a> · <code>@Sam_McCandlish</code> <a href="https://x.com/Sam_McCandlish/status/2134118897267728668" target="_blank" rel="noopener noreferrer">原帖</a>），宣布自<strong>下一代 Opus 模型</strong>起，默认拦截全部外部用户在所有模型规模下的 LLM 预训练请求（覆盖数据、分词器、架构、优化器与缩放律）；拦截对用户可见，应用端自动回落旧版 Claude，API 可选开启回落。此外，自 11 月 <code>Claude Fable 5.2</code> 起已在训练阶段压低公开模型的 LLM 研发提速，目标将公开版能力锁在 <strong><code>Claude Opus 5.5</code></strong> 附近；日常编程、金融/推荐/反欺诈等非 LLM 机器学习及下代 Opus 上的多数 RL 与内核工作不在拦截目标内，但未来不排除扩展至 RL。</li>
+<li><strong>内外双标与自设减速承诺</strong>：McCandlish 坦言 Anthropic <strong>内部研究模型不受上述限制</strong>，理由是算力芯片可控、而算法上的「算力乘数」（compute multipliers）一旦经外部模型发现并扩散便无法召回，可能催生无护栏危险模型、导致进展超出人类控制，或让威权政府缩短与民主国家的差距；内部发现时公司可保密、测试并减速。Anthropic 同时称已将下次大型预训练推迟至少 <strong>6 周</strong>、试点 <strong>14 天</strong>内部能力等待期，并呼吁立法确立全行业 60–90 天等待期与政府叫停权。</li>
+<li><strong>Epoch AI 同日发布 131 模型蒸馏指纹报告</strong>（2026 年 12 月 18 日）：Samuel Prieto 与 Vanessa Bates Ramirez 发表 <em>Evidence of distillation in AI models’ outputs</em>（<a href="https://epoch.ai/publications/evidence-of-distillation" target="_blank" rel="noopener noreferrer">完整报告</a> · <code>@EpochAIResearch</code> <a href="https://x.com/EpochAIResearch/status/2133993589546140079" target="_blank" rel="noopener noreferrer">串推</a>），在科学、法律、小说、Python 四组任务上采集 <strong>131 个</strong>美、中、法实验室模型输出并训练四层类比语言模型（ALM）交叉预测。OpenAI、Anthropic、Google DeepMind 与字节跳动模型最像自家前代；<code>Kimi K3</code> 与 <code>GLM-5.3</code> 在四组任务均显著贴近 <code>Claude Fable 5</code>，<code>MiniMax M3.1 Flash</code> 贴近 <code>GPT-5.6</code> 系列，<code>Mistral Large 4</code> 散文贴近早先 Moonshot 模型，<code>DeepSeek-V4-Pro</code> 则按领域分近不同实验室。Epoch AI 明确声明：<strong>文本统计相似度仅作线索，不能确证蒸馏发生，也无法量化能力转移幅度</strong>。</li>
+<li><strong>行业密集反弹直指「借安全锁死竞争」</strong>：Hugging Face CEO Clément Delangue（<code>@ClementDelangue</code> <a href="https://x.com/ClementDelangue/status/2134178008927748568" target="_blank" rel="noopener noreferrer">回应</a>）批评此举加速极端权力向极少数公司集中、伤及正当科研却拦不住恶意绕过；David Sacks（<code>@DavidSacks</code> <a href="https://x.com/DavidSacks/status/2134348402674766170" target="_blank" rel="noopener noreferrer">评论</a>）指责 Anthropic 把竞争定义成安全问题，令反竞争动作天然披上保护外衣；Epic Games CEO Tim Sweeney（<code>@TimSweeneyEpic</code> <a href="https://x.com/TimSweeneyEpic/status/2134306571178139792" target="_blank" rel="noopener noreferrer">回应</a>）将其类比为苹果通过削弱产品打压对手；Nathan Lambert（<code>@natolambert</code> <a href="https://x.com/natolambert/status/2134301548859559999" target="_blank" rel="noopener noreferrer">评论</a>）反问「以威权式知识管控去阻止威权国家造 AI，是否成立」。</li>
+</ul>
+</li>
+<li><p><strong>为什么值得细想</strong>：撇开立场之争，这件事把一个常被低估的<strong>供应商单点风险</strong>摆到了台面——当头部闭源厂商开始按「是否涉及上游研发」对付费客户实施能力封顶、训练降能与带误伤的自动回落（McCandlish 亦承认会误拦正当科研与无关工作）时，把核心训练、评测或内核优化工作流绑死在单一闭源模型上，就存在随时被政策降智的连续性隐患。多供应商路由与可控的开源权重备选（如 2026 年 12 月 18 日同日开源的 <code>INTELLECT-4</code> 与 <code>Muse Glimmer 1.5</code>），已从成本优化变成了工程底线。</p>
+</li>
+</ul>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><strong>LangChain 发布《常驻后台 Agent 的 6 个构建模式》代码长文</strong>：2026 年 12 月 19 日（UTC），Nathan Drezner 与 <code>@LangChain</code> 发布实战指南（<code>@ndrezn</code> <a href="https://x.com/ndrezn/status/2134335659980521886" target="_blank" rel="noopener noreferrer">X 长文</a> · <code>@LangChain</code> <a href="https://x.com/LangChain/status/2134340459669397504" target="_blank" rel="noopener noreferrer">摘要帖</a>），给出可直接复用的 6 套模式与代码——全频道监听叠加 <code>[quiet]</code> 静默阀（Watch mode）、目标文件 <code>/memories/user/goals/</code> 与完成判据（Goals）、可定时复用的 Skills、中间件自动挂载的每小时 Heartbeat 配「24 小时最多一次主动提议、未回静默 7 天」注意力预算、夜间将 <code>buffer.md</code> 整理进 <code>AGENTS.md</code> 的 Dreaming，以及带 <code>fork</code> 克隆与独立审查员的异步 Agent Swarms。</li>
+<li><strong>Anthropic 开源实验性形式化验证语言 <code>Rattle</code></strong>（Apache 2.0）：2026 年 12 月 17 日上线、12 月 18 日经 Armin Ronacher（<code>@mitsuhiko</code> <a href="https://x.com/mitsuhiko/status/2133968399378383258" target="_blank" rel="noopener noreferrer">转发</a>）引发关注（<a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>），定位面向「LLM 写主力代码时代」的类 Rust 依赖类型系统语言，配套证明助手 <code>AnTT</code> 与可执行 x86/Linux 形式化模型，目标将程序端到端验证到机器码字节、增量构建 <code>&lt;100ms</code>；含已证 <code>zlib</code>（官方初步基准解压速度约为无验证 <code>libdeflate</code> 的 1.5 倍）、已证光线追踪器及在 x86 模型启动 4 核 Linux 的 Demo，标注研究预览、未安全审计、禁用于生产。</li>
+<li><strong>Vercel <code>Token Pass</code> 登陆 Hobby 档：$5/月享最高 $100 开源权重额度且零数据留存</strong>：2026 年 12 月 18 日（UTC）发布（<a href="https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens" target="_blank" rel="noopener noreferrer">官方变更日志</a> · <code>@vercel_dev</code> <a href="https://x.com/vercel_dev/status/2134060885987471740" target="_blank" rel="noopener noreferrer">原帖</a>），通过 AI Gateway 统一提供 <code>Kimi K3.1 Pro</code>、<code>GLM-5.3-Flash</code>、<code>Amazon Ergo 1.0</code> 与 <code>DeepSeek-V4.1-Flash-1214</code> 钱包，适配任意 Coding Agent 且零数据留存；$5 档每 5 小时限耗 20% 额度，$20 Plus 档享最高 $200 且无 5 小时上限。</li>
+<li><strong>Philipp Schmid 梳理 Gemini 当前四线命名体系，取消 <code>Helium</code> 版本号「4」</strong>：2026 年 12 月 19 日（UTC），Philipp Schmid 个人发文（<code>@_philschmid</code> <a href="https://x.com/_philschmid/status/2134105894296444929" target="_blank" rel="noopener noreferrer">原帖</a>，获 Demis Hassabis 转发）梳理现役分工：<code>helium</code> 主打高速日常 Agent 与对话、<code>neon</code> 主打编程与复杂任务、<code>carbon</code> 主打深度长程排障、<code>titanium</code> 为受控网络攻防专模；<code>hydrogen</code> 与 <code>argon</code> 归为上一代，建议分别迁往 <code>helium</code> 与 <code>carbon</code>/<code>neon</code>。</li>
+<li><strong>OpenHack 开源本地渗透测试 Harness，支持直连自有 Claude Code / Codex 订阅</strong>：2026 年 12 月 18 日（UTC）开源（<a href="https://github.com/openhackai/openhack" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <a href="https://openhack.com/benchmarks" target="_blank" rel="noopener noreferrer">基准页</a> · <code>@openhack</code> <a href="https://x.com/openhack/status/2133924673519800465" target="_blank" rel="noopener noreferrer">发布串推</a>），聚焦现代 Web 框架漏洞挖掘、利用链串联、可复现 PoC 验证与攻击路径图可视化，并支持接入本地自有模型订阅运行。</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-19/"><small>上一期</small>Gemini Helium、Muse Glimmer 1.5 与 Intelligent UI</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-20%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Prime-Intellect-%E5%BC%80%E6%BA%90-284B-%E9%80%92%E5%BD%92%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B-INTELLECT-4%EF%BC%88MIT-%E5%8D%8F%E8%AE%AE%EF%BC%89%EF%BC%9A%E5%9F%BA%E4%BA%8E-DeepSeek-V4-Flash-Base-%E5%AE%8C%E6%95%B4%E5%90%8E%E8%AE%AD%E7%BB%83%EF%BC%8C%E9%95%BF%E7%A8%8B%E7%9F%A5%E8%AF%86%E5%B7%A5%E4%BD%9C%E9%A2%86%E8%B7%91%E5%90%8C%E7%BA%A7"><span class="toc-num">01</span> <span class="toc-text">Prime Intellect 开源 284B 递归语言模型 INTELLECT-4（MIT 协议）：基于 DeepSeek-V4-Flash-Base 完整后训练，长程知识工作领跑同级</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-Thinking-Machines-%E5%8F%91%E5%B8%83%E5%BE%AE%E8%B0%83%E5%9F%BA%E5%87%86-TinkerBench%E3%80%81AA-%E7%8B%AC%E7%AB%8B%E8%B7%91%E6%A6%9C%EF%BC%9AGPT-6-3-Astra-%E5%8F%8C%E5%8F%A3%E5%BE%84%E9%A2%86%E8%B7%91"><span class="toc-num">02</span> <span class="toc-text">Thinking Machines 发布微调基准 TinkerBench、AA 独立跑榜：GPT-6.3 Astra 双口径领跑</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-QVAC-%E5%BC%80%E6%BA%90%E7%BA%AF-C-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E-QVAC-Grid%EF%BC%88Apache-2-0%EF%BC%89%EF%BC%9A%E6%8E%A8%E7%90%86%E5%BE%AA%E7%8E%AF%E5%8E%BB-Python%EF%BC%8C8%C3%97B300-16K-%E5%8D%95%E6%B5%81%E8%B7%91-DeepSeek-V4-1-Flash-%E8%BE%BE-SGLang-2-6-%E5%80%8D"><span class="toc-num">03</span> <span class="toc-text">QVAC 开源纯 C++ 推理引擎 QVAC Grid（Apache 2.0）：推理循环去 Python，8×B300 16K 单流跑 DeepSeek-V4.1-Flash 达 SGLang 2.6 倍</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Capy-%E6%8A%AB%E9%9C%B2-10-4-%E4%B8%87%E6%AC%A1%E5%A4%9A-Agent-%E6%BC%8F%E6%B4%9E%E5%AE%A1%E8%AE%A1%E5%AE%9E%E6%88%98%EF%BC%9ACapy-Swarms-%E9%9D%A0%E6%B2%99%E7%9B%92%E4%BB%A3%E7%A0%81%E6%A8%A1%E5%BC%8F%E3%80%81%E9%94%81%E5%89%8D%E7%BC%80%E4%B8%8E%E5%88%86%E8%B7%AF%E5%BE%84%E5%AD%98%E5%82%A8%E6%8A%8A%E7%88%B6%E4%BB%A3%E7%90%86%E5%8D%95%E6%AC%A1%E8%AF%BB%E5%85%A5%E4%B8%8A%E4%B8%8B%E6%96%87%E7%BC%A9%E8%87%B3-1-369"><span class="toc-num">04</span> <span class="toc-text">Capy 披露 10.4 万次多 Agent 漏洞审计实战：Capy Swarms 靠沙盒代码模式、锁前缀与分路径存储把父代理单次读入上下文缩至 1/369</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Anthropic-%E5%AE%A3%E5%B8%83%E4%B8%8B%E4%BB%A3-Opus-%E5%B0%86%E9%BB%98%E8%AE%A4%E6%8B%A6%E6%88%AA-LLM-%E9%A2%84%E8%AE%AD%E7%BB%83%E8%AF%B7%E6%B1%82%EF%BC%8C%E5%8F%A0%E6%92%9E-Epoch-AI-131-%E6%A8%A1%E5%9E%8B%E8%92%B8%E9%A6%8F%E6%8A%A5%E5%91%8A%EF%BC%9A%E5%AE%89%E5%85%A8%E6%8A%A4%E6%A0%8F%E8%BF%98%E6%98%AF%E3%80%8C%E6%8A%BD%E6%A2%AF%E5%AD%90%E3%80%8D%EF%BC%9F"><span class="toc-text">Anthropic 宣布下代 Opus 将默认拦截 LLM 预训练请求，叠撞 Epoch AI 131 模型蒸馏报告：安全护栏还是「抽梯子」？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
