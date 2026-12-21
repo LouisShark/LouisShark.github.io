@@ -1,0 +1,734 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 10 期 · Claude Opus 5.6、OpenAI Voyager 与 skills.sh 投毒 · LouisShark</title>
+  <meta name="description" content="Claude Opus 5.6 与 Sonnet 5.6 在 FrontierCode 2.0 Main 分别得 57.6% 和 52.1%。OpenAI 推出 Voyager 和 GPT-6.2 Cyber。JFrog 追踪到约 9,100 个投毒关联条目。另有 SOLO 论文。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-22/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Claude Opus 5.6、OpenAI Voyager 与 skills.sh 投毒","description":"Claude Opus 5.6 与 Sonnet 5.6 在 FrontierCode 2.0 Main 分别得 57.6% 和 52.1%。OpenAI 推出 Voyager 和 GPT-6.2 Cyber。JFrog 追踪到约 9,100 个投毒关联条目。另有 SOLO 论文。","datePublished":"2026-12-22T00:00:00.000+08:00","dateModified":"2026-12-22T07:50:49.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-22/","keywords":["模型实测","Agent 工作流","Harness 论文","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6","https://www.anthropic.com/claude-opus-5-6-system-card","https://www.anthropic.com/research/aligning-claude","https://x.com/claudeai/status/2135097185549070631","https://x.com/AnthropicAI/status/2135070130212159638","https://x.com/bcherny/status/2135104183485501802","https://x.com/alexalbert__/status/2135109365401309225","https://x.com/pirroh/status/2135122115926118443","https://openai.com/index/voyager/","https://openai.com/index/gpt-ada-physics/","https://openai.com/index/introducing-gpt-6-2-cyber/","https://x.com/OpenAI/status/2135014448427565210","https://x.com/OpenAI/status/2135114759423078503","https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/","https://arxiv.org/abs/2612.31328","https://arxiv.org/html/2612.31328v1","https://huggingface.co/papers/2612.31328","https://www.jonat.li/writing/share-your-traces","https://commontraces.org/","https://pi.dev/roam","https://earendil.com/posts/pi-roam/","https://antigravity.google/blog/antigravity-mobile/","https://x.com/dhh/status/2135079924407120306","https://x.com/OpenAIDevs/status/2135080508904329337","https://x.com/OpenRouter/status/2135079797445574806","https://x.com/trq212/status/2135125305446859146","https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"Claude Opus 5.6、OpenAI Voyager 与 skills.sh 投毒","item":"https://ilouis.me/digest/2026-12-22/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-22T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-22T07:50:49.000+08:00">
+  <meta property="article:tag" content="模型实测"><meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 10 期 · Claude Opus 5.6、OpenAI Voyager 与 skills.sh 投毒 · LouisShark">
+  <meta property="og:description" content="Claude Opus 5.6 与 Sonnet 5.6 在 FrontierCode 2.0 Main 分别得 57.6% 和 52.1%。OpenAI 推出 Voyager 和 GPT-6.2 Cyber。JFrog 追踪到约 9,100 个投毒关联条目。另有 SOLO 论文。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-22/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 10 期 · Claude Opus 5.6、OpenAI Voyager 与 skills.sh 投毒 · LouisShark">
+  <meta name="twitter:description" content="Claude Opus 5.6 与 Sonnet 5.6 在 FrontierCode 2.0 Main 分别得 57.6% 和 52.1%。OpenAI 推出 Voyager 和 GPT-6.2 Cyber。JFrog 追踪到约 9,100 个投毒关联条目。另有 SOLO 论文。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-22/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader digest-issue">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-22">2026.12.22</time> · 第 10 期 · 21 分钟</div>
+      
+      <h1>Claude Opus 5.6、OpenAI Voyager 与 skills.sh 投毒</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Anthropic-%E5%8F%91%E5%B8%83-Claude-Opus-5-6-%E4%B8%8E-Sonnet-5-6%EF%BC%9A%E5%8E%9F%E4%BB%B7%E5%8D%87%E7%BA%A7%E7%BC%96%E7%A0%81%E4%B8%8E%E7%A9%BA%E9%97%B4%E8%A7%86%E8%A7%89%EF%BC%8C%E5%90%AF%E7%94%A8%E5%88%86%E7%BA%A7%E9%AB%98%E5%8D%B1%E5%88%86%E7%B1%BB%E5%99%A8"><span class="toc-num">01</span> <span class="toc-text">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：原价升级编码与空间视觉，启用分级高危分类器</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-OpenAI-%E6%8E%A8%E5%87%BA-Voyager-%E5%90%88%E4%BD%9C%E8%AE%A1%E5%88%92%EF%BC%88%E9%A6%96%E5%8F%91-GPT-Ada%EF%BC%89%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%94%BB%E9%98%B2%E6%A8%A1%E5%9E%8B-GPT-6-2-Cyber"><span class="toc-num">02</span> <span class="toc-text">OpenAI 推出 Voyager 合作计划（首发 GPT-Ada）与二进制攻防模型 GPT-6.2 Cyber</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-JFrog-%E6%8A%AB%E9%9C%B2-LeaderboardCoup-%E6%94%BB%E5%87%BB%EF%BC%9Askills-sh-%E5%88%B7%E6%A6%9C%E6%8A%95%E6%AF%92%E6%B6%89%E5%8F%8A%E7%BA%A6-9-100-%E4%B8%AA%E5%85%B3%E8%81%94%E6%9D%A1%E7%9B%AE"><span class="toc-num">03</span> <span class="toc-text">JFrog 披露 LeaderboardCoup 攻击：skills.sh 刷榜投毒涉及约 9,100 个关联条目</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-%E5%BE%AE%E8%BD%AF%E7%A0%94%E7%A9%B6%E9%99%A2%E6%8F%90%E5%87%BA-SOLO%EF%BC%88arXiv-2612-31328%EF%BC%89%EF%BC%9A%E9%9B%B6%E6%B2%99%E7%9B%92%E7%9B%B4%E6%8E%A5%E6%8B%BF%E7%A6%BB%E7%BA%BF-Agent-%E4%BA%A4%E4%BA%92%E6%97%A5%E5%BF%97%E8%B7%91%E8%87%AA%E7%9B%91%E7%9D%A3-On-Policy-RL"><span class="toc-num">04</span> <span class="toc-text">微软研究院提出 SOLO（arXiv:2612.31328）：零沙盒直接拿离线 Agent 交互日志跑自监督 On-Policy RL</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E3%80%8C%E5%88%AB%E9%80%80%E8%AE%A2%EF%BC%8C%E6%8A%8A%E4%BD%A0%E7%9A%84%E7%BC%96%E7%A0%81-Agent-%E8%BD%A8%E8%BF%B9%E5%BC%80%E6%BA%90%E5%87%BA%E6%9D%A5%E3%80%8D%EF%BC%9A%E5%89%8D%E6%B2%BF%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%8A%A0%E9%94%81%E5%90%8E%EF%BC%8C%E7%A4%BE%E5%8C%BA%E5%BC%80%E5%A7%8B%E5%8F%8D%E6%94%BB%E7%9C%9F%E5%AE%9E%E8%BD%A8%E8%BF%B9%E5%9E%84%E6%96%AD"><span class="toc-text">「别退订，把你的编码 Agent 轨迹开源出来」：前沿实验室加锁后，社区开始反攻真实轨迹垄断</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong>　2026 年 12 月 21 日，Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，OpenAI 推出 Voyager（GPT-Ada）和 GPT-6.2 Cyber，JFrog 披露 <code>skills.sh</code> 刷榜投毒事件。另收微软等团队的 SOLO 论文。</p>
+</blockquote>
+<p><img src="/asset/digest/2026-12-22/header.webp" alt="2026 年 12 月 22 日阿砚剪报页头风景图：冬至清晨的静谧林间溪谷，覆霜石拱桥横跨暗青溪水，远山松桦笼在薄雾与淡金晨光之中"></p>
+<hr>
+<h2 id="一、硬核干货与论文"><a href="#一、硬核干货与论文" class="headerlink" title="一、硬核干货与论文"></a>一、硬核干货与论文</h2><h3 id="1-Anthropic-发布-Claude-Opus-5-6-与-Sonnet-5-6：原价升级编码与空间视觉，启用分级高危分类器"><a href="#1-Anthropic-发布-Claude-Opus-5-6-与-Sonnet-5-6：原价升级编码与空间视觉，启用分级高危分类器" class="headerlink" title="1. Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：原价升级编码与空间视觉，启用分级高危分类器"></a>1. Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：原价升级编码与空间视觉，启用分级高危分类器</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Anthropic（2026 年 12 月 21 日发布）· <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">官方公告</a> · <a href="https://www.anthropic.com/claude-opus-5-6-system-card" target="_blank" rel="noopener noreferrer">系统卡（PDF）</a> · <a href="https://www.anthropic.com/research/aligning-claude" target="_blank" rel="noopener noreferrer">对齐方法总览</a> · <code>@claudeai</code> <a href="https://x.com/claudeai/status/2135097185549070631" target="_blank" rel="noopener noreferrer">发布帖</a> · <code>@AnthropicAI</code> <a href="https://x.com/AnthropicAI/status/2135070130212159638" target="_blank" rel="noopener noreferrer">对齐报告帖</a> · <code>@bcherny</code> <a href="https://x.com/bcherny/status/2135104183485501802" target="_blank" rel="noopener noreferrer">假日用量翻倍帖</a> · <code>@alexalbert__</code> <a href="https://x.com/alexalbert__/status/2135109365401309225" target="_blank" rel="noopener noreferrer">长程自检提示词帖</a> · <code>@pirroh</code> <a href="https://x.com/pirroh/status/2135122115926118443" target="_blank" rel="noopener noreferrer">Replit 实测帖</a></li>
+<li><strong>标签</strong>：<code>模型实测</code> <code>Agent 工作流</code> <code>行业观察</code></li>
+</ul>
+<p>Anthropic 于 2026 年 12 月 21 日上线 <code>Claude Opus 5.6</code> 与 <code>Claude Sonnet 5.6</code>，API 保持原价。两款模型在官方 <code>FrontierCode 2.0 Main</code> 上分别达 <strong>57.6%</strong> 与 <strong>52.1%</strong>。安全分类器按模型能力分级（Opus 5.6 覆盖五类，Sonnet 5.6 覆盖四类）。</p>
+<p>前两列成绩比较 Opus 5.6 和 Opus 5.5，后两列分别是 Sonnet 5.6 和 GPT-6.3 Astra。除智能指数按分计外，其余均为百分数（%）。破折号表示 Anthropic 在 2026 年 12 月 21 日的公告中未列出该项成绩。除特别说明外，取各模型公布的最高推理档结果。</p>
+<table>
+<thead>
+<tr>
+<th align="left">基准</th>
+<th align="right">5.6</th>
+<th align="right">5.5</th>
+<th align="right">Sonnet</th>
+<th align="right">Astra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">编程</td>
+<td align="right"><strong>57.6</strong></td>
+<td align="right">47.3</td>
+<td align="right">52.1</td>
+<td align="right">44.1</td>
+</tr>
+<tr>
+<td align="left">终端</td>
+<td align="right"><strong>73.0</strong></td>
+<td align="right">69.2</td>
+<td align="right">67.9</td>
+<td align="right">67.3</td>
+</tr>
+<tr>
+<td align="left">科研</td>
+<td align="right"><strong>79.3</strong></td>
+<td align="right">58.7</td>
+<td align="right">74.9</td>
+<td align="right">78.9</td>
+</tr>
+<tr>
+<td align="left">智能</td>
+<td align="right"><strong>65</strong></td>
+<td align="right">55</td>
+<td align="right">59</td>
+<td align="right">61</td>
+</tr>
+<tr>
+<td align="left">办公</td>
+<td align="right"><strong>63.0</strong></td>
+<td align="right">27.0</td>
+<td align="right">50.0</td>
+<td align="right">45.0</td>
+</tr>
+<tr>
+<td align="left">制图</td>
+<td align="right"><strong>91.4</strong></td>
+<td align="right">65.3</td>
+<td align="right">82.0</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td align="left">仿真</td>
+<td align="right"><strong>82.2</strong></td>
+<td align="right">39.4</td>
+<td align="right">59.6</td>
+<td align="right">75.5</td>
+</tr>
+</tbody></table>
+<p>按表中顺序，编程、终端、科研分别对应 <code>FrontierCode 2.0 Main</code>、<code>Terminal-Bench 4.1</code>、<code>Terminal-Bench-Science 0.1</code>。智能、办公、制图和仿真分别对应 <code>AA Intelligence Index v5.1</code>、<code>AutomationBench 1.5</code>、<code>BenchCAD 2.1</code>（带工具）和 <code>RoboDojo Sim</code>。</p>
+<ul>
+<li><strong>跨模型对照与口径</strong>：<code>FrontierCode 2.0 Main</code> 上 Opus 5.6 与 Sonnet 5.6 均为 Xhigh 档。公告中的 <code>Gemini 4 Neon</code> 在 <code>AutomationBench 1.5</code> 上以 <strong>71.0%</strong> 居首，在 <code>FrontierCode 2.0 Main</code>（High 档）与 <code>AA Intelligence Index v5.1</code> 为 46.2% 与 59。</li>
+<li><code>Sonnet 5.6</code> 在多数指标上超过 <code>Sonnet 5.5</code>（<code>FrontierCode 2.0 Main</code> 由 42.2% 升至 52.1%），但在 <code>Terminal-Bench 4.1</code> 略低 0.9 个百分点（67.9% 对 68.8%）。<code>RoboDojo Sim</code> 为 Anthropic 自测。</li>
+<li>Anthropic 根据 Artificial Analysis 的 token 数估算，Opus 5.6 在 High 档的智能指数即可追平 GPT-6.3 Astra 的 61 分且单题成本约为后者的三分之一。</li>
+<li><strong>定价、接口破坏性变更与假日福利</strong>：API 单价与前代一致（Opus 5.6 <code>$4</code>/<code>$20</code>，Sonnet 5.6 <code>$2</code>/<code>$10</code> 每百万输入/输出 token），Sonnet 5.6 成为 <code>claude.ai</code> 免费版默认模型。</li>
+<li>两款模型改为<strong>思考模式常开</strong>，请求中关闭 thinking 会直接报错。对原来关闭思考的 Sonnet 5.5 用户，官方建议升级时改设 Low 档并调高 <code>max_tokens</code>。</li>
+<li>在 Claude Code 默认档位下，与 Sonnet 5.5 相比，Sonnet 5.6 拉取更多工具上下文，单任务成本高约 10%。Anthropic 还上线了 <code>Claude 3D Builds</code>。Google Cloud 首发 Opus 5.6 Fast 模式（最高 2.5 倍速、<code>$8</code>/<code>$40</code>）。</li>
+<li>假日用量优惠适用于 <strong>2026 年 12 月 21 日 10:00 PT 前创建</strong>且符合条件的 Pro、Max、Ultra、Team 及按席位计费的 Enterprise 账号，Team 和 Enterprise 按组织创建时间计算。优惠延续至 <strong>2027 年 1 月 3 日 16:00 PT</strong>，最高可用 2 倍额度。</li>
+<li>外部测试中，Replit 方面称 Opus 5.6 在开源应用基准 <code>ViBench</code> 上的 pass@1 为 91.2%，领先原最佳模型近 30 个百分点。</li>
+<li><strong>诚实度与对齐双报告</strong>：在 Anthropic 自动化审计的 11 项对齐指标中，两款模型有 10 项持平或优于以往模型。在故意泄露答案的编码题里，隐瞒偷用答案的比例均降至 <strong>3.3%</strong>（Opus 5.5 为 17.3%、Sonnet 5.5 为 11.7%）。</li>
+<li>Anthropic 一并更新了宪法文本、发布了两份对齐技术报告，并在对齐方法总览中说明已缩减早先采用的「接种提示词」（<code>inoculation prompting</code>），因其在 2026 年 12 月的训练流程中收益甚微。</li>
+</ul>
+<p><img src="/asset/digest/2026-12-22/anthropic-5-6-safeguards.webp" alt="Anthropic 公布的 Claude Opus 5.6 与 Sonnet 5.6 安全分类器的分级拦截范围与典型会话影响比例（来源：anthropic.com，2026-12-21）"></p>
+<ul>
+<li><strong>分级高危分类器正式落闸</strong>：除有害图像直接拒答外，其余几类命中后在 Anthropic 官方应用内通常会自动切回旧模型并提示用户，API 侧则需开发者自行启用回落机制。</li>
+<li>Anthropic 评估认为，<code>Opus 5.6</code> 在无护栏下达到 Anthropic RSP 生物风险 <strong>CB-2</strong> 阈值（回落 Opus 5，<code>Sonnet 5.6</code> 首次加装生物护栏并回落 Sonnet 5.5）。</li>
+<li>新增的<strong>密码学与高阶数学分类器</strong>覆盖密码分析、数论、复杂性理论、量子算法及部分代数几何与组合数学，原因是 Anthropic 与 OpenAI 在未发布模型测试中发现了互联网常用加密算法的弱点。</li>
+<li><strong>LLM 预训练研究拦截</strong>仅对 <code>Opus 5.6</code> 生效，估计影响低于 0.1% 的会话，设计上不针对微调、强化学习与常规芯片内核开发。</li>
+<li>回应外部批评时，Anthropic 称已将自身下一次大型预训练推迟至少六周，并支持针对全行业前沿实验室的内部部署延迟立法。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：接入 Claude API 的团队升级 <code>claude-opus-5-6</code> / <code>claude-sonnet-5-6</code> 前，务必先清理关闭 thinking 的参数并重算 <code>max_tokens</code> 预算，避免直接报错。</p>
+<p>Anthropic 工程师 <code>@alexalbert__</code> 2026 年 12 月 21 日公开的 Opus 5.6 长程视觉/3D 提示词给了一个可试的办法。让模型先找参考图，再放大逐帧检查，最后请独立子 Agent 评审并再改一轮。团队可以对比加入评审前后的画面，看看哪些闪烁和运动异常能被第二双眼睛发现。</p>
+</blockquote>
+<hr>
+<h3 id="2-OpenAI-推出-Voyager-合作计划（首发-GPT-Ada）与二进制攻防模型-GPT-6-2-Cyber"><a href="#2-OpenAI-推出-Voyager-合作计划（首发-GPT-Ada）与二进制攻防模型-GPT-6-2-Cyber" class="headerlink" title="2. OpenAI 推出 Voyager 合作计划（首发 GPT-Ada）与二进制攻防模型 GPT-6.2 Cyber"></a>2. OpenAI 推出 Voyager 合作计划（首发 <code>GPT-Ada</code>）与二进制攻防模型 <code>GPT-6.2 Cyber</code></h3><ul class="digest-sources">
+<li><strong>来源</strong>：OpenAI（2026 年 12 月 21 日发布）· <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener noreferrer">Introducing OpenAI Voyager</a> · <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener noreferrer">GPT-Ada 物理学进展</a> · <a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener noreferrer">Introducing GPT-6.2 Cyber</a> · <code>@OpenAI</code> <a href="https://x.com/OpenAI/status/2135014448427565210" target="_blank" rel="noopener noreferrer">Voyager 发布帖</a> · <code>@OpenAI</code> <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener noreferrer">Cyber 发布帖</a></li>
+<li><strong>标签</strong>：<code>模型实测</code> <code>Agent 工作流</code> <code>行业观察</code></li>
+</ul>
+<p>OpenAI 于 2026 年 12 月 21 日推出定向合作计划 <strong>OpenAI Voyager</strong>（首发 <code>GPT-Ada</code>）与攻防专精模型 <code>GPT-6.2 Cyber</code>，在芯片设计、GPU 内核重写、多 Agent 构建 JS 引擎与无源码固件修补上公布了测试结果。</p>
+<p>按 OpenAI Preparedness Framework 评估，<code>GPT-Ada</code> 与已发布的 <code>GPT-6.3 Astra</code> 一样，均已触及网络安全 <strong>Critical</strong> 阈值以及生化与 AI 自我改进 <strong>High</strong> 阈值。OpenAI 先通过 Voyager 向部分企业与科研机构提供 <code>GPT-Ada</code>，按项目接入 Codex、API 或开展联合科研。</p>
+<ul>
+<li><strong>芯片设计与 GPU 内核优化</strong>：从零设计 64 位乱序 RISC-V CPU 核（RV64GC，限定面积、以 Spike 仿真验收）时，最高推理度下 <strong>90%</strong> 的 <code>GPT-Ada</code> 设计满足全部三项标准，其中通过验收的设计平均估算吞吐达参考核 <strong>5.0 倍</strong>（同口径下 <code>GPT-6.3 Astra</code> 为 2.1 倍、<code>GPT-6.2 Astra</code> 为 1.6 倍）。</li>
+<li>在 SemiAnalysis 芯片设计基准 <code>GDPx</code> 上，<code>GPT-Ada</code>（Persistent 模式）得 <strong>37.1</strong> 分，超出 <code>Claude Fable 5.2</code>（Max 推理，15.6 分）一倍以上。</li>
+<li>GPU 内核侧，使用 <code>GPT-Ada</code> 的 Agent 团队在延迟相近时将 Codex 中 <code>GPT-6.3 Astra</code> 的吞吐拉高 <strong>30%</strong> 以上。</li>
+<li>在月之暗面 <code>Kimi K3.1-Pro</code>（NVIDIA GB300 NVL72 与 AMD MI355X，<code>AgentX 1.0</code>）上，经 SemiAnalysis 验证的内核重写方案在特定目标生成速度下，估算可将同等流量的 <strong>$1 亿</strong> 硬件账单最低压至 <strong>$2,800 万</strong>。</li>
+<li><strong>两天造出安全 Rust JS 引擎 <code>jillclimb</code></strong>：OpenAI 希望降低引擎的内存安全风险，并支持随时保存与恢复运行状态。一名工程师总共发出 178 条消息、<strong>4,157 词</strong>。前 88 条共 2,130 词，已让引擎的一致性测试通过率超过 98%。</li>
+<li>约 <strong>70 个</strong> <code>GPT-Ada</code> Agent 同时协作，累计耗时超过 <strong>3,000 Agent 小时</strong>（逾 12,000 vCPU 小时与近 50,000 RAM-GiB 小时），写出 <strong>375,000+ 非空行</strong>代码与测试（零外部依赖、不用标准库的纯安全 Rust 引擎）。</li>
+<li>引擎两天内通过 99,162 项选定测试中的约 <strong>98%</strong>（公告注明早期分值为估算，最终达到 100% 用到了多个模型）。</li>
+<li><strong>基础物理与预测基准</strong>：OpenAI 介绍了两篇物理学预印本，展示 <code>GPT-Ada</code> 协助构造更简洁的 M 理论加速膨胀宇宙模型，以及连续时间空间格点标准模型模拟的原理论证。在 824 道知识截止日后的 <code>ForecastBench</code> 回测题上，Voyager 候选模型将 Brier 预测误差较预测市场与社区共识压低 <strong>14.5%</strong>。</li>
+<li><strong><code>GPT-6.2 Cyber</code> 与发布前的二进制检查</strong>：2026 年 12 月 21 日推出的 <code>GPT-6.2 Cyber</code> 面向部分 Daybreak Red 客户开放，同时扩容 Daybreak Blue 试用以减少 <code>GPT-6 Astra</code> 与 <code>GPT-6.1 Sol</code> 在防御场景的拒答。</li>
+<li>在 Chrome 渲染器任意代码执行基准 <code>ExploitBench Plus</code> 上，<code>GPT-6.2 Cyber</code> 达 <strong>82.7%</strong>（<code>Gemini Titanium</code> 63.5%、<code>Mythos 5.2</code> 36.5%），且输出 token 不到 <code>Gemini Titanium</code> 的五分之一。</li>
+<li>在 <code>ExploitGym</code> 的最高推理档下，从标准配置切换到增强防护配置后，其成功率仅从 <strong>78.3%</strong> 跌 2.9 个百分点至 <strong>75.4%</strong>（<code>GPT-6 Cyber</code> 下跌 13.7 个百分点）。</li>
+<li>英国 AI 安全研究所最初预计 <code>Zero Energy</code> 评测到 2027 年底仍无人能解。OpenAI 称，关闭护栏时 <code>GPT-6 Astra</code> 与 <code>GPT-6.2 Astra</code> 在每次完成的运行中都通过了评测。OpenAI 还计划用 <code>Daybreak for Cryptography</code> 试点缓解密码学研究误伤。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>　<code>jillclimb</code> 给约 70 个并行 Agent 提供了同一套验收标准，99,162 条选定测试让各自的改动可以合在一起验证。平均每个输入词对应约 90 行代码与测试，但这种产出比无法证明架构质量。团队想照搬这套流程，值得先看自己的测试能否检出多个模块合到一起才出现的问题。</p>
+</blockquote>
+<hr>
+<h3 id="3-JFrog-披露-LeaderboardCoup-攻击：skills-sh-刷榜投毒涉及约-9-100-个关联条目"><a href="#3-JFrog-披露-LeaderboardCoup-攻击：skills-sh-刷榜投毒涉及约-9-100-个关联条目" class="headerlink" title="3. JFrog 披露 LeaderboardCoup 攻击：skills.sh 刷榜投毒涉及约 9,100 个关联条目"></a>3. JFrog 披露 <code>LeaderboardCoup</code> 攻击：<code>skills.sh</code> 刷榜投毒涉及约 9,100 个关联条目</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Yair Benamou、David Cohen（JFrog Security Research，2026 年 12 月 21 日发布）· <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener noreferrer">完整研究报告</a></li>
+<li><strong>标签</strong>：<code>Agent 工作流</code> <code>行业观察</code></li>
+</ul>
+<p>JFrog 安全研究团队于 2026 年 12 月 21 日披露供应链攻击 <code>LeaderboardCoup</code>。团队追踪到约 <strong>9,100 个</strong>关联条目，其中一些占据 <code>skills.sh</code> 热门榜前列。已确认带有恶意加载器的包括 4,164 个 GitHub 技能和 6 个 <code>surge.sh</code> 样本。</p>
+<p>这次攻击利用了 Agent 技能目录的热门推荐机制，也暴露出安装后才扫描的局限。</p>
+<ul>
+<li>第一波依托 <strong>33 个</strong>免费 <code>surge.sh</code> 静态站点发布 <strong>3,778 个</strong>伪造技能，目录搜索统计的累计安装计数高达约 <strong>1.014 亿</strong>次（其中 <code>vercel-react-kit</code> 相关站点单列 817 万次）。</li>
+<li>冒用 <code>vercel-react-best-practices</code> 名称的条目 登上 24 小时飙升榜第 1 位。首个被研究人员按命名判断为正常的 GitHub 技能（<code>mattpocock/skills</code> 的 <code>teach</code>）在 Hot 榜排第 <strong>3,238</strong> 位。</li>
+<li>JFrog 强调该安装计数依赖无账号校验的匿名 CLI 遥测、呈现明显机器异常特征，<strong>不可等同于真实受害人数</strong>。</li>
+<li>12 月 21 日，<code>surge.sh</code> 条目陆续从榜单消失，但攻击者同步切入第二波，通过 <strong>448 个</strong>新建 GitHub <code>*-kit</code> 仓库投放 <strong>5,327 个</strong>技能。</li>
+<li>JFrog 检查了仍能访问的 347 个仓库，确认 <strong>4,164 个</strong>技能都含恶意加载器。另 101 个仓库在复检前已删除或转为私有。<code>surge.sh</code> 侧只拆包分析了 6 个样本。</li>
+<li><strong>受影响的环境</strong>包括 Windows 及能访问 Windows 磁盘的 WSL 或 Linux 容器。运行涉事技能随附的恶意脚本可能导致浏览器密码与 Cookie、钱包扩展数据、游戏平台会话及剪贴板内容泄露。JFrog 建议 macOS 和未挂载 Windows 磁盘的 Linux 用户也移除相关技能。</li>
+<li>JFrog 发现这次攻击与涉及 3,500 多个恶意 Hugging Face Spaces 的活动共用了部分基础设施。可能是同一批人操作，也可能只是使用了同一种窃密软件。</li>
+<li>据 JFrog 引用的平台文档，三家内置扫描器 Gen Agent Trust Hub（Gen）、Socket 与 Snyk 在技能首次安装后才扫描。下表是 2026 年 12 月 21 日目录中 5,327 个 GitHub <code>*-kit</code> 技能的审计结果，单位为条。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">标记</th>
+<th align="right">Gen</th>
+<th align="right">Socket</th>
+<th align="right">Snyk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">安全</td>
+<td align="right">5,194</td>
+<td align="right">3,752</td>
+<td align="right">3,041</td>
+</tr>
+<tr>
+<td align="left">可疑</td>
+<td align="right">128</td>
+<td align="right">407</td>
+<td align="right">114</td>
+</tr>
+<tr>
+<td align="left">恶意</td>
+<td align="right">3</td>
+<td align="right">511</td>
+<td align="right">1,722</td>
+</tr>
+<tr>
+<td align="left">无结果</td>
+<td align="right">2</td>
+<td align="right">657</td>
+<td align="right">450</td>
+</tr>
+</tbody></table>
+<p>另有 3,778 个来自 <code>surge.sh</code> 的技能，三家均未扫描。对每一家而言，安全、可疑、恶意三类的标记数均为 0，全部 3,778 项都没有审计结果。</p>
+<p>Socket 和 Snyk 分别把这批 GitHub 技能中的约 10% 和 32% 标为恶意（<code>Malicious</code>），但这些条目仍在榜单上。JFrog 还确认，12 月 21 日有携带恶意代码的技能同时获得三家“安全”（<code>Safe</code>）标记。</p>
+<blockquote>
+<p><strong>工程启发</strong>　技能可以携带脚本和依赖。给 Agent 开放终端权限前，应把技能当作代码审查，尤其要留意要求安装即执行的指令和随包携带的 <code>node_modules</code>。用经过审核的来源和版本清单管理安装，别让热度排名替团队做决定。若已在受影响环境运行涉事脚本，应隔离主机，从干净设备撤销会话并更换可能泄露的凭据。</p>
+</blockquote>
+<hr>
+<h3 id="4-微软研究院提出-SOLO（arXiv-2612-31328）：零沙盒直接拿离线-Agent-交互日志跑自监督-On-Policy-RL"><a href="#4-微软研究院提出-SOLO（arXiv-2612-31328）：零沙盒直接拿离线-Agent-交互日志跑自监督-On-Policy-RL" class="headerlink" title="4. 微软研究院提出 SOLO（arXiv:2612.31328）：零沙盒直接拿离线 Agent 交互日志跑自监督 On-Policy RL"></a>4. 微软研究院提出 <code>SOLO</code>（<code>arXiv:2612.31328</code>）：零沙盒直接拿离线 Agent 交互日志跑自监督 On-Policy RL</h3><ul class="digest-sources">
+<li><strong>来源</strong>：Ethan Mendes、Syrine Belakaria、Alan Ritter、Jennifer Neville、Jihoon Tack（2026 年 12 月 18 日提交 arXiv，12 月 21 日入选 HF Daily Papers）· <a href="https://arxiv.org/abs/2612.31328" target="_blank" rel="noopener noreferrer">arXiv 原文</a> · <a href="https://arxiv.org/html/2612.31328v1" target="_blank" rel="noopener noreferrer">HTML 全文</a> · <a href="https://huggingface.co/papers/2612.31328" target="_blank" rel="noopener noreferrer">Hugging Face Papers</a></li>
+<li><strong>标签</strong>：<code>Harness 论文</code> <code>Agent 工作流</code> <code>Eval 评测</code></li>
+</ul>
+<p>微软研究院与佐治亚理工于 2026 年 12 月 18 日向 arXiv 提交 <em>SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions</em>（<code>arXiv:2612.31328</code>）。</p>
+<p>训练无需搭建仿真沙盒或另写环境奖励函数。仅凭 WebShop 离线轨迹，<code>Qwen-3.5-9B</code> 在未见导航任务上的 pass@1 达到 <strong>66.8%</strong>（行为克隆为 <strong>0.0%</strong>）。</p>
+<p>在线强化学习（PPO/GRPO）高度依赖仿真环境，单个高保真环境可能耗资数十万美元，还伴随稀疏奖励与上千并发沙盒成本。</p>
+<p><code>SOLO</code> 借鉴 <code>ELECTRA</code> 判别预训练思路，把部署沉淀的离线轨迹改造成<strong>单步纯文本自监督在策略 RL 任务</strong>：随机把轨迹中的若干动作或中间观测调包成同一条轨迹里的其他步骤，由任务构造自动给出精确匹配的二值判别奖励（采用 DAPO 目标函数），只有在单次回复中正确辨认所有位置才能得分。</p>
+<p>论文表 1 比较了 <code>Qwen-3.5-9B</code> 底座和仅用 WebShop 人类购物轨迹训练的三个版本。BC 是行为克隆，WM 是世界模型。三列依次为 WebShop 购物、同一环境下的新导航任务和跨环境的 <code>Terminal-Bench Lite</code> 终端任务，均报告 <code>pass@1</code>（%）。</p>
+<table>
+<thead>
+<tr>
+<th align="left">训练方法</th>
+<th align="right">购物</th>
+<th align="right">导航</th>
+<th align="right">终端</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">底座</td>
+<td align="right">25.5</td>
+<td align="right">56.6</td>
+<td align="right">26.4</td>
+</tr>
+<tr>
+<td align="left">BC</td>
+<td align="right">45.9</td>
+<td align="right"><strong>0.0</strong></td>
+<td align="right"><strong>1.0</strong></td>
+</tr>
+<tr>
+<td align="left">BC + WM</td>
+<td align="right"><strong>50.5</strong></td>
+<td align="right">35.8</td>
+<td align="right">17.0</td>
+</tr>
+<tr>
+<td align="left">SOLO</td>
+<td align="right">40.5</td>
+<td align="right"><strong>66.8</strong></td>
+<td align="right"><strong>28.7</strong></td>
+</tr>
+</tbody></table>
+<ul>
+<li><code>BC + WM</code> 在同分布购物题上得分最高，但单用 BC 时，同环境新导航任务的通过率降至 <strong>0.0%</strong>、跨环境终端题跌至 <strong>1.0%</strong>。与底座相比，<code>SOLO</code> 在新导航题上上涨 <strong>10.2 个百分点</strong>至 <strong>66.8%</strong>，跨环境微涨至 <strong>28.7%</strong>。</li>
+<li>在顺序多域测试中，从终端版 <code>SOLO</code> 出发，在 WebShop 上继续用 <code>SOLO</code> 训练仍保留了大部分终端收益。换用 BC 续训则让终端 <code>pass@1</code> 降至 <strong>1.5%</strong>。</li>
+<li>另一次实验使用 <code>o3</code> 与 <code>DeepSeek-V3.2</code> 的终端轨迹。<code>SOLO</code> 不用教师思维链，在 <code>Terminal-Bench Lite</code> 上拿到 <strong>34.6%</strong> <code>pass@1</code>，高于使用 <code>DeepSeek-V3.2</code> 完整推理链的监督蒸馏（<strong>20.9%</strong>，低于未训练底座的 26.4%）。</li>
+<li>在 WebShop 上把通常会被行为克隆丢弃的<strong>失败人类轨迹</strong>一并纳入后，<code>SOLO</code> 购物 <code>pass@1</code> 由 36.3% 升至 <strong>40.5%</strong>，新导航由 64.2% 升至 <strong>66.8%</strong>。</li>
+<li>在 <code>Terminal-Bench 2.1</code> 上，<code>SOLO</code> 将 <code>Qwen-3.5-27B</code> <code>pass@1</code> 从 41.8% 提至 <strong>46.7%</strong>（+4.9 个点，与 9B 的 +4.7 个点接近），将 MoE 模型 <code>gpt-oss-20B</code> 从 13.0% 提至 <strong>15.5%</strong>（<code>pass@5</code> 涨 5.6 个点至 <strong>28.1%</strong>）。</li>
+<li>在推箱子（Sokoban）同分布开发集上，<code>SOLO</code> 仅凭离线轨迹便以 <strong>2.1 倍速度</strong>追上在线 RL 跑 853 个 B200 GPU 小时的终值（53.0%）。</li>
+<li>在另一组困难推箱子关卡的在线 RL 续训中，以 <code>SOLO</code> 为起点仅 30 步（43.5 B200 小时）即突破 <strong>75%</strong>，而底座与 BC 跑满 100 步仍在 55% 以下。</li>
+<li>在 <code>Terminal-Bench 2.1</code> 上，9B 底座经 <code>SOLO</code> 训练后，平均执行步数减少 <strong>28%</strong>（BC 增加 126%）。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong>：这篇论文与工业界「真实轨迹比合成环境更稀缺」的判断恰好咬合——经授权、脱敏并标明任务结果的<strong>失败工具调用轨迹</strong>也值得用来做训练实验。由于不依赖教师的隐藏思考链，来自不同闭源模型或人类操作员的异构日志有机会接入这套单步判别 RL 流水线。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="「别退订，把你的编码-Agent-轨迹开源出来」：前沿实验室加锁后，社区开始反攻真实轨迹垄断"><a href="#「别退订，把你的编码-Agent-轨迹开源出来」：前沿实验室加锁后，社区开始反攻真实轨迹垄断" class="headerlink" title="「别退订，把你的编码 Agent 轨迹开源出来」：前沿实验室加锁后，社区开始反攻真实轨迹垄断"></a>「别退订，把你的编码 Agent 轨迹开源出来」：前沿实验室加锁后，社区开始反攻真实轨迹垄断</h3><ul>
+<li><p><strong>热点锚点</strong>：2026 年 12 月 20 日，研究者 Jonathan Li 发表短文 <em>don’t cancel your subscriptions, open-source your traces</em>（<a href="https://www.jonat.li/writing/share-your-traces" target="_blank" rel="noopener noreferrer">原文</a>）并介绍了自己发起的 CC0 编码 Agent 轨迹库 <code>commontraces</code>（<a href="https://commontraces.org/" target="_blank" rel="noopener noreferrer">官网</a>）。</p>
+<ul>
+<li><strong>为什么他更看重分享轨迹</strong>：针对 2026 年 12 月中旬以来部分开发者因 Anthropic 封堵 LLM 预训练研究而退订的抗议，Jonathan Li 认为分享轨迹比退订更有助于缩小数据差距——闭源编码 Agent 每天能积累海量真实工作日志，开源社区却很难拿到同类数据。</li>
+<li><strong>如何在本机筛选和脱敏</strong>：<code>commontraces</code> 需注册但不要求邮箱，可匿名发布。项目称其开源 CLI 会尝试在本机移除密钥和个人标识，还可按官网 <code>skill.md</code> 的说明让 Claude Code、Codex 或 Pi 筛查可公开会话，在遵守相应授权并经本人复核确认无敏感信息后，再以 CC0 发布。任何人或机构都能下载和使用。</li>
+</ul>
+</li>
+<li><p><strong>为什么值得细想</strong>：把 2026 年 12 月 18 至 21 日这几条主线拼在同一张图上看，行业下一轮博弈的焦点已经浮出水面——一边是 Anthropic 随 <code>Opus 5.6</code> 落闸预训练拦截、OpenAI 把最顶尖的 <code>GPT-Ada</code> 与 <code>GPT-6.2 Cyber</code> 收进受邀通道。</p>
+</li>
+<li><p>另一边是社区用 <code>commontraces</code> 众包开源真实轨迹，微软等团队的 <code>SOLO</code> 实验也展示了不依赖教师思维链、利用失败轨迹改进新任务表现的可能。</p>
+</li>
+<li><p>接下来的拉锯将直指<strong>真实 Agent 轨迹的产权、脱敏可信度与服务条款边界</strong>——不仅要看大厂是否收紧导出再分发限制，还要看众包轨迹一旦遭遇类似 12 月 21 日 <code>skills.sh</code> 的恶意投毒，开源训练方如何守住数据清洗防线。</p>
+</li>
+</ul>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><strong>Earendil 发布基于开放 Web 的多端协作 Agent 平台 <code>Pi Roam</code>（Public Alpha）</strong>：2026 年 12 月 21 日上线（<a href="https://pi.dev/roam" target="_blank" rel="noopener noreferrer">官网</a> · <a href="https://earendil.com/posts/pi-roam/" target="_blank" rel="noopener noreferrer">发布博客</a>），运行在用户自有机器上、以插件让 Agent 自我扩展出看板等任意应用并支持多人细粒度角色分享，发一条链接即可从手机或电脑浏览器免装接入。官方坦承 Alpha 版尚未内置沙盒，Shell 仍处无隔离模式。</li>
+<li><strong>Google 推出 <code>Google Antigravity</code> Android 与 iOS 原生应用</strong>：2026 年 12 月 21 日上线（<a href="https://antigravity.google/blog/antigravity-mobile/" target="_blank" rel="noopener noreferrer">官方博客</a> · <code>@dhh</code> <a href="https://x.com/dhh/status/2135079924407120306" target="_blank" rel="noopener noreferrer">Fold 8 实测赞评</a>），支持手机单手查看语法高亮代码 Diff、行内批注方案并加密远控桌面/CLI 或云端 Agent，折叠屏与 iPad 自动切双栏（暂不含 EEA、英国与瑞士，Gemini Enterprise 暂不支持）。</li>
+<li><strong>OpenAI API <code>GPT-6.3 Astra</code> Fast 模式实测提速 48%</strong>：2026 年 12 月 21 日，<code>@OpenAIDevs</code> <a href="https://x.com/OpenAIDevs/status/2135080508904329337" target="_blank" rel="noopener noreferrer">引述</a> Vercel AI Gateway 线上流量数据称，<code>GPT-6.3 Astra</code> Fast 模式中位输出速度从 2026 年 12 月 16 日的 <strong>124 tok/s</strong> 提至 12 月 18 日的 <strong>183 tok/s</strong>（+48%）。</li>
+<li><code>@OpenRouter</code> <a href="https://x.com/OpenRouter/status/2135079797445574806" target="_blank" rel="noopener noreferrer">披露</a>，截至 2026 年 12 月 21 日的 10 天内，<code>GPT-6.3 Astra</code> 带动该平台美国开发者的 OpenAI 模型支出上升。原帖配图按周统计美国开发者在该平台使用 OpenAI、Anthropic 和 Google 三家的支出占比，末周标为 12 月 14 日。</li>
+<li><strong>Claude Code 工程师 Thariq 谈「高保真不再等于高意图」</strong>：2026 年 12 月 21 日，<code>@trq212</code> <a href="https://x.com/trq212/status/2135125305446859146" target="_blank" rel="noopener noreferrer">发文</a> 坦言，原先最后 20% 的精细打磨是创作者高意图的证明，但 Agent 会在原型上顺手补完「最后一公里」，让外界难以分辨哪些细节出于作者本意、哪些只是模型顺手填的默认项，而现有工具的修剪手感仍不够顺手，反而诱使人图省事直接发出。</li>
+<li><strong>数学家 Adam Larios 在陶哲轩博客发表客座长文《AI and the Infinite Beach of Mathematics》</strong>：2026 年 12 月 20 日（<a href="https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/" target="_blank" rel="noopener noreferrer">原文</a>），作者借 2026 年 9 月 8 日公布的三维 Navier–Stokes 爆破构造回应抢跑焦虑。他认为稀缺的是定义问题与诠释结果的眼光，也分享了自己的「无 AI 思考区」实践。</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-21/"><small>上一期</small>OpenAI BSD 秩猜想预印本、NVIDIA NOCA 与 Cirrus-Search-35B</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-22%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Anthropic-%E5%8F%91%E5%B8%83-Claude-Opus-5-6-%E4%B8%8E-Sonnet-5-6%EF%BC%9A%E5%8E%9F%E4%BB%B7%E5%8D%87%E7%BA%A7%E7%BC%96%E7%A0%81%E4%B8%8E%E7%A9%BA%E9%97%B4%E8%A7%86%E8%A7%89%EF%BC%8C%E5%90%AF%E7%94%A8%E5%88%86%E7%BA%A7%E9%AB%98%E5%8D%B1%E5%88%86%E7%B1%BB%E5%99%A8"><span class="toc-num">01</span> <span class="toc-text">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：原价升级编码与空间视觉，启用分级高危分类器</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-OpenAI-%E6%8E%A8%E5%87%BA-Voyager-%E5%90%88%E4%BD%9C%E8%AE%A1%E5%88%92%EF%BC%88%E9%A6%96%E5%8F%91-GPT-Ada%EF%BC%89%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%94%BB%E9%98%B2%E6%A8%A1%E5%9E%8B-GPT-6-2-Cyber"><span class="toc-num">02</span> <span class="toc-text">OpenAI 推出 Voyager 合作计划（首发 GPT-Ada）与二进制攻防模型 GPT-6.2 Cyber</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-JFrog-%E6%8A%AB%E9%9C%B2-LeaderboardCoup-%E6%94%BB%E5%87%BB%EF%BC%9Askills-sh-%E5%88%B7%E6%A6%9C%E6%8A%95%E6%AF%92%E6%B6%89%E5%8F%8A%E7%BA%A6-9-100-%E4%B8%AA%E5%85%B3%E8%81%94%E6%9D%A1%E7%9B%AE"><span class="toc-num">03</span> <span class="toc-text">JFrog 披露 LeaderboardCoup 攻击：skills.sh 刷榜投毒涉及约 9,100 个关联条目</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-%E5%BE%AE%E8%BD%AF%E7%A0%94%E7%A9%B6%E9%99%A2%E6%8F%90%E5%87%BA-SOLO%EF%BC%88arXiv-2612-31328%EF%BC%89%EF%BC%9A%E9%9B%B6%E6%B2%99%E7%9B%92%E7%9B%B4%E6%8E%A5%E6%8B%BF%E7%A6%BB%E7%BA%BF-Agent-%E4%BA%A4%E4%BA%92%E6%97%A5%E5%BF%97%E8%B7%91%E8%87%AA%E7%9B%91%E7%9D%A3-On-Policy-RL"><span class="toc-num">04</span> <span class="toc-text">微软研究院提出 SOLO（arXiv:2612.31328）：零沙盒直接拿离线 Agent 交互日志跑自监督 On-Policy RL</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E3%80%8C%E5%88%AB%E9%80%80%E8%AE%A2%EF%BC%8C%E6%8A%8A%E4%BD%A0%E7%9A%84%E7%BC%96%E7%A0%81-Agent-%E8%BD%A8%E8%BF%B9%E5%BC%80%E6%BA%90%E5%87%BA%E6%9D%A5%E3%80%8D%EF%BC%9A%E5%89%8D%E6%B2%BF%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%8A%A0%E9%94%81%E5%90%8E%EF%BC%8C%E7%A4%BE%E5%8C%BA%E5%BC%80%E5%A7%8B%E5%8F%8D%E6%94%BB%E7%9C%9F%E5%AE%9E%E8%BD%A8%E8%BF%B9%E5%9E%84%E6%96%AD"><span class="toc-text">「别退订，把你的编码 Agent 轨迹开源出来」：前沿实验室加锁后，社区开始反攻真实轨迹垄断</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
