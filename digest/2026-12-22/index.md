@@ -15,21 +15,11 @@
 - **来源**：Anthropic（2026 年 12 月 21 日发布）· [官方公告](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) · [系统卡（PDF）](https://www.anthropic.com/claude-opus-5-6-system-card) · [对齐方法总览](https://www.anthropic.com/research/aligning-claude) · `@claudeai` [发布帖](https://x.com/claudeai/status/2135097185549070631) · `@AnthropicAI` [对齐报告帖](https://x.com/AnthropicAI/status/2135070130212159638) · `@bcherny` [假日用量翻倍帖](https://x.com/bcherny/status/2135104183485501802) · `@alexalbert__` [长程自检提示词帖](https://x.com/alexalbert__/status/2135109365401309225) · `@pirroh` [Replit 实测帖](https://x.com/pirroh/status/2135122115926118443)
 - **标签**：`模型实测` `Agent 工作流` `行业观察`
 
-Anthropic 于 2026 年 12 月 21 日上线 `Claude Opus 5.6` 与 `Claude Sonnet 5.6`，API 保持原价。两款模型在官方 `FrontierCode 2.0 Main` 上分别达 **57.6%** 与 **52.1%**。安全分类器按模型能力分级（Opus 5.6 覆盖五类，Sonnet 5.6 覆盖四类）。
+Anthropic 于 2026 年 12 月 21 日上线 `Claude Opus 5.6` 与 `Claude Sonnet 5.6`，API 保持原价。两款模型在官方 `FrontierCode 2.0 Main` 上分别达 **57.6%** 与 **52.1%**（Opus 5.5 为 47.3%，GPT-6.3 Astra 为 44.1%）。安全分类器按模型能力分级（Opus 5.6 覆盖五类，Sonnet 5.6 覆盖四类）。
 
-前两列成绩比较 Opus 5.6 和 Opus 5.5，后两列分别是 Sonnet 5.6 和 GPT-6.3 Astra。除智能指数按分计外，其余均为百分数（%）。破折号表示 Anthropic 在 2026 年 12 月 21 日的公告中未列出该项成绩。除特别说明外，取各模型公布的最高推理档结果。
+与 Opus 5.5 相比，Opus 5.6 在 `AutomationBench 1.5` 上从 27.0% 升至 63.0%，提高 **36.0 个百分点**。在 `BenchCAD 2.1`（带工具）上从 65.3% 升至 91.4%，提高 **26.1 个百分点**。在 `RoboDojo Sim` 上从 39.4% 升至 82.2%，提高 **42.8 个百分点**。图中的破折号表示公告未列出该项成绩。
 
-| 基准 | 5.6 | 5.5 | Sonnet | Astra |
-| :--- | ---: | ---: | ---: | ---: |
-| 编程 | **57.6** | 47.3 | 52.1 | 44.1 |
-| 终端 | **73.0** | 69.2 | 67.9 | 67.3 |
-| 科研 | **79.3** | 58.7 | 74.9 | 78.9 |
-| 智能 | **65** | 55 | 59 | 61 |
-| 办公 | **63.0** | 27.0 | 50.0 | 45.0 |
-| 制图 | **91.4** | 65.3 | 82.0 | — |
-| 仿真 | **82.2** | 39.4 | 59.6 | 75.5 |
-
-按表中顺序，编程、终端、科研分别对应 `FrontierCode 2.0 Main`、`Terminal-Bench 4.1`、`Terminal-Bench-Science 0.1`。智能、办公、制图和仿真分别对应 `AA Intelligence Index v5.1`、`AutomationBench 1.5`、`BenchCAD 2.1`（带工具）和 `RoboDojo Sim`。
+![Anthropic 2026 年 12 月 21 日公告。按图例顺序列出 Claude Opus 5.6、Sonnet 5.6、GPT-6.3 Astra、Opus 5.5 的成绩。智能指数单位为分，其余为百分比。FrontierCode 2.0 Main 为 57.6、52.1、44.1、47.3。Terminal-Bench 4.1 为 73.0、67.9、67.3、69.2。Terminal-Bench-Science 0.1 为 79.3、74.9、78.9、58.7。AA Intelligence Index v5.1 为 65、59、61、55。AutomationBench 1.5 为 63.0、50.0、45.0、27.0。BenchCAD 2.1（带工具） 为 91.4、82.0、—、65.3。RoboDojo Sim 为 82.2、59.6、75.5、39.4。](/asset/digest/2026-12-22/opus-5-6-benchmarks.webp)
 
 - **跨模型对照与口径**：`FrontierCode 2.0 Main` 上 Opus 5.6 与 Sonnet 5.6 均为 Xhigh 档。公告中的 `Gemini 4 Neon` 在 `AutomationBench 1.5` 上以 **71.0%** 居首，在 `FrontierCode 2.0 Main`（High 档）与 `AA Intelligence Index v5.1` 为 46.2% 与 59。
 - `Sonnet 5.6` 在多数指标上超过 `Sonnet 5.5`（`FrontierCode 2.0 Main` 由 42.2% 升至 52.1%），但在 `Terminal-Bench 4.1` 略低 0.9 个百分点（67.9% 对 68.8%）。`RoboDojo Sim` 为 Anthropic 自测。
@@ -98,18 +88,11 @@ JFrog 安全研究团队于 2026 年 12 月 21 日披露供应链攻击 `Leaderb
 - JFrog 检查了仍能访问的 347 个仓库，确认 **4,164 个**技能都含恶意加载器。另 101 个仓库在复检前已删除或转为私有。`surge.sh` 侧只拆包分析了 6 个样本。
 - **受影响的环境**包括 Windows 及能访问 Windows 磁盘的 WSL 或 Linux 容器。运行涉事技能随附的恶意脚本可能导致浏览器密码与 Cookie、钱包扩展数据、游戏平台会话及剪贴板内容泄露。JFrog 建议 macOS 和未挂载 Windows 磁盘的 Linux 用户也移除相关技能。
 - JFrog 发现这次攻击与涉及 3,500 多个恶意 Hugging Face Spaces 的活动共用了部分基础设施。可能是同一批人操作，也可能只是使用了同一种窃密软件。
-- 据 JFrog 引用的平台文档，三家内置扫描器 Gen Agent Trust Hub（Gen）、Socket 与 Snyk 在技能首次安装后才扫描。下表是 2026 年 12 月 21 日目录中 5,327 个 GitHub `*-kit` 技能的审计结果，单位为条。
+- 据 JFrog 引用的平台文档，三家内置扫描器 Gen Agent Trust Hub（Gen）、Socket 与 Snyk 在技能首次安装后才扫描。在 2026 年 12 月 21 日目录的 5,327 个 GitHub `*-kit` 技能中，Gen 把 **5,194** 条标为安全、仅标出 **3** 条恶意；Socket 与 Snyk 分别标出 **511** 条（约 10%）与 **1,722** 条（约 32%）恶意，另有 3,778 个来自 `surge.sh` 的技能三家均未扫描（0 审计结果）。
 
-| 标记 | Gen | Socket | Snyk |
-| :--- | ---: | ---: | ---: |
-| 安全 | 5,194 | 3,752 | 3,041 |
-| 可疑 | 128 | 407 | 114 |
-| 恶意 | 3 | 511 | 1,722 |
-| 无结果 | 2 | 657 | 450 |
+![skills.sh 5,327 个与此次投毒活动关联的 GitHub *-kit 技能在 Gen、Socket、Snyk 三家内置扫描器的审计分布对比：Gen 安全 5,194 / 可疑 128 / 恶意 3 / 无结果 2；Socket 安全 3,752 / 可疑 407 / 恶意 511 / 无结果 657；Snyk 安全 3,041 / 可疑 114 / 恶意 1,722 / 无结果 450；另 3,778 个 surge.sh 技能均未扫描（来源：JFrog，2026-12-21）](/asset/digest/2026-12-22/skills-sh-scanner-audit.webp)
 
-另有 3,778 个来自 `surge.sh` 的技能，三家均未扫描。对每一家而言，安全、可疑、恶意三类的标记数均为 0，全部 3,778 项都没有审计结果。
-
-Socket 和 Snyk 分别把这批 GitHub 技能中的约 10% 和 32% 标为恶意（`Malicious`），但这些条目仍在榜单上。JFrog 还确认，12 月 21 日有携带恶意代码的技能同时获得三家“安全”（`Safe`）标记。
+- 尽管 Socket 和 Snyk 已将大批条目标为恶意（`Malicious`），这些条目仍在榜单上。JFrog 还确认，12 月 21 日有携带恶意代码的技能同时获得三家“安全”（`Safe`）标记。
 
 > **工程启发**　技能可以携带脚本和依赖。给 Agent 开放终端权限前，应把技能当作代码审查，尤其要留意要求安装即执行的指令和随包携带的 `node_modules`。用经过审核的来源和版本清单管理安装，别让热度排名替团队做决定。若已在受影响环境运行涉事脚本，应隔离主机，从干净设备撤销会话并更换可能泄露的凭据。
 
@@ -128,14 +111,9 @@ Socket 和 Snyk 分别把这批 GitHub 技能中的约 10% 和 32% 标为恶意�
 
 `SOLO` 借鉴 `ELECTRA` 判别预训练思路，把部署沉淀的离线轨迹改造成**单步纯文本自监督在策略 RL 任务**：随机把轨迹中的若干动作或中间观测调包成同一条轨迹里的其他步骤，由任务构造自动给出精确匹配的二值判别奖励（采用 DAPO 目标函数），只有在单次回复中正确辨认所有位置才能得分。
 
-论文表 1 比较了 `Qwen-3.5-9B` 底座和仅用 WebShop 人类购物轨迹训练的三个版本。BC 是行为克隆，WM 是世界模型。三列依次为 WebShop 购物、同一环境下的新导航任务和跨环境的 `Terminal-Bench Lite` 终端任务，均报告 `pass@1`（%）。
+论文表 1 比较了 `Qwen-3.5-9B` 底座与仅用 WebShop 人类购物离线轨迹训练的三种方法（BC 行为克隆、BC + WM 世界模型、SOLO）在同分布购物、同环境未见导航与跨环境 `Terminal-Bench Lite` 终端三项任务上的 `pass@1`（%）：
 
-| 训练方法 | 购物 | 导航 | 终端 |
-| :--- | ---: | ---: | ---: |
-| 底座 | 25.5 | 56.6 | 26.4 |
-| BC | 45.9 | **0.0** | **1.0** |
-| BC + WM | **50.5** | 35.8 | 17.0 |
-| SOLO | 40.5 | **66.8** | **28.7** |
+![SOLO 离线自监督 RL 与底座、BC、BC+WM 在 Qwen-3.5-9B 上的跨任务泛化 pass@1 对比：WebShop 购物 25.5% / 45.9% / 50.5% / 40.5%；WebShop 新导航 56.6% / 0.0% / 35.8% / 66.8%（提高 10.2 个百分点）；Terminal-Bench Lite 终端 26.4% / 1.0% / 17.0% / 28.7%（提高 2.3 个百分点）（来源：微软等团队 SOLO 论文表 1）](/asset/digest/2026-12-22/solo-vs-bc-generalization.webp)
 
 - `BC + WM` 在同分布购物题上得分最高，但单用 BC 时，同环境新导航任务的通过率降至 **0.0%**、跨环境终端题跌至 **1.0%**。与底座相比，`SOLO` 在新导航题上上涨 **10.2 个百分点**至 **66.8%**，跨环境微涨至 **28.7%**。
 - 在顺序多域测试中，从终端版 `SOLO` 出发，在 WebShop 上继续用 `SOLO` 训练仍保留了大部分终端收益。换用 BC 续训则让终端 `pass@1` 降至 **1.5%**。
