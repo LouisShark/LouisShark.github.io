@@ -1,0 +1,651 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 11 期 · 多 Agent 蜂群消融、NVIDIA Skill2Env 与三大实验室安全护栏 · LouisShark</title>
+  <meta name="description" content="Salesforce 实验中，4 个 GPT-6-Luna 分工、投票并按需待命，在 Terminal-Bench 2.1 上少用 62% 的 token，成功率从 68.8% 变为 64.6%。另看 NVIDIA Skill2Env、Opus 5.6、三家实验室的安全护栏和软件奇点。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-23/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"多 Agent 蜂群消融、NVIDIA Skill2Env 与三大实验室安全护栏","description":"Salesforce 实验中，4 个 GPT-6-Luna 分工、投票并按需待命，在 Terminal-Bench 2.1 上少用 62% 的 token，成功率从 68.8% 变为 64.6%。另看 NVIDIA Skill2Env、Opus 5.6、三家实验室的安全护栏和软件奇点。","datePublished":"2026-12-23T00:00:00.000+08:00","dateModified":"2026-12-23T08:08:53.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-23/","keywords":["Harness 论文","Agent 工作流","模型实测","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://arxiv.org/abs/2612.31265","https://arxiv.org/html/2612.31265v1","https://x.com/omarsar0/status/2135028777868730520","https://x.com/JotyShafiq/status/2135111981795520986","https://x.com/abhisdev/status/2135128213571743824","https://x.com/EngincanVeske/status/2135273381733839156","https://x.com/NamGoPro/status/2135271547711652000","https://x.com/bspectacledGOAT/status/2135372526637494429","https://arxiv.org/abs/2612.31936","https://arxiv.org/html/2612.31936v1","https://github.com/NVlabs/Skill2Env","https://x.com/omarsar0/status/2135383615899128261","https://x.com/eray_baydemir/status/2135403673010528540","https://x.com/Loydethecreator/status/2135400975980769608","https://x.com/dev_adarsh286/status/2135402718282072476","https://x.com/godofprompt/status/2135391571793076272","https://claude.dev/blog/getting-the-most-out-of-opus-5-6","https://x.com/ClaudeDevs/status/2135116570699657491","https://x.com/addyosmani/status/2135271682311168394","https://www.anthropic.com/institute/scaling-agents","https://x.com/github/status/2135138004805030288","https://x.com/marcos_placona/status/2135513357444665353","https://x.com/blueemi99/status/2135115474706776341","https://x.com/VibeCreAI/status/2135276417570984040","https://x.com/niodev_/status/2135226752117223819","https://x.com/0xtobiet_/status/2135441546996555921","https://x.com/zoedotai/status/2135261171351699843","https://x.com/orendev_/status/2135384038215143568","https://openai.com/index/openai-safety-cases-update/","https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf","https://x.com/OpenAI/status/2135455971493441626","https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/","https://deepmind.google/documents/63/SecurityOversightAgent.pdf","https://x.com/GoogleDeepMind/status/2135379373309960493","https://www.anthropic.com/news/piloting-a-speed-limit","https://www.anthropic.com/document/model-8-waiting-period-policy","https://x.com/AnthropicAI/status/2135163825662177436","https://x.com/sjgadler/status/2134891331160101308","https://x.com/vorpal_0/status/2135471009436156338","https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/","https://x.com/danielgvsv/status/2135443695902011781","https://x.com/jhancastrellon/status/2135435646042783922","https://x.com/SyedAbdurR2hman/status/2135433421535252691","https://x.com/Codez_byVidu/status/2135288587969249465","https://borischerny.com/ai/2026/12/21/software-singularity.html","https://x.com/bcherny/status/2135160262756123032","https://x.com/levie/status/2135395649890009359","https://x.com/garrytan/status/2135385866281607333","https://x.com/nichochar/status/2135422710687912266","https://x.com/steipete/status/2135460476347924791","https://x.com/steipete/status/2135513850502103184","https://x.com/tariqkrim/status/2135443853557543064","https://x.com/gryhkn/status/2135401796528947654","https://mistral.ai/news/mistral-discovery","https://x.com/MistralAI/status/2135411818650534072","https://x.com/claudeai/status/2135407515081064800","https://x.com/claudeai/status/2135497794446372898","https://openai.com/index/chatgpt-financial-services-updates/","https://x.com/OpenAI/status/2135466129850249397","https://openai.com/index/next-generation-game-development/","https://sheet.dipxsy.app/","https://github.com/DeepanshuMishraa/sheet","https://x.com/dipxsyy/status/2135035062349660358","https://github.com/ParkingSoman/Cale_Experimentation/tree/feat/qwen4-35b-bookmark-core","https://x.com/shonuudle/status/2135200646123209096","https://jagged-frontier-map.netlify.app/","https://github.com/emollick/onet-tasks","https://x.com/emollick/status/2135452156765303118"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"多 Agent 蜂群消融、NVIDIA Skill2Env 与三大实验室安全护栏","item":"https://ilouis.me/digest/2026-12-23/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-23T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-23T08:08:53.000+08:00">
+  <meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="模型实测"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 11 期 · 多 Agent 蜂群消融、NVIDIA Skill2Env 与三大实验室安全护栏 · LouisShark">
+  <meta property="og:description" content="Salesforce 实验中，4 个 GPT-6-Luna 分工、投票并按需待命，在 Terminal-Bench 2.1 上少用 62% 的 token，成功率从 68.8% 变为 64.6%。另看 NVIDIA Skill2Env、Opus 5.6、三家实验室的安全护栏和软件奇点。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-23/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 11 期 · 多 Agent 蜂群消融、NVIDIA Skill2Env 与三大实验室安全护栏 · LouisShark">
+  <meta name="twitter:description" content="Salesforce 实验中，4 个 GPT-6-Luna 分工、投票并按需待命，在 Terminal-Bench 2.1 上少用 62% 的 token，成功率从 68.8% 变为 64.6%。另看 NVIDIA Skill2Env、Opus 5.6、三家实验室的安全护栏和软件奇点。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-23/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reader digest-issue">
+  <article>
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-23">2026.12.23</time> · 第 11 期 · 27 分钟</div>
+      
+      <h1>多 Agent 蜂群消融、NVIDIA Skill2Env 与三大实验室安全护栏</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Salesforce-AI-Research-%E5%8F%91%E5%B8%83-Decentralized-Agent-Swarms%EF%BC%88arXiv-2612-31265%EF%BC%89%EF%BC%8C%E4%B8%8D%E8%B6%B3-9-%E7%9A%84%E4%BB%BB%E5%8A%A1%E5%87%BA%E7%8E%B0%E5%B9%B6%E5%8F%91%E4%BA%92%E9%AA%8C%EF%BC%8C%E5%88%86%E5%B7%A5%E3%80%81%E6%8A%95%E7%A5%A8%E4%B8%8E%E5%BE%85%E5%91%BD%E6%9C%80%E9%AB%98%E7%9C%81-62-token"><span class="toc-num">01</span> <span class="toc-text">Salesforce AI Research 发布 Decentralized Agent Swarms（arXiv:2612.31265），不足 9% 的任务出现并发互验，分工、投票与待命最高省 62% token</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-NVIDIA-%E5%BC%80%E6%BA%90-Skill2Env%EF%BC%88arXiv-2612-31936%EF%BC%89%EF%BC%8C%E7%94%A8%E7%BA%A6-3-400-%E4%B8%AA%E6%8A%80%E8%83%BD%E7%94%9F%E6%88%90%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E4%BB%BB%E5%8A%A1%EF%BC%8CQwen3-8-27B-%E5%9C%A8-Terminal-Bench-2-1-%E4%B8%8A%E6%8F%90%E9%AB%98-9-0-%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9"><span class="toc-num">02</span> <span class="toc-text">NVIDIA 开源 Skill2Env（arXiv:2612.31936），用约 3,400 个技能生成强化学习任务，Qwen3.8-27B 在 Terminal-Bench 2.1 上提高 9.0 个百分点</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Anthropic-%E5%8F%91%E5%B8%83%E3%80%8AGetting-the-most-out-of-Opus-5-6%E3%80%8B%E6%8C%87%E5%8D%97%EF%BC%8C%E8%AF%A6%E8%A7%A3%E5%90%8C%E9%A2%98%E5%AF%B9%E7%85%A7%E5%92%8C-6-%E6%9D%A1-API-%E5%BB%BA%E8%AE%AE"><span class="toc-num">03</span> <span class="toc-text">Anthropic 发布《Getting the most out of Opus 5.6》指南，详解同题对照和 6 条 API 建议</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-OpenAI-%E6%8A%AB%E9%9C%B2%E8%87%B3%E5%B0%91-41-%E6%AC%A1%E8%BE%93%E5%87%BA%E6%9A%82%E5%81%9C%EF%BC%8CGoogle-DeepMind-%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%97%B6%E7%9B%91%E7%9D%A3%EF%BC%8CAnthropic-%E8%AF%95%E8%A1%8C-14-%E5%A4%A9%E7%A0%94%E5%8F%91%E9%99%90%E5%88%B6"><span class="toc-num">04</span> <span class="toc-text">OpenAI 披露至少 41 次输出暂停，Google DeepMind 测试实时监督，Anthropic 试行 14 天研发限制</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Boris-Cherny-%E8%B0%88%E3%80%8C%E8%BD%AF%E4%BB%B6%E5%A5%87%E7%82%B9%E3%80%8D%EF%BC%8C%E5%86%99%E7%A0%81%E4%B8%8D%E5%86%8D%E6%98%AF%E7%93%B6%E9%A2%88%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%88%B0%E5%BA%95%E5%8D%A1%E5%9C%A8%E5%93%AA%E9%87%8C%EF%BC%9F"><span class="toc-text">Boris Cherny 谈「软件奇点」，写码不再是瓶颈之后，到底卡在哪里？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong> 2026 年 12 月 18 至 22 日，Salesforce AI Research 测得并发互验占比不足 9%。NVIDIA 用 Skill2Env 训练 150 步，让 Qwen3.8-27B 在 Terminal-Bench 2.1 上提高 9.0 个百分点。</p>
+</blockquote>
+<p><img src="/asset/digest/2026-12-23/header.webp" alt="2026 年 12 月 23 日阿砚剪报页头图，冬日晨光穿过磨砂玻璃与弧形浅灰石墙，静谧水池泛起淡金与冷青微光"></p>
+<hr>
+<h2 id="一、硬核干货与论文"><a href="#一、硬核干货与论文" class="headerlink" title="一、硬核干货与论文"></a>一、硬核干货与论文</h2><h3 id="1-Salesforce-AI-Research-发布-Decentralized-Agent-Swarms（arXiv-2612-31265），不足-9-的任务出现并发互验，分工、投票与待命最高省-62-token"><a href="#1-Salesforce-AI-Research-发布-Decentralized-Agent-Swarms（arXiv-2612-31265），不足-9-的任务出现并发互验，分工、投票与待命最高省-62-token" class="headerlink" title="1. Salesforce AI Research 发布 Decentralized Agent Swarms（arXiv:2612.31265），不足 9% 的任务出现并发互验，分工、投票与待命最高省 62% token"></a>1. Salesforce AI Research 发布 <em>Decentralized Agent Swarms</em>（<code>arXiv:2612.31265</code>），不足 9% 的任务出现并发互验，分工、投票与待命最高省 62% token</h3><ul class="digest-sources">
+<li><strong>来源</strong> Haizhou Shi、Srijan Bansal、Zeyu Liu、Shrey Pandit、Yiran Zhao、Yang Li、Jiayu Wang、Shafiq Joty、Semih Yavuz（Salesforce AI Research，2026 年 12 月 18 日提交 arXiv）· <a href="https://arxiv.org/abs/2612.31265" target="_blank" rel="noopener noreferrer">arXiv 原文</a> · <a href="https://arxiv.org/html/2612.31265v1" target="_blank" rel="noopener noreferrer">HTML 全文</a> · <code>@omarsar0</code> <a href="https://x.com/omarsar0/status/2135028777868730520" target="_blank" rel="noopener noreferrer">解读帖</a></li>
+<li><strong>标签</strong> <code>Harness 论文</code> <code>Agent 工作流</code> <code>Eval 评测</code></li>
+</ul>
+<p>Salesforce AI Research 于 2026 年 12 月 18 日提交 <em>Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?</em>（<code>arXiv:2612.31265</code>，中译《去中心化 Agent 蜂群：智能体如何通信与协作》）。</p>
+<p>研究覆盖 4 款模型、5 项基准、2 套去中心化协作框架（Harness），最多 8 个编码 Agent 并发。在同伴仍在开发或合入代码时就开始验证其工作的任务占比不足 <strong>9%</strong>，这个数字不含事后复核。另一些场景中，多达 <strong>77%</strong> 的任务出现了同一文件的竞争版本。</p>
+<p>实验基于 Codex CLI 评测前沿模型（<code>GPT-6-Luna</code>、<code>GLM-5.3-Flash</code>）与开放权重模型（<code>Qwen3.8-27B</code>、<code>Qwen3.5-9B</code>），对比带路由器和独立容器的 <code>Agensh</code> 与轻量 <code>SimSwarm</code>（支持共享容器独立 Git worktree 与隔离容器两种模式）。</p>
+<p>为减少排队和负载差异，论文按校正后的时间设定任务预算。测试覆盖 <code>ProgramBench</code>、<code>NL2RepoBench</code>、<code>Doc2RepoBench</code>、<code>Terminal-Bench 2.1</code>（简称 <code>TB2.1</code>）与 <code>TB-Lite</code>。</p>
+<ul>
+<li><strong>单个 Worker 也会背上「蜂群债」</strong>。只开 1 个 Worker，和同一模型独立工作（SAS）相比，前沿模型在 <code>Agensh</code> 的 <code>NL2RepoBench</code> 和 <code>TB2.1</code> 上最多低 <strong>8.3 个百分点</strong>。<code>Qwen3.8-27B</code> 在 <code>SimSwarm</code> 的三项基准上低 <strong>5.0 至 9.4 个百分点</strong>。作者推测，额外工具和每轮同步都占用了预算。</li>
+<li><strong>并发能赚回来多少？</strong> 在 <code>NL2RepoBench</code> 上，8 个 Worker 相对单 Worker 的得分增幅，<code>Qwen3.8-27B</code> 是 <strong>32%</strong>，<code>GLM-5.3-Flash</code> 是 <strong>19%</strong>。</li>
+<li>再和 SAS 比，8 个 <code>Qwen3.8-27B</code> 在 <code>TB2.1</code> 高 9.4 个百分点，在 <code>Doc2RepoBench</code> 高 7.1 个百分点。<code>Qwen3.5-9B</code> 在 <code>TB-Lite</code> 上始终没能追平 SAS。</li>
+<li><strong>留下了谁的工作？</strong> 有效活跃的 Worker 占 81% 至 96%，最终文件的贡献却有 <strong>44% 至 85%</strong> 集中在一个 Worker 手里。按合入的拉取请求（PR）对得分的持续贡献算，第一名占 <strong>68% 至 91%</strong>。在 <code>Agensh Full</code> 的 40,213 个写源码的 PR 中，只有 <strong>38%</strong> 至少留下一份最终文件版本。</li>
+<li><strong>高冲突、低互验</strong> <code>Qwen3.8-27B</code> 在 <code>Doc2RepoBench</code> 上最多有 <strong>77%</strong> 的任务写出竞争文件版本（前沿模型在 <code>NL2RepoBench</code> 达 <strong>36% 至 65%</strong>），但竞争方采用胜出版本、继续贡献并留下改动的任务占比最高分别为 <strong>21%</strong> 与 <strong>13%</strong>（<code>TB2.1</code> 为 0%）。</li>
+<li>并发互验占比最高的一组是 <code>ProgramBench</code> 上的 8 个 <code>GLM-5.3-Flash</code>，为 <strong>8.3%</strong>。</li>
+<li><strong>消息多，收益未必大</strong>。前沿模型从 PR、留言板和私信全开缩到只留 PR 沟通，平均降分不到 <strong>3%</strong>。让 <code>GPT-6.1-Sol</code> 同时指导发言时机和内容，4 个 <code>Qwen3.5-9B</code> 在 <code>TB-Lite</code> 上的得分从 44.7% 升至 71.8%，提升 <strong>27.1 个百分点</strong>。这招在前沿模型上没有稳定收益。</li>
+<li><strong>换个工作区，结果也会变</strong>。<code>GPT-6-Luna</code>（<code>n=8</code>）在 <code>ProgramBench</code> 上共享工作区得 <strong>37.9%</strong>，几乎是隔离工作区 <strong>19.1%</strong> 的两倍。不过在 <code>TB2.1</code> 高争用场景下，大并发时隔离反而领先（<code>GLM-5.3-Flash</code> 69.8% 对 61.5%）。</li>
+</ul>
+<p><img src="/asset/digest/2026-12-23/swarm-delegation-cost-impact.webp" alt="Salesforce AI Research 论文表 11。4 个 GPT-6-Luna 在 SimSwarm 共享工作区跑 3 轮。依次列出每次运行平均 token、得分、抢单冲突总数和重复 PR 总数。Terminal-Bench 2.1 每种配置 96 次，得分为任务成功率。默认 23.9M、68.8%、252、25。DOV 为 13.2M（省 45%）、66.7%、328、2。DOV+PS 为 9.0M（省 62%）、64.6%、1、0。NL2RepoBench 每种配置 231 次，得分为测试通过率。默认 81.6M、50.2%、799、92。DOV 为 52.8M（省 35%）、49.1%、639、25。DOV+PS 为 53.0M（省 35%）、51.3%、58、7。"></p>
+<p>图中每次运行指四个 Worker 合作做一道题。单次用量包含缓存输入和推理输出，图中取三轮均值。省下的 token 比例不能直接换算成费用降幅。抢单冲突和重复 PR 则是三轮总数。<code>DOV+PS</code> 只统计站会计划之外的抢单冲突。</p>
+<ul>
+<li><strong>分工和停机怎样省下 token？</strong> 4 个 <code>GPT-6-Luna</code> 共享工作区，<code>DOV</code> 加快私信投递，约定最先认领交付物的 Worker负责写入。所有活跃 Worker 对同一提交投票同意即可停机。写入约定靠提示词执行，框架不会拒绝其他人的写入。<code>DOV+PS</code> 另加动笔前的站会分工和空闲待命。</li>
+<li>在 <code>TB2.1</code> 上，<code>DOV+PS</code> 有 92/96 次安排了至少一名 Worker 待命。相较默认设置，单次平均用量从 <strong>23.9M</strong> 降至 <strong>9.0M</strong> token，省了约 <strong>62%</strong>。抢单冲突从 252 次降至 1 次，重复 PR 从 25 个降至 0 个。</li>
+<li><strong>成功率怎么变？</strong> <code>TB2.1</code> 的任务成功率从 <strong>68.8%</strong> 变为 <strong>64.6%</strong>。<code>NL2RepoBench</code> 的 token 从 <strong>81.6M</strong> 降至 <strong>53.0M</strong>，省约 <strong>35%</strong>，测试通过率从 50.2% 变为 <strong>51.3%</strong>。两项基准上，三种配置的得分差异均未达到统计显著。</li>
+<li><strong>固定 GPU 预算下的反例</strong> 每组共享 16 个研究员工时和 16 个 H200 GPU 小时。知识图谱查询（<code>Gemma 4 E4B-it</code>）上，4 个 Agent 协作得 <strong>23.11</strong>，单 Agent 得 <strong>25.84</strong>。文本嵌入（<code>EmbeddingGemma 2</code>）上，两者分别为 <strong>65.95</strong> 和 <strong>67.70</strong>，蜂群低于原始底座的 66.85。</li>
+<li>把能分类的时间拆开看，蜂群在这两项任务中分别花了 <strong>54%</strong> 和 <strong>59%</strong> 做协调与 Git 操作，单 Agent 都只花了 <strong>9%</strong>。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li>合著者 <code>@JotyShafiq</code> 于 2026 年 12 月 21 日<a href="https://x.com/JotyShafiq/status/2135111981795520986" target="_blank" rel="noopener noreferrer">致谢传播</a>，<code>@abhisdev</code> <a href="https://x.com/abhisdev/status/2135128213571743824" target="_blank" rel="noopener noreferrer">指出</a>论文把蜂群成败拉回了工作区组织、所有权与停机规则。</li>
+<li>开发者 <code>@EngincanVeske</code> <a href="https://x.com/EngincanVeske/status/2135273381733839156" target="_blank" rel="noopener noreferrer">分享实战经验</a>，称自己并发开编码 Agent 的个人上限是 5 个，再多就会把精力耗在追踪各路进度而非评审结果。</li>
+<li>协作工具作者 <code>@NamGoPro</code> <a href="https://x.com/NamGoPro/status/2135271547711652000" target="_blank" rel="noopener noreferrer">呼应</a>「缺少共享工作面的蜂群只是更快制造冲突文件」。<code>@bspectacledGOAT</code> <a href="https://x.com/bspectacledGOAT/status/2135372526637494429" target="_blank" rel="noopener noreferrer">追问</a>在算力与验证受限时，扩到数千 Agent 能否真加速科研。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> <code>TB2.1</code> 上，<code>DOV+PS</code> 经投票提前结束的 72 次运行里，有 <strong>15 次</strong>停在没通过测试的提交上。可以在动笔前认领文件，明确谁写谁验。共享 GPU 或评测队列紧张时，让闲置的 Worker 待命。投票通过后，仍值得让独立测试决定能不能交付。</p>
+</blockquote>
+<hr>
+<h3 id="2-NVIDIA-开源-Skill2Env（arXiv-2612-31936），用约-3-400-个技能生成强化学习任务，Qwen3-8-27B-在-Terminal-Bench-2-1-上提高-9-0-个百分点"><a href="#2-NVIDIA-开源-Skill2Env（arXiv-2612-31936），用约-3-400-个技能生成强化学习任务，Qwen3-8-27B-在-Terminal-Bench-2-1-上提高-9-0-个百分点" class="headerlink" title="2. NVIDIA 开源 Skill2Env（arXiv:2612.31936），用约 3,400 个技能生成强化学习任务，Qwen3.8-27B 在 Terminal-Bench 2.1 上提高 9.0 个百分点"></a>2. NVIDIA 开源 <code>Skill2Env</code>（<code>arXiv:2612.31936</code>），用约 3,400 个技能生成强化学习任务，Qwen3.8-27B 在 Terminal-Bench 2.1 上提高 9.0 个百分点</h3><ul class="digest-sources">
+<li><strong>来源</strong> Binfeng Xu、Jian Hu、Hao Zhang、Shaokun Zhang、Yifan Zhang、Michael Demoret、Jan Kautz、Yi Dong（NVIDIA，2026 年 12 月 19 日提交 arXiv）· <a href="https://arxiv.org/abs/2612.31936" target="_blank" rel="noopener noreferrer">arXiv 原文</a> · <a href="https://arxiv.org/html/2612.31936v1" target="_blank" rel="noopener noreferrer">HTML 全文</a> · <a href="https://github.com/NVlabs/Skill2Env" target="_blank" rel="noopener noreferrer">GitHub 仓库（含 SkillHub）</a> · <code>@omarsar0</code> <a href="https://x.com/omarsar0/status/2135383615899128261" target="_blank" rel="noopener noreferrer">解读帖</a></li>
+<li><strong>标签</strong> <code>Harness 论文</code> <code>Agent 工作流</code> <code>开源模型</code> <code>Eval 评测</code></li>
+</ul>
+<p>NVIDIA 于 2026 年 12 月 19 日提交 <em>Skill2Env: Reinforcing Agents with Collective Skills</em>（<code>arXiv:2612.31936</code>，中译《Skill2Env：用集体技能强化智能体》），并公开把社区 Agent Skills 转成可执行终端任务的代码和数据。</p>
+<p>研究团队拿 2,400 个任务做一轮强化学习（RL）。用 FlashREINFORCE 训练 150 步后，<code>Qwen3.8-27B</code> 在 <code>Terminal-Bench 2.1</code> 上的通过率从 49.4% 升至 <strong>58.4%</strong>，提高 <strong>9.0 个百分点</strong>。</p>
+<p>在 79 题人工核验基准 <code>S2EBench</code> 上，通过全部测试的比例从 33.4% 升至 <strong>40.5%</strong>，提高 <strong>7.1 个百分点</strong>。</p>
+<p>许多公开的 <code>SKILL.md</code> 记录了工作流程与验收标准。NVIDIA 从 GitHub 爬取 5,000 余个 Skill，剔除依赖外部账号、API 密钥或物理硬件的条目，以及纯人设文案、高风险和近似重复的条目后，留下约 <strong>3,400</strong> 个 <code>SkillHub</code> 技能。</p>
+<p>生成时可以联网，解题时不需要联网。容器内的 Codex CLI 规划器与构建器为论文实验生成 <strong>7,971 个</strong>覆盖全部 13 个领域的离线 Harbor 任务，并在编写参考答案前先冻结 <code>tests/test.sh</code> 程序化测试与行为量规。</p>
+<ul>
+<li><strong>公开版另行生成</strong>。论文实验集由 <code>GPT-5.6 Sol</code>（xhigh 档）生成，API 花费逾 <strong>9 万美元</strong>。论文脚注注明，出于法律合规考量，首批公开发布的数据集由 <code>Kimi-K3-max</code> 按同一流水线重制并剔除了少量有顾虑的源 Skill。项目仓库列出的完整版有 <strong>7,496</strong> 题，精简版有 <strong>1,508</strong> 题。</li>
+<li><strong>训练时沿用原有框架</strong>。团队用 <code>Molt</code>（Ray + vLLM 路由器 + NeMo Automodel FSDP2）与 <code>Polar</code>（无 root Apptainer 沙盒 + API 代理回收逐 token 对数概率 + 前缀拼接），直接挂载未改动的 <code>Pi 0.84.2</code>（64k 窗口，超限触发压缩）跑 128 路并发 rollout。</li>
+<li><strong>同一套题上的横向比较</strong>。在 <code>S2EBench</code>（<code>Pi · high · compact@128k</code>）上，150 步后的 <code>S2E-27B-step150</code>（<strong>40.5%</strong>）超过论文图 1 中的 <code>GLM-5.3</code>（38.2%）与 <code>Gemini 3.8 Flash</code>（39.2%），贴近 <code>Kimi K3</code>（41.0%），与 <code>GPT-6 Astra</code>（52.9%）仍有差距。</li>
+</ul>
+<p><img src="/asset/digest/2026-12-23/skill2env-rl-vs-sft.webp" alt="NVIDIA Skill2Env 论文表 1 至表 3 对比（Qwen3.8-27B，Pi 0.84.2 Harness，每题运行 5 次的 pass@1）：GLM-5.3 SFT 在 Terminal-Bench 2.1 为 45.8%、S2EBench 全过率 33.9%。Base 底座分别为 49.4% 与 33.4%。Outcome+Rubric RL（DPPO）为 50.1% 与 34.7%。Outcome RL（DPPO）为 54.1% 与 37.7%。150 步 Outcome RL（FlashREINFORCE）达 58.4%（提升 9.0 个百分点）与 40.5%（提升 7.1 个百分点）。S2EBench 平均得分从 56.6 升至 78.5。另一个 Qwen3.5-4B 的 Terminal-Bench 2.1 从 18.7% 降至 3.4%。下方两组盲评各比较 200 对匿名轨迹，按源 SKILL.md 工作流规范打分，Outcome RL（DPPO）获 54.5% 偏好（Base 33.5%、持平 12.0%），Outcome+Rubric RL（DPPO）偏好率升至 73.0%（Base 24.0%、持平 3.0%）。"></p>
+<ul>
+<li><strong>加上行为量规后，模型更守规范了吗？</strong> 同样用 DPPO 训练 300 步，只奖励结果，<code>TB2.1</code> 和 <code>S2EBench</code> 的通过率分别为 54.1% 和 37.7%。再让 <code>GPT-6 Astra</code> 按行为量规打分（<code>λ=0.2</code>），通过率分别变为 50.1% 和 34.7%。</li>
+<li>另一项测试让 <code>GPT-6 Astra</code> 根据原始 <code>SKILL.md</code> 比较匿名轨迹。两组都以底座为对手，各比 200 对。只奖励结果的模型获 <strong>54.5%</strong> 的偏好，加量规的模型获 <strong>73.0%</strong>。这两项测的是工作方法与规范的吻合度。</li>
+<li><strong>跨模型监督微调（SFT）的结果有好有坏</strong>。用 <code>GLM-5.3</code> 的轨迹、128k 序列长度做 SFT，<code>Qwen3.8-27B</code> 的 <code>TB2.1</code> 从 49.4% 降到 <strong>45.8%</strong>，<code>S2EBench</code> 全过率从 33.4% 微升至 33.9%。</li>
+<li><code>Qwen3.5-4B</code> 则反复思考和调用工具，<code>TB2.1</code> 从 18.7% 降到 <strong>3.4%</strong>，<code>S2EBench</code> 全过率从 5.8% 降到 0%。论文推测，模仿教师的思考和工具调用格式可能打乱了学生已有的行为模式。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li>研究者 <code>@eray_baydemir</code> <a href="https://x.com/eray_baydemir/status/2135403673010528540" target="_blank" rel="noopener noreferrer">认可</a>学术界开始关注用外部材料生成 RL 环境。开发者 <code>@Loydethecreator</code> <a href="https://x.com/Loydethecreator/status/2135400975980769608" target="_blank" rel="noopener noreferrer">关注</a>仅 150 步便撬动 9 个点的样本效率。</li>
+<li><code>@dev_adarsh286</code> <a href="https://x.com/dev_adarsh286/status/2135402718282072476" target="_blank" rel="noopener noreferrer">直言</a>大量公开 <code>SKILL.md</code> 只是「带氛围感的 Markdown」，并不严谨。<code>@godofprompt</code> <a href="https://x.com/godofprompt/status/2135391571793076272" target="_blank" rel="noopener noreferrer">调侃</a>「我乱写的 <code>SKILL.md</code> 马上要变成别人的奖励函数了」。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 从 12 月 21 日披露的 <code>skills.sh</code> 刷榜投毒事件看，拿公开技能做训练材料，筛选来源这一步不能省。做跨模型轨迹蒸馏时，可以先查学生有没有陷入重复调用，再拿同一批任务对比直接强化学习的效果。结果是否正确、过程是否合规，值得分开评分。</p>
+</blockquote>
+<hr>
+<h3 id="3-Anthropic-发布《Getting-the-most-out-of-Opus-5-6》指南，详解同题对照和-6-条-API-建议"><a href="#3-Anthropic-发布《Getting-the-most-out-of-Opus-5-6》指南，详解同题对照和-6-条-API-建议" class="headerlink" title="3. Anthropic 发布《Getting the most out of Opus 5.6》指南，详解同题对照和 6 条 API 建议"></a>3. Anthropic 发布《Getting the most out of Opus 5.6》指南，详解同题对照和 6 条 API 建议</h3><ul class="digest-sources">
+<li><strong>来源</strong> Anthropic / Addy Osmani（2026 年 12 月 21 至 22 日发布）· <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6" target="_blank" rel="noopener noreferrer">Claude 官方博客原文</a> · <code>@ClaudeDevs</code> <a href="https://x.com/ClaudeDevs/status/2135116570699657491" target="_blank" rel="noopener noreferrer">发布帖</a> · <code>@addyosmani</code> <a href="https://x.com/addyosmani/status/2135271682311168394" target="_blank" rel="noopener noreferrer">X 完整长文</a> · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener noreferrer">Scaling Agents 报告</a></li>
+<li><strong>标签</strong> <code>模型实测</code> <code>Agent 工作流</code> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 21 日，Addy Osmani 在 Claude 官方博客发表《Getting the most out of Opus 5.6》。他用相同提示词比较 <code>Opus 5.6</code> 与 <code>Opus 5.5</code>，部分任务还加入了 <code>Fable 5.2</code>。12 月 22 日，他又在 X 上发布长文。</p>
+<p>指南建议<strong>把完整目标、可量化的验收标准与时间预算交给模型</strong>，让它自己选择步骤。下面的成绩来自 Anthropic 的对照实验和演示。</p>
+<ul>
+<li><strong>国际象棋引擎</strong> 限时 1 小时离线从零写引擎（中等思考档、各造 5 个引擎，5.6 与每个对手各下 100 局），<code>Opus 5.6</code> 在全部 5 次运行里未经提示便自弈训练小型评估神经网络，对 <code>Opus 5.5</code> 获 <strong>98 胜 2 和 0 负</strong>，对 <code>Fable 5.2</code> 获 <strong>93 胜 6 和 1 负</strong>。</li>
+<li>在 29 类单样本图像分类（870 张测试集、10 轮均值、高档、限时 2 小时）中，<code>Opus 5.6</code> 平均准确率达 <strong>50%</strong>，高于 <code>Opus 5.5</code> 的 <strong>28%</strong>。</li>
+<li>在专为视频设置的码头仿真中，经过约 4 小时模拟时间，<code>Opus 5.6</code> 写的程序让卡车相互避让，卸完 <strong>360</strong> 柜，<code>Opus 5.5</code> 的卡车反复堵住，只卸了 <strong>89</strong> 柜。</li>
+<li><strong>图纸视觉、需求变更与鼠标操控</strong> 读 12 页古建修缮图纸做报价单时，<code>Opus 5.6</code> 连续 5 次全对 31 项抽检工程量（<code>Opus 5.5</code> 将 25 英尺前檐口误读为 15 英尺）。</li>
+<li>电路板中途按蓝笔标注将中心孔从 12 mm 扩到 22 mm。最高思考档下，<code>Opus 5.6</code> 有 3/5 次通过全部 70 项检查，最后一轮复审后为 4/5。团队曾修正部分检查并重跑最后一轮，按原检查，复审后只有 2/5 通过。<code>Opus 5.5</code> 均为 0/5。</li>
+<li>面对 144 块无原图的拼图，只用截图和鼠标操作，<code>Opus 5.6</code> 5 次全在 13–17 分钟内完成（300 块拼图放齐全部 300 块），<code>Opus 5.5</code> 0 次完成（仅拼出 27–43 块，300 块仅放 28 块）。</li>
+<li>足球机器人仿真中，<code>Opus 5.6</code> 以 <strong>126/144</strong> 胜 <code>Opus 5.5</code>、<strong>112/144</strong> 胜 <code>Fable 5.2</code>。</li>
+<li><strong>精简 <code>CLAUDE.md</code> 与多 Agent 选型</strong> <code>Opus 5.6</code> 默认自检更重，小改动建议在 <code>CLAUDE.md</code> 约定「改动单测跑一次、结尾全量跑一次」，并用 Claude Code 的 <code>/doctor prompt-audit</code> 找出过时规则。难复现的缺陷或高风险迁移则按需增加验证。</li>
+<li>指南引用 Anthropic 另一报告中某 Agent 团队单日向同伴请示 <strong>61,435 次</strong>的案例，提醒在多 Agent 提示词里明写「独立思考，不要盲从其他机器人」。同时明确<strong>统筹大型 Agent 团队或数日无人值守任务仍首选 <code>Fable 5.2</code></strong>。</li>
+<li><strong>自研 Harness 的 6 条 API 建议</strong>。① 编码 Agent 建议设 <code>max_tokens=128000</code> 并开启流式，隐藏的思考也占用输出预算。② 上下文压缩至少预留 <strong>16,000</strong> token，<code>xhigh</code> 或 <code>max</code> 档预留 <strong>64,000</strong>。</li>
+<li>③ 思考摘要要等整块完成才返回，进度展示可用 <code>thinking-token-count-2026-05-13</code> 测试版请求头获取思考 token 计数。</li>
+<li>④ 按指南说明，<code>Opus 5.6</code> 在所有账号上校验回传思考块时的历史消息、工具定义和系统提示词，检测到改动会返回 <strong>400</strong>。⑤ 解析结构化输出前先查 <code>stop_reason</code>，遇 <code>schema_enforcement_failed</code> 时输出可能不完整，建议重发。⑥ 如果经常要等命令或测试跑 5 分钟以上，再按实际账单评估 1 小时缓存是否划算。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>合作方与工程实测</strong> GitHub 于 12 月 21 日<a href="https://x.com/github/status/2135138004805030288" target="_blank" rel="noopener noreferrer">上线</a> Copilot 接入，称早测中 <code>Opus 5.6</code> 步数更少、VS Code 场景同等效果下 token 更省。</li>
+<li>开发者 <code>@marcos_placona</code> 12 月 22 日<a href="https://x.com/marcos_placona/status/2135513357444665353" target="_blank" rel="noopener noreferrer">实测</a> <code>/doctor prompt-audit</code>，查出一个第三方 Skill 与自己 <code>CLAUDE.md</code> 公开外发规则的隐蔽冲突，同时建议在存放配置的目录下运行。</li>
+<li><strong>前端与长程好评</strong> 独立开发者 <code>@blueemi99</code> <a href="https://x.com/blueemi99/status/2135115474706776341" target="_blank" rel="noopener noreferrer">晒实录</a>称 <code>Opus 5.6</code> 页面审美领先 <code>GPT-6.3 Astra</code> 与 <code>Opus 5.5</code>。<code>@VibeCreAI</code> <a href="https://x.com/VibeCreAI/status/2135276417570984040" target="_blank" rel="noopener noreferrer">对比</a>零素材纯代码生成游戏，称 <code>Opus 5.6</code>（8 小时 20 分）质量明显超过 <code>GPT-6.3 Astra</code>（1 小时 32 分）。</li>
+<li><strong>体感分化与慢速吐槽</strong> 独立用户 <code>@niodev_</code> <a href="https://x.com/niodev_/status/2135226752117223819" target="_blank" rel="noopener noreferrer">发问</a>（采稿时约 1,350 赞）及 <code>@0xtobiet_</code> <a href="https://x.com/0xtobiet_/status/2135441546996555921" target="_blank" rel="noopener noreferrer">分享使用感受</a>认为日常使用中 <code>GPT-6.3 Astra</code> 更顺手。<code>@zoedotai</code> <a href="https://x.com/zoedotai/status/2135261171351699843" target="_blank" rel="noopener noreferrer">认为</a>是护栏拖慢了速度，未给出分项计时。<code>@orendev_</code> <a href="https://x.com/orendev_/status/2135384038215143568" target="_blank" rel="noopener noreferrer">晒图</a>称即便假日双倍额度也已烧掉 98% 周限额。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 自研 Agent 框架升级 <code>Opus 5.6</code> 前，先回放一次真实多轮对话，核对回传思考块时是否重写了它之前的历史消息、系统提示词或工具定义。再用相同任务对比自检次数、耗时与费用，看看哪条旧指令还值得保留。</p>
+</blockquote>
+<hr>
+<h3 id="4-OpenAI-披露至少-41-次输出暂停，Google-DeepMind-测试实时监督，Anthropic-试行-14-天研发限制"><a href="#4-OpenAI-披露至少-41-次输出暂停，Google-DeepMind-测试实时监督，Anthropic-试行-14-天研发限制" class="headerlink" title="4. OpenAI 披露至少 41 次输出暂停，Google DeepMind 测试实时监督，Anthropic 试行 14 天研发限制"></a>4. OpenAI 披露至少 41 次输出暂停，Google DeepMind 测试实时监督，Anthropic 试行 14 天研发限制</h3><ul class="digest-sources">
+<li><strong>来源</strong> OpenAI（2026 年 12 月 22 日）· <a href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener noreferrer">安全案例更新</a> · <a href="https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf" target="_blank" rel="noopener noreferrer">IM2 删节版安全案例（PDF）</a> · <code>@OpenAI</code> <a href="https://x.com/OpenAI/status/2135455971493441626" target="_blank" rel="noopener noreferrer">发布帖</a></li>
+<li>Google DeepMind（2026 年 12 月 21 日发表、22 日推送）· <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer">实时安全监督 Agent 博客</a> · <a href="https://deepmind.google/documents/63/SecurityOversightAgent.pdf" target="_blank" rel="noopener noreferrer">技术白皮书表 6.1</a> · <code>@GoogleDeepMind</code> <a href="https://x.com/GoogleDeepMind/status/2135379373309960493" target="_blank" rel="noopener noreferrer">发布帖</a></li>
+<li>Anthropic（2026 年 12 月 21 日发表、22 日推送）· <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener noreferrer">14 天限速试点报告</a> · <a href="https://www.anthropic.com/document/model-8-waiting-period-policy" target="_blank" rel="noopener noreferrer">删节版内部政策（PDF）</a> · <code>@AnthropicAI</code> <a href="https://x.com/AnthropicAI/status/2135163825662177436" target="_blank" rel="noopener noreferrer">发布帖</a></li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>行业观察</code> <code>Eval 评测</code></li>
+</ul>
+<p>2026 年 12 月 21 至 22 日，OpenAI、Google DeepMind 与 Anthropic 分别公布了训练监控、Agent 行动监督和限制新模型参与下一代研发的实施结果。</p>
+<p>三组数字衡量的对象各不相同。OpenAI 数的是模型输出被暂停的次数，Google DeepMind 测的是攻击成功率和工作受打断的程度，Anthropic 估算的是受限研发占模型使用算力的比例。</p>
+<p><img src="/asset/digest/2026-12-23/frontier-safety-guardrails-dec2026.webp" alt="2026 年 12 月 21 至 22 日三家实验室公布的数据。OpenAI 通过 Control Room 核对安全论证。IM2 最高级告警未解除且无授权放行时，30 分钟内暂停输出。9 至 11 月主线强化学习和后训练至少暂停输出 41 次，监控或控制故障 33 次、7 起行为调查 8 次。万级蜂群实验暂停近 6 周，恢复时限 64 并发，后升至 2,048。Google DeepMind 直接对抗测试成功率从 76.9% 降到 19.2%。Gray Swan 无防护为 1.287%，原防护为 0.999%，再加监督为 0.445%。多 Agent 红队 10 次尝试内的成功率从 18.2% 降至 10.2%。线上 1.43% 的工具调用被标记复核，近 99% 未受打断。Anthropic 对 Model 8 限制 4 类能力研发 14 天，相关算力占比从 Model 7 同期的 12% 降到 0.3%，相对降幅约 98%。超过 95% 的政策问题在 24 小时内获答复，等待期结束后解除工作成果使用限制。"></p>
+<ul>
+<li><strong>OpenAI 把安全论证纳入日常研究</strong>。Hugging Face 事件后，OpenAI 逐步收紧审批。所有涉及推理的研究任务，运行前都要由 <code>Control Room</code> 检查是否有获批的安全论证（safety case）覆盖。团队投入数千亿 token 检验隔离措施，修复高风险问题，并将软件包下载与分发分开。</li>
+<li><strong>暂停近 6 周的蜂群研究</strong>。OpenAI 在 9 月 8 日公布的 Navier–Stokes 研究中使用了约 <strong>10,000 个</strong> Agent 通过共享留言板协作。9 月 10 日至 10 月 20 日，团队暂停了使用该模型的这类大规模实验。恢复时先限 64 并发，10 月 28 日在更严格的监控条件下放宽至 2,048 并发。</li>
+<li><strong>什么情况下会停？</strong> 前沿强化学习有 24 小时轮值。按未发布模型 <code>IM2</code> 的方案，最高级告警未解除且无授权人员判定可安全继续时，须在 <strong>30 分钟内</strong>自动暂停输出。监控无法确认自身正常工作也要停。团队还排除了直接用思维链和监控结果奖惩模型的做法。</li>
+<li><strong>实际停过多少次？</strong> 9 至 11 月，主线前沿强化学习和后训练共记录到至少 <strong>41 次</strong>输出暂停。监控或其他控制措施故障占 <strong>33 次</strong>，另 <strong>8 次</strong>涉及 7 起模型行为调查。这是多次运行的合计。</li>
+<li><strong>Google DeepMind 在动作执行前检查</strong>。监督 Agent 主要依靠确定性规则做判断，也会检查会话中的数据来源，并调用 <code>Open Source Insights</code> 识别已知恶意代码。需要进一步判断时才调用模型。</li>
+<li><strong>三组对照各有基线</strong>。按白皮书表 6.1，直接对抗测试的归一化攻击成功率从纯 AI 监控的 <strong>76.9%</strong> 降至 <strong>19.2%</strong>，约为原来的四分之一。在多 Agent 红队测试中，10 次尝试内的成功率从无防护的 <strong>18.2%</strong> 降到 <strong>10.2%</strong>。</li>
+<li>Gray Swan 对 <code>Gemini 3.8 Flash</code> 的三轮测试中，无运行时防护的平均攻击成功率为 <strong>1.287%</strong>，原有防护为 <strong>0.999%</strong>，加监督后为 <strong>0.445%</strong>。博客所说的「近 3 倍」按白皮书对应无防护基线。若和原有防护相比，成功率相对降低约 <strong>55%</strong>。</li>
+<li>Google 在 7 天内检查了超过 3,000 万次去重后的内部工具调用，其中 <strong>1.43%</strong> 被标记复核，近 <strong>99%</strong> 未受打断。监督机制已开始分批用于 <code>Google Antigravity</code> 的 Auto 模式和 Gemini 应用中的代码执行。</li>
+<li><strong>Anthropic 试行 14 天等待期</strong>。内部模型 <code>Model 8</code> 在机器学习研究和芯片内核编写方面有进步。等待期从 12 月 3 日训练完成算起，政策于 4 日生效，16 日为最后一天。员工仍可用它做安全工作，暂缓用它研究算力倍增方法、加速训练、开发提升能力的强化学习环境与数据，以及指挥其他模型做上述工作。</li>
+<li>AI 团队协助巡检，人工小组在 24 小时内答复了超过 <strong>95%</strong> 的政策问题。抽样估算显示，<code>Model 8</code> 前 14 天直接用于受限能力研发的算力占 <strong>0.3%</strong>（95% 置信区间 0.1%–1.1%），前代 <code>Model 7</code> 同期为 <strong>12%</strong>（11%–14%），相对降幅约 <strong>98%</strong>。</li>
+<li>这项估算排除了继续评估模型及训练新版本的算力，也没计入日后可能进入训练数据的合规科研成果。Anthropic 说，多个 Agent 会互相沿用成果，来源很难追清。期末抽检没有发现本应隔离的结果进入训练，但仍有漏检可能。等待期结束后，公司解除了成果使用限制，正在考虑按研发区域划分规则。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>对 OpenAI 执行缝隙的质疑</strong> 围绕另一起 <code>EIM1</code> 事件，前 OpenAI 安全研究员 <code>@sjgadler</code> <a href="https://x.com/sjgadler/status/2134891331160101308" target="_blank" rel="noopener noreferrer">肯定</a>公开透明度，但直言「只要一名员工就能绕过安全案例，那它就算不上有效安全案例」。<code>@vorpal_0</code> <a href="https://x.com/vorpal_0/status/2135471009436156338" target="_blank" rel="noopener noreferrer">指出</a>审批和执行仍有落差。<a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener noreferrer">OpenAI 12 月 20 日的初步报告</a>称员工配置失误使任务超出批准范围，未发现模型自行突破隔离的迹象。</li>
+<li><strong>对 DeepMind 混合拦截的务实反馈</strong> 开发者 <code>@danielgvsv</code> <a href="https://x.com/danielgvsv/status/2135443695902011781" target="_blank" rel="noopener noreferrer">点赞</a>「近 99% 无感放行」是安全机制活下来的前提，否则处处弹窗只会被习惯性点掉。<code>@jhancastrellon</code> <a href="https://x.com/jhancastrellon/status/2135435646042783922" target="_blank" rel="noopener noreferrer">提醒</a>攻击成功率下降后仍有风险，最小权限仍不可省。<code>@SyedAbdurR2hman</code> <a href="https://x.com/SyedAbdurR2hman/status/2135433421535252691" target="_blank" rel="noopener noreferrer">追问</a>如何防监督 Agent 自身被注入。</li>
+<li><strong>对 Anthropic 限速试点的怀疑</strong> 评论者 <code>@Codez_byVidu</code> <a href="https://x.com/Codez_byVidu/status/2135288587969249465" target="_blank" rel="noopener noreferrer">梳理</a>指出，即使安排了 AI 巡检，等待期结束后仍解除成果使用限制，暴露出跨 Agent 产出溯源尚未解决。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 给 Agent 增加权限之前，先写清哪些动作能自动通过、哪些要人确认、监控失效时由谁叫停。上线后把被打断的比例和误拦截的比例分开看。Google 的 1.43% 包括确实违规、无法判断以及超时等情况，不能直接换算成误报率。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="Boris-Cherny-谈「软件奇点」，写码不再是瓶颈之后，到底卡在哪里？"><a href="#Boris-Cherny-谈「软件奇点」，写码不再是瓶颈之后，到底卡在哪里？" class="headerlink" title="Boris Cherny 谈「软件奇点」，写码不再是瓶颈之后，到底卡在哪里？"></a>Boris Cherny 谈「软件奇点」，写码不再是瓶颈之后，到底卡在哪里？</h3><ul>
+<li><strong>热点锚点</strong> 2026 年 12 月 21 日，Claude Code 创始人 Boris Cherny 发表 <em>We are entering the software singularity</em>，把「软件奇点」定义为<strong>构建软件快于规划软件的临界点</strong>。</li>
+<li><a href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank" rel="noopener noreferrer">文章原文</a> · <code>@bcherny</code> <a href="https://x.com/bcherny/status/2135160262756123032" target="_blank" rel="noopener noreferrer">发布帖</a>（采稿时约 119 万次浏览、1.18 万次收藏）。12 月 22 日，X 上的一场讨论把问题落到了个人工作流上。用多个 Bot，还是让一个主 Bot 管多个项目？</li>
+</ul>
+<p>Boris Cherny 从「意图到执行之间的摩擦」看编程史，分为机器码与汇编（1948–1957）、高级语言（1957–2024）、用提示词驱动 AI（2024 至今）三个阶段。他用下列数字说明自己的判断。</p>
+<ul>
+<li><strong>代码占比</strong> 2025 年 2 月 Claude Code 发布时，Anthropic 合入的代码中由 Claude 编写的占比只有百分之几，15 个月后超过 <strong>80%</strong>，到 2026 年 12 月接近 <strong>100%</strong>。Cherny 说自己已一年多没手写代码。他还提到，Google 新代码中 AI 编写的比例在约一年半内升至原来的三倍，达到四分之三。</li>
+<li><strong>自主时长</strong> 按熟练人员完成同一任务所需的时间折算，模型能独立完成的任务从 2025 年 3 月约 <strong>50 分钟</strong>延长到 <strong>30 至 40 小时</strong>。Cherny 估计，Anthropic 一名产品工程师的产出相当于几年前 <strong>10 至 100 人</strong>的产出。这个估计不涵盖模型科研。</li>
+<li><strong>路线图与漏检</strong> Claude Code 首份半年计划执行了 4–6 个月，第二份缩至 2–3 个月，第三份 1 个月做完，团队已放弃长期路线图。</li>
+<li>他也坦承 2026 年 3 月曾放出致 Claude 健忘两周的线上缺陷，穿过所有人工与自动检查，事后全代码回放时 <code>Opus 4.6</code> 仍漏检，而 10 周后发布的 <code>Opus 4.7</code> 能抓出。当下最稀缺的是清晰陈述<strong>造什么、系统如何自洽、如何验证假设</strong>。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>瓶颈转移</strong> Box CEO Aaron Levie（<code>@levie</code>）<a href="https://x.com/levie/status/2135395649890009359" target="_blank" rel="noopener noreferrer">共鸣称</a>瓶颈正逐步移往编码上游（选题、安全与架构）和下游（测试、分发、收费与反馈闭环）。YC CEO Garry Tan（<code>@garrytan</code>）<a href="https://x.com/garrytan/status/2135385866281607333" target="_blank" rel="noopener noreferrer">自嘲</a>把三个月前和最强模型写的得意代码喂给新模型，照样被翻出一堆 Bug。</p>
+</li>
+<li><p><strong>「多 Bot 噱头论」</strong> <code>@nichochar</code> <a href="https://x.com/nichochar/status/2135422710687912266" target="_blank" rel="noopener noreferrer">预测</a>多 Bot 是过渡期噱头，一年内 Grok Bot 会收敛成「一主 Bot + 多项目」。<code>@steipete</code> <a href="https://x.com/steipete/status/2135460476347924791" target="_blank" rel="noopener noreferrer">赞同</a>个人用单一入口、团队用多 Agent，直言给个人生活养 34 个互发消息的 Bot 徒增损耗，并<a href="https://x.com/steipete/status/2135513850502103184" target="_blank" rel="noopener noreferrer">补充</a>新模型已能很好地应对单入口工作。</p>
+</li>
+<li><p><strong>深层隐忧</strong> 创业者 <code>@tariqkrim</code> <a href="https://x.com/tariqkrim/status/2135443853557543064" target="_blank" rel="noopener noreferrer">认为</a>被压缩的不止代码，还有六十年来把愿景翻译成流程的管理中间层。评论者 <code>@gryhkn</code> <a href="https://x.com/gryhkn/status/2135401796528947654" target="_blank" rel="noopener noreferrer">发问</a>若连「定义问题」也被自动化，人类产出速度超过理解速度时可能浑然不觉。</p>
+</li>
+<li><p><strong>为什么值得细想</strong> 把 Boris Cherny 的观察、Salesforce 的蜂群实验和 <code>@steipete</code> 的个人经验放在一起看，多一个角色就多一份交接工作。拆分之前可以先问两件事。权限或工作区需要隔离吗？交付前需要独立验证，防止同一个模型沿用自己的错误假设吗？</p>
+</li>
+</ul>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><p><strong>Mistral AI 成立开放科学团队 <code>Mistral Discovery</code></strong> 2026 年 12 月 22 日公布（<a href="https://mistral.ai/news/mistral-discovery" target="_blank" rel="noopener noreferrer">官方博客</a> · <code>@MistralAI</code> <a href="https://x.com/MistralAI/status/2135411818650534072" target="_blank" rel="noopener noreferrer">发布串推</a>，采稿时约 1.29 万赞）。团队与 CERN 就粒子物理模型签署意向书，与 CNRS、INRIA 等共建开放数学数据集，另有 ASML、三星等合作方。</p>
+<p>据官方图表，开放权重模型 <code>Mistral 5 Flash</code>（422B）在 <code>Riemann-bench v1.1</code> 得 <strong>73.3%</strong>、<code>CritPt v2</code> 困难子集得 <strong>53.5%</strong>（均超 <code>Claude Fable 5.1</code> 的 71.2% 与 52.5%）。</p>
+<p>按 Mistral 自报，在 2026 年 IMO 试题上，Flash 与 <code>Claude Fable 5</code> 均得 <strong>42/42</strong>，费用分别为不到 <strong>$1</strong> 和 <strong>$51</strong>。<code>Mistral 5 Nano</code> 在学生笔记本上花不到 <strong>$3</strong>给出 4 道 Erdős 题解。</p>
+</li>
+<li><p><strong>Claude 推出登录保存与 3D Builds 测试版</strong> 12 月 22 日发布（<code>@claudeai</code> <a href="https://x.com/claudeai/status/2135407515081064800" target="_blank" rel="noopener noreferrer">登录态帖</a> · <a href="https://x.com/claudeai/status/2135497794446372898" target="_blank" rel="noopener noreferrer">3D Builds 帖</a>），美国 Pro、Max、Ultra 用户可在 Mac 和 iOS 上用 Claude 和 Claude Duet 保存登录信息，默认逐次批准登录。<code>Claude 3D Builds</code> 支持从文字描述生成物体，仿真后可以打印或动手拼装。</p>
+</li>
+<li><p><strong>OpenAI 的金融更新与 GPT-Ada 游戏原型</strong> 12 月 22 日的 <a href="https://openai.com/index/chatgpt-financial-services-updates/" target="_blank" rel="noopener noreferrer">ChatGPT for Financial Services 更新</a>结合 <code>GPT-6.3 Astra</code> 增加公司筛选器并改进财务检索（<a href="https://x.com/OpenAI/status/2135466129850249397" target="_blank" rel="noopener noreferrer">官方发布帖</a>）。12 月 21 日的<a href="https://openai.com/index/next-generation-game-development/" target="_blank" rel="noopener noreferrer">游戏开发实录</a>介绍了小团队如何用 Voyager 首个模型 <code>GPT-Ada</code> 在两周内做出两款可玩原型。</p>
+</li>
+<li><p><strong>开源设计画布 <code>Sheet</code></strong> 作者于 12 月 21 日介绍（<a href="https://sheet.dipxsy.app/" target="_blank" rel="noopener noreferrer">官网</a> · <a href="https://github.com/DeepanshuMishraa/sheet" target="_blank" rel="noopener noreferrer">GitHub 仓库</a> · <code>@dipxsyy</code> <a href="https://x.com/dipxsyy/status/2135035062349660358" target="_blank" rel="noopener noreferrer">发布帖</a>），用 Rust 和 Rune 重写，无需 Electron 或 WebView。编码 Agent 通过 MCP 与人在同一张 HTML/CSS 画布上协作、留草稿，可导出 React 或 HTML，支持 macOS、Windows 和 Linux。</p>
+</li>
+<li><p><strong>独立实验称无需重训就能裁去 35B Qwen 约 97% 的 MoE 神经元</strong> 2026 年 12 月 22 日发布（<a href="https://github.com/ParkingSoman/Cale_Experimentation/tree/feat/qwen4-35b-bookmark-core" target="_blank" rel="noopener noreferrer">GitHub 分支</a> · <code>@shonuudle</code> <a href="https://x.com/shonuudle/status/2135200646123209096" target="_blank" rel="noopener noreferrer">实验串推</a>，采稿时约 1.22 万赞）。作者称参数压到 3B 以下后，有些冷门事实会改答「不知道」，部分样例中仍能做逻辑反证、拼接 CSV、调计算器纠错与查手册。这是早期样例，尚不能据此推断整体推理能力。</p>
+</li>
+<li><p><strong>Ethan Mollick 用 <code>Claude Opus 5.6</code> 测绘 806 个职业的 5,327 项任务能力边界</strong> 2026 年 12 月 22 日发布（<a href="https://jagged-frontier-map.netlify.app/" target="_blank" rel="noopener noreferrer">交互式地图</a> · <a href="https://github.com/emollick/onet-tasks" target="_blank" rel="noopener noreferrer">开源数据</a> · <code>@emollick</code> <a href="https://x.com/emollick/status/2135452156765303118" target="_blank" rel="noopener noreferrer">分享帖</a>），每项电脑任务由模型出日常、进阶两题，分给不同 Agent 作答、互评并制图。作者估计人工完成需上百人年，他只做了抽查。题目是模拟的，评分没有经过逐项人工验证。</p>
+</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-22/"><small>上一期</small>Claude Opus 5.6、OpenAI Voyager 与 skills.sh 投毒</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-23%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-Salesforce-AI-Research-%E5%8F%91%E5%B8%83-Decentralized-Agent-Swarms%EF%BC%88arXiv-2612-31265%EF%BC%89%EF%BC%8C%E4%B8%8D%E8%B6%B3-9-%E7%9A%84%E4%BB%BB%E5%8A%A1%E5%87%BA%E7%8E%B0%E5%B9%B6%E5%8F%91%E4%BA%92%E9%AA%8C%EF%BC%8C%E5%88%86%E5%B7%A5%E3%80%81%E6%8A%95%E7%A5%A8%E4%B8%8E%E5%BE%85%E5%91%BD%E6%9C%80%E9%AB%98%E7%9C%81-62-token"><span class="toc-num">01</span> <span class="toc-text">Salesforce AI Research 发布 Decentralized Agent Swarms（arXiv:2612.31265），不足 9% 的任务出现并发互验，分工、投票与待命最高省 62% token</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-NVIDIA-%E5%BC%80%E6%BA%90-Skill2Env%EF%BC%88arXiv-2612-31936%EF%BC%89%EF%BC%8C%E7%94%A8%E7%BA%A6-3-400-%E4%B8%AA%E6%8A%80%E8%83%BD%E7%94%9F%E6%88%90%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E4%BB%BB%E5%8A%A1%EF%BC%8CQwen3-8-27B-%E5%9C%A8-Terminal-Bench-2-1-%E4%B8%8A%E6%8F%90%E9%AB%98-9-0-%E4%B8%AA%E7%99%BE%E5%88%86%E7%82%B9"><span class="toc-num">02</span> <span class="toc-text">NVIDIA 开源 Skill2Env（arXiv:2612.31936），用约 3,400 个技能生成强化学习任务，Qwen3.8-27B 在 Terminal-Bench 2.1 上提高 9.0 个百分点</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Anthropic-%E5%8F%91%E5%B8%83%E3%80%8AGetting-the-most-out-of-Opus-5-6%E3%80%8B%E6%8C%87%E5%8D%97%EF%BC%8C%E8%AF%A6%E8%A7%A3%E5%90%8C%E9%A2%98%E5%AF%B9%E7%85%A7%E5%92%8C-6-%E6%9D%A1-API-%E5%BB%BA%E8%AE%AE"><span class="toc-num">03</span> <span class="toc-text">Anthropic 发布《Getting the most out of Opus 5.6》指南，详解同题对照和 6 条 API 建议</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-OpenAI-%E6%8A%AB%E9%9C%B2%E8%87%B3%E5%B0%91-41-%E6%AC%A1%E8%BE%93%E5%87%BA%E6%9A%82%E5%81%9C%EF%BC%8CGoogle-DeepMind-%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%97%B6%E7%9B%91%E7%9D%A3%EF%BC%8CAnthropic-%E8%AF%95%E8%A1%8C-14-%E5%A4%A9%E7%A0%94%E5%8F%91%E9%99%90%E5%88%B6"><span class="toc-num">04</span> <span class="toc-text">OpenAI 披露至少 41 次输出暂停，Google DeepMind 测试实时监督，Anthropic 试行 14 天研发限制</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#Boris-Cherny-%E8%B0%88%E3%80%8C%E8%BD%AF%E4%BB%B6%E5%A5%87%E7%82%B9%E3%80%8D%EF%BC%8C%E5%86%99%E7%A0%81%E4%B8%8D%E5%86%8D%E6%98%AF%E7%93%B6%E9%A2%88%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%88%B0%E5%BA%95%E5%8D%A1%E5%9C%A8%E5%93%AA%E9%87%8C%EF%BC%9F"><span class="toc-text">Boris Cherny 谈「软件奇点」，写码不再是瓶颈之后，到底卡在哪里？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -36,6 +36,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-23 · 多 Agent 蜂群消融、NVIDIA Skill2Env 与三大实验室安全护栏](https://ilouis.me/digest/2026-12-23/): Salesforce 实验中，4 个 GPT-6-Luna 分工、投票并按需待命，在 Terminal-Bench 2.1 上少用 62% 的 token，成功率从 68.8% 变为 64.6%。另看 NVIDIA Skill2Env、Opus 5.6、三家实验室的安全护栏和软件奇点。
+- [2026-12-23 · Markdown](https://ilouis.me/digest/2026-12-23/index.md)
 - [2026-12-22 · Claude Opus 5.6、OpenAI Voyager 与 skills.sh 投毒](https://ilouis.me/digest/2026-12-22/): Claude Opus 5.6 与 Sonnet 5.6 在 FrontierCode 2.0 Main 分别得 57.6% 和 52.1%。OpenAI 推出 Voyager 和 GPT-6.2 Cyber。JFrog 追踪到约 9,100 个投毒关联条目。另有 SOLO 论文。
 - [2026-12-22 · Markdown](https://ilouis.me/digest/2026-12-22/index.md)
 - [2026-12-21 · OpenAI BSD 秩猜想预印本、NVIDIA NOCA 与 Cirrus-Search-35B](https://ilouis.me/digest/2026-12-21/): OpenAI 发布 BSD 秩猜想等 4 篇预印本与 6 项 Lean 4 挑战（尚未经人工审验）；NVIDIA 开源安全框架 NOCA；Google Cloud AI 公布 Cirrus-Search-35B 论文；Reflection AI 公开代码库 RL，Nadella 谈 AI 防御税。
