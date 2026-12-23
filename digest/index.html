@@ -267,7 +267,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>Harness 论文</option><option>Agent 工作流</option><option>模型实测</option><option>行业观察</option><option>开源模型</option><option>Eval 评测</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option><option>Context Engineering</option>
+          <option>Agent 工作流</option><option>Harness 论文</option><option>Eval 评测</option><option>行业观察</option><option>模型实测</option><option>开源模型</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option><option>Context Engineering</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
@@ -288,6 +288,31 @@
     </div>
     <div class="editions">
       
+        <article class="edition" data-headings="一、硬核干货与论文 1. METR 在 Anthropic 首轮模拟注入 861 次，为什么只有 17 次进入人工审阅报告？ 2. Boris Cherny 分享 12 条 Claude Code 用法，Projects 支持跨项目互发消息 3. CMU 与 UC Berkeley 提出催化微调，四项实验的新任务增益为最强基线的 1.4 至 3.8 倍 4. OpenAI 在 Agents API 测试版推出三类预置工程 Agent，默认只读 GitHub 二、值得延伸讨论的议题 Sam Altman 称 OpenAI 已主动放缓能力提升，提议美国设联邦 AI 监管机构 三、一句话速览">
+          <div class="edition-stamp">
+            <time datetime="2026-12-24">2026.12.24</time>
+            <span>第 12 期 · 24 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2026-12-24/">METR 评估 Anthropic、Claude Code 工作流与 OpenAI 预置智能体</a></h2>
+            <p>METR 测试 Anthropic 监控系统，首轮模拟注入 861 次，17 次进入人工审阅报告，无一被标为值得调查。另看 Claude Code 工作流、催化微调、OpenAI 预置 Agent 与 Sam Altman 的监管提议。</p>
+            <div class="edition-tags">
+              <a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Eval%20%E8%AF%84%E6%B5%8B" data-topic="Eval 评测">Eval 评测</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
+            </div>
+          </div>
+          
+            <nav class="edition-jumps" aria-label="最新一期分节">
+              
+                <a href="/digest/2026-12-24/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
+              
+                <a href="/digest/2026-12-24/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
+              
+                <a href="/digest/2026-12-24/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
+              
+            </nav>
+          
+        </article>
+      
         <article class="edition" data-headings="一、硬核干货与论文 1. Salesforce AI Research 发布 Decentralized Agent Swarms（arXiv:2612.31265），不足 9% 的任务出现并发互验，分工、投票与待命最高省 62% token 2. NVIDIA 开源 Skill2Env（arXiv:2612.31936），用约 3,400 个技能生成强化学习任务，Qwen3.8-27B 在 Terminal-Bench 2.1 上提高 9.0 个百分点 3. Anthropic 发布《Getting the most out of Opus 5.6》指南，详解同题对照和 6 条 API 建议 4. OpenAI 披露至少 41 次输出暂停，Google DeepMind 测试实时监督，Anthropic 试行 14 天研发限制 二、值得延伸讨论的议题 Boris Cherny 谈「软件奇点」，写码不再是瓶颈之后，到底卡在哪里？ 三、一句话速览">
           <div class="edition-stamp">
             <time datetime="2026-12-23">2026.12.23</time>
@@ -300,16 +325,6 @@
               <a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B" data-topic="模型实测">模型实测</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
             </div>
           </div>
-          
-            <nav class="edition-jumps" aria-label="最新一期分节">
-              
-                <a href="/digest/2026-12-23/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
-              
-                <a href="/digest/2026-12-23/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
-              
-                <a href="/digest/2026-12-23/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
-              
-            </nav>
           
         </article>
       
