@@ -19,9 +19,19 @@
     } catch { /* Reading also works without storage. */ }
   }
 
-  // Capture the reading line before the shared controls change the typography.
   const options = document.getElementById('reader-options');
   const trigger = document.querySelector('.reader-trigger');
+  const root = document.documentElement;
+  const tools = document.querySelector('.reading-tools');
+  const enter = document.querySelector('.reading-enter');
+  const exit = tools.querySelector('.reading-exit');
+  const modeSwitch = options.querySelector('.reading-switch');
+  const theme = document.querySelector('.switch-mode');
+  const menu = document.querySelector('.menu-trigger');
+  const reading = () => root.hasAttribute('data-reading');
+  const settingsOpen = () => options.hidePopover && options.matches(':popover-open');
+
+  // Preserve the reading line across changes to typography or page layout.
   function keepPlace() {
     const box = prose.getBoundingClientRect();
     // A legacy URL can target a zero-height span inside a heading. Keep that
@@ -36,7 +46,10 @@
     if (!anchor) return;
     const before = anchor.getBoundingClientRect().top;
     requestAnimationFrame(() => {
-      window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+      // A tablet can switch from a sidebar to controls above the reading column.
+      const inset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const top = before >= 0 && inset ? Math.max(before, inset + 8) : before;
+      window.scrollBy(0, anchor.getBoundingClientRect().top - top);
       measure();
     });
   }
@@ -103,7 +116,7 @@
   }
   function updatePosition() {
     const y = window.scrollY;
-    if (links.length) trigger.classList.toggle('docked', y >= start && y < end);
+    if (links.length) trigger.classList.toggle('docked', !reading() && y >= start && y < end);
     const ratio = (y - start) / span;
     progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ratio)) + ')';
     if (!links.length) return;
@@ -134,6 +147,46 @@
       if (mobile.open) reveal(mobilePanel, mobileLinks[active]);
     }
   }
+  // Move the original controls, keeping a single popover, theme and set of listeners.
+  function setReading(on, source) {
+    const focused = document.activeElement;
+    const fromSettings = options.contains(focused) || source === modeSwitch;
+    if (settingsOpen()) options.hidePopover();
+    if (mobile?.open) mobile.open = false;
+    if (menu.getAttribute('aria-expanded') === 'true') menu.click();
+    if (source) pref('reader-mode', on ? 'on' : null);
+    if (on !== reading()) keepPlace();
+    root.toggleAttribute('data-reading', on);
+    modeSwitch.setAttribute('aria-checked', String(on));
+    if (on) tools.append(trigger, options, theme);
+    else menu.before(trigger, options, theme);
+    measure();
+    if (!on) reveal(panel, links[current]);
+
+    // A remote change must not steal focus from the text or a search dialog.
+    if (!source && focused === document.activeElement && focused?.getClientRects().length) return;
+    if (on) {
+      (fromSettings ? trigger : exit).focus({preventScroll: true});
+    } else {
+      const button = fromSettings || trigger.classList.contains('docked') ? trigger : enter;
+      const rect = button.getBoundingClientRect();
+      const target = rect.top >= 0 && rect.bottom <= innerHeight ? button : prose.closest('article');
+      target.focus({preventScroll: true});
+    }
+  }
+  function restoreReading() {
+    const saved = pref('reader-mode');
+    if (saved !== undefined && (saved === 'on') !== reading()) setReading(saved === 'on');
+  }
+  if (reading()) setReading(true);
+  enter.addEventListener('click', () => setReading(true, enter));
+  exit.addEventListener('click', () => setReading(false, exit));
+  modeSwitch.addEventListener('click', () => setReading(!reading(), modeSwitch));
+  window.addEventListener('storage', event => {
+    if (event.key === 'reader-mode' || event.key === null) restoreReading();
+  });
+  window.addEventListener('pageshow', restoreReading);
+
   mobile?.addEventListener('toggle', fitMobileList);
   window.addEventListener('hashchange', updatePosition);
   mobile?.addEventListener('click', event => {
@@ -143,7 +196,12 @@
     if (mobile?.open && !mobile.contains(event.target)) mobile.open = false;
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && mobile?.open) {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.repeat ||
+        settingsOpen() || document.querySelector('dialog[open]')) return;
+    if (reading()) {
+      event.preventDefault();
+      setReading(false, exit);
+    } else if (mobile?.open) {
       mobile.open = false;
       mobile.querySelector('summary').focus({preventScroll: true});
     }

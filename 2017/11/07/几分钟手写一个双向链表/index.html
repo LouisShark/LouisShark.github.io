@@ -50,6 +50,8 @@
       root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       root.classList.add('js');
       
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
     })();
   </script>
   
@@ -162,6 +164,8 @@
       
     </div>
   
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
 </form>
 <script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
   (() => {
@@ -244,11 +248,15 @@
   </div>
   <main id="main">
 <div class="reading-progress"></div>
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
 <div class="reader">
-  <article>
+  <article tabindex="-1">
     <header class="post-head">
       <div class="post-actions">
         <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
       <h1>几分钟手写一个双向链表</h1>

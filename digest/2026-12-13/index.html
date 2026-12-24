@@ -52,6 +52,8 @@
       root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       root.classList.add('js');
       
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
     })();
   </script>
   
@@ -164,6 +166,8 @@
       
     </div>
   
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
 </form>
 <script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
   (() => {
@@ -246,16 +250,20 @@
   </div>
   <main id="main">
 <div class="reading-progress"></div>
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
 <div class="reader digest-issue">
-  <article>
+  <article tabindex="-1">
     <header class="post-head">
       <div class="post-actions">
         
           <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
         
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
-        <div class="digest-byline"><time datetime="2026-12-13">2026.12.13</time> · 第 1 期 · 7 分钟</div>
+        <div class="digest-byline"><time datetime="2026-12-13">2026.12.13</time> · 第 1 期<span> · 7 分钟</span></div>
       
       <h1>Tool Clearing 攒着清比勤清省 27%、Meta 多 Agent 幂律论文与换模型减法热议</h1>
       
