@@ -203,6 +203,8 @@
     if (saved !== undefined && (saved === 'on') !== reading()) setReading(saved === 'on');
   }
   if (reading()) setReading(true);
+  // A tap after Tab blurs the focused button before WebKit dispatches its click.
+  dock.addEventListener('pointerdown', () => dock.classList.remove('retracted'));
   for (const button of [enter, shortcut]) button.addEventListener('click', () => setReading(true, button));
   exit.addEventListener('click', () => setReading(false, exit));
   modeSwitch.addEventListener('click', () => setReading(!reading(), modeSwitch));
