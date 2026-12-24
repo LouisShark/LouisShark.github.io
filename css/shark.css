@@ -785,12 +785,16 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   background: currentColor;
 }
 .mobile-toc { display: none; }
-/* Dock the same button next to the outline once the masthead scrolls away. */
-.reader-trigger.docked {
-  position: fixed; top: 2rem; right: 1rem; color: var(--muted); background: var(--paper);
-  border: 1px solid var(--line);
+/* Keep Aa in the masthead until the reading column reaches the top. */
+.reader-dock { display: contents; }
+.reader-dock.docked {
+  display: flex; position: fixed; top: 1rem; right: max(1.5rem, 2.5vw);
+  padding-inline: .25rem; border: 1px solid var(--line); border-radius: 2rem;
+  color: var(--muted); background: var(--paper);
 }
-.reader-trigger.docked:hover { color: var(--blue); }
+.reader-dock.docked .round { width: 44px; height: 44px; }
+.reader-dock.docked .round:hover { color: var(--blue); }
+.reader-dock.docked .round:focus-visible { outline-offset: -3px; }
 .masthead:has(+ main .digest) { position: sticky; top: 0; z-index: 4; background: var(--paper); }
 .post-end, .copy-link { display: flex; align-items: center; gap: .6rem; }
 .post-end { justify-content: space-between; margin: 3.5rem 0 1.5rem; font-size: .9rem; color: var(--muted); }
@@ -1136,8 +1140,18 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 @media (max-width: 1000px) {
   .prose :is(h2,h3,h4,h5,h6,.old-anchor) { scroll-margin-top: 5rem; }
   .mobile-toc { position: sticky; top: 0; z-index: 3; background: var(--paper); border-block: 1px solid var(--line); }
-  .reader-trigger.docked { top: 1px; right: 7%; height: 44px; border: 0; }
-  .mobile-toc summary { padding: .625rem 2.75rem .625rem 0; line-height: 1.5rem; font-size: var(--tool); color: var(--text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .reader-dock.docked {
+    --edge: max(7%, (100% - 46rem) / 2);
+    top: 1px; right: var(--edge); padding: 0; border: 0;
+  }
+  body:has(.no-toc) .reader-dock.docked {
+    top: 0; left: var(--edge); justify-content: flex-end;
+    border-block: 1px solid var(--line); border-radius: 0; transition: opacity .16s;
+  }
+  .reader-dock.docked.retracted:not(:has(:focus-visible, :popover-open)) {
+    opacity: 0; pointer-events: none;
+  }
+  .mobile-toc summary { width: calc(100% - 88px); padding: .625rem .5rem .625rem 0; line-height: 1.5rem; font-size: var(--tool); color: var(--text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .mobile-toc summary span { color: var(--muted); margin-left: .6rem; font-size: var(--meta); }
   .mobile-toc > .toc {
     position: absolute;
@@ -1154,9 +1168,10 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   .mobile-toc .toc-link { padding-block: .6rem; align-items: baseline; min-height: 44px; }
   .code-head { top: calc(2.75rem + 2px); }
   .no-toc .code-head { top: 0; }
+  body:has(.reader-dock.docked:not(.retracted), .reader-dock.docked :is(:focus-visible, :popover-open)) .no-toc .code-head { top: 46px; }
 }
 @media (max-width: 760px) {
-  .reader-trigger.docked { right: max(5%, (100% - 38rem) / 2); }
+  .reader-dock.docked { --edge: max(5%, (100% - 38rem) / 2); }
   .post-head .post-meta { column-gap: .5rem; }
   .post-head .post-meta time:nth-child(2) { order: 4; }
   .post-head .post-meta:has(time:nth-child(2)) .icon-calendar { display: none; }

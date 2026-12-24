@@ -31,6 +31,17 @@
   const reading = () => root.hasAttribute('data-reading');
   const settingsOpen = () => options.hidePopover && options.matches(':popover-open');
 
+  // Reuse the article's label and book icon, with just one Aa and one popover.
+  const dock = document.createElement('div');
+  dock.className = 'reader-dock';
+  const shortcut = enter.cloneNode(false);
+  shortcut.className = 'round reading-shortcut';
+  shortcut.title = enter.textContent.trim();
+  shortcut.setAttribute('aria-label', shortcut.title);
+  shortcut.append(enter.querySelector('.icon-book').cloneNode(true));
+  trigger.before(dock);
+  dock.append(shortcut, trigger, options);
+
   // Preserve the reading line across changes to typography or page layout.
   function keepPlace() {
     const box = prose.getBoundingClientRect();
@@ -50,6 +61,7 @@
       const inset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
       const top = before >= 0 && inset ? Math.max(before, inset + 8) : before;
       window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+      lastY = window.scrollY;
       measure();
     });
   }
@@ -105,6 +117,7 @@
 
   // Store document coordinates. A frame of scrolling only needs the current scroll offset.
   let start, span, end, bottom, offsets, frame;
+  let lastY = window.scrollY;
   function measure() {
     const y = window.scrollY;
     start = prose.getBoundingClientRect().top + y - 72;
@@ -116,7 +129,14 @@
   }
   function updatePosition() {
     const y = window.scrollY;
-    if (links.length) trigger.classList.toggle('docked', !reading() && y >= start && y < end);
+    const docked = !reading() && y >= start && y < end;
+    dock.classList.toggle('docked', docked);
+    shortcut.toggleAttribute('hidden', !docked);
+    // Ignore tiny reversals in a swipe and layout changes measured by keepPlace.
+    if (!mobile && Math.abs(y - lastY) >= 6) {
+      dock.classList.toggle('retracted', docked && y > lastY);
+      lastY = y;
+    }
     const ratio = (y - start) / span;
     progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ratio)) + ')';
     if (!links.length) return;
@@ -159,7 +179,11 @@
     root.toggleAttribute('data-reading', on);
     modeSwitch.setAttribute('aria-checked', String(on));
     if (on) tools.append(trigger, options, theme);
-    else menu.before(trigger, options, theme);
+    else {
+      dock.append(trigger, options);
+      menu.before(theme);
+      dock.classList.remove('retracted');
+    }
     measure();
     if (!on) reveal(panel, links[current]);
 
@@ -168,7 +192,7 @@
     if (on) {
       (fromSettings ? trigger : exit).focus({preventScroll: true});
     } else {
-      const button = fromSettings || trigger.classList.contains('docked') ? trigger : enter;
+      const button = fromSettings ? trigger : shortcut.hidden ? enter : shortcut;
       const rect = button.getBoundingClientRect();
       const target = rect.top >= 0 && rect.bottom <= innerHeight ? button : prose.closest('article');
       target.focus({preventScroll: true});
@@ -179,7 +203,7 @@
     if (saved !== undefined && (saved === 'on') !== reading()) setReading(saved === 'on');
   }
   if (reading()) setReading(true);
-  enter.addEventListener('click', () => setReading(true, enter));
+  for (const button of [enter, shortcut]) button.addEventListener('click', () => setReading(true, button));
   exit.addEventListener('click', () => setReading(false, exit));
   modeSwitch.addEventListener('click', () => setReading(!reading(), modeSwitch));
   window.addEventListener('storage', event => {
