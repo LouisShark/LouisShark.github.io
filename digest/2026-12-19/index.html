@@ -250,6 +250,17 @@
   </div>
   <main id="main">
 <div class="reading-progress"></div>
+
+  <dialog class="image-viewer" aria-label="查看大图">
+    <div class="image-stage" role="region" aria-label="图片"></div>
+    <div class="image-tools">
+      <button type="button" class="round zoom-out" aria-label="缩小">−</button>
+      <button type="button" class="zoom-toggle">原图</button>
+      <button type="button" class="round zoom-in" aria-label="放大">+</button>
+      <button type="button" class="round zoom-close" aria-label="关闭大图" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+
 <div class="reading-tools js-only" role="group" aria-label="阅读工具">
   <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
 </div>

@@ -264,6 +264,83 @@
     copy(canonical + location.hash, event.currentTarget);
   });
 
+  const viewer = document.querySelector('.image-viewer');
+  if (viewer?.showModal) {
+    const stage = viewer.querySelector('.image-stage');
+    const smaller = viewer.querySelector('.zoom-out');
+    const larger = viewer.querySelector('.zoom-in');
+    const toggle = viewer.querySelector('.zoom-toggle');
+    const photo = new Image();
+    let source, fit;
+
+    // Keep the tapped detail or the current viewport centre in view. Panning is native.
+    function zoom(width, event) {
+      const next = Math.max(fit, Math.min(source.naturalWidth, width));
+      const overview = next === fit;
+      smaller.disabled = overview;
+      larger.disabled = next === source.naturalWidth;
+      toggle.textContent = overview ? '原图' : '看全图';
+      if (overview) {
+        photo.width = fit;
+        stage.removeAttribute('tabindex');
+        return;
+      }
+      const box = stage.getBoundingClientRect();
+      const rect = photo.getBoundingClientRect();
+      const x = ((event?.clientX ?? box.left + box.width / 2) - rect.left) / rect.width;
+      const y = ((event?.clientY ?? box.top + box.height / 2) - rect.top) / rect.height;
+      photo.width = next;
+      stage.tabIndex = 0;
+      stage.scrollTo(x * photo.width - stage.clientWidth / 2, y * photo.height - stage.clientHeight / 2);
+      stage.focus({preventScroll: true});
+    }
+    function fitImage() {
+      if (!viewer.open) return;
+      fit = Math.floor(Math.min(source.naturalWidth, stage.clientWidth,
+        stage.clientHeight * source.naturalWidth / source.naturalHeight));
+      smaller.hidden = larger.hidden = toggle.hidden = fit === source.naturalWidth;
+      zoom(fit);
+    }
+    smaller.addEventListener('click', () => zoom(photo.width / 2));
+    larger.addEventListener('click', () => zoom(photo.width * 2));
+    toggle.addEventListener('click', () => zoom(photo.width === fit ? source.naturalWidth : fit));
+    photo.addEventListener('click', event => zoom(photo.width === fit ? source.naturalWidth : fit, event));
+    viewer.querySelector('.zoom-close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer || event.target === stage) viewer.close();
+    });
+    // Keep site search shortcuts out of the modal. Escape still closes it natively.
+    viewer.addEventListener('keydown', event => event.stopPropagation());
+    window.addEventListener('resize', fitImage);
+
+    function enable(img) {
+      if (img.naturalWidth < 160 || img.naturalHeight < 96 || img.width < 96 || img.height < 64) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'view-image';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-label', '放大查看图片 ' + img.alt);
+      const item = img.closest('picture') || img;
+      item.replaceWith(button);
+      button.append(item);
+      button.addEventListener('click', () => {
+        source = img;
+        photo.alt = img.alt;
+        photo.src = img.currentSrc || img.src;
+        stage.replaceChildren(photo);
+        // WebKit doesn't focus a tapped button. Give the native dialog a return target.
+        button.focus({preventScroll: true});
+        viewer.showModal();
+        fitImage();
+      });
+    }
+    for (const img of prose.querySelectorAll('img')) {
+      if (img.closest('a, button, label, summary, [role="button"], [aria-hidden="true"], [usemap]')) continue;
+      if (img.complete) enable(img);
+      else img.addEventListener('load', () => enable(img), {once: true});
+    }
+  }
+
   const blocks = prose.querySelectorAll('figure.highlight');
   const wrapButtons = [];
   const scrollAreas = prose.querySelectorAll('table, pre:not(.highlight pre)');

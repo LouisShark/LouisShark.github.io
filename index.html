@@ -61,11 +61,13 @@
     })();
   </script>
   
-    <style id="home-style">/* Maple's Han glyphs span two 0.6em cells. Match that width during font swap. */
+    <style id="home-style">/* Maple's Han cells are 1.2em wide. After scaling, match its 1020/300 metrics per 1000 units. */
 @font-face {
   font-family: "CJK fallback";
   src: local("PingFangSC-Regular"), local("Microsoft YaHei"), local("Noto Sans CJK SC");
   size-adjust: 120%;
+  ascent-override: 85%;
+  descent-override: 25%;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF01-FF60;
 }
 @font-face {
@@ -73,6 +75,8 @@
   src: local("PingFangSC-Semibold"), local("Microsoft YaHei Bold"), local("Noto Sans CJK SC Bold");
   font-weight: 700;
   size-adjust: 120%;
+  ascent-override: 85%;
+  descent-override: 25%;
   unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF01-FF60;
 }
 
@@ -241,14 +245,17 @@ main { flex: 1; }
 [data-reader-font="mono"][data-reader-weight="300"] { --reader-face: "Maple Mono CN Light", var(--font); }
 [data-reader-font="mono"][data-reader-weight="500"] { --reader-face: "Maple Mono CN Medium", var(--font); }
 [data-reader-font="sans"] {
+  --prose-fit: 1.08;
   --reader-face: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --reader-bold: var(--reader-face);
 }
 [data-reader-font="serif"] {
+  --prose-fit: 1.06;
   --reader-face: "Noto Serif SC Variable", "Songti SC", STSong, SimSun, "Noto Serif CJK SC", serif;
   --reader-bold: var(--reader-face);
 }
 [data-reader-font="kai"] {
+  --prose-fit: 1.1;
   --reader-face: var(--reader-bold);
   --reader-bold: "LXGW WenKai", "Kaiti SC", STKaiti, KaiTi, serif;
 }
@@ -1596,7 +1603,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
       <p>GPT 系统提示词合集与研究笔记</p>
     </div>
     
-      <span class="stars" title="GitHub 置顶快照 · 2026-12-25" aria-label="10.9k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>10.9k</span>
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-26" aria-label="10.9k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>10.9k</span>
     
   </a>
   
@@ -1612,7 +1619,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
       <p>统一接入多家大模型的 AI 网关</p>
     </div>
     
-      <span class="stars" title="GitHub 置顶快照 · 2026-12-25" aria-label="65.9k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>65.9k</span>
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-26" aria-label="66k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>66k</span>
     
   </a>
   
@@ -1628,7 +1635,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
       <p>OpenAI 的多智能体开发框架</p>
     </div>
     
-      <span class="stars" title="GitHub 置顶快照 · 2026-12-25" aria-label="31.6k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>31.6k</span>
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-26" aria-label="31.6k stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>31.6k</span>
     
   </a>
   
@@ -1644,7 +1651,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
       <p>用 JBox2D 做的二维物理小实验</p>
     </div>
     
-      <span class="stars" title="GitHub 置顶快照 · 2026-12-25" aria-label="1 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>1</span>
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-26" aria-label="1 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>1</span>
     
   </a>
   
@@ -1660,7 +1667,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
       <p>用 FMOD 实现 QQ 变声效果</p>
     </div>
     
-      <span class="stars" title="GitHub 置顶快照 · 2026-12-25" aria-label="3 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>3</span>
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-26" aria-label="3 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>3</span>
     
   </a>
   
@@ -1676,7 +1683,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
       <p>用 C 在 Android 上播放 GIF 动画</p>
     </div>
     
-      <span class="stars" title="GitHub 置顶快照 · 2026-12-25" aria-label="1 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>1</span>
+      <span class="stars" title="GitHub 置顶快照 · 2026-12-26" aria-label="1 stars"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7 1-5.06 4.94 1.2 7L12 18l-6.24 3.34 1.2-7L1.9 9.4l7-1z"/></svg>1</span>
     
   </a>
   
