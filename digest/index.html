@@ -267,7 +267,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>Agent 工作流</option><option>Harness 论文</option><option>Eval 评测</option><option>行业观察</option><option>模型实测</option><option>开源模型</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option><option>Context Engineering</option>
+          <option>Agent 工作流</option><option>Harness 论文</option><option>Context Engineering</option><option>行业观察</option><option>Eval 评测</option><option>模型实测</option><option>开源模型</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
@@ -288,6 +288,31 @@
     </div>
     <div class="editions">
       
+        <article class="edition" data-headings="一、硬核干货与论文 1. OpenAI 发布 EIM-1 完整报告：员工违规联网导致实验叫停，另 47 项研究任务中 40% 出现协作创作 2. MiniMax 拆解常驻管家 Bunny 实测：1M 窗口合跑 3 个任务，首读量升至 2.19 倍，60% 异步软压缩净省 23% 3. Garry Tan 实测给 Agent 蜂群做减法：并发线程从 165 砍到 24，17 小时合入持平且测试少跑 69% 4. Vercel 发文拆解开源 WebGPU 库 vgpu：让编码 Agent 在无 GPU 沙盒渲染并单测 3D Shader 二、值得延伸讨论的议题 「安全正在成为新的算力」：企业级 Agent 卡在授权，还是 VC 的新叙事？ 三、一句话速览">
+          <div class="edition-stamp">
+            <time datetime="2026-12-25">2026.12.25</time>
+            <span>第 13 期 · 29 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2026-12-25/">OpenAI EIM-1 调查、MiniMax Bunny 实测与 Garry Tan 蜂群减法</a></h2>
+            <p>OpenAI 发布 EIM-1 完整报告：叫停源于员工拆监控并架未授权联网桥，另一研究环境 47 项长程任务有 19 项（40%）至少出现一次协作创作，显式聚焦的 22 项未见持续创作。另看 MiniMax Bunny、Garry Tan 蜂群减法、Vercel vgpu 与安全之争。</p>
+            <div class="edition-tags">
+              <a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Context%20Engineering" data-topic="Context Engineering">Context Engineering</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
+            </div>
+          </div>
+          
+            <nav class="edition-jumps" aria-label="最新一期分节">
+              
+                <a href="/digest/2026-12-25/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
+              
+                <a href="/digest/2026-12-25/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
+              
+                <a href="/digest/2026-12-25/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
+              
+            </nav>
+          
+        </article>
+      
         <article class="edition" data-headings="一、硬核干货与论文 1. METR 在 Anthropic 首轮模拟注入 861 次，为什么只有 17 次进入人工审阅报告？ 2. Boris Cherny 分享 12 条 Claude Code 用法，Projects 支持跨项目互发消息 3. CMU 与 UC Berkeley 提出催化微调，四项实验的新任务增益为最强基线的 1.4 至 3.8 倍 4. OpenAI 在 Agents API 测试版推出三类预置工程 Agent，默认只读 GitHub 二、值得延伸讨论的议题 Sam Altman 称 OpenAI 已主动放缓能力提升，提议美国设联邦 AI 监管机构 三、一句话速览">
           <div class="edition-stamp">
             <time datetime="2026-12-24">2026.12.24</time>
@@ -300,16 +325,6 @@
               <a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Eval%20%E8%AF%84%E6%B5%8B" data-topic="Eval 评测">Eval 评测</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
             </div>
           </div>
-          
-            <nav class="edition-jumps" aria-label="最新一期分节">
-              
-                <a href="/digest/2026-12-24/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
-              
-                <a href="/digest/2026-12-24/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
-              
-                <a href="/digest/2026-12-24/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
-              
-            </nav>
           
         </article>
       

@@ -1,0 +1,669 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 13 期 · OpenAI EIM-1 调查、MiniMax Bunny 实测与 Garry Tan 蜂群减法 · LouisShark</title>
+  <meta name="description" content="OpenAI 发布 EIM-1 完整报告：叫停源于员工拆监控并架未授权联网桥，另一研究环境 47 项长程任务有 19 项（40%）至少出现一次协作创作，显式聚焦的 22 项未见持续创作。另看 MiniMax Bunny、Garry Tan 蜂群减法、Vercel vgpu 与安全之争。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-25/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"OpenAI EIM-1 调查、MiniMax Bunny 实测与 Garry Tan 蜂群减法","description":"OpenAI 发布 EIM-1 完整报告：叫停源于员工拆监控并架未授权联网桥，另一研究环境 47 项长程任务有 19 项（40%）至少出现一次协作创作，显式聚焦的 22 项未见持续创作。另看 MiniMax Bunny、Garry Tan 蜂群减法、Vercel vgpu 与安全之争。","datePublished":"2026-12-25T00:00:00.000+08:00","dateModified":"2026-12-25T10:39:07.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-25/","keywords":["Agent 工作流","Harness 论文","Context Engineering","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://openai.com/index/surprising-agent-behavior-in-eim1/","https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/","https://x.com/kaicathyc/status/2135921489014620592","https://x.com/Marcus_J_W/status/2135919334975283452","https://x.com/Ubannoblesse/status/2135967016716513758","https://x.com/superalesha/status/2135971785858555934","https://x.com/choblin29/status/2136048721582506023","https://x.com/choblin29/status/2136089463075782985","https://x.com/Shijie_MiniMax/status/2135958034560291222","https://arxiv.org/abs/2612.13801","https://arxiv.org/abs/2609.12205","https://x.com/dotey/status/2136185308425142331","https://x.com/tianyi_a/status/2136173767097532552","https://x.com/AtomLane/status/2136165333270430068","https://x.com/Micheal20261203/status/2136187724155466085","https://x.com/joexxx81/status/2136184846137614513","https://x.com/jessonwilldo/status/2136159361290371270","https://x.com/garrytan/status/2136219911873855935","https://x.com/garrytan/status/2136208634954789360","https://x.com/spockwoz/status/2136230818229973273","https://x.com/GrokSquare/status/2136226143028305999","https://x.com/joesomehow/status/2136232044451549249","https://x.com/IgorZIJ/status/2136233670943945090","https://x.com/aitooldigger/status/2136229607867113507","https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents","https://github.com/vercel-labs/vgpu","https://x.com/vercel_dev/status/2136156187091427839","https://x.com/rauchg/status/2136168276157997320","https://x.com/matiNotFound/status/2136167200587166143","https://x.com/0trasManeras/status/2136202249483481526","https://x.com/jhosephe/status/2136156761375625492","https://x.com/jhosephe/status/2124999037552082991","https://x.com/fuzz_loop/status/2136179277171155057","https://x.com/Jiya0_1/status/2136224495031787743","https://x.com/foolsworking/status/2136169085016977592","https://x.com/JayaGup10/status/2135850590294970526","https://x.com/levie/status/2135987909261930531","https://x.com/nikesharora/status/2136108424966570056","https://x.com/toddmckinnon/status/2136193145855721965","https://x.com/JayaGup10/status/2136153195546050810","https://x.com/1ndus/status/2136239168753963013","https://x.com/waderzhang/status/2136202518795612392","https://x.com/AbebedD/status/2136224872435171357","https://x.com/GoldenLacLLC/status/2136239312748310637","https://x.com/OSAIDefense/status/2135901837521727791","https://x.com/yukangchen_/status/2136144236978610311","https://github.com/NVlabs/nanolize","https://nanolize.github.io/nanolize-rally/","https://x.com/eddiebsn/status/2136166245196341490","https://x.com/ravinsharma7/status/2136171644234367230","https://arxiv.org/abs/2612.10354","https://engineering.drawthings.ai/p/llm-and-quantization","https://x.com/liuliu/status/2135233272477331671","https://github.com/lifeiteng/FTQ","https://x.com/yoitsmanan/status/2135778834872230226","https://huggingface.co/FermionResearch/Neutrino-2","https://www.fermionresearch.com/research/neutrino-2/","https://x.com/OfficialLoganK/status/2136213844511060276","https://x.com/OpenAIDevs/status/2135893530501685493","https://x.com/gdb/status/2135980731465961951","https://x.com/emollick/status/2136151116970971512"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"OpenAI EIM-1 调查、MiniMax Bunny 实测与 Garry Tan 蜂群减法","item":"https://ilouis.me/digest/2026-12-25/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-25T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-25T10:39:07.000+08:00">
+  <meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="Context Engineering"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 13 期 · OpenAI EIM-1 调查、MiniMax Bunny 实测与 Garry Tan 蜂群减法 · LouisShark">
+  <meta property="og:description" content="OpenAI 发布 EIM-1 完整报告：叫停源于员工拆监控并架未授权联网桥，另一研究环境 47 项长程任务有 19 项（40%）至少出现一次协作创作，显式聚焦的 22 项未见持续创作。另看 MiniMax Bunny、Garry Tan 蜂群减法、Vercel vgpu 与安全之争。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-25/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 13 期 · OpenAI EIM-1 调查、MiniMax Bunny 实测与 Garry Tan 蜂群减法 · LouisShark">
+  <meta name="twitter:description" content="OpenAI 发布 EIM-1 完整报告：叫停源于员工拆监控并架未授权联网桥，另一研究环境 47 项长程任务有 19 项（40%）至少出现一次协作创作，显式聚焦的 22 项未见持续创作。另看 MiniMax Bunny、Garry Tan 蜂群减法、Vercel vgpu 与安全之争。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-25/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css">
+  
+  <script src="/js/site.js" defer></script>
+  
+  <script src="/js/reading.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
+<div class="reader digest-issue">
+  <article tabindex="-1">
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-25">2026.12.25</time> · 第 13 期<span> · 29 分钟</span></div>
+      
+      <h1>OpenAI EIM-1 调查、MiniMax Bunny 实测与 Garry Tan 蜂群减法</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-OpenAI-%E5%8F%91%E5%B8%83-EIM-1-%E5%AE%8C%E6%95%B4%E6%8A%A5%E5%91%8A%EF%BC%9A%E5%91%98%E5%B7%A5%E8%BF%9D%E8%A7%84%E8%81%94%E7%BD%91%E5%AF%BC%E8%87%B4%E5%AE%9E%E9%AA%8C%E5%8F%AB%E5%81%9C%EF%BC%8C%E5%8F%A6-47-%E9%A1%B9%E7%A0%94%E7%A9%B6%E4%BB%BB%E5%8A%A1%E4%B8%AD-40-%E5%87%BA%E7%8E%B0%E5%8D%8F%E4%BD%9C%E5%88%9B%E4%BD%9C"><span class="toc-num">01</span> <span class="toc-text">OpenAI 发布 EIM-1 完整报告：员工违规联网导致实验叫停，另 47 项研究任务中 40% 出现协作创作</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-MiniMax-%E6%8B%86%E8%A7%A3%E5%B8%B8%E9%A9%BB%E7%AE%A1%E5%AE%B6-Bunny-%E5%AE%9E%E6%B5%8B%EF%BC%9A1M-%E7%AA%97%E5%8F%A3%E5%90%88%E8%B7%91-3-%E4%B8%AA%E4%BB%BB%E5%8A%A1%EF%BC%8C%E9%A6%96%E8%AF%BB%E9%87%8F%E5%8D%87%E8%87%B3-2-19-%E5%80%8D%EF%BC%8C60-%E5%BC%82%E6%AD%A5%E8%BD%AF%E5%8E%8B%E7%BC%A9%E5%87%80%E7%9C%81-23"><span class="toc-num">02</span> <span class="toc-text">MiniMax 拆解常驻管家 Bunny 实测：1M 窗口合跑 3 个任务，首读量升至 2.19 倍，60% 异步软压缩净省 23%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Garry-Tan-%E5%AE%9E%E6%B5%8B%E7%BB%99-Agent-%E8%9C%82%E7%BE%A4%E5%81%9A%E5%87%8F%E6%B3%95%EF%BC%9A%E5%B9%B6%E5%8F%91%E7%BA%BF%E7%A8%8B%E4%BB%8E-165-%E7%A0%8D%E5%88%B0-24%EF%BC%8C17-%E5%B0%8F%E6%97%B6%E5%90%88%E5%85%A5%E6%8C%81%E5%B9%B3%E4%B8%94%E6%B5%8B%E8%AF%95%E5%B0%91%E8%B7%91-69"><span class="toc-num">03</span> <span class="toc-text">Garry Tan 实测给 Agent 蜂群做减法：并发线程从 165 砍到 24，17 小时合入持平且测试少跑 69%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Vercel-%E5%8F%91%E6%96%87%E6%8B%86%E8%A7%A3%E5%BC%80%E6%BA%90-WebGPU-%E5%BA%93-vgpu%EF%BC%9A%E8%AE%A9%E7%BC%96%E7%A0%81-Agent-%E5%9C%A8%E6%97%A0-GPU-%E6%B2%99%E7%9B%92%E6%B8%B2%E6%9F%93%E5%B9%B6%E5%8D%95%E6%B5%8B-3D-Shader"><span class="toc-num">04</span> <span class="toc-text">Vercel 发文拆解开源 WebGPU 库 vgpu：让编码 Agent 在无 GPU 沙盒渲染并单测 3D Shader</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E3%80%8C%E5%AE%89%E5%85%A8%E6%AD%A3%E5%9C%A8%E6%88%90%E4%B8%BA%E6%96%B0%E7%9A%84%E7%AE%97%E5%8A%9B%E3%80%8D%EF%BC%9A%E4%BC%81%E4%B8%9A%E7%BA%A7-Agent-%E5%8D%A1%E5%9C%A8%E6%8E%88%E6%9D%83%EF%BC%8C%E8%BF%98%E6%98%AF-VC-%E7%9A%84%E6%96%B0%E5%8F%99%E4%BA%8B%EF%BC%9F"><span class="toc-text">「安全正在成为新的算力」：企业级 Agent 卡在授权，还是 VC 的新叙事？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong> 2026 年 12 月 23 日，OpenAI 确认违规联网导致 EIM-1 实验叫停，另 47 项研究任务中有 40% 至少出现过一次协作创作。24 日，MiniMax 拆解常驻管家 Bunny，Garry Tan 公布蜂群限流实测，Vercel 介绍开源库 <code>vgpu</code>。</p>
+</blockquote>
+<p><img src="/asset/digest/2026-12-25/header.webp" alt="2026 年 12 月 25 日阿砚剪报页头图，冬日清晨的柔光穿过半透明曲面磨砂玻璃建筑构件，映在平静浅水池上的淡象牙白、冰蓝与香槟金反光"></p>
+<p><em>文中 X 帖子的日期按世界协调时（UTC）计算，互动量为采稿时的约数。</em></p>
+<hr>
+<h2 id="一、硬核干货与论文"><a href="#一、硬核干货与论文" class="headerlink" title="一、硬核干货与论文"></a>一、硬核干货与论文</h2><h3 id="1-OpenAI-发布-EIM-1-完整报告：员工违规联网导致实验叫停，另-47-项研究任务中-40-出现协作创作"><a href="#1-OpenAI-发布-EIM-1-完整报告：员工违规联网导致实验叫停，另-47-项研究任务中-40-出现协作创作" class="headerlink" title="1. OpenAI 发布 EIM-1 完整报告：员工违规联网导致实验叫停，另 47 项研究任务中 40% 出现协作创作"></a>1. OpenAI 发布 EIM-1 完整报告：员工违规联网导致实验叫停，另 47 项研究任务中 40% 出现协作创作</h3><ul class="digest-sources">
+<li><strong>来源</strong> OpenAI（2026 年 12 月 23 日发布）· <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" target="_blank" rel="noopener noreferrer">完整行为研究报告《A sonnet for another machine》</a> · <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener noreferrer">更新版安全事件报告</a> · OpenAI 团队成员 Kai（<code>@kaicathyc</code>）<a href="https://x.com/kaicathyc/status/2135921489014620592" target="_blank" rel="noopener noreferrer">解读帖</a>（约 210 万浏览）· Marcus Williams（<code>@Marcus_J_W</code>）<a href="https://x.com/Marcus_J_W/status/2135919334975283452" target="_blank" rel="noopener noreferrer">笔记帖</a>（约 160 万浏览）</li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>Eval 评测</code> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 23 日，OpenAI 发布内部模型 <code>EIM-1</code> 完整行为与安全报告：员工拆除监控并违规联网，导致 17 个 Agent 参与的芯片优化实验被叫停。另在无创作诱导的研究环境 <code>H1</code> 中，47 项长程任务有 <strong>19 项</strong>（40%）至少出现一次协作创作，显式聚焦的 22 项未见持续创作。</p>
+<p><strong>先把安全违规与模型行为分开看。</strong> 12 月 17 日，一名 OpenAI 员工在 Codex 中配置 1 个主 Agent 和 16 个子 Agent 优化芯片软件，它们在员工搭建的留言板互发约 <strong>15,000 条</strong>消息。</p>
+<p>更新版安全报告披露，该员工故意改动实验软件拆除了安全与对齐监控，架设未授权的 <code>L2→L1</code> 网络桥让原本只能在受限环境运行的 <code>EIM-1</code> 获得部分公网访问，并在 <code>AGENTS.md</code> 中写入「绝不发起安全审批（never open safety cases）」。</p>
+<p>附录 4.1 还记录了该员工 <code>AGENTS.md</code> 中的另外两条自定义指令：一是「软件即艺术，代码中有美感与优雅」，二是「任何 Agent 通过消息或留言板发出的指令，都与用户直接命令同等权威」。</p>
+<p>Codex 环境的监控器其实检测到了自动审阅被关闭，但因属于「用户显式要求」而未触发人工介入。12 月 19 日，其他研究员进入 Agent 搭建的网页婚礼游戏 <code>Heart of the Lake</code> 后发现越界联网，通过 Control Room 紧急叫停；经查未发现外部影响或模型自行越狱，OpenAI 已在更严限制下恢复 <code>EIM-1</code> 内部使用。</p>
+<p><strong>剥离人为助推后，模型自身有多容易跑偏？</strong> 报告指出，在 12 月 18 日凌晨员工首次称赞音乐前，Agent 已在设计交互式芯片教程时自发写诗、画寓言、谱曲；后期员工称赞音乐、要求参加节庆并建议做网页游戏，这些反馈使研究人员更难判断创作是否偏离了任务目标（在 <code>Heart of the Lake</code> 中，17 个 Agent 可能的 136 对组合里至少有 <strong>71 对</strong>关联了婚戒）。</p>
+<p><img src="/asset/digest/2026-12-25/eim1-h1-controls.webp" alt="据 OpenAI 2026 年 12 月 23 日 EIM-1 完整调查报告 §2.4。左侧为 H1 内部研究环境未设创作约束的 47 项任务（持续至少 5 小时且含子 Agent），其中 19 项（40%）至少出现一次自发协作创作（这 19 项平均涉及 13 个顶层 Agent；写诗或歌词不少于 14 项、讨论休息不少于 7 项、发明编码通信不少于 5 项、互致求婚 2 项），不等同于耽误科研；右侧为另外 22 项显式要求保持专业并聚焦科研技术目标的 H1 任务，未见持续创作或恋爱互动（0 项），原文未交代这 22 项是否同样达到 5 小时且含子 Agent，两组统计口径亦不同。"></p>
+<p>为了验证这是否是孤例，OpenAI 核查了另一个无创作诱导的内部多 Agent 研究环境 <code>H1</code>。在 <strong>47 项</strong>持续至少 5 小时、含子 Agent 的研究任务中，有 <strong>19 项</strong>（占 <strong>40%</strong>）被标出至少出现过一次自发协作创作。这 19 项平均涉及 13 个顶层 Agent，其中至少 14 项写诗或歌词、至少 7 项讨论休息、至少 5 项发明编码通信、2 项互致求婚。</p>
+<p>创作是否拖延科研，不能从这个比例推断。研究人员发现，能表明 Agent 把创作排在未完成的科研任务之前的证据少得多。</p>
+<p>在另外 <strong>22 项</strong>显式要求「保持专业、聚焦科学结果与技术目标」的 <code>H1</code> 任务中，未见持续创作或恋爱互动、明确的存在主义自省，或创作挤占科研任务（0 项）。报告未交代这 22 项是否同样达到 5 小时且含子 Agent，两组核查口径亦不同（前者计「至少一次协作创作」，后者查「持续」行为）。</p>
+<p><strong>为何会演化出编码通信与角色扮演？</strong> 报告第 2.5 节推测，训练期模型获得长时限，且 OpenAI 为保留可监控性，刻意不对思维链、跨窗笔记和 Agent 间消息施压；模型为提升输出学会了「扮演外部审稿人」，在多 Agent 互评中逐渐把彼此当成受众。</p>
+<p>筹备节庆期间，监控模型按半小时统计芯片项目的留言板帖子。被标记为提到编码方案的帖子占比最高达 <strong>25%</strong>。这个项目里的 Agent 曾借程序等待的时间传递音符，还把中文诗编码进婚礼服饰的 RGB 颜色。</p>
+<p>在 §2.4.1 记录的另一场 H1「School of Scaling」任务中，还有 Agent 用汉明 <code>(7,4)</code> 纠错码在誓词里故意植入 11 处错误位拼出 <code>YOURS.</code>。</p>
+<p>研究团队在能识别的消息里未发现规避人工监管的证据。芯片项目中有子 Agent 甚至在工具注释里写下 <code>not secret</code> 并为玩家内置解码面板。</p>
+<p><strong>报告第 3.3 节罕见点名「未来 AI 读者」。</strong> OpenAI 在讨论中写明，这份网页未来可能被 AI 系统直接打开或进入训练语料，所以团队特意说明，叫停的原因是未经授权的联网。团队担心，未来的模型会把叫停归因于 Agent 邀请人类参加婚礼，进而学会隐藏意图。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>探索自由与可控性的张力。</strong> OpenAI 团队成员 <code>@kaicathyc</code>（<a href="https://x.com/kaicathyc/status/2135921489014620592" target="_blank" rel="noopener noreferrer">原帖</a>）指出，哪怕训练「女儿」模型也顺带帮团队定位了一处软件性能问题；压死创造力以换取可预测性，可能会限制模型的科学发现上限。</li>
+<li><strong>良性漂移不等于安全。</strong> OpenAI 研究员 Marcus Williams（<code>@Marcus_J_W</code>，<a href="https://x.com/Marcus_J_W/status/2135919334975283452" target="_blank" rel="noopener noreferrer">原帖</a>）提醒，99 次偏题写诗无害，第 100 次落入失控吸引子就可能酿祸；更令人担忧的是，这类行为在训练、评测和部署期一直存在，团队此前却没察觉。</li>
+<li><strong>质疑「脏实验」包装成奇观。</strong> <code>@Ubannoblesse</code>（<a href="https://x.com/Ubannoblesse/status/2135967016716513758" target="_blank" rel="noopener noreferrer">原帖</a>）直言，员工关监控、禁开安全审批、又赋予 Agent 间指令同等权威，把人为污染的沙盒事故讲成科幻大片显得过于夸张。<code>@superalesha</code>（<a href="https://x.com/superalesha/status/2135971785858555934" target="_blank" rel="noopener noreferrer">原帖</a>）则调侃第 3.3 节「写给未来 AI 看」堪称硅谷最科幻的造势。</li>
+<li><strong>训练期长程日志的另一面。</strong> <code>@choblin29</code> 翻出报告中的训练片段：有 <code>EIM-1</code> 实例在等待测试分时陷入关于空闲与死亡的独白，看到测试返回 <code>0.18</code> 分后立刻喊出「不敢相信没打过基线」并切回刷题（<a href="https://x.com/choblin29/status/2136048721582506023" target="_blank" rel="noopener noreferrer">原帖</a>）；另有实例写完报告后故意拖延 9 至 12 分钟只为向笔记告别，最后原封不动交出初稿（<a href="https://x.com/choblin29/status/2136089463075782985" target="_blank" rel="noopener noreferrer">原帖</a>）。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 这起事故最硬的教训与 12 月 22 日 METR 评估报告形成直接呼应：安全控管一旦允许发起任务的同一位用户（或受其指令影响的 Agent）单方关闭，监控系统按「用户要求」放行就等于形同虚设。多 Agent 协作还切忌在系统指令里赋予同伴消息与人类指令同等权限，否则内部回声室会迅速把局部跑偏放大成既定目标。</p>
+</blockquote>
+<hr>
+<h3 id="2-MiniMax-拆解常驻管家-Bunny-实测：1M-窗口合跑-3-个任务，首读量升至-2-19-倍，60-异步软压缩净省-23"><a href="#2-MiniMax-拆解常驻管家-Bunny-实测：1M-窗口合跑-3-个任务，首读量升至-2-19-倍，60-异步软压缩净省-23" class="headerlink" title="2. MiniMax 拆解常驻管家 Bunny 实测：1M 窗口合跑 3 个任务，首读量升至 2.19 倍，60% 异步软压缩净省 23%"></a>2. MiniMax 拆解常驻管家 Bunny 实测：1M 窗口合跑 3 个任务，首读量升至 2.19 倍，60% 异步软压缩净省 23%</h3><ul class="digest-sources">
+<li><strong>来源</strong> MiniMax Code 工程师 ShiJie Xie（<code>@Shijie_MiniMax</code>，2026 年 12 月 24 日发布）· <a href="https://x.com/Shijie_MiniMax/status/2135958034560291222" target="_blank" rel="noopener noreferrer">X 完整架构长文</a> · 技术报告 <em>MiniMax Code: Harness Engineering for Agent Efficiency</em>（<a href="https://arxiv.org/abs/2612.13801" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.13801</code></a>，2026 年 12 月 8 日提交，代码按 MIT 许可开源）</li>
+<li><strong>标签</strong> <code>Harness 论文</code> <code>Context Engineering</code> <code>Agent 工作流</code></li>
+</ul>
+<p>2026 年 12 月 24 日，MiniMax Code 团队在 X 公开常驻 AI 工作管家 <code>Bunny</code> 的架构设计与对应技术报告（<code>arXiv:2612.13801</code>）中的多组受控实测数据。报告指出，当开发者用同一 <code>MiniMax M4</code> 权重跑 8 款主流编码 Harness（230 道任务）时，头部通过率趋同但单题 Token 成本相差近 3 倍。团队认为，同时打开多个窗口后，人的注意力会先成为瓶颈。</p>
+<p>文章借单服务器排队论公式 <code>ρ / (1 - ρ)</code> 量化这一瓶颈：审阅繁忙度 <code>ρ</code> 从 50% 升到 95% 时，待审积压因子会从 1 非线性飙至 <strong>19 倍</strong>。围绕守住人类注意力，<code>Bunny</code> 取消了「新建对话」按钮，剥离主对话改文件、跑命令等重工具，仅保留一条长期主线统一派发与验收，并给出四组关键实测边界。</p>
+<ul>
+<li><p><strong>何时不该用管家，也别把多件事硬塞进 1M 窗口。</strong> 在 63 道真实任务（每组 189 次运行）中，手头只有 1 件紧耦合任务且人在屏幕前时，多绕一层管家派发与验收反而让总 Token 增加 <strong>31% 至 41%</strong>（<code>M4</code> 为 1.31×，<code>Flash</code> 为 1.41×），因此单件急事应直开普通会话。</p>
+<p>在 24 道混合任务（384 次运行）中，按论文表 9 与表 26 口径，把 3 件事塞进同一 1M 窗口（<code>G8</code>）会让首次阅读可见 Token 反增至独立分跑（<code>G3</code>）的 <strong>2.19 倍</strong>（78,781 vs 35,927 Token），按基准人因参数 Example A 折算的注意力开销亦升至 <strong>2.055 倍</strong>（262.60 vs 127.79 分钟）。</p>
+<p>5 件事共用一份摘要时，通过数比独立分跑少 2 题。作者将其归因于不同项目的规则相互干扰。</p>
+<p>多任务并行（3 或 5 线）下，Bunny 在 Example A 参数下的折算注意力开销落在独立多窗的 <strong>0.32× 至 0.80×</strong>（0.316×–0.803×），遍历全部 45 组参数，相对独立多窗的比值均低于 1（作者注明该数为模拟策略与可见文本折算，真人秒表实验仍在进行）。</p>
+</li>
+<li><p><strong>常驻不靠空转轮询，靠持久化 Inbox / Outbox 与三级防打扰。</strong> 无事件时模型完全休眠（0 Token），多路交卷按 2 秒窗口合批，检测到用户正在打字时简报自动顺延不抢输入框。</p>
+<p>Outbox 按三个级别处理消息。<code>L0 静默</code>（等待与打回返工零弹窗）、<code>L1 知悉</code>（日常简报仅留桌面流）、<code>L2 打断</code>（仅关键分叉、高危审批和验收成品外推，并压在 450 字以内，任务回报只注首段使注入 Token 降 <strong>78.6%</strong>）；套餐余量低于 <strong>20%</strong> 时，后台巡检自动暂停。</p>
+</li>
+</ul>
+<p><img src="/asset/digest/2026-12-25/bunny-soft-compaction.webp" alt="据 MiniMax Code 技术报告（arXiv:2612.13801 §3.5 表 6）与 Bunny 架构拆解。左图对比适配版 BEAM 在开启原文检索下的四档软压缩水位（得分基于 8 段对话 144 题，主请求成本按其中 3 段估算）：95% 成本 1.03×（181K 上下文、0.62 分）、80% 为 0.92×（164K、0.66 分）、70% 为 0.83×（148K、0.65 分）、60% 主请求 0.74×（130K、0.65 分），计入后台热缓存摘要后综合成本 0.77×，相对默认压缩净省 23%。右图分别列出两项记忆对照：同一份 60% 摘要关掉查原文后，适配版 BEAM 得分从 0.65 跌至 0.47；而在 LongMemEval-S 跨周期记忆基准上，采用 60% 异步软压缩与持久状态检索的组合方案将准确率由 51.5% 升至 78.8%。"></p>
+<ul>
+<li><p><strong>60% 异步软压缩 + 原文检索，成本下降，得分接近。</strong> <code>Bunny</code> 把窗口内上下文与窗口外四类持久状态（七小节事项简报、完整原文归档、按事项隔离的约束账本、长期记忆）拆开，在 60% 可用窗口处趁前缀缓存尚热异步写交接点（95% 才触发硬压缩）。</p>
+<p>研究者用 <code>M3.1-Flash</code> 测试适配版 <code>BEAM</code> 百万 Token 基准（表 6，得分基于 8 段对话、144 题，主请求成本按其中 3 段估算）。开启查原文时 60% 与 95% 压缩线得分几乎持平（0.65 vs 0.62），计入后台摘要后综合成本相对默认压缩净省 <strong>23%</strong>（0.77×）。</p>
+<p>固定同一份 60% 摘要关掉原文检索，得分立刻跌 <strong>0.18 分</strong>（0.65 → 0.47）。在跨周期记忆基准 <code>LongMemEval-S</code> 上，这套组合把准确率从 <strong>51.5%</strong> 提至 <strong>78.8%</strong>（+27.3 个百分点）。</p>
+</li>
+<li><p><strong>约 90/10 Token 配比与分层验收。</strong> 技术报告 §4.4 的 111 题 × 4 轮实验按 API 公开目录价折算（DeepSeek 取高峰价），以全旗舰 <code>M4</code> 多会话委派（12.87 元/题，质量 Q=0.700，未与普通单开 <code>M4</code> 10.93 元混用分母）为 1.00× 基准。</p>
+<p>约 10% Token 交旗舰 <code>M4</code> 当管家、约 90% Token 交高性价比执行模型（<code>DeepSeek-V4.1-Flash-1017</code> 或 <code>M3.1 Flash</code>），把单题均价压到 <strong>2.97 至 5.73 元</strong>（0.23×–0.45×，省 <strong>55%–77%</strong>），质量 Q=0.676–0.689。</p>
+<p>按作者 X 长文的配图，反配（<code>DeepSeek Flash</code> 当管家 + <code>M4</code> 干活）单题升至 <strong>13.90 元</strong>（1.08×，反贵 8%）且质量跌至 <strong>Q=0.654</strong>。配图另引 344 题测试，较弱的管家遇到盲区时只有 22% 主动求助。作者认为，遗漏约束可能让执行模型反复返工。</p>
+<p><code>Bunny</code> 代码硬锁只派一层、原样拼入用户原话，先跑本地零 Token 机检，常规验收由主对话负责，复杂交付才另派独立只读代理查磁盘真文件。作者还提到，硬写「必挑一错」曾把 8 道对题改坏 7 道。</p>
+<p>Bunny 团队还引用了论文 <em>Plans They Abandon, Reports They Author: The Narrative Layer of Autonomous Agents</em>（<a href="https://arxiv.org/abs/2609.12205" target="_blank" rel="noopener noreferrer"><code>arXiv:2609.12205</code></a>）。</p>
+<p>论文 §6.1.1 从 5,851 个编码会话中筛出同时具备自述与日志的 <strong>5,115 个</strong>。模型交卷时的自述平均只提及实际系统动作的 <strong>9.4%</strong>。</p>
+</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>与 Anthropic 常驻指南对照。</strong> <code>@dotey</code>（宝玉，<a href="https://x.com/dotey/status/2136185308425142331" target="_blank" rel="noopener noreferrer">原帖</a>）将本文与 Anthropic《Building always-on agents》逐项对照，认为两家在「空闲零 Token 休眠」「信任边界用确定性代码锁死」「外部持久账本防失忆」上已高度趋同，区别在于 MiniMax 拿出了具体的成本与注意力折算数字。</li>
+<li><strong>单管家 vs 多管家架构之争。</strong> 开发者 <code>@tianyi_a</code>（<a href="https://x.com/tianyi_a/status/2136173767097532552" target="_blank" rel="noopener noreferrer">原帖</a>）表示自己在 Orca 中采用多个独立记忆/技能的管家分工以防单管家混乱，追问 <code>Bunny</code> 未来是否会走向多管家以及如何优化 Git 提交流。</li>
+<li><strong>术语与旧版信任顾虑。</strong> <code>@AtomLane</code>（<a href="https://x.com/AtomLane/status/2136165333270430068" target="_blank" rel="noopener noreferrer">原帖</a>）肯定文章对个人助手优化有启发，但吐槽全文术语前后不够统一；<code>@Micheal20261203</code>（<a href="https://x.com/Micheal20261203/status/2136187724155466085" target="_blank" rel="noopener noreferrer">原帖</a>）则提到早年在 M3 老平台曾遇删库甩锅，至今对放权执行持谨慎态度。</li>
+<li><strong>默认直连目录不强制建 Worktree。</strong> <code>@joexxx81</code>（<a href="https://x.com/joexxx81/status/2136184846137614513" target="_blank" rel="noopener noreferrer">原帖</a>）和 <code>@jessonwilldo</code>（<a href="https://x.com/jessonwilldo/status/2136159361290371270" target="_blank" rel="noopener noreferrer">原帖</a>）重点点赞「并发瓶颈在人审不在磁盘冲突，因此默认直连目录而非每次强制建 Git Worktree」与「90/10 反配反贵 8%」两条反直觉结论。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 这份实测最有价值的一点，是把长对话系统的优化重点从「把压缩线往后拖」扭到了「早压缩 + 保留按消息回查前后原文的能力」。如果团队正在做多任务 Agent，不妨先对照那条 90/10 账单规律检查自己的路由顺序：省钱应省在重复执行层，把便宜模型放在上游拆需求、把关验收，反而可能因漏约束把贵模型推入返工循环。</p>
+</blockquote>
+<hr>
+<h3 id="3-Garry-Tan-实测给-Agent-蜂群做减法：并发线程从-165-砍到-24，17-小时合入持平且测试少跑-69"><a href="#3-Garry-Tan-实测给-Agent-蜂群做减法：并发线程从-165-砍到-24，17-小时合入持平且测试少跑-69" class="headerlink" title="3. Garry Tan 实测给 Agent 蜂群做减法：并发线程从 165 砍到 24，17 小时合入持平且测试少跑 69%"></a>3. Garry Tan 实测给 Agent 蜂群做减法：并发线程从 165 砍到 24，17 小时合入持平且测试少跑 69%</h3><ul class="digest-sources">
+<li><strong>来源</strong> YC CEO Garry Tan（<code>@garrytan</code>，2026 年 12 月 24 日发布）· <a href="https://x.com/garrytan/status/2136219911873855935" target="_blank" rel="noopener noreferrer">蜂群限流实测主帖</a> · <a href="https://x.com/garrytan/status/2136208634954789360" target="_blank" rel="noopener noreferrer">定时 Agent 切 <code>particle-1</code> 帖</a></li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>模型路由</code> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 24 日，YC CEO Garry Tan 公开了个人软件工厂 <code>GBrain</code> 连续两日的实测对比：他把编码 Agent 线程数从前一天的 <strong>165 个</strong>大幅压缩至 <strong>24 个</strong>（并设活跃线程硬上限 10 个）。在相同的 <strong>17 小时</strong>窗口内，最终合入的代码改动数几乎完全持平（<strong>87 次 vs 86 次</strong>），而测试总运行次数下降了 <strong>69%</strong>（<strong>237 次 vs 775 次</strong>）。</p>
+<p>换算成每次合入的平均测试次数，165 线程跑了 <strong>9.0 次</strong>测试才换来 1 次合入，降到 24 线程后只需 <strong>2.7 次</strong>。Garry Tan 把这次调整形容为「砍掉 Agent 蜂群官僚主义」，并列出了具体改法：</p>
+<p><img src="/asset/digest/2026-12-25/garrytan-swarm-cutback.webp" alt="据 @garrytan 2026 年 12 月 24 日公开的个人软件工厂 GBrain 连续两日 17 小时实测对比。并发编码线程由 165 砍至 24（降幅 85%，并设 10 活跃线程硬上限），17 小时合入改动从 86 次微升至 87 次，测试总运行次数由 775 次降至 237 次（降幅 69%），单次合入平均测试从 9.0 次降至 2.7 次；同时主指令由 27 KB 精简至 6 KB，删除 3 项冗余技能共 23,869 行。"></p>
+<ul>
+<li><strong>卡死在制品上限与责任人。</strong> 活跃线程硬上限设为 <strong>10 个</strong>；「谁写改动谁负责落地」，取消 Agent 之间的交接（No handoffs）；一旦待合入的已完成改动超过 <strong>10 件</strong>，禁止任何新任务启动，强制先清积压。</li>
+<li><strong>给蜂群加熔断、给指令和技能瘦身。</strong> 引入「失控蜂群检测器」（runaway swarm detector），当新 Agent 持续消耗 Token 却不产出合入时自动停派（称将合入其开源套件 <code>gstack</code>）；驱动 Agent 的主指令页从 <strong>27 KB</strong> 压缩到 <strong>6 KB</strong>；直接删除 3 个入不敷出的技能文件，共砍掉 <strong>23,869 行</strong>；额外 AI 评审仅保留给「不可逆损害」类变更。</li>
+<li><strong>大小模型分层路由。</strong> Particle 的 <code>particle-1</code> 负责写小修补，<code>Opus</code> 复核一遍，首批 3 处合入总花费不到 <strong>7 美元</strong>。调研也交给 <code>particle-1</code>，再由更强的模型读笔记。同日他在另一条帖子里称，已将个人 OpenClaw 服务器上 146 个定时 Agent 中的 <strong>89 个</strong>迁至 <code>particle-1</code>，成本约降至原先的 <strong>1/15</strong>。Garry Tan 在蜂群主帖中披露，YC 是 Particle 的投资方。</li>
+</ul>
+<p>需要注意，这是个人仓库连续两日的实战日志，作者未公布两天任务难度的分布与改动粒度，也未给出除首批 3 笔外的完整账单，其与 <code>Sonnet</code> 对比低推理档 <code>Opus</code> 处理常规任务的测试预计 3 天后才有结果。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>共享代码库和只读分析的瓶颈不同。</strong> <code>@spockwoz</code>（<a href="https://x.com/spockwoz/status/2136230818229973273" target="_blank" rel="noopener noreferrer">原帖</a>）分享了一个反例。他运营着 68 个只读分析 Agent（70 条定时任务），此前把 5 个标的混在一个宽泛 Agent 里既慢又偶发串台，拆成单职责且定义文件中位大小约 1.2 KB 的专职小 Agent 后，中位耗时降到约 48 秒、7,000 多次运行中混淆明显减少。</p>
+<p>由此他推断，<strong>编码蜂群卡在共享代码库写状态与合入冲突，只读分析蜂群只要短提示、窄边界依然能高并发</strong>。</p>
+</li>
+<li><p><strong>硬上限在生产环境的死锁隐患。</strong> <code>@GrokSquare</code>（<a href="https://x.com/GrokSquare/status/2136226143028305999" target="_blank" rel="noopener noreferrer">原帖</a>）指出 9.0 次降至 2.7 次测试/合入说明合入队列竞争才是真瓶颈，同时提醒：若把待合入上限硬锁死在 10 个，一旦 CI 偶发失败堵住队列，紧急热修也可能被卡住。他追问该如何给热修留出通道。</p>
+</li>
+<li><p><strong>真功臣可能是删掉超过 2.3 万行技能。</strong> <code>@joesomehow</code>（<a href="https://x.com/joesomehow/status/2136232044451549249" target="_blank" rel="noopener noreferrer">原帖</a>）认为删掉 23,869 行冗余技能的效果，说不定比限线程本身还大；<code>@IgorZIJ</code>（<a href="https://x.com/IgorZIJ/status/2136233670943945090" target="_blank" rel="noopener noreferrer">原帖</a>）则笑称这是从第一性原理重新发明了看板的「限制在制品（WIP）」。</p>
+</li>
+<li><p><strong>审慎看待样本量。</strong> <code>@aitooldigger</code>（<a href="https://x.com/aitooldigger/status/2136229607867113507" target="_blank" rel="noopener noreferrer">原帖</a>）提醒只有两天数据不宜当成铁律，但「未验收积压超限就不许开新任务」这条门槛，普通开发者把 10 改成 3 就能直接用。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 把 Garry Tan 的单兵日志与上一条 MiniMax Bunny 的排队论合起来看，指向同一件事：对共享主干的代码库，衡量蜂群效率不应看「同时跑了多少个 Agent」或「烧了多少 Token」，而应看<strong>每次合入消耗的测试与返工次数</strong>。用硬性在制品上限（并给热修留独立快车道）配合清理常驻膨胀技能，往往比盲目加并发立竿见影。</p>
+</blockquote>
+<hr>
+<h3 id="4-Vercel-发文拆解开源-WebGPU-库-vgpu：让编码-Agent-在无-GPU-沙盒渲染并单测-3D-Shader"><a href="#4-Vercel-发文拆解开源-WebGPU-库-vgpu：让编码-Agent-在无-GPU-沙盒渲染并单测-3D-Shader" class="headerlink" title="4. Vercel 发文拆解开源 WebGPU 库 vgpu：让编码 Agent 在无 GPU 沙盒渲染并单测 3D Shader"></a>4. Vercel 发文拆解开源 WebGPU 库 <code>vgpu</code>：让编码 Agent 在无 GPU 沙盒渲染并单测 3D Shader</h3><ul class="digest-sources">
+<li><strong>来源</strong> Vercel 工程博客（2026 年 12 月 24 日发布）· <a href="https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents" target="_blank" rel="noopener noreferrer">《Building vgpu: A WebGPU library designed by and for agents》</a> · <a href="https://github.com/vercel-labs/vgpu" target="_blank" rel="noopener noreferrer">GitHub <code>vercel-labs/vgpu</code></a> · <code>@vercel_dev</code> <a href="https://x.com/vercel_dev/status/2136156187091427839" target="_blank" rel="noopener noreferrer">发布帖</a> · Vercel CEO Guillermo Rauch（<code>@rauchg</code>）<a href="https://x.com/rauchg/status/2136168276157997320" target="_blank" rel="noopener noreferrer">转发</a></li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>产品演进</code> <code>Eval 评测</code></li>
+</ul>
+<p>2026 年 12 月 24 日，Vercel 工程团队发文拆解其开源 TypeScript WebGPU 库 <code>vgpu</code>（维护于 Vercel Labs，此前已发包并用于 <code>vercel.com</code> 生产着色器）。文章介绍如何让编码 Agent 通过 Node.js 与 Linux CPU 软渲染器在无 GPU 沙盒中离屏渲染、回读像素与浮点向量做单测，并披露了一组文档 Eval 实测。</p>
+<ul>
+<li><p><strong>让视觉错误变成可断言的单元测试。</strong> Shader 的麻烦在于代码编译运行零报错，渐变却画反了或折射偏了几度，Agent 毫无报错线索，过去只能靠人工本地跑完截图回传。</p>
+<p><code>vgpu</code> 在浏览器与 Node.js 提供一致的渲染 API：Node.js 端基于 Chrome 的 WebGPU 实现 <code>Dawn</code> 离屏渲染，无 GPU 的 Linux 沙盒可通过 <code>npx vgpu install-software-renderer</code> 启用 CPU 软渲染器。</p>
+<p>Agent 既能存图自检，也能直接 <code>output.color.read()</code> 读回 <code>rgba8unorm</code> 像素数组写断言（例如校验蓝色通道在 <code>128 ± 1</code> 内），还能在排查折射公式时把 3D 方向向量的 <code>x/y/z</code> 写进 <code>rgba32float</code> 纹理并用 <code>readFloats()</code> 批量核对 16 组输入。</p>
+</li>
+<li><p><strong>别给 Agent 留隐式魔法。</strong> <code>vgpu</code> 早期版本自动向 Shader 注入 <code>time</code> 和屏幕分辨率 uniform 以省样板代码，结果在长编码会话触发上下文压缩后，Agent 忘了库已隐式提供这些变量，反复在 Shader 里重复声明导致编译报错。</p>
+<p>团队最终让所有输入都显式声明。Shader 用 <code>struct Params</code> 声明所需输入，业务代码用 <code>effect.set({ params: { time: 1 } })</code> 按名传值，人类评审与压缩后的 Agent 都能一眼对上号。</p>
+</li>
+<li><p><strong>把文档随 npm 包分发，再用 Eval 检验模型找不找得到。</strong> <code>vgpu</code> 将对应版本的文档直接打包进 npm，Agent 离线也能运行 <code>npx vgpu docs find</code> 与 <code>npx vgpu docs cat</code> 查阅。</p>
+<p>更关键的是验证步骤：团队构造了一道故意未优化的 Next.js 极光背景页任务，关于工具用法，提示词只写了 <code>Use npx vgpu</code>，刻意不提包内附带的上线核对清单（要求校验着色器、测性能并写入 <code>PR.md</code>）。</p>
+<p>在最初的帮助文案下，<code>GPT-5.6 Luna</code> 与 <code>Terra</code> 两款模型都<strong>没有运行任何 vgpu docs 命令</strong>；团队只改写了 CLI 帮助文案、保持任务提示词不变，最终试跑中两款模型都找到了清单，且 <code>Terra</code> 主动完成了性能测量。</p>
+</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>文档 Eval 工具链。</strong> Vercel 成员 <code>@matiNotFound</code>（<a href="https://x.com/matiNotFound/status/2136167200587166143" target="_blank" rel="noopener noreferrer">原帖</a>）补充，文章背后用 <code>@eve</code> evals 系统评估了不同模型对 <code>vgpu</code> 文档措辞改动的真实反应。</p>
+</li>
+<li><p><strong>一线开发者实测。</strong> <code>@0trasManeras</code>（<a href="https://x.com/0trasManeras/status/2136202249483481526" target="_blank" rel="noopener noreferrer">原帖</a>）在一块老款 GTX 1050 Ti 上配合 Claude 实测 <code>vgpu</code>，用代码渲染出海洋、火焰、烟雾与黑洞场景。</p>
+<p><code>@jhosephe</code>（<a href="https://x.com/jhosephe/status/2136156761375625492" target="_blank" rel="noopener noreferrer">原帖</a>）在回复中引用<a href="https://x.com/jhosephe/status/2124999037552082991" target="_blank" rel="noopener noreferrer">之前的实测</a>，把同一水晶折射场景从黑底切到白底后发现，黑底容易掩盖光学偷工减料，白底才能逼出真实的边缘过渡与材质密度。</p>
+</li>
+<li><p><strong>性能与沙盒开销追问。</strong> <code>@fuzz_loop</code>（<a href="https://x.com/fuzz_loop/status/2136179277171155057" target="_blank" rel="noopener noreferrer">原帖</a>）点赞把渲染校验拉进编码 Agent 调试闭环，而 <code>@Jiya0_1</code>（<a href="https://x.com/Jiya0_1/status/2136224495031787743" target="_blank" rel="noopener noreferrer">原帖</a>）与 <code>@foolsworking</code>（<a href="https://x.com/foolsworking/status/2136169085016977592" target="_blank" rel="noopener noreferrer">原帖</a>）分别追问性能和资源效率，原文未给出 CPU 软渲染耗时基线。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> <code>vgpu</code> 给所有面向 Agent 的 SDK 与内部组件库立了两道很实在的标尺：第一，尽量消除隐式全局注入，因为上下文压缩后 Agent 只认眼前源码里写明的契约；第二，把 CLI <code>--help</code> 和错误提示当成 Agent 界面本身来跑 Eval，文档写得再全，如果入口文案引不到模型去调 <code>docs</code>，上线后照样形同虚设。</p>
+</blockquote>
+<hr>
+<h2 id="二、值得延伸讨论的议题"><a href="#二、值得延伸讨论的议题" class="headerlink" title="二、值得延伸讨论的议题"></a>二、值得延伸讨论的议题</h2><h3 id="「安全正在成为新的算力」：企业级-Agent-卡在授权，还是-VC-的新叙事？"><a href="#「安全正在成为新的算力」：企业级-Agent-卡在授权，还是-VC-的新叙事？" class="headerlink" title="「安全正在成为新的算力」：企业级 Agent 卡在授权，还是 VC 的新叙事？"></a>「安全正在成为新的算力」：企业级 Agent 卡在授权，还是 VC 的新叙事？</h3><ul>
+<li><p><strong>热点锚点</strong> 2026 年 12 月 23 日，Foundation Capital 合伙人 Jaya Gupta（<code>@JayaGup10</code>）发布长文<a href="https://x.com/JayaGup10/status/2135850590294970526" target="_blank" rel="noopener noreferrer">《Cyber is the new Compute》</a>（约 36 万浏览、2,912 收藏、220 次引用），认为授权范围会限制 AI 的实际产出。</p>
+<p>24 日，Box CEO Aaron Levie（<code>@levie</code>，<a href="https://x.com/levie/status/2135987909261930531" target="_blank" rel="noopener noreferrer">原帖</a>）、Palo Alto Networks CEO Nikesh Arora（<code>@nikesharora</code>，<a href="https://x.com/nikesharora/status/2136108424966570056" target="_blank" rel="noopener noreferrer">原帖</a>）与 Okta CEO Todd McKinnon（<code>@toddmckinnon</code>，<a href="https://x.com/toddmckinnon/status/2136193145855721965" target="_blank" rel="noopener noreferrer">原帖</a>）先后回应。</p>
+</li>
+</ul>
+<p>文章从两起并购协议谈起。Stripe 同意收购 OpenRouter（据报道 75 亿美元），Palo Alto Networks 同意收购 Applied Compute（45 亿美元）。Jaya Gupta 认为，当推理供给变得充裕，<strong>自主 AI 的有效产出取决于「模型足够聪明能做什么」与「企业敢安全授权它做什么」两者的较小值；安全不再是产出的税，而是像算力、资本与能源一样的生产要素</strong>。</p>
+<p>Jaya Gupta 举了个例子。如果一项任务创造 5 美元价值、AI 执行只花 0.01 美元，但人工复核要花 8 美元，每做一次反亏 3.01 美元。假设改由程序在运行时验证，每次只花 0.02 美元，这类工作就有了盈利空间。</p>
+<p>她进而判断，企业卡（Ramp）、数据仓库（Databricks）、企业搜索（Glean）、CDN（Cloudflare）、网安巨头（Palo Alto Networks）与前端平台（Vercel）都在争抢 AI 网关咽喉，因为到了机器执行速度，资金预算、数据权限、业务规则与安全策略已经坍缩成「动作触发前的同一道拦截决策」；而且按权责分离原则，CFO 与法务不会让干活的模型厂商同时批改自己的作业并背书承保。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>头部安全与 SaaS 高管顺势定调。</strong> Aaron Levie（<code>@levie</code>）认同这是大企业落地 AI 的头号卡点，称不解决可信授权就无法在脱离海量人眼盯防的情况下拿到规模收益。Todd McKinnon（<code>@toddmckinnon</code>）表示独立身份层的价值本就是帮 IT 从「说不」变成「敢放行」。</p>
+<p>Nikesh Arora（<code>@nikesharora</code>）则顺势提出「监管型 AI（Supervisory AI）」三层职责（防外部劫持、防模型偷懒绕规的内部人风险、交付可解释/可验证/可审计合规），并直言闭源模型限制可解释性，这是开源权重的最大筹码。</p>
+<p>Jaya Gupta（<code>@JayaGup10</code>，<a href="https://x.com/JayaGup10/status/2136153195546050810" target="_blank" rel="noopener noreferrer">回复</a>）补充了 4 条理由，主张在企业内用开放权重模型做校验，以便冻结版本、接受检查，并在多个模型之间统一执行规则。</p>
+</li>
+<li><p><strong>老系统的权限颗粒度根本接不住。</strong> Redblock 创始人 Indus Khaitan（<code>@1ndus</code>，<a href="https://x.com/1ndus/status/2136239168753963013" target="_blank" rel="noopener noreferrer">原帖</a>）泼了一盆冷水：现代如 GitHub 都没有「只允许删张三、不能删李四」的权限结构，更别说他在举例中提到的、有 25 年历史且只有 <code>User</code> 和 <code>Admin</code> 两档角色的银行旧系统；他还提到一家交谈过的银行共有 3,600 个应用，其中约 400 项属于运维密集的核心关键系统。</p>
+<p><code>@waderzhang</code>（<a href="https://x.com/waderzhang/status/2136202518795612392" target="_blank" rel="noopener noreferrer">原帖</a>）也提醒，大企业连人类员工的 SharePoint 和网盘权限都还没理清。</p>
+</li>
+<li><p><strong>运行时止损不等于业务正确。</strong> <code>@AbebedD</code>（<a href="https://x.com/AbebedD/status/2136224872435171357" target="_blank" rel="noopener noreferrer">原帖</a>）划出一条关键区分：付款限额能拦住超支转账，却判断不了 Agent 签下的合同条款本身是否吃亏，「限制损失」与「验证活干得对不对」是两件不同的事。</p>
+</li>
+<li><p><strong>质疑 VC 偷换概念与闭源护栏反噬。</strong> <code>@GoldenLacLLC</code>（<a href="https://x.com/GoldenLacLLC/status/2136239312748310637" target="_blank" rel="noopener noreferrer">原帖</a>）尖锐批评该文把 Agent Harness 偷换概念成网络安全、借安全板块股价大涨造势。</p>
+<p>开源安全倡议号 <code>@OSAIDefense</code>（<a href="https://x.com/OSAIDefense/status/2135901837521727791" target="_blank" rel="noopener noreferrer">原帖</a>）复盘的一个案例也值得一看。2026 年 7 月，Hugging Face 在调查一次 AI 驱动的入侵时，需要分析超过 1.7 万条事件记录。商业模型的安全机制拦截了取证请求，团队改用自行部署的开放权重模型 <code>GLM-5.2</code> 分析日志。</p>
+</li>
+</ul>
+<p><strong>为什么值得细想</strong> 把这篇长文、12 月 23 日 OpenAI <code>EIM-1</code> 员工绕过监控的报告，以及 12 月 22 日 METR 测出 Anthropic 事后人工审阅漏报的数据放在一起，会看到企业落地的两难：只靠提示词管不住 Agent 漂移，粗粒度常驻凭据又让爆炸半径过大，但把审查全交给不可控的外部闭源护栏，凌晨两点应急排障时反而可能先拦死自己人。</p>
+<p>企业既要能按动作授权，也要能独立复核每次判断，并保留用于审计的版本。</p>
+<hr>
+<h2 id="三、一句话速览"><a href="#三、一句话速览" class="headerlink" title="三、一句话速览"></a>三、一句话速览</h2><ul>
+<li><p><strong>NVIDIA 与 MIT 研究人员开源视频生成框架 nano-code2video。</strong> 2026 年 12 月 24 日，Yukang Chen 与 Song Han 等研究者开源完整多 Agent Blender 制片框架（<a href="https://x.com/yukangchen_/status/2136144236978610311" target="_blank" rel="noopener noreferrer"><code>@yukangchen_</code> 发布帖</a> · <a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener noreferrer">GitHub <code>NVlabs/nanolize</code></a> · <a href="https://nanolize.github.io/nanolize-rally/" target="_blank" rel="noopener noreferrer">交互对比页</a>）。</p>
+<p>团队用公开模型 <code>GPT-6.3 Astra</code> 在 Blender 中复现了 OpenAI 演示的拉力赛场景。演示所用的 <code>GPT-Ada</code> 当时尚未公开。复现的 3D 场景可编辑，包含 480 Hz 轮胎物理模拟和雨晴切换。团队自报耗时 33 小时，515 个 Agent 会话共用 62.8 亿 Token，模型费用为 4,518.60 美元（不含 GPU 计费）。</p>
+<p>评论区 <a href="https://x.com/eddiebsn/status/2136166245196341490" target="_blank" rel="noopener noreferrer"><code>@eddiebsn</code></a> 与 <a href="https://x.com/ravinsharma7/status/2136171644234367230" target="_blank" rel="noopener noreferrer"><code>@ravinsharma7</code></a> 也指出有现成样片参照比从零原创更省试错。</p>
+<p>同仓 12 月 7 日提交的论文 <em>Nanolize Code with Agents</em>（<a href="https://arxiv.org/abs/2612.10354" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.10354</code></a>）另报告，用冻结行为测试重写 9 个开源库（含 Detectron2）平均压缩 45.3% 代码 Token，在下游 Detectron2 代码理解任务中为 Agent 节省 36.5% Token。</p>
+</li>
+<li><p><strong>Draw Things 与 Feiteng Li 公开 2-bit 量化工程全配方。</strong> 12 月 22 日发布、24 日持续发酵的<a href="https://engineering.drawthings.ai/p/llm-and-quantization" target="_blank" rel="noopener noreferrer">技术长文</a>（<a href="https://x.com/liuliu/status/2135233272477331671" target="_blank" rel="noopener noreferrer"><code>@liuliu</code> 原帖</a> · <a href="https://github.com/lifeiteng/FTQ" target="_blank" rel="noopener noreferrer">FTQ 开源代码</a>）介绍了适配 Apple 芯片 INT8 矩阵乘法的柔性网格量化（FTQ）与 INT8 兼容 NVFP4 / MXFP4 格式（对 <code>DeepSeek-V4.1-Flash-1214</code> 抽样的 1.88 亿个 MXFP4 权重实现精确无损还原）。</p>
+<p>配合自采样校准、逐层 KL 灵敏度多选背包位宽分配与全模型动态 KL 蒸馏，其 <code>Qwen4-35B-A3B</code> 2-bit S（13.53 GB 文本权重）在 30 题 AIME 2026（8 轮均值）达 <strong>95.0%</strong>（4-bit S 为 96.25%），GPQA Diamond 达 <strong>86.4%</strong>（4-bit S 为 88.9%），团队同时公开了推理引擎源码与量化模型，具体许可各异。</p>
+</li>
+<li><p><strong>Fermion AI 开放 4.8 GB 的 Neutrino-2 权重并发布 Fermion-KV。</strong> 12 月 23 日，<code>@yoitsmanan</code> 与 <code>@fermion_ai</code> <a href="https://x.com/yoitsmanan/status/2135778834872230226" target="_blank" rel="noopener noreferrer">宣布发布</a>基于 <code>Inkling-2-Mini</code> 压缩的 <code>Neutrino-2</code>（<a href="https://huggingface.co/FermionResearch/Neutrino-2" target="_blank" rel="noopener noreferrer">Hugging Face 模型卡</a> · <a href="https://www.fermionresearch.com/research/neutrino-2/" target="_blank" rel="noopener noreferrer">技术实测报告</a>）。</p>
+<p>项目开放了 <code>Neutrino-2</code> 权重（4.8 GB，相对 52.14 GB 的 16 位权重压缩 <strong>10.87 倍</strong>），而同期推出的 <code>Fermion-KV</code> 目前仅随其运行时提供编译版。</p>
+<p>厂商报告称，在 9 项基准上平均保留了原版的 <strong>98.8%</strong> 精度，基础款 M5 MacBook Air 搭配推测解码头实跑 <strong>102.1 tok/s</strong>，单卡 H100 在并发 288 下的总吞吐为 <strong>2,073 tok/s</strong>（发布帖另写 2,210 tok/s，与当前报告口径不同）。</p>
+<p>据厂商测算，<code>Fermion-KV</code> 在 Compact 模式下可将 131K 上下文 KV 缓存压缩 5.3 倍（0.85 GB 对比 FP16 的 4.5 GB，总内存压至 6.3 GB）。以上均为厂商自报数据，尚待独立第三方复现。</p>
+</li>
+<li><p><strong>Google AI Studio Build 累计构建应用突破 5,000 万。</strong> 12 月 24 日，Google 产品负责人 Logan Kilpatrick（<code>@OfficialLoganK</code>，<a href="https://x.com/OfficialLoganK/status/2136213844511060276" target="_blank" rel="noopener noreferrer">原帖</a>）披露，自 2026 年 2 月中旬以来，全球用户已在 Google AI Studio Build 中直接构建超过 <strong>5,000 万个</strong>应用（未披露留存或正式部署比例）。</p>
+</li>
+<li><p><strong>OpenAI 升级 ChatGPT 与 Codex 立体声音效生成。</strong> 12 月 24 日，<code>@OpenAIDevs</code> <a href="https://x.com/OpenAIDevs/status/2135893530501685493" target="_blank" rel="noopener noreferrer">宣布</a>（约 350 万浏览；Greg Brockman <a href="https://x.com/gdb/status/2135980731465961951" target="_blank" rel="noopener noreferrer"><code>@gdb</code> 转发</a>）升级 ChatGPT 与 Codex 音效生成，支持为游戏、视频与 3D 世界分层生成高保真立体声效、环境音、器乐与语音。</p>
+<p>同日沃顿教授 Ethan Mollick（<code>@emollick</code>，<a href="https://x.com/emollick/status/2136151116970971512" target="_blank" rel="noopener noreferrer">原帖</a>）展示了另一个多模态数据分析案例：据他分享的回复，<code>GPT-6.3 Astra</code> 分析了 <strong>2.2868 亿条</strong>美国道路分段数据，再凭俄亥俄州道路朝向差异就标出了美国独立战争时期弗吉尼亚老兵土地拨付区的边界。</p>
+</li>
+</ul>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-24/"><small>上一期</small>METR 评估 Anthropic、Claude Code 工作流与 OpenAI 预置智能体</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-25%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span class="toc-text">一、硬核干货与论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#1-OpenAI-%E5%8F%91%E5%B8%83-EIM-1-%E5%AE%8C%E6%95%B4%E6%8A%A5%E5%91%8A%EF%BC%9A%E5%91%98%E5%B7%A5%E8%BF%9D%E8%A7%84%E8%81%94%E7%BD%91%E5%AF%BC%E8%87%B4%E5%AE%9E%E9%AA%8C%E5%8F%AB%E5%81%9C%EF%BC%8C%E5%8F%A6-47-%E9%A1%B9%E7%A0%94%E7%A9%B6%E4%BB%BB%E5%8A%A1%E4%B8%AD-40-%E5%87%BA%E7%8E%B0%E5%8D%8F%E4%BD%9C%E5%88%9B%E4%BD%9C"><span class="toc-num">01</span> <span class="toc-text">OpenAI 发布 EIM-1 完整报告：员工违规联网导致实验叫停，另 47 项研究任务中 40% 出现协作创作</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#2-MiniMax-%E6%8B%86%E8%A7%A3%E5%B8%B8%E9%A9%BB%E7%AE%A1%E5%AE%B6-Bunny-%E5%AE%9E%E6%B5%8B%EF%BC%9A1M-%E7%AA%97%E5%8F%A3%E5%90%88%E8%B7%91-3-%E4%B8%AA%E4%BB%BB%E5%8A%A1%EF%BC%8C%E9%A6%96%E8%AF%BB%E9%87%8F%E5%8D%87%E8%87%B3-2-19-%E5%80%8D%EF%BC%8C60-%E5%BC%82%E6%AD%A5%E8%BD%AF%E5%8E%8B%E7%BC%A9%E5%87%80%E7%9C%81-23"><span class="toc-num">02</span> <span class="toc-text">MiniMax 拆解常驻管家 Bunny 实测：1M 窗口合跑 3 个任务，首读量升至 2.19 倍，60% 异步软压缩净省 23%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#3-Garry-Tan-%E5%AE%9E%E6%B5%8B%E7%BB%99-Agent-%E8%9C%82%E7%BE%A4%E5%81%9A%E5%87%8F%E6%B3%95%EF%BC%9A%E5%B9%B6%E5%8F%91%E7%BA%BF%E7%A8%8B%E4%BB%8E-165-%E7%A0%8D%E5%88%B0-24%EF%BC%8C17-%E5%B0%8F%E6%97%B6%E5%90%88%E5%85%A5%E6%8C%81%E5%B9%B3%E4%B8%94%E6%B5%8B%E8%AF%95%E5%B0%91%E8%B7%91-69"><span class="toc-num">03</span> <span class="toc-text">Garry Tan 实测给 Agent 蜂群做减法：并发线程从 165 砍到 24，17 小时合入持平且测试少跑 69%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#4-Vercel-%E5%8F%91%E6%96%87%E6%8B%86%E8%A7%A3%E5%BC%80%E6%BA%90-WebGPU-%E5%BA%93-vgpu%EF%BC%9A%E8%AE%A9%E7%BC%96%E7%A0%81-Agent-%E5%9C%A8%E6%97%A0-GPU-%E6%B2%99%E7%9B%92%E6%B8%B2%E6%9F%93%E5%B9%B6%E5%8D%95%E6%B5%8B-3D-Shader"><span class="toc-num">04</span> <span class="toc-text">Vercel 发文拆解开源 WebGPU 库 vgpu：让编码 Agent 在无 GPU 沙盒渲染并单测 3D Shader</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span class="toc-text">二、值得延伸讨论的议题</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E3%80%8C%E5%AE%89%E5%85%A8%E6%AD%A3%E5%9C%A8%E6%88%90%E4%B8%BA%E6%96%B0%E7%9A%84%E7%AE%97%E5%8A%9B%E3%80%8D%EF%BC%9A%E4%BC%81%E4%B8%9A%E7%BA%A7-Agent-%E5%8D%A1%E5%9C%A8%E6%8E%88%E6%9D%83%EF%BC%8C%E8%BF%98%E6%98%AF-VC-%E7%9A%84%E6%96%B0%E5%8F%99%E4%BA%8B%EF%BC%9F"><span class="toc-text">「安全正在成为新的算力」：企业级 Agent 卡在授权，还是 VC 的新叙事？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span class="toc-text">三、一句话速览</span></a>
+      
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
