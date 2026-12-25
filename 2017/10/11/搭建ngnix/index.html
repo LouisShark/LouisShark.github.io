@@ -50,6 +50,10 @@
       root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       root.classList.add('js');
       
+      if (navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) {
+        root.setAttribute('data-standalone', '');
+      }
+      
       try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
       
     })();
@@ -61,7 +65,8 @@
   
   <script src="/js/reading.js" defer></script>
 <meta name="generator" content="Hexo 8.1.2"></head>
-<body id="top">
+<body>
+  <div id="top"></div>
   <a class="skip" href="#main">跳至正文</a>
   <div class="masthead">
     

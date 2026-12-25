@@ -22,6 +22,10 @@
   const options = document.getElementById('reader-options');
   const trigger = document.querySelector('.reader-trigger');
   const root = document.documentElement;
+  const scroller = getComputedStyle(document.body).position === 'fixed' ? document.body : root;
+  const scrollTarget = scroller === root ? window : scroller;
+  // Use scrollport coordinates for progress, jumps and the current chapter.
+  let insetTop = 0;
   const tools = document.querySelector('.reading-tools');
   const enter = document.querySelector('.reading-enter');
   const exit = tools.querySelector('.reading-exit');
@@ -47,10 +51,10 @@
     const box = prose.getBoundingClientRect();
     // A legacy URL can target a zero-height span inside a heading. Keep that
     // heading in place even when the next paragraph intersects the reading line.
-    let anchor = current >= 0 && offsets[current] >= scrollY ? headings[current] : null;
-    if (!anchor && box.top < 98 && box.bottom > 98) {
+    let anchor = current >= 0 && offsets[current] >= scroller.scrollTop ? headings[current] : null;
+    if (!anchor && box.top < insetTop + 98 && box.bottom > insetTop + 98) {
       for (const y of [98, 122, 146]) {
-        anchor = document.elementsFromPoint(box.left + box.width / 2, y).find(node => node.matches('.prose > *'));
+        anchor = document.elementsFromPoint(box.left + box.width / 2, insetTop + y).find(node => node.matches('.prose > *'));
         if (anchor) break;
       }
     }
@@ -60,8 +64,8 @@
       // A tablet can switch from a sidebar to controls above the reading column.
       const inset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
       const top = before >= 0 && inset ? Math.max(before, inset + 8) : before;
-      window.scrollBy(0, anchor.getBoundingClientRect().top - top);
-      lastY = window.scrollY;
+      scroller.scrollBy(0, anchor.getBoundingClientRect().top - top);
+      lastY = scroller.scrollTop;
       measure();
     });
   }
@@ -70,14 +74,14 @@
 
   const resume = document.querySelector('.resume');
   const last = Number(pref(key));
-  const range = () => Math.max(1, prose.clientHeight - innerHeight);
+  const range = () => Math.max(1, prose.clientHeight - scroller.clientHeight);
   if (last > .04 && last < .98 && !location.hash && range() > 300) {
     resume.hidden = false;
     const jump = resume.querySelector('.continue');
     jump.textContent = '继续上次阅读　' + Math.round(last * 100) + '% →';
     jump.addEventListener('click', () => {
       resume.hidden = true;
-      window.scrollBy(0, prose.getBoundingClientRect().top + range() * last - 72);
+      scroller.scrollBy(0, prose.getBoundingClientRect().top - insetTop + range() * last - 72);
     });
     resume.querySelector('.forget').addEventListener('click', () => {
       resume.hidden = true;
@@ -90,7 +94,7 @@
   let touched = false;
   function savePosition() {
     if (!touched || range() < 300) return;
-    const ratio = (72 - prose.getBoundingClientRect().top) / range();
+    const ratio = (insetTop + 72 - prose.getBoundingClientRect().top) / range();
     if (ratio > .04) pref(key, ratio < .98 ? String(ratio) : null);
   }
   window.addEventListener('pagehide', savePosition);
@@ -115,20 +119,21 @@
     reveal(mobilePanel, mobileLinks[current]);
   }
 
-  // Store document coordinates. A frame of scrolling only needs the current scroll offset.
+  // Store positions relative to the scrolling content. A frame of scrolling only needs the current scroll offset.
   let start, span, end, bottom, offsets, frame;
-  let lastY = window.scrollY;
+  let lastY = scroller.scrollTop;
   function measure() {
-    const y = window.scrollY;
-    start = prose.getBoundingClientRect().top + y - 72;
+    const y = scroller.scrollTop;
+    insetTop = scroller === root ? 0 : scroller.getBoundingClientRect().top;
+    start = prose.getBoundingClientRect().top - insetTop + y - 72;
     span = range();
     end = start + prose.clientHeight;
-    bottom = document.documentElement.scrollHeight - innerHeight - 1;
-    offsets = headings.map(heading => heading.getBoundingClientRect().top + y);
+    bottom = scroller.scrollHeight - scroller.clientHeight - 1;
+    offsets = headings.map(heading => heading.getBoundingClientRect().top - insetTop + y);
     updatePosition();
   }
   function updatePosition() {
-    const y = window.scrollY;
+    const y = scroller.scrollTop;
     const docked = !reading() && y >= start && y < end;
     dock.classList.toggle('docked', docked);
     shortcut.toggleAttribute('hidden', !docked);
@@ -232,7 +237,7 @@
       mobile.querySelector('summary').focus({preventScroll: true});
     }
   });
-  window.addEventListener('scroll', () => {
+  scrollTarget.addEventListener('scroll', () => {
     touched = true;
     if (!frame) frame = requestAnimationFrame(() => {
       frame = 0;

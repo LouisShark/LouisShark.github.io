@@ -1403,6 +1403,28 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   .digest-rss button span { display: inline; }
 }
 
+/* Home Screen web apps can show the scrolling document behind the system clock,
+   even when the safe inset is zero. Keep that surface still and scroll inside it. */
+@media screen {
+  /* Continue the paper above the viewport during elastic scrolling in Safari. */
+  main:has(> .reader, > .digest)::before {
+    content: ""; position: fixed; inset: auto 0 100%; height: var(--bar);
+    background: var(--paper); pointer-events: none; z-index: 5;
+  }
+  html[data-standalone] {
+    --app-top: env(safe-area-inset-top, 0px);
+    overflow: hidden; background: var(--paper);
+  }
+  [data-standalone] body {
+    position: fixed; inset: var(--app-top) 0 0;
+    min-height: 0; overflow: auto; overscroll-behavior-y: contain;
+    scroll-padding-top: var(--scroll-offset, 0px);
+  }
+  [data-standalone]:has(dialog[open]) body { overflow: hidden; }
+  [data-standalone] :is(.reader-dock.docked, .reading-progress),
+  [data-standalone]:not([data-reading]) #reader-options { margin-top: var(--app-top); }
+}
+
 /* Distraction-free article and digest pages. */
 .reading-enter { min-height: 44px; }
 .reading-enter:hover, .reading-tools button:hover { color: var(--blue); }
@@ -1439,21 +1461,23 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   [data-reading] :is(.digest-byline, .post-meta) { order: -1; margin: 0; letter-spacing: .035em; }
   [data-reading] .reading-tools {
     --edge: max(1.5rem, 2.5vw);
-    display: flex; align-items: center; position: fixed; z-index: 5; top: 1.25rem; right: var(--edge);
+    display: flex; align-items: center; position: fixed; z-index: 5; top: calc(1.25rem + var(--app-top, 0px)); right: var(--edge);
     padding: 0 .25rem; border: 1px solid var(--line); border-radius: 2rem;
     color: var(--muted); background: var(--paper);
   }
   .reading-tools .round { width: 44px; height: 44px; }
   .reading-exit { padding: 0 .75rem; min-height: 44px; font-size: var(--tool); }
   .reading-tools #reader-options {
-    right: var(--edge); top: calc(2rem + 44px); max-height: calc(100dvh - 2.5rem - 44px);
+    right: var(--edge); top: calc(2rem + 44px + var(--app-top, 0px));
+    max-height: calc(100dvh - 2.5rem - 44px - var(--app-top, 0px));
   }
   [data-reading] .code-head { top: 0; }
 }
 /* On narrow screens keep the sticky code toolbar and focus targets below the controls. */
 @media screen and (max-width: 76rem) {
   :root[data-reading] {
-    --reading-top: calc(56px + env(safe-area-inset-top));
+    --reading-top: calc(56px + env(safe-area-inset-top, 0px));
+    --scroll-offset: calc(var(--reading-top) - var(--app-top, 0px));
     scroll-padding-top: var(--reading-top);
   }
   [data-reading] .reading-tools {
@@ -1462,8 +1486,8 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
     justify-content: flex-end; border: 0; border-radius: 0;
   }
   .reading-tools #reader-options { top: var(--reading-top); max-height: calc(100dvh - var(--reading-top) - .5rem); }
-  [data-reading] .reader { margin-top: calc(var(--reading-top) + 1.5rem); }
-  [data-reading] .code-head { top: var(--reading-top); }
+  [data-reading] .reader { margin-top: calc(var(--scroll-offset) + 1.5rem); }
+  [data-reading] .code-head { top: var(--scroll-offset); }
   [data-reading] .prose [id] { scroll-margin-top: 1rem; }
 }
 /* pages:end */
