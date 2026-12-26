@@ -262,6 +262,7 @@
     <header class="post-head">
       <div class="post-actions">
         <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></button>
         <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
@@ -288,22 +289,22 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%BA%E4%BD%95%E9%80%89%E6%8B%A9-Binder"><span class="toc-text">为何选择 Binder</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">为何选择 Binder</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%BC%A0%E8%BE%93%E6%80%A7%E8%83%BD%E5%A5%BD"><span class="toc-text">传输性能好</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">传输性能好</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%AE%89%E5%85%A8%E6%80%A7%E9%AB%98"><span class="toc-text">安全性高</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">安全性高</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%98%93%E7%94%A8%E6%80%A7"><span class="toc-text">易用性</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">易用性</span></a>
       
     </li>
   
@@ -312,22 +313,22 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Binder-%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-text">Binder 总体架构</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-text">Binder 总体架构</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#ServiceManager-%E4%B8%8E%E5%AE%9E%E5%90%8D-Binder"><span class="toc-text">ServiceManager 与实名 Binder</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-text">ServiceManager 与实名 Binder</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Client-%E8%8E%B7%E5%BE%97%E5%AE%9E%E5%90%8D-Binder-%E7%9A%84%E5%BC%95%E7%94%A8"><span class="toc-text">Client 获得实名 Binder 的引用</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-text">Client 获得实名 Binder 的引用</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Client-%E4%B8%8E-Server-%E9%80%9A%E8%AE%AF"><span class="toc-text">Client 与 Server 通讯</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-text">Client 与 Server 通讯</span></a>
       
     </li>
   
@@ -336,32 +337,32 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Binder-%E7%9A%84%E7%BA%BF%E7%A8%8B%E7%AE%A1%E7%90%86"><span class="toc-text">Binder 的线程管理</span></a>
+      <a class="toc-link" href="#s9"><span class="toc-text">Binder 的线程管理</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%BD%93%E5%B9%B4%E8%AF%BB%E6%BA%90%E7%A0%81%E7%95%99%E4%B8%8B%E7%9A%84%E5%87%A0%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="toc-text">当年读源码留下的几个问题</span></a>
+      <a class="toc-link" href="#s10"><span class="toc-text">当年读源码留下的几个问题</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%9B%9B%E5%A4%A7%E7%BB%84%E4%BB%B6%E9%87%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E4%B8%A4%E4%B8%AA%E6%8E%A5%E5%8F%A3"><span class="toc-text">四大组件里常见的两个接口</span></a>
+      <a class="toc-link" href="#s11"><span class="toc-text">四大组件里常见的两个接口</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#BC%E3%80%81BR-%E5%92%8C%E4%BC%A0%E8%BF%87%E5%8E%BB%E7%9A%84%E5%AF%B9%E8%B1%A1"><span class="toc-text">BC、BR 和传过去的对象</span></a>
+      <a class="toc-link" href="#s12"><span class="toc-text">BC、BR 和传过去的对象</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%AF%B9%E9%9D%A2%E6%8C%82%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="toc-text">对面挂了怎么办</span></a>
+      <a class="toc-link" href="#s13"><span class="toc-text">对面挂了怎么办</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E8%83%BD%E4%B8%8D%E8%83%BD%E4%BC%A0%E4%B8%80%E5%BC%A0-2-MB-%E7%9A%84-Bitmap"><span class="toc-text">能不能传一张 2 MB 的 Bitmap</span></a>
+      <a class="toc-link" href="#s14"><span class="toc-text">能不能传一张 2 MB 的 Bitmap</span></a>
       
     </li>
   
@@ -378,12 +379,12 @@
 <span id="more"></span>
 
 
-<h2 id="为何选择-Binder"><span class="old-anchor" id="为何选择Binder"></span><a href="#为何选择-Binder" class="headerlink" title="为何选择 Binder"></a>为何选择 Binder</h2><h3 id="传输性能好"><a href="#传输性能好" class="headerlink" title="传输性能好"></a>传输性能好</h3><p>常听到一句话，Binder 只拷贝一次。它说的是跨进程事务里，驱动能把发送方的数据复制到映射给接收进程的缓冲区。接收方可以直接读取这块映射，省去再从内核缓冲区往自己的缓冲区复制一遍。</p>
+<h2 id="s1"><span class="old-anchor" id="为何选择-Binder"></span><span class="old-anchor" id="为何选择Binder"></span><a href="#s1" class="headerlink" title="为何选择 Binder"></a>为何选择 Binder</h2><h3 id="s2"><span class="old-anchor" id="传输性能好"></span><a href="#s2" class="headerlink" title="传输性能好"></a>传输性能好</h3><p>常听到一句话，Binder 只拷贝一次。它说的是跨进程事务里，驱动能把发送方的数据复制到映射给接收进程的缓冲区。接收方可以直接读取这块映射，省去再从内核缓冲区往自己的缓冲区复制一遍。</p>
 <p>这个「一次」有边界。把对象写进 <code>Parcel</code>、在另一端重建对象、返回结果，都各有成本。共享内存、Socket 的实现和使用方式也不同，光列一张拷贝次数表，没法判断一个业务用哪种最快。</p>
-<h3 id="安全性高"><a href="#安全性高" class="headerlink" title="安全性高"></a>安全性高</h3><p>处理跨进程请求时，服务端可以通过 <code>Binder.getCallingUid()</code> 取得调用方的身份，再决定它有没有权限做这件事。不要直接相信调用参数里自己填的 UID。需要把工作交给另一个线程时，在原调用上下文里先把必要的身份检查做完。</p>
-<h3 id="易用性"><a href="#易用性" class="headerlink" title="易用性"></a>易用性</h3><p>拿到接口后，代码看起来像一次普通的方法调用。AIDL 生成的代理和桩负责把方法参数写进 <code>Parcel</code>、发出事务、在另一端还原请求。写起来很像本地调用，等待、并发和对端消失却都是实打实的问题。</p>
+<h3 id="s3"><span class="old-anchor" id="安全性高"></span><a href="#s3" class="headerlink" title="安全性高"></a>安全性高</h3><p>处理跨进程请求时，服务端可以通过 <code>Binder.getCallingUid()</code> 取得调用方的身份，再决定它有没有权限做这件事。不要直接相信调用参数里自己填的 UID。需要把工作交给另一个线程时，在原调用上下文里先把必要的身份检查做完。</p>
+<h3 id="s4"><span class="old-anchor" id="易用性"></span><a href="#s4" class="headerlink" title="易用性"></a>易用性</h3><p>拿到接口后，代码看起来像一次普通的方法调用。AIDL 生成的代理和桩负责把方法参数写进 <code>Parcel</code>、发出事务、在另一端还原请求。写起来很像本地调用，等待、并发和对端消失却都是实打实的问题。</p>
 
-<h2 id="Binder-总体架构"><span class="old-anchor" id="Binder总体架构"></span><a href="#Binder-总体架构" class="headerlink" title="Binder 总体架构"></a>Binder 总体架构</h2><p><span class="old-anchor" id="binder-ref与binder-node有什么区别"></span></p>
+<h2 id="s5"><span class="old-anchor" id="Binder-总体架构"></span><span class="old-anchor" id="Binder总体架构"></span><a href="#s5" class="headerlink" title="Binder 总体架构"></a>Binder 总体架构</h2><p><span class="old-anchor" id="binder-ref与binder-node有什么区别"></span></p>
 <p>先把角色放到一张图里。这里讨论的是跨进程、通过名字查找系统服务的场景。</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">服务进程 ── 注册名字和引用 ──→ ServiceManager</span><br><span class="line">客户端   ── 按名字查找 ─────→ ServiceManager</span><br><span class="line">客户端   ←─ 返回服务引用 ──── ServiceManager</span><br><span class="line"></span><br><span class="line">客户端代理 ⇄ Binder 驱动 ⇄ 服务端本地对象</span><br></pre></td></tr></tbody></table></figure>
 
@@ -393,34 +394,34 @@
 <li>驱动里的 <code>binder_node</code> 表示一个 Binder 实体，<code>binder_ref</code> 记录某个进程对它的引用。句柄要放在所在进程里理解，不是服务的全局编号。</li>
 </ul>
 
-<h3 id="ServiceManager-与实名-Binder"><span class="old-anchor" id="ServiceManager与实名Binder"></span><a href="#ServiceManager-与实名-Binder" class="headerlink" title="ServiceManager 与实名 Binder"></a>ServiceManager 与实名 Binder</h3><p>注册服务需要先找到 ServiceManager，找 ServiceManager 又要找谁？当初就是这只鸡和这颗蛋把我绕晕了。</p>
+<h3 id="s6"><span class="old-anchor" id="ServiceManager-与实名-Binder"></span><span class="old-anchor" id="ServiceManager与实名Binder"></span><a href="#s6" class="headerlink" title="ServiceManager 与实名 Binder"></a>ServiceManager 与实名 Binder</h3><p>注册服务需要先找到 ServiceManager，找 ServiceManager 又要找谁？当初就是这只鸡和这颗蛋把我绕晕了。</p>
 <p><span class="old-anchor" id="Binder驱动加载过程中有哪些重要的步骤？"></span></p>
 <p>驱动给一个 Binder 上下文里的管理者留了特殊入口。客户端可以通过句柄 0 找到它。老版本原生代码里看到 <code>getStrongProxyForHandle(0)</code>，那个 0 就是线索。系统服务的注册受权限和系统策略约束。</p>
 
-<h3 id="Client-获得实名-Binder-的引用"><span class="old-anchor" id="Client获得实名Binder的引用"></span><a href="#Client-获得实名-Binder-的引用" class="headerlink" title="Client 获得实名 Binder 的引用"></a>Client 获得实名 Binder 的引用</h3><p><span class="old-anchor" id="应用如何获取和添加Binder服务"></span></p>
+<h3 id="s7"><span class="old-anchor" id="Client-获得实名-Binder-的引用"></span><span class="old-anchor" id="Client获得实名Binder的引用"></span><a href="#s7" class="headerlink" title="Client 获得实名 Binder 的引用"></a>Client 获得实名 Binder 的引用</h3><p><span class="old-anchor" id="应用如何获取和添加Binder服务"></span></p>
 <p>服务端把名字和对象交给 ServiceManager。客户端按名字查询，拿到的是自己能使用的引用。对普通应用来说，更常见的入口是 <code>getSystemService</code>，拿到的也可能是框架封装好的管理类。</p>
 
-<h3 id="Client-与-Server-通讯"><span class="old-anchor" id="Client与Server通讯"></span><a href="#Client-与-Server-通讯" class="headerlink" title="Client 与 Server 通讯"></a>Client 与 Server 通讯</h3><p>客户端已经有服务引用之后，后面的每次调用不用再请 ServiceManager 转发。代理打包参数，通过驱动把事务发到目标进程，服务端的桩解析参数并调用实现。</p>
+<h3 id="s8"><span class="old-anchor" id="Client-与-Server-通讯"></span><span class="old-anchor" id="Client与Server通讯"></span><a href="#s8" class="headerlink" title="Client 与 Server 通讯"></a>Client 与 Server 通讯</h3><p>客户端已经有服务引用之后，后面的每次调用不用再请 ServiceManager 转发。代理打包参数，通过驱动把事务发到目标进程，服务端的桩解析参数并调用实现。</p>
 <p><span class="old-anchor" id="bindService所绑定的“服务概念和Binder中的服务Server有什么区别”"></span></p>
 <p><span class="old-anchor" id="应用程序为什么支持Binder通信，直接可以使用四大组件呢"></span></p>
 <p>应用里用 <code>bindService</code> 绑定的 Service 又是另一层概念。Android 管理组件的生命周期，连接建立后，客户端在 <code>onServiceConnected</code> 收到服务提供的 <code>IBinder</code>。这跟往全局的系统服务表里登记名字是两件事。</p>
 
-<h2 id="Binder-的线程管理"><span class="old-anchor" id="Binder的线程管理"></span><a href="#Binder-的线程管理" class="headerlink" title="Binder 的线程管理"></a>Binder 的线程管理</h2><p>跨进程同步调用会等对方返回。远端可以从线程池挑线程处理，多个请求可能同时访问一份状态。同一个进程里拿到本地接口时，调用也可能就发生在当前线程。</p>
+<h2 id="s9"><span class="old-anchor" id="Binder-的线程管理"></span><span class="old-anchor" id="Binder的线程管理"></span><a href="#s9" class="headerlink" title="Binder 的线程管理"></a>Binder 的线程管理</h2><p>跨进程同步调用会等对方返回。远端可以从线程池挑线程处理，多个请求可能同时访问一份状态。同一个进程里拿到本地接口时，调用也可能就发生在当前线程。</p>
 <p><span class="old-anchor" id="每个进程最多存在多少个Binder线程，这些线程都被占满后会导致什么问题？"></span></p>
 <p>以前我在源码里看到 <code>DEFAULT_MAX_BINDER_THREADS</code> 等于 15，加上启动线程就把 16 当成所有进程的上限。这个推论不成立。线程池的配置、主动加入池子的线程和嵌套调用都会改变实际情况。不能据此认定一个 ContentProvider 一定能同时跑 16 个请求。</p>
 <p>还有件更容易踩的事，A 同步调用 B，B 在处理期间反过来调用 A。原线程可能被重入。跨进程调用前尽量把锁放开，否则一次看上去很普通的回调就可能让双方互相等。可以接着看 <a href="https://source.android.com/docs/core/architecture/ipc/binder-threading">AOSP 的 Binder 线程模型</a>。</p>
 
-<h2 id="当年读源码留下的几个问题"><span class="old-anchor" id="四大组件中常见的2个binder服务是？"></span><a href="#当年读源码留下的几个问题" class="headerlink" title="当年读源码留下的几个问题"></a>当年读源码留下的几个问题</h2><h3 id="四大组件里常见的两个接口"><a href="#四大组件里常见的两个接口" class="headerlink" title="四大组件里常见的两个接口"></a>四大组件里常见的两个接口</h3><p><code>IActivityManager</code> 是应用与 ActivityManagerService 通信的重要接口，<code>IApplicationThread</code> 用于系统向应用进程发出调度请求。旧资料里的 <code>ActivityManagerNative</code>、<code>ApplicationThreadNative</code> 是当时的实现名，换系统版本时从接口名往下找更容易。</p>
+<h2 id="s10"><span class="old-anchor" id="当年读源码留下的几个问题"></span><span class="old-anchor" id="四大组件中常见的2个binder服务是？"></span><a href="#s10" class="headerlink" title="当年读源码留下的几个问题"></a>当年读源码留下的几个问题</h2><h3 id="s11"><span class="old-anchor" id="四大组件里常见的两个接口"></span><a href="#s11" class="headerlink" title="四大组件里常见的两个接口"></a>四大组件里常见的两个接口</h3><p><code>IActivityManager</code> 是应用与 ActivityManagerService 通信的重要接口，<code>IApplicationThread</code> 用于系统向应用进程发出调度请求。旧资料里的 <code>ActivityManagerNative</code>、<code>ApplicationThreadNative</code> 是当时的实现名，换系统版本时从接口名往下找更容易。</p>
 <p>同步还是异步要看具体方法。<a href="https://developer.android.com/develop/background-work/services/aidl">跨进程的 <code>oneway</code></a> 调用不等待服务方法执行完毕，也不保证工作已经成功完成。</p>
 
-<h3 id="BC、BR-和传过去的对象"><span class="old-anchor" id="Binder协议中BC-与BR-开头的协议都有什么区别？"></span><a href="#BC、BR-和传过去的对象" class="headerlink" title="BC、BR 和传过去的对象"></a>BC、BR 和传过去的对象</h3><p><span class="old-anchor" id="writeStrongBinder与readStrongBinder的作用和原理"></span></p>
+<h3 id="s12"><span class="old-anchor" id="BC、BR-和传过去的对象"></span><span class="old-anchor" id="Binder协议中BC-与BR-开头的协议都有什么区别？"></span><a href="#s12" class="headerlink" title="BC、BR 和传过去的对象"></a>BC、BR 和传过去的对象</h3><p><span class="old-anchor" id="writeStrongBinder与readStrongBinder的作用和原理"></span></p>
 <p>翻驱动时，<code>BC_</code> 开头的命令从用户空间送往驱动，<code>BR_</code> 开头的返回消息由驱动送回用户空间。<code>writeStrongBinder</code> 和 <code>readStrongBinder</code> 传递的是 Binder 引用。服务实现留在原来的进程里。</p>
 
-<h3 id="对面挂了怎么办"><span class="old-anchor" id="客户端调用Binder接口后抛出的DeadObjectException是什么意思？"></span><a href="#对面挂了怎么办" class="headerlink" title="对面挂了怎么办"></a>对面挂了怎么办</h3><p><span class="old-anchor" id="Binder的死亡通知机制的作用是什么，如何实现？"></span></p>
+<h3 id="s13"><span class="old-anchor" id="对面挂了怎么办"></span><span class="old-anchor" id="客户端调用Binder接口后抛出的DeadObjectException是什么意思？"></span><a href="#s13" class="headerlink" title="对面挂了怎么办"></a>对面挂了怎么办</h3><p><span class="old-anchor" id="Binder的死亡通知机制的作用是什么，如何实现？"></span></p>
 <p>收到 <a href="https://developer.android.com/reference/android/os/DeadObjectException">DeadObjectException</a> 时，远端进程可能已经退出，也可能是底层 Binder 调用失败。先丢掉无法继续使用的连接和关联状态，再根据业务重新绑定。可以用 <a href="https://developer.android.com/reference/android/os/IBinder">linkToDeath</a> 观察远端对象死亡，也要处理注册监听时对端已经退出的情况。</p>
 <p><span class="old-anchor" id="Binder服务在调用期间抛出了RuntimeException异常，服务端会Crash吗"></span></p>
 <p>同步调用可以通过回复带回部分异常信息。异步调用没有这条回复路径。不要把「服务端抛异常，客户端一定原样收到」当成接口约定。</p>
-<h3 id="能不能传一张-2-MB-的-Bitmap"><a href="#能不能传一张-2-MB-的-Bitmap" class="headerlink" title="能不能传一张 2 MB 的 Bitmap"></a>能不能传一张 2 MB 的 Bitmap</h3><p><span class="old-anchor" id="binder传输数据的最大限制是多少，占满后会导致什么问题"></span></p>
+<h3 id="s14"><span class="old-anchor" id="能不能传一张-2-MB-的-Bitmap"></span><a href="#s14" class="headerlink" title="能不能传一张 2 MB 的 Bitmap"></a>能不能传一张 2 MB 的 Bitmap</h3><p><span class="old-anchor" id="binder传输数据的最大限制是多少，占满后会导致什么问题"></span></p>
 <p>Android 文档写明，Binder 的事务缓冲区目前约为 <strong>1 MB，由该进程所有正在进行的事务共享</strong>。它不是每次调用都能独占的一整块空间。请求和回复都可能太大，多次中等大小的调用也可能一起挤爆它。</p>
 <p><span class="old-anchor" id="Binder驱动什么时候释放缓冲区的内存"></span></p>
 <p>以前我按源码里的页大小算出 1016 KB，又给广播和异步请求各记了一个固定数。那是特定实现细节，拿去当业务阈值就容易出问题。换成 AIDL 也不能保证一张 2 MB 的图能塞进去。图像的内存布局、序列化方式和文件大小本来就可能不同。</p>
@@ -471,22 +472,22 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%BA%E4%BD%95%E9%80%89%E6%8B%A9-Binder"><span class="toc-text">为何选择 Binder</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">为何选择 Binder</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%BC%A0%E8%BE%93%E6%80%A7%E8%83%BD%E5%A5%BD"><span class="toc-text">传输性能好</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">传输性能好</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%AE%89%E5%85%A8%E6%80%A7%E9%AB%98"><span class="toc-text">安全性高</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">安全性高</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%98%93%E7%94%A8%E6%80%A7"><span class="toc-text">易用性</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">易用性</span></a>
       
     </li>
   
@@ -495,22 +496,22 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Binder-%E6%80%BB%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-text">Binder 总体架构</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-text">Binder 总体架构</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#ServiceManager-%E4%B8%8E%E5%AE%9E%E5%90%8D-Binder"><span class="toc-text">ServiceManager 与实名 Binder</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-text">ServiceManager 与实名 Binder</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Client-%E8%8E%B7%E5%BE%97%E5%AE%9E%E5%90%8D-Binder-%E7%9A%84%E5%BC%95%E7%94%A8"><span class="toc-text">Client 获得实名 Binder 的引用</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-text">Client 获得实名 Binder 的引用</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Client-%E4%B8%8E-Server-%E9%80%9A%E8%AE%AF"><span class="toc-text">Client 与 Server 通讯</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-text">Client 与 Server 通讯</span></a>
       
     </li>
   
@@ -519,32 +520,32 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Binder-%E7%9A%84%E7%BA%BF%E7%A8%8B%E7%AE%A1%E7%90%86"><span class="toc-text">Binder 的线程管理</span></a>
+      <a class="toc-link" href="#s9"><span class="toc-text">Binder 的线程管理</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%BD%93%E5%B9%B4%E8%AF%BB%E6%BA%90%E7%A0%81%E7%95%99%E4%B8%8B%E7%9A%84%E5%87%A0%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="toc-text">当年读源码留下的几个问题</span></a>
+      <a class="toc-link" href="#s10"><span class="toc-text">当年读源码留下的几个问题</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%9B%9B%E5%A4%A7%E7%BB%84%E4%BB%B6%E9%87%8C%E5%B8%B8%E8%A7%81%E7%9A%84%E4%B8%A4%E4%B8%AA%E6%8E%A5%E5%8F%A3"><span class="toc-text">四大组件里常见的两个接口</span></a>
+      <a class="toc-link" href="#s11"><span class="toc-text">四大组件里常见的两个接口</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#BC%E3%80%81BR-%E5%92%8C%E4%BC%A0%E8%BF%87%E5%8E%BB%E7%9A%84%E5%AF%B9%E8%B1%A1"><span class="toc-text">BC、BR 和传过去的对象</span></a>
+      <a class="toc-link" href="#s12"><span class="toc-text">BC、BR 和传过去的对象</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%AF%B9%E9%9D%A2%E6%8C%82%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="toc-text">对面挂了怎么办</span></a>
+      <a class="toc-link" href="#s13"><span class="toc-text">对面挂了怎么办</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E8%83%BD%E4%B8%8D%E8%83%BD%E4%BC%A0%E4%B8%80%E5%BC%A0-2-MB-%E7%9A%84-Bitmap"><span class="toc-text">能不能传一张 2 MB 的 Bitmap</span></a>
+      <a class="toc-link" href="#s14"><span class="toc-text">能不能传一张 2 MB 的 Bitmap</span></a>
       
     </li>
   

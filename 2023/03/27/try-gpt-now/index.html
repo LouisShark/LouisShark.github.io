@@ -272,6 +272,7 @@
     <header class="post-head">
       <div class="post-actions">
         <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></button>
         <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
@@ -296,22 +297,22 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF-Large-Language-Model%EF%BC%9F"><span class="toc-text">什么是 Large Language Model？</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">什么是 Large Language Model？</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E5%A4%A7%E6%A8%A1%E5%9E%8B%EF%BC%9F"><span class="toc-text">为什么是大模型？</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">为什么是大模型？</span></a>
       
 <ol class="toc-child" style="--depth:2">
   
     <li class="toc-item">
-      <a class="toc-link" href="#Emergent-ability%EF%BC%88%E7%BF%BB%E8%AF%91%E6%88%90%E4%B8%AD%E6%96%87%E4%B8%80%E8%88%AC%E5%8F%AB%E6%B6%8C%E5%8A%A8%E6%97%B6%E5%88%BB%EF%BC%89"><span class="toc-text">Emergent ability（翻译成中文一般叫涌动时刻）</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">Emergent ability（翻译成中文一般叫涌动时刻）</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Calibration"><span class="toc-text">Calibration</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">Calibration</span></a>
       
     </li>
   
@@ -320,17 +321,17 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%A4%A7%E6%95%B0%E6%8D%AE%E9%87%8F%EF%BC%9F"><span class="toc-text">为什么要大数据量？</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-text">为什么要大数据量？</span></a>
       
 <ol class="toc-child" style="--depth:2">
   
     <li class="toc-item">
-      <a class="toc-link" href="#Data-Preparation"><span class="toc-text">Data Preparation</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-text">Data Preparation</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%9C%A8%E5%9B%BA%E5%AE%9A%E7%9A%84%E8%BF%90%E7%AE%97%E8%B5%84%E6%BA%90%E4%B8%8B%EF%BC%8C%E8%AF%A5%E9%80%89%E6%8B%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B0%8F%E6%95%B0%E6%8D%AE%E9%87%8F-or-%E5%B0%8F%E6%A8%A1%E5%9E%8B%E5%A4%A7%E6%95%B0%E6%8D%AE%E9%87%8F%EF%BC%9F"><span class="toc-text">在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-text">在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</span></a>
       
     </li>
   
@@ -343,12 +344,12 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%85%B3%E4%BA%8E-AI-%E7%9A%84%E5%95%86%E4%B8%9A%E5%8C%96"><span class="toc-text">关于 AI 的商业化</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-text">关于 AI 的商业化</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#One-More-Thing"><span class="toc-text">One More Thing</span></a>
+      <a class="toc-link" href="#s9"><span class="toc-text">One More Thing</span></a>
       
     </li>
   
@@ -356,12 +357,12 @@
 
 </details>
     
-    <div class="prose"><h2 id="什么是-Large-Language-Model？"><a href="#什么是-Large-Language-Model？" class="headerlink" title="什么是 Large Language Model？"></a>什么是 Large Language Model？</h2><blockquote>
-<p>大模型 + 大训练数据量 + 算法 &#x3D; 大力出奇迹</p>
+    <div class="prose"><h2 id="s1"><span class="old-anchor" id="什么是-Large-Language-Model？"></span><a href="#s1" class="headerlink" title="什么是 Large Language Model？"></a>什么是 Large Language Model？</h2><blockquote>
+<p>大模型 + 大训练数据量 + 算法 = 大力出奇迹</p>
 </blockquote>
-<h3 id="为什么是大模型？"><a href="#为什么是大模型？" class="headerlink" title="为什么是大模型？"></a>为什么是大模型？</h3><p>首先说下现在的模型本质上解决的是问答能力，Ask me everything，成为一个所有行业的通才这个是 OpenAI 选择的方向，Transformer 本质上做的是文字接龙的游戏。</p>
+<h3 id="s2"><span class="old-anchor" id="为什么是大模型？"></span><a href="#s2" class="headerlink" title="为什么是大模型？"></a>为什么是大模型？</h3><p>首先说下现在的模型本质上解决的是问答能力，Ask me everything，成为一个所有行业的通才这个是 OpenAI 选择的方向，Transformer 本质上做的是文字接龙的游戏。</p>
 <p>在 LLM 之前也有很多 AI 方向的研究，深度学习（RNN、ANN 等）等各种不同的 AI 子方向，基本上都只能成为某个垂直领域的专才，为什么这次的 LLM 能带来这么大的改变？他的模型有多大？为什么要这么大？</p>
-<h4 id="Emergent-ability（翻译成中文一般叫涌动时刻）"><a href="#Emergent-ability（翻译成中文一般叫涌动时刻）" class="headerlink" title="Emergent ability（翻译成中文一般叫涌动时刻）"></a>Emergent ability（翻译成中文一般叫涌动时刻）</h4><p>以下内容引自 <a href="https://arxiv.org/abs/2206.07682">Emergent Abilities of Large Language Models（arXiv:2206.07682）</a>。</p>
+<h4 id="s3"><span class="old-anchor" id="Emergent-ability（翻译成中文一般叫涌动时刻）"></span><a href="#s3" class="headerlink" title="Emergent ability（翻译成中文一般叫涌动时刻）"></a>Emergent ability（翻译成中文一般叫涌动时刻）</h4><p>以下内容引自 <a href="https://arxiv.org/abs/2206.07682">Emergent Abilities of Large Language Models（arXiv:2206.07682）</a>。</p>
 <p>横坐标表示参数量（10M ～ 100B），纵坐标可以当成文字接龙的准确度（越高越好），random 表示随机乱猜的结果，下图分别有 8 个任务，以下几个模型分属不同公司：</p>
 <ul>
 <li>Google: LaMDA、PaLM</li>
@@ -373,10 +374,10 @@
 <p><img src="/asset/img/try-gpt-now/01.png" alt="Emergent Abilities across 8 tasks"></p>
 <p>以上就会得出一个结论，<strong>模型越大，准确率越高</strong>，但是是不是有任务会因为模型越大，结果越差（Inverse Scaling Prize）呢？其实是有的，以前有个有奖活动收集了很多 distractor task，但后来 Google 用 PaLM 证实了当初的结论是因为算力太低，模型数量还太小导致的，当模型的数量大到一定程度后准确率还是会高起来的。</p>
 <p>目前已知的最大的模型就是 One More Thing 中的 Switch Transformer，可以大大减少 inference 的运算资源，并且他的参数量达到了 1.6T，快相当于十倍的 GPT-3 了。</p>
-<h4 id="Calibration"><a href="#Calibration" class="headerlink" title="Calibration"></a>Calibration</h4><p>GPT-3 的时候有很多胡言乱语的情况，其实<strong>大模型是知道自己在胡言乱语的</strong>。</p>
+<h4 id="s4"><span class="old-anchor" id="Calibration"></span><a href="#s4" class="headerlink" title="Calibration"></a>Calibration</h4><p>GPT-3 的时候有很多胡言乱语的情况，其实<strong>大模型是知道自己在胡言乱语的</strong>。</p>
 <p>直译叫校准，大模型每个回答都可以评出一个信心值（模型输出不同结果都会有对应的几率，这个几率可以看成他对这个答案的信心），有篇好像是 Google 的论文发现当模型大到一定程度的时候，信心分数越高，正确率越高，大概是下图如此。</p>
 <p><img src="/asset/img/try-gpt-now/02.png" alt="Model calibration curve"></p>
-<h3 id="为什么要大数据量？"><a href="#为什么要大数据量？" class="headerlink" title="为什么要大数据量？"></a>为什么要大数据量？</h3><p>引用：<a href="https://arxiv.org/abs/2011.04946">arXiv:2011.04946</a>。</p>
+<h3 id="s5"><span class="old-anchor" id="为什么要大数据量？"></span><a href="#s5" class="headerlink" title="为什么要大数据量？"></a>为什么要大数据量？</h3><p>引用：<a href="https://arxiv.org/abs/2011.04946">arXiv:2011.04946</a>。</p>
 <p>AI 的知识水平可以分为两块，一块是世界知识，一块是语言知识。</p>
 <blockquote>
 <p>举个例子：我被冰块烫了手。</p>
@@ -386,10 +387,10 @@
 <p><strong>Ps.</strong> 此处会有中文语料的数据问题。也是目前国内爬虫团队面临的问题之一。</p>
 <p><img src="/asset/img/try-gpt-now/03.png" alt="Linguistic vs world knowledge across token scale"></p>
 <p>由上图可以看出 Winograd Coref（一种自然语言理解测试，commonsense 的训练集），在训练数据 token 量在 30B 的时候达到了很好的程度，也就是大模型对这个世界才会有正确的认识，而 10M 差不多对语义和语法的认知就差不多到顶了。</p>
-<h4 id="Data-Preparation"><a href="#Data-Preparation" class="headerlink" title="Data Preparation"></a>Data Preparation</h4><p>那么庞大的数据量不会无脑一股子丢给模型来训练，为了训练效果和效率，会经过一系列的处理，此处引用了 DeepMind 对 Gopher 模型的数据处理过程，其他模型目前也不怎么开源。</p>
+<h4 id="s6"><span class="old-anchor" id="Data-Preparation"></span><a href="#s6" class="headerlink" title="Data Preparation"></a>Data Preparation</h4><p>那么庞大的数据量不会无脑一股子丢给模型来训练，为了训练效果和效率，会经过一系列的处理，此处引用了 DeepMind 对 Gopher 模型的数据处理过程，其他模型目前也不怎么开源。</p>
 <p><img src="/asset/img/try-gpt-now/04.png" alt="DeepMind Gopher data preparation pipeline"></p>
 <p>里面会去除重复的资料、过滤对训练无关的内容、爬虫文本提取等等处理方式，别看有些操作很基础，不像 HLRF 那样会对结果的提升那么大，但是每一步都最终效果的提升都可能有 1-2 个点。</p>
-<h4 id="在固定的运算资源下，该选择大模型小数据量-or-小模型大数据量？"><a href="#在固定的运算资源下，该选择大模型小数据量-or-小模型大数据量？" class="headerlink" title="在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？"></a>在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</h4><p>引用：</p>
+<h4 id="s7"><span class="old-anchor" id="在固定的运算资源下，该选择大模型小数据量-or-小模型大数据量？"></span><a href="#s7" class="headerlink" title="在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？"></a>在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</h4><p>引用：</p>
 <ul>
 <li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models（arXiv:2203.15556）</a></li>
 <li><a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback（arXiv:2203.02155）</a></li>
@@ -405,7 +406,7 @@
 <p>对应模型量应该 train 的最佳数据量，所以 GPT-3 的数据量远远达不到最佳……</p>
 <p><img src="/asset/img/try-gpt-now/07.png" alt="Chinchilla relative improvement over Gopher"></p>
 <p>蓝色的是 Chinchilla，可以看出在大部分任务情况下都是完胜 Gopher，而我们真的需要一个在所有情况下都是非常资深的人吗？</p>
-<h2 id="关于-AI-的商业化"><a href="#关于-AI-的商业化" class="headerlink" title="关于 AI 的商业化"></a>关于 AI 的商业化</h2><p>有三点思考：</p>
+<h2 id="s8"><span class="old-anchor" id="关于-AI-的商业化"></span><a href="#s8" class="headerlink" title="关于 AI 的商业化"></a>关于 AI 的商业化</h2><p>有三点思考：</p>
 <ol>
 <li>LLM 大模型本质上还是 API，用户是难以和 API 交互的，所以<strong>未来能做好用户体验的产品还是很有优势</strong>。</li>
 <li>我认为 OpenAI 增加了创业公司的技术风险（依赖外部技术），减少了垂直领域的防护墙（某些当年 NLP 等做的深入并且在垂直领域有所建树的公司）：<ul>
@@ -426,7 +427,7 @@
 <li>应用端</li>
 <li>为 AIGC 行业提供服务的相关企业，实现不同 AI 框架之间能力的转换，例如从 PyTorch 到 TensorFlow 等。</li>
 </ol>
-<h2 id="One-More-Thing"><a href="#One-More-Thing" class="headerlink" title="One More Thing"></a>One More Thing</h2><p>最近有人根据 GPT-4 分析返回的延时，觉得可能 OpenAI 使用了 <code>Switch Transformer</code>。</p>
+<h2 id="s9"><span class="old-anchor" id="One-More-Thing"></span><a href="#s9" class="headerlink" title="One More Thing"></a>One More Thing</h2><p>最近有人根据 GPT-4 分析返回的延时，觉得可能 OpenAI 使用了 <code>Switch Transformer</code>。</p>
 <p>Switch Transformer 是一种 Transformer 模型的变体，它的主要特点是使用了一种称为 “Mixture of Experts”（MoE）的机制。这种机制允许模型拥有多个「专家」模块，每个专家模块可以专门处理某类输入。在实践中，Switch Transformer 模型通常包含数百或数千个这样的专家模块。这使得模型可以在保持高计算效率的同时提高模型容量和表达能力。</p>
 <p>在传统的 Transformer 模型中，模型的每一层都会对输入进行处理。然而，在 Switch Transformer 中，输入数据会被路由到一个或多个专家模块进行处理，而不是通过所有的层。这个路由过程由一个称为 “Switch” 的机制控制，该机制决定了每个输入片段应该发送到哪些专家模块进行处理。</p>
 <p>Switch Transformer 的优点之一是它可以极大地扩展模型的规模，同时避免了传统 Transformer 模型的线性计算成本增长。这使得 Switch Transformer 成为大规模自然语言处理任务的理想选择。</p>
@@ -481,22 +482,22 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF-Large-Language-Model%EF%BC%9F"><span class="toc-text">什么是 Large Language Model？</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">什么是 Large Language Model？</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E5%A4%A7%E6%A8%A1%E5%9E%8B%EF%BC%9F"><span class="toc-text">为什么是大模型？</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">为什么是大模型？</span></a>
       
 <ol class="toc-child" style="--depth:2">
   
     <li class="toc-item">
-      <a class="toc-link" href="#Emergent-ability%EF%BC%88%E7%BF%BB%E8%AF%91%E6%88%90%E4%B8%AD%E6%96%87%E4%B8%80%E8%88%AC%E5%8F%AB%E6%B6%8C%E5%8A%A8%E6%97%B6%E5%88%BB%EF%BC%89"><span class="toc-text">Emergent ability（翻译成中文一般叫涌动时刻）</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">Emergent ability（翻译成中文一般叫涌动时刻）</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#Calibration"><span class="toc-text">Calibration</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">Calibration</span></a>
       
     </li>
   
@@ -505,17 +506,17 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%A4%A7%E6%95%B0%E6%8D%AE%E9%87%8F%EF%BC%9F"><span class="toc-text">为什么要大数据量？</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-text">为什么要大数据量？</span></a>
       
 <ol class="toc-child" style="--depth:2">
   
     <li class="toc-item">
-      <a class="toc-link" href="#Data-Preparation"><span class="toc-text">Data Preparation</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-text">Data Preparation</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%9C%A8%E5%9B%BA%E5%AE%9A%E7%9A%84%E8%BF%90%E7%AE%97%E8%B5%84%E6%BA%90%E4%B8%8B%EF%BC%8C%E8%AF%A5%E9%80%89%E6%8B%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B0%8F%E6%95%B0%E6%8D%AE%E9%87%8F-or-%E5%B0%8F%E6%A8%A1%E5%9E%8B%E5%A4%A7%E6%95%B0%E6%8D%AE%E9%87%8F%EF%BC%9F"><span class="toc-text">在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-text">在固定的运算资源下，该选择大模型小数据量 or 小模型大数据量？</span></a>
       
     </li>
   
@@ -528,12 +529,12 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%85%B3%E4%BA%8E-AI-%E7%9A%84%E5%95%86%E4%B8%9A%E5%8C%96"><span class="toc-text">关于 AI 的商业化</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-text">关于 AI 的商业化</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#One-More-Thing"><span class="toc-text">One More Thing</span></a>
+      <a class="toc-link" href="#s9"><span class="toc-text">One More Thing</span></a>
       
     </li>
   

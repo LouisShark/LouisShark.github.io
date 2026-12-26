@@ -262,6 +262,7 @@
     <header class="post-head">
       <div class="post-actions">
         <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></button>
         <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
@@ -288,77 +289,77 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#Kotlin-puzzlers"><span class="toc-text">Kotlin puzzlers</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">Kotlin puzzlers</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#01-Elvis-%E5%92%8C%E5%8A%A0%E6%B3%95%E8%B0%81%E5%85%88%E7%BB%93%E5%90%88"><span class="toc-num">01</span> <span class="toc-text">Elvis 和加法谁先结合</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-num">01</span> <span class="toc-text">Elvis 和加法谁先结合</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#02-%E9%80%86%E5%8F%98%E7%9A%84%E6%96%B9%E5%90%91"><span class="toc-num">02</span> <span class="toc-text">逆变的方向</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-num">02</span> <span class="toc-text">逆变的方向</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#03-%E8%A7%A3%E6%9E%84%E5%87%BA%E6%9D%A5%E7%9A%84%E6%98%AF%E5%88%97%E8%A1%A8%E5%90%97"><span class="toc-num">03</span> <span class="toc-text">解构出来的是列表吗</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-num">03</span> <span class="toc-text">解构出来的是列表吗</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#04-%E4%B8%80%E4%B8%B2%E6%A0%87%E7%AD%BE%E5%88%B0%E5%BA%95%E5%B9%B2%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-num">04</span> <span class="toc-text">一串标签到底干了什么</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-num">04</span> <span class="toc-text">一串标签到底干了什么</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#05-return-%E5%88%B0%E5%BA%95%E9%80%80%E5%87%BA%E5%93%AA%E4%B8%80%E5%B1%82"><span class="toc-num">05</span> <span class="toc-text">return 到底退出哪一层</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-num">05</span> <span class="toc-text">return 到底退出哪一层</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#06-%E8%B0%83%E7%94%A8-inc-%E4%BC%9A%E6%94%B9%E6%8E%89%E5%8F%98%E9%87%8F%E5%90%97"><span class="toc-num">06</span> <span class="toc-text">调用 inc 会改掉变量吗</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-num">06</span> <span class="toc-text">调用 inc 会改掉变量吗</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#07-%E5%8F%8D%E5%BC%95%E5%8F%B7%E8%83%BD%E5%8C%85%E4%BD%8F%E5%93%AA%E4%BA%9B%E5%87%BD%E6%95%B0%E5%90%8D"><span class="toc-num">07</span> <span class="toc-text">反引号能包住哪些函数名</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-num">07</span> <span class="toc-text">反引号能包住哪些函数名</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#08-%E5%90%8C%E5%90%8D%E5%87%BD%E6%95%B0%E4%BC%9A%E8%B0%83%E7%94%A8%E5%93%AA%E4%B8%80%E4%B8%AA"><span class="toc-num">08</span> <span class="toc-text">同名函数会调用哪一个</span></a>
+      <a class="toc-link" href="#s9"><span class="toc-num">08</span> <span class="toc-text">同名函数会调用哪一个</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#09-%E8%B4%9F%E5%8F%B7%E5%92%8C%E6%96%B9%E6%B3%95%E8%B0%83%E7%94%A8"><span class="toc-num">09</span> <span class="toc-text">负号和方法调用</span></a>
+      <a class="toc-link" href="#s10"><span class="toc-num">09</span> <span class="toc-text">负号和方法调用</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#10-apply-%E9%87%8C%E7%9A%84%E9%9A%90%E5%BC%8F%E6%8E%A5%E6%94%B6%E8%80%85"><span class="toc-num">10</span> <span class="toc-text">apply 里的隐式接收者</span></a>
+      <a class="toc-link" href="#s11"><span class="toc-num">10</span> <span class="toc-text">apply 里的隐式接收者</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#11-%E7%A9%BA%E9%93%BE%E8%A1%A8%E8%83%BD%E5%BD%93%E9%BB%98%E8%AE%A4%E5%80%BC%E5%90%97"><span class="toc-num">11</span> <span class="toc-text">空链表能当默认值吗</span></a>
+      <a class="toc-link" href="#s12"><span class="toc-num">11</span> <span class="toc-text">空链表能当默认值吗</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#12-copy-%E4%B9%8B%E5%90%8E%E8%BF%98%E5%85%B1%E4%BA%AB%E4%BB%80%E4%B9%88"><span class="toc-num">12</span> <span class="toc-text">copy 之后还共享什么</span></a>
+      <a class="toc-link" href="#s13"><span class="toc-num">12</span> <span class="toc-text">copy 之后还共享什么</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#13-%E4%B8%A4%E4%B8%AA-object-%E4%BA%92%E7%9B%B8%E5%BC%95%E7%94%A8"><span class="toc-num">13</span> <span class="toc-text">两个 object 互相引用</span></a>
+      <a class="toc-link" href="#s14"><span class="toc-num">13</span> <span class="toc-text">两个 object 互相引用</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#14-%E7%88%B6%E7%B1%BB%E6%9E%84%E9%80%A0%E6%97%B6%E8%AF%BB%E5%88%B0%E4%BA%86%E8%B0%81%E7%9A%84%E5%B1%9E%E6%80%A7"><span class="toc-num">14</span> <span class="toc-text">父类构造时读到了谁的属性</span></a>
+      <a class="toc-link" href="#s15"><span class="toc-num">14</span> <span class="toc-text">父类构造时读到了谁的属性</span></a>
       
     </li>
   
@@ -374,9 +375,9 @@
 <p>下面这 14 道题来自 <a href="https://github.com/angryziber/kotlin-puzzlers">Kotlin Puzzlers</a>。先猜，再点选项看解析。能一眼看穿第三题的，我佩服你。</p>
 <span id="more"></span>
 
-<h2 id="Kotlin-puzzlers"><a href="#Kotlin-puzzlers" class="headerlink" title="Kotlin puzzlers"></a>Kotlin puzzlers</h2><p>这次用 Kotlin/JVM 2.3.20 和 JDK 17 重新跑了一遍。题目彼此独立，选项中的连续输出省略了换行。第 2、7、11 题专门考编译错误。</p>
+<h2 id="s1"><span class="old-anchor" id="Kotlin-puzzlers"></span><a href="#s1" class="headerlink" title="Kotlin puzzlers"></a>Kotlin puzzlers</h2><p>这次用 Kotlin/JVM 2.3.20 和 JDK 17 重新跑了一遍。题目彼此独立，选项中的连续输出省略了换行。第 2、7、11 题专门考编译错误。</p>
 
-<h3 id="01-Elvis-和加法谁先结合"><span class="old-anchor" id="Order-of-nullable-operators-（猫王操作符的优先级-重要提示"></span><a href="#01-Elvis-和加法谁先结合" class="headerlink" title="01　Elvis 和加法谁先结合"></a>01　Elvis 和加法谁先结合</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> x: <span class="built_in">Int</span>? = <span class="number">2</span></span><br><span class="line">    <span class="keyword">val</span> y: <span class="built_in">Int</span> = <span class="number">3</span></span><br><span class="line">    <span class="keyword">val</span> sum = x ?: <span class="number">0</span> + y</span><br><span class="line"></span><br><span class="line">    println(sum)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s2"><span class="old-anchor" id="01-Elvis-和加法谁先结合"></span><span class="old-anchor" id="Order-of-nullable-operators-（猫王操作符的优先级-重要提示"></span><a href="#s2" class="headerlink" title="01　Elvis 和加法谁先结合"></a>01　Elvis 和加法谁先结合</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> x: <span class="built_in">Int</span>? = <span class="number">2</span></span><br><span class="line">    <span class="keyword">val</span> y: <span class="built_in">Int</span> = <span class="number">3</span></span><br><span class="line">    <span class="keyword">val</span> sum = x ?: <span class="number">0</span> + y</span><br><span class="line"></span><br><span class="line">    println(sum)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="C">
 <p>会输出什么？<small>出题人 Thomas Nield</small></p>
@@ -385,7 +386,7 @@
 </div>
 
 
-<h3 id="02-逆变的方向"><span class="old-anchor" id="Contravariance-逆变"></span><a href="#02-逆变的方向" class="headerlink" title="02　逆变的方向"></a>02　逆变的方向</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Wrapper</span>&lt;<span class="type">in T</span>&gt;</span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> instanceVariableOne: Wrapper&lt;<span class="built_in">Nothing</span>&gt; = Wrapper&lt;Any&gt;() <span class="comment">//Line A</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> instanceVariableTwo: Wrapper&lt;Any&gt; = Wrapper&lt;<span class="built_in">Nothing</span>&gt;() <span class="comment">//Line B</span></span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s3"><span class="old-anchor" id="02-逆变的方向"></span><span class="old-anchor" id="Contravariance-逆变"></span><a href="#s3" class="headerlink" title="02　逆变的方向"></a>02　逆变的方向</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Wrapper</span>&lt;<span class="type">in T</span>&gt;</span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> instanceVariableOne: Wrapper&lt;<span class="built_in">Nothing</span>&gt; = Wrapper&lt;Any&gt;() <span class="comment">//Line A</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> instanceVariableTwo: Wrapper&lt;Any&gt; = Wrapper&lt;<span class="built_in">Nothing</span>&gt;() <span class="comment">//Line B</span></span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="C">
 <p>哪一行能通过编译？<small>出题人 Nikolas Havrikov</small></p>
@@ -394,7 +395,7 @@
 </div>
 
 
-<h3 id="03-解构出来的是列表吗"><span class="old-anchor" id="Interface-delegation-and-data-classes"></span><a href="#03-解构出来的是列表吗" class="headerlink" title="03　解构出来的是列表吗"></a>03　解构出来的是列表吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Container</span>(</span><br><span class="line">    <span class="keyword">val</span> name: String,</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">val</span> items: List&lt;<span class="built_in">Int</span>&gt;</span><br><span class="line">) : List&lt;<span class="built_in">Int</span>&gt; <span class="keyword">by</span> items</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> (name, items) = Container(<span class="string">"Kotlin"</span>, listOf(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>))</span><br><span class="line">    println(<span class="string">"Hello <span class="variable">$name</span>, <span class="variable">$items</span>"</span>)</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s4"><span class="old-anchor" id="03-解构出来的是列表吗"></span><span class="old-anchor" id="Interface-delegation-and-data-classes"></span><a href="#s4" class="headerlink" title="03　解构出来的是列表吗"></a>03　解构出来的是列表吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Container</span>(</span><br><span class="line">    <span class="keyword">val</span> name: String,</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">val</span> items: List&lt;<span class="built_in">Int</span>&gt;</span><br><span class="line">) : List&lt;<span class="built_in">Int</span>&gt; <span class="keyword">by</span> items</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> (name, items) = Container(<span class="string">"Kotlin"</span>, listOf(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>))</span><br><span class="line">    println(<span class="string">"Hello <span class="variable">$name</span>, <span class="variable">$items</span>"</span>)</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="D">
 <p>会输出什么？<small>出题人 Dmitry Kandalov</small></p>
@@ -403,7 +404,7 @@
 </div>
 
 
-<h3 id="04-一串标签到底干了什么"><span class="old-anchor" id="WTF-with-labels"></span><a href="#04-一串标签到底干了什么" class="headerlink" title="04　一串标签到底干了什么"></a>04　一串标签到底干了什么</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> j = <span class="symbol">wtf@</span>{ n: <span class="built_in">Int</span> -&gt;</span><br><span class="line">        <span class="symbol">wtf@</span>(<span class="symbol">wtf@</span>n + <span class="symbol">wtf@</span><span class="number">2</span>)</span><br><span class="line">    }(<span class="number">10</span>)</span><br><span class="line">    print(j)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s5"><span class="old-anchor" id="04-一串标签到底干了什么"></span><span class="old-anchor" id="WTF-with-labels"></span><a href="#s5" class="headerlink" title="04　一串标签到底干了什么"></a>04　一串标签到底干了什么</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> j = <span class="symbol">wtf@</span>{ n: <span class="built_in">Int</span> -&gt;</span><br><span class="line">        <span class="symbol">wtf@</span>(<span class="symbol">wtf@</span>n + <span class="symbol">wtf@</span><span class="number">2</span>)</span><br><span class="line">    }(<span class="number">10</span>)</span><br><span class="line">    print(j)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="D">
 <p>会输出什么？<small>出题人 Marcin Moskala</small></p>
@@ -412,7 +413,7 @@
 </div>
 
 
-<h3 id="05-return-到底退出哪一层"><span class="old-anchor" id="Return-in-Function-literal"></span><a href="#05-return-到底退出哪一层" class="headerlink" title="05　return 到底退出哪一层"></a>05　return 到底退出哪一层</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">f1</span><span class="params">()</span></span> {</span><br><span class="line">    (<span class="number">1.</span><span class="number">.4</span>).forEach{</span><br><span class="line">        <span class="keyword">if</span> (it == <span class="number">2</span>) <span class="keyword">return</span></span><br><span class="line">        println(it)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">f2</span><span class="params">()</span></span> {</span><br><span class="line">    (<span class="number">1.</span><span class="number">.4</span>).forEach(<span class="function"><span class="title">fun</span><span class="params">(it)</span></span> {</span><br><span class="line">        <span class="keyword">if</span> (it == <span class="number">2</span>) <span class="keyword">return</span></span><br><span class="line">        println(it)</span><br><span class="line">    })</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    f1()</span><br><span class="line">    f2()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s6"><span class="old-anchor" id="05-return-到底退出哪一层"></span><span class="old-anchor" id="Return-in-Function-literal"></span><a href="#s6" class="headerlink" title="05　return 到底退出哪一层"></a>05　return 到底退出哪一层</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">f1</span><span class="params">()</span></span> {</span><br><span class="line">    (<span class="number">1.</span><span class="number">.4</span>).forEach{</span><br><span class="line">        <span class="keyword">if</span> (it == <span class="number">2</span>) <span class="keyword">return</span></span><br><span class="line">        println(it)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">f2</span><span class="params">()</span></span> {</span><br><span class="line">    (<span class="number">1.</span><span class="number">.4</span>).forEach(<span class="function"><span class="title">fun</span><span class="params">(it)</span></span> {</span><br><span class="line">        <span class="keyword">if</span> (it == <span class="number">2</span>) <span class="keyword">return</span></span><br><span class="line">        println(it)</span><br><span class="line">    })</span><br><span class="line">}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    f1()</span><br><span class="line">    f2()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="B">
 <p>会输出什么？<small>出题人 Dmitry Kandalov</small></p>
@@ -421,7 +422,7 @@
 </div>
 
 
-<h3 id="06-调用-inc-会改掉变量吗"><span class="old-anchor" id="Int-plus-plus"></span><a href="#06-调用-inc-会改掉变量吗" class="headerlink" title="06　调用 inc 会改掉变量吗"></a>06　调用 inc 会改掉变量吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">var</span> i = <span class="number">0</span></span><br><span class="line">    println(i.inc())</span><br><span class="line">    println(i.inc())</span><br><span class="line"></span><br><span class="line">    <span class="keyword">var</span> j = <span class="number">0</span></span><br><span class="line">    println(j++)</span><br><span class="line">    println(++j)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s7"><span class="old-anchor" id="06-调用-inc-会改掉变量吗"></span><span class="old-anchor" id="Int-plus-plus"></span><a href="#s7" class="headerlink" title="06　调用 inc 会改掉变量吗"></a>06　调用 inc 会改掉变量吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">var</span> i = <span class="number">0</span></span><br><span class="line">    println(i.inc())</span><br><span class="line">    println(i.inc())</span><br><span class="line"></span><br><span class="line">    <span class="keyword">var</span> j = <span class="number">0</span></span><br><span class="line">    println(j++)</span><br><span class="line">    println(++j)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="C">
 <p>会输出什么？<small>出题人 Dmitry Kandalov</small></p>
@@ -430,7 +431,7 @@
 </div>
 
 
-<h3 id="07-反引号能包住哪些函数名"><span class="old-anchor" id="Function-names"></span><a href="#07-反引号能包住哪些函数名" class="headerlink" title="07　反引号能包住哪些函数名"></a>07　反引号能包住哪些函数名</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> ``<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> ` `<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> `everything works.`<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> `1/1/ <span class="keyword">is</span> ok; 1/0 <span class="keyword">is</span> an error`<span class="params">()</span></span>{}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s8"><span class="old-anchor" id="07-反引号能包住哪些函数名"></span><span class="old-anchor" id="Function-names"></span><a href="#s8" class="headerlink" title="07　反引号能包住哪些函数名"></a>07　反引号能包住哪些函数名</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> ``<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> ` `<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> `everything works.`<span class="params">()</span></span> {}</span><br><span class="line"><span class="function"><span class="keyword">fun</span> `1/1/ <span class="keyword">is</span> ok; 1/0 <span class="keyword">is</span> an error`<span class="params">()</span></span>{}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="C">
 <p>分别看这四个声明，哪些能通过编译？<small>出题人 Marcin Moskala</small></p>
@@ -439,7 +440,7 @@
 </div>
 
 
-<h3 id="08-同名函数会调用哪一个"><span class="old-anchor" id="Receivers-wars"></span><a href="#08-同名函数会调用哪一个" class="headerlink" title="08　同名函数会调用哪一个"></a>08　同名函数会调用哪一个</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">    println(<span class="string">"Top-level rule"</span>)</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Extension receiver rule"</span>)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Test</span> {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Dispatch receiver rule"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> Foo.<span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Member extension function rule"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> Foo.<span class="title">test</span><span class="params">()</span></span> {</span><br><span class="line">        foo()</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">testFoo</span><span class="params">()</span></span> {</span><br><span class="line">        Foo().test()</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Test().testFoo()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s9"><span class="old-anchor" id="08-同名函数会调用哪一个"></span><span class="old-anchor" id="Receivers-wars"></span><a href="#s9" class="headerlink" title="08　同名函数会调用哪一个"></a>08　同名函数会调用哪一个</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">    println(<span class="string">"Top-level rule"</span>)</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Extension receiver rule"</span>)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Test</span> {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Dispatch receiver rule"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> Foo.<span class="title">foo</span><span class="params">()</span></span> {</span><br><span class="line">        println(<span class="string">"Member extension function rule"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> Foo.<span class="title">test</span><span class="params">()</span></span> {</span><br><span class="line">        foo()</span><br><span class="line">    }</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">testFoo</span><span class="params">()</span></span> {</span><br><span class="line">        Foo().test()</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Test().testFoo()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="B">
 <p>会输出什么？<small>出题人 Marcin Moskala</small></p>
@@ -448,7 +449,7 @@
 </div>
 
 
-<h3 id="09-负号和方法调用"><span class="old-anchor" id="Negative-numbers"></span><a href="#09-负号和方法调用" class="headerlink" title="09　负号和方法调用"></a>09　负号和方法调用</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    print(-<span class="number">1.</span>inc())</span><br><span class="line">    print(<span class="string">", "</span>)</span><br><span class="line">    println(<span class="number">1</span> + -(<span class="number">1</span>))</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s10"><span class="old-anchor" id="09-负号和方法调用"></span><span class="old-anchor" id="Negative-numbers"></span><a href="#s10" class="headerlink" title="09　负号和方法调用"></a>09　负号和方法调用</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    print(-<span class="number">1.</span>inc())</span><br><span class="line">    print(<span class="string">", "</span>)</span><br><span class="line">    println(<span class="number">1</span> + -(<span class="number">1</span>))</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="D">
 <p>会输出什么？<small>出题人 Dmitry Kandalov</small></p>
@@ -457,7 +458,7 @@
 </div>
 
 
-<h3 id="10-apply-里的隐式接收者"><span class="old-anchor" id="Child-apply"></span><a href="#10-apply-里的隐式接收者" class="headerlink" title="10　apply 里的隐式接收者"></a>10　apply 里的隐式接收者</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">Node</span>(<span class="keyword">val</span> name: String) {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">lookup</span><span class="params">()</span></span> = <span class="string">"lookup in: <span class="variable">$name</span>"</span></span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Example</span>: <span class="type">Node</span>(<span class="string">"container"</span>) {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">createChild</span><span class="params">(name: <span class="type">String</span>)</span></span>: Node? = Node(name)</span><br><span class="line">    <span class="keyword">val</span> child1 = createChild(<span class="string">"child1"</span>)?.apply {</span><br><span class="line">        println(<span class="string">"child1 <span class="subst">${lookup()}</span>"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">val</span> child2 = createChild(<span class="string">"child2"</span>).apply {</span><br><span class="line">        println(<span class="string">"child2 <span class="subst">${lookup()}</span>"</span>)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Example()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s11"><span class="old-anchor" id="10-apply-里的隐式接收者"></span><span class="old-anchor" id="Child-apply"></span><a href="#s11" class="headerlink" title="10　apply 里的隐式接收者"></a>10　apply 里的隐式接收者</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">Node</span>(<span class="keyword">val</span> name: String) {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">lookup</span><span class="params">()</span></span> = <span class="string">"lookup in: <span class="variable">$name</span>"</span></span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Example</span>: <span class="type">Node</span>(<span class="string">"container"</span>) {</span><br><span class="line">    <span class="function"><span class="keyword">fun</span> <span class="title">createChild</span><span class="params">(name: <span class="type">String</span>)</span></span>: Node? = Node(name)</span><br><span class="line">    <span class="keyword">val</span> child1 = createChild(<span class="string">"child1"</span>)?.apply {</span><br><span class="line">        println(<span class="string">"child1 <span class="subst">${lookup()}</span>"</span>)</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">val</span> child2 = createChild(<span class="string">"child2"</span>).apply {</span><br><span class="line">        println(<span class="string">"child2 <span class="subst">${lookup()}</span>"</span>)</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Example()</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="B">
 <p>两次 lookup 分别找到了谁？<small>出题人 Allan Caine</small></p>
@@ -466,7 +467,7 @@
 </div>
 
 
-<h3 id="11-空链表能当默认值吗"><span class="old-anchor" id="Subtypes-and-Generics-List"></span><a href="#11-空链表能当默认值吗" class="headerlink" title="11　空链表能当默认值吗"></a>11　空链表能当默认值吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title class_">LinkedList</span>&lt;<span class="type">T</span>&gt;</span><br><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Node</span>&lt;<span class="type">T</span>&gt;(</span><br><span class="line">    <span class="keyword">val</span> payload: T,</span><br><span class="line">    <span class="keyword">var</span> next: LinkedList&lt;T&gt; = EmptyList</span><br><span class="line">) : LinkedList&lt;T&gt;()</span><br><span class="line"><span class="keyword">object</span> EmptyList : LinkedList&lt;<span class="built_in">Nothing</span>&gt;()</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s12"><span class="old-anchor" id="11-空链表能当默认值吗"></span><span class="old-anchor" id="Subtypes-and-Generics-List"></span><a href="#s12" class="headerlink" title="11　空链表能当默认值吗"></a>11　空链表能当默认值吗</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title class_">LinkedList</span>&lt;<span class="type">T</span>&gt;</span><br><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Node</span>&lt;<span class="type">T</span>&gt;(</span><br><span class="line">    <span class="keyword">val</span> payload: T,</span><br><span class="line">    <span class="keyword">var</span> next: LinkedList&lt;T&gt; = EmptyList</span><br><span class="line">) : LinkedList&lt;T&gt;()</span><br><span class="line"><span class="keyword">object</span> EmptyList : LinkedList&lt;<span class="built_in">Nothing</span>&gt;()</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="D">
 <p>要让这段代码通过编译，该怎么改？<small>出题人 Anton Keks</small></p>
@@ -475,7 +476,7 @@
 </div>
 
 
-<h3 id="12-copy-之后还共享什么"><span class="old-anchor" id="Copy"></span><a href="#12-copy-之后还共享什么" class="headerlink" title="12　copy 之后还共享什么"></a>12　copy 之后还共享什么</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Container</span>(<span class="keyword">val</span> list: MutableList&lt;String&gt;)</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> list = mutableListOf(<span class="string">"one"</span>, <span class="string">"two"</span>)</span><br><span class="line">    <span class="keyword">val</span> c1 = Container(list)</span><br><span class="line">    <span class="keyword">val</span> c2 = c1.copy()</span><br><span class="line">    list += <span class="string">"oops"</span></span><br><span class="line">    println(c2.list.joinToString())</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s13"><span class="old-anchor" id="12-copy-之后还共享什么"></span><span class="old-anchor" id="Copy"></span><a href="#s13" class="headerlink" title="12　copy 之后还共享什么"></a>12　copy 之后还共享什么</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">data</span> <span class="keyword">class</span> <span class="title class_">Container</span>(<span class="keyword">val</span> list: MutableList&lt;String&gt;)</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    <span class="keyword">val</span> list = mutableListOf(<span class="string">"one"</span>, <span class="string">"two"</span>)</span><br><span class="line">    <span class="keyword">val</span> c1 = Container(list)</span><br><span class="line">    <span class="keyword">val</span> c2 = c1.copy()</span><br><span class="line">    list += <span class="string">"oops"</span></span><br><span class="line">    println(c2.list.joinToString())</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="B">
 <p>会输出什么？<small>出题人 Hiroshi Kurokawa</small></p>
@@ -484,7 +485,7 @@
 </div>
 
 
-<h3 id="13-两个-object-互相引用"><span class="old-anchor" id="Cyclic-object-construction"></span><a href="#13-两个-object-互相引用" class="headerlink" title="13　两个 object 互相引用"></a>13　两个 object 互相引用</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">A</span>(<span class="keyword">val</span> x: Any?)</span><br><span class="line"><span class="keyword">object</span> B : A(C)</span><br><span class="line"><span class="keyword">object</span> C : A(B)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    println(B.x)</span><br><span class="line">    println(C.x)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s14"><span class="old-anchor" id="13-两个-object-互相引用"></span><span class="old-anchor" id="Cyclic-object-construction"></span><a href="#s14" class="headerlink" title="13　两个 object 互相引用"></a>13　两个 object 互相引用</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">A</span>(<span class="keyword">val</span> x: Any?)</span><br><span class="line"><span class="keyword">object</span> B : A(C)</span><br><span class="line"><span class="keyword">object</span> C : A(B)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    println(B.x)</span><br><span class="line">    println(C.x)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="B">
 <p>会输出什么？</p>
@@ -493,7 +494,7 @@
 </div>
 
 
-<h3 id="14-父类构造时读到了谁的属性"><span class="old-anchor" id="Overriding-properties-that-are-used-in-a-parent"></span><a href="#14-父类构造时读到了谁的属性" class="headerlink" title="14　父类构造时读到了谁的属性"></a>14　父类构造时读到了谁的属性</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">Parent</span>(<span class="keyword">open</span> <span class="keyword">val</span> a: String) {</span><br><span class="line">    <span class="keyword">init</span> { print(a) }</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Children</span>(<span class="keyword">override</span> <span class="keyword">val</span> a: String): Parent(a)</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Children(<span class="string">"abc"</span>)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s15"><span class="old-anchor" id="14-父类构造时读到了谁的属性"></span><span class="old-anchor" id="Overriding-properties-that-are-used-in-a-parent"></span><a href="#s15" class="headerlink" title="14　父类构造时读到了谁的属性"></a>14　父类构造时读到了谁的属性</h3><figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">open</span> <span class="keyword">class</span> <span class="title class_">Parent</span>(<span class="keyword">open</span> <span class="keyword">val</span> a: String) {</span><br><span class="line">    <span class="keyword">init</span> { print(a) }</span><br><span class="line">}</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Children</span>(<span class="keyword">override</span> <span class="keyword">val</span> a: String): Parent(a)</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">(args: <span class="type">Array</span>&lt;<span class="type">String</span>&gt;)</span></span> {</span><br><span class="line">    Children(<span class="string">"abc"</span>)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <div class="puzzle" data-answer="D">
 <p>会输出什么？</p>
@@ -550,77 +551,77 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#Kotlin-puzzlers"><span class="toc-text">Kotlin puzzlers</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">Kotlin puzzlers</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#01-Elvis-%E5%92%8C%E5%8A%A0%E6%B3%95%E8%B0%81%E5%85%88%E7%BB%93%E5%90%88"><span class="toc-num">01</span> <span class="toc-text">Elvis 和加法谁先结合</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-num">01</span> <span class="toc-text">Elvis 和加法谁先结合</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#02-%E9%80%86%E5%8F%98%E7%9A%84%E6%96%B9%E5%90%91"><span class="toc-num">02</span> <span class="toc-text">逆变的方向</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-num">02</span> <span class="toc-text">逆变的方向</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#03-%E8%A7%A3%E6%9E%84%E5%87%BA%E6%9D%A5%E7%9A%84%E6%98%AF%E5%88%97%E8%A1%A8%E5%90%97"><span class="toc-num">03</span> <span class="toc-text">解构出来的是列表吗</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-num">03</span> <span class="toc-text">解构出来的是列表吗</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#04-%E4%B8%80%E4%B8%B2%E6%A0%87%E7%AD%BE%E5%88%B0%E5%BA%95%E5%B9%B2%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-num">04</span> <span class="toc-text">一串标签到底干了什么</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-num">04</span> <span class="toc-text">一串标签到底干了什么</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#05-return-%E5%88%B0%E5%BA%95%E9%80%80%E5%87%BA%E5%93%AA%E4%B8%80%E5%B1%82"><span class="toc-num">05</span> <span class="toc-text">return 到底退出哪一层</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-num">05</span> <span class="toc-text">return 到底退出哪一层</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#06-%E8%B0%83%E7%94%A8-inc-%E4%BC%9A%E6%94%B9%E6%8E%89%E5%8F%98%E9%87%8F%E5%90%97"><span class="toc-num">06</span> <span class="toc-text">调用 inc 会改掉变量吗</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-num">06</span> <span class="toc-text">调用 inc 会改掉变量吗</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#07-%E5%8F%8D%E5%BC%95%E5%8F%B7%E8%83%BD%E5%8C%85%E4%BD%8F%E5%93%AA%E4%BA%9B%E5%87%BD%E6%95%B0%E5%90%8D"><span class="toc-num">07</span> <span class="toc-text">反引号能包住哪些函数名</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-num">07</span> <span class="toc-text">反引号能包住哪些函数名</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#08-%E5%90%8C%E5%90%8D%E5%87%BD%E6%95%B0%E4%BC%9A%E8%B0%83%E7%94%A8%E5%93%AA%E4%B8%80%E4%B8%AA"><span class="toc-num">08</span> <span class="toc-text">同名函数会调用哪一个</span></a>
+      <a class="toc-link" href="#s9"><span class="toc-num">08</span> <span class="toc-text">同名函数会调用哪一个</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#09-%E8%B4%9F%E5%8F%B7%E5%92%8C%E6%96%B9%E6%B3%95%E8%B0%83%E7%94%A8"><span class="toc-num">09</span> <span class="toc-text">负号和方法调用</span></a>
+      <a class="toc-link" href="#s10"><span class="toc-num">09</span> <span class="toc-text">负号和方法调用</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#10-apply-%E9%87%8C%E7%9A%84%E9%9A%90%E5%BC%8F%E6%8E%A5%E6%94%B6%E8%80%85"><span class="toc-num">10</span> <span class="toc-text">apply 里的隐式接收者</span></a>
+      <a class="toc-link" href="#s11"><span class="toc-num">10</span> <span class="toc-text">apply 里的隐式接收者</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#11-%E7%A9%BA%E9%93%BE%E8%A1%A8%E8%83%BD%E5%BD%93%E9%BB%98%E8%AE%A4%E5%80%BC%E5%90%97"><span class="toc-num">11</span> <span class="toc-text">空链表能当默认值吗</span></a>
+      <a class="toc-link" href="#s12"><span class="toc-num">11</span> <span class="toc-text">空链表能当默认值吗</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#12-copy-%E4%B9%8B%E5%90%8E%E8%BF%98%E5%85%B1%E4%BA%AB%E4%BB%80%E4%B9%88"><span class="toc-num">12</span> <span class="toc-text">copy 之后还共享什么</span></a>
+      <a class="toc-link" href="#s13"><span class="toc-num">12</span> <span class="toc-text">copy 之后还共享什么</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#13-%E4%B8%A4%E4%B8%AA-object-%E4%BA%92%E7%9B%B8%E5%BC%95%E7%94%A8"><span class="toc-num">13</span> <span class="toc-text">两个 object 互相引用</span></a>
+      <a class="toc-link" href="#s14"><span class="toc-num">13</span> <span class="toc-text">两个 object 互相引用</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#14-%E7%88%B6%E7%B1%BB%E6%9E%84%E9%80%A0%E6%97%B6%E8%AF%BB%E5%88%B0%E4%BA%86%E8%B0%81%E7%9A%84%E5%B1%9E%E6%80%A7"><span class="toc-num">14</span> <span class="toc-text">父类构造时读到了谁的属性</span></a>
+      <a class="toc-link" href="#s15"><span class="toc-num">14</span> <span class="toc-text">父类构造时读到了谁的属性</span></a>
       
     </li>
   

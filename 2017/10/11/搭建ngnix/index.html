@@ -262,6 +262,7 @@
     <header class="post-head">
       <div class="post-actions">
         <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></button>
         <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
@@ -288,22 +289,22 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86%EF%BC%9A%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C"><span class="toc-text">第一部分：准备工作</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">第一部分：准备工作</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#Nginx-%E6%BA%90%E7%A0%81"><span class="toc-text">Nginx 源码</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">Nginx 源码</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#OpenSSL-%E7%9A%84%E8%B7%AF%E5%BE%84"><span class="toc-text">OpenSSL 的路径</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">OpenSSL 的路径</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#RTMP-%E6%A8%A1%E5%9D%97"><span class="toc-text">RTMP 模块</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">RTMP 模块</span></a>
       
     </li>
   
@@ -312,12 +313,12 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86-%E7%BC%96%E8%AF%91"><span class="toc-text">第二部分 编译</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-text">第二部分 编译</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E8%BF%99%E6%AC%A1%E9%87%8D%E6%96%B0%E7%BC%96%E8%AF%91%E8%B8%A9%E5%88%B0%E7%9A%84%E5%9D%91"><span class="toc-text">这次重新编译踩到的坑</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-text">这次重新编译踩到的坑</span></a>
       
     </li>
   
@@ -326,12 +327,12 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E7%94%A8%E6%9C%80%E5%B0%8F%E9%85%8D%E7%BD%AE%E9%AA%8C%E4%B8%80%E4%B8%8B"><span class="toc-text">用最小配置验一下</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-text">用最小配置验一下</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%BB%8E%E8%87%AA%E5%B7%B1%E7%94%B5%E8%84%91%E6%8E%A8%E5%9B%9E%E8%87%AA%E5%B7%B1%E7%94%B5%E8%84%91"><span class="toc-text">从自己电脑推回自己电脑</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-text">从自己电脑推回自己电脑</span></a>
       
     </li>
   
@@ -345,35 +346,35 @@
 </blockquote>
 <span id="more"></span>
 
-<h2 id="第一部分：准备工作"><a href="#第一部分：准备工作" class="headerlink" title="第一部分：准备工作"></a>第一部分：准备工作</h2><p>编译前需要 C 编译器、Make、PCRE 或 PCRE2、zlib 和 OpenSSL 开发文件。先准备普通用户可以写的目录，后面都在同一个终端里操作。</p>
+<h2 id="s1"><span class="old-anchor" id="第一部分：准备工作"></span><a href="#s1" class="headerlink" title="第一部分：准备工作"></a>第一部分：准备工作</h2><p>编译前需要 C 编译器、Make、PCRE 或 PCRE2、zlib 和 OpenSSL 开发文件。先准备普通用户可以写的目录，后面都在同一个终端里操作。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p <span class="string">"<span class="variable">$HOME</span>/rtmp-lab"</span></span><br><span class="line"><span class="built_in">cd</span> <span class="string">"<span class="variable">$HOME</span>/rtmp-lab"</span></span><br></pre></td></tr></tbody></table></figure>
 
 
-<h3 id="Nginx-源码"><span class="old-anchor" id="下载Nginx"></span><a href="#Nginx-源码" class="headerlink" title="Nginx 源码"></a>Nginx 源码</h3><p>从 <a href="https://nginx.org/en/download.html">Nginx 下载页</a>选择源码包，核对签名后把它放在工作目录里，下面用 <code>nginx.tar.gz</code> 指代这份压缩包。解压到单独目录，避免把版本号写死在构建命令里。</p>
+<h3 id="s2"><span class="old-anchor" id="Nginx-源码"></span><span class="old-anchor" id="下载Nginx"></span><a href="#s2" class="headerlink" title="Nginx 源码"></a>Nginx 源码</h3><p>从 <a href="https://nginx.org/en/download.html">Nginx 下载页</a>选择源码包，核对签名后把它放在工作目录里，下面用 <code>nginx.tar.gz</code> 指代这份压缩包。解压到单独目录，避免把版本号写死在构建命令里。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> nginx-src</span><br><span class="line">tar -xzf nginx.tar.gz --strip-components=1 -C nginx-src</span><br></pre></td></tr></tbody></table></figure>
 
 
-<h3 id="OpenSSL-的路径"><span class="old-anchor" id="下载OpenSSL-因为Nginx依赖于OpenSSL"></span><a href="#OpenSSL-的路径" class="headerlink" title="OpenSSL 的路径"></a>OpenSSL 的路径</h3><p>当时我改过 <code>auto/lib/openssl/conf</code>，又把自己机器上的绝对路径写了进去，换台电脑就得从头来。用系统提供的开发库时可以让构建脚本自己找。要指定一份单独的 OpenSSL，<code>--with-openssl=路径</code> 接受的是解压后的<strong>源码目录</strong>。具体选项见 <a href="https://nginx.org/en/docs/configure.html">Nginx 的 configure 说明</a>。</p>
+<h3 id="s3"><span class="old-anchor" id="OpenSSL-的路径"></span><span class="old-anchor" id="下载OpenSSL-因为Nginx依赖于OpenSSL"></span><a href="#s3" class="headerlink" title="OpenSSL 的路径"></a>OpenSSL 的路径</h3><p>当时我改过 <code>auto/lib/openssl/conf</code>，又把自己机器上的绝对路径写了进去，换台电脑就得从头来。用系统提供的开发库时可以让构建脚本自己找。要指定一份单独的 OpenSSL，<code>--with-openssl=路径</code> 接受的是解压后的<strong>源码目录</strong>。具体选项见 <a href="https://nginx.org/en/docs/configure.html">Nginx 的 configure 说明</a>。</p>
 
-<h3 id="RTMP-模块"><span class="old-anchor" id="下载Rtmp"></span><a href="#RTMP-模块" class="headerlink" title="RTMP 模块"></a>RTMP 模块</h3><p>从 <a href="https://github.com/arut/nginx-rtmp-module">nginx-rtmp-module</a> 选择与目标版本匹配的源码归档，同样放进工作目录。这里假设文件名是 <code>rtmp.tar.gz</code>，两个压缩包各自包含一层顶级目录。</p>
+<h3 id="s4"><span class="old-anchor" id="RTMP-模块"></span><span class="old-anchor" id="下载Rtmp"></span><a href="#s4" class="headerlink" title="RTMP 模块"></a>RTMP 模块</h3><p>从 <a href="https://github.com/arut/nginx-rtmp-module">nginx-rtmp-module</a> 选择与目标版本匹配的源码归档，同样放进工作目录。这里假设文件名是 <code>rtmp.tar.gz</code>，两个压缩包各自包含一层顶级目录。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> rtmp-src</span><br><span class="line">tar -xzf rtmp.tar.gz --strip-components=1 -C rtmp-src</span><br><span class="line"><span class="built_in">test</span> -f rtmp-src/config</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="第二部分-编译"><a href="#第二部分-编译" class="headerlink" title="第二部分 编译"></a>第二部分 编译</h2><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="string">"<span class="variable">$HOME</span>/rtmp-lab/nginx-src"</span></span><br><span class="line">prefix=<span class="string">"<span class="variable">$HOME</span>/rtmp-lab/local"</span></span><br><span class="line">./configure --prefix=<span class="string">"<span class="variable">$prefix</span>"</span> --add-module=<span class="string">"<span class="variable">$HOME</span>/rtmp-lab/rtmp-src"</span> &amp;&amp;</span><br><span class="line">  make &amp;&amp; make install</span><br><span class="line"><span class="string">"<span class="variable">$prefix</span>/sbin/nginx"</span> -V</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="s5"><span class="old-anchor" id="第二部分-编译"></span><a href="#s5" class="headerlink" title="第二部分 编译"></a>第二部分 编译</h2><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="string">"<span class="variable">$HOME</span>/rtmp-lab/nginx-src"</span></span><br><span class="line">prefix=<span class="string">"<span class="variable">$HOME</span>/rtmp-lab/local"</span></span><br><span class="line">./configure --prefix=<span class="string">"<span class="variable">$prefix</span>"</span> --add-module=<span class="string">"<span class="variable">$HOME</span>/rtmp-lab/rtmp-src"</span> &amp;&amp;</span><br><span class="line">  make &amp;&amp; make install</span><br><span class="line"><span class="string">"<span class="variable">$prefix</span>/sbin/nginx"</span> -V</span><br></pre></td></tr></tbody></table></figure>
 
 <p>先在 <code>-V</code> 的配置参数里找 <code>--add-module</code>，顺便确认运行的是刚编译的那个程序。电脑上如果另有一份系统安装的 Nginx，直接敲 <code>nginx</code> 很容易跑错。</p>
-<h3 id="这次重新编译踩到的坑"><a href="#这次重新编译踩到的坑" class="headerlink" title="这次重新编译踩到的坑"></a>这次重新编译踩到的坑</h3><p>这次在 macOS arm64 上复查，用的是 Nginx 1.30.9、nginx-rtmp-module 1.2.2 和 Clang 21。构建时有两件事值得单独记一下。</p>
+<h3 id="s6"><span class="old-anchor" id="这次重新编译踩到的坑"></span><a href="#s6" class="headerlink" title="这次重新编译踩到的坑"></a>这次重新编译踩到的坑</h3><p>这次在 macOS arm64 上复查，用的是 Nginx 1.30.9、nginx-rtmp-module 1.2.2 和 Clang 21。构建时有两件事值得单独记一下。</p>
 <ol>
 <li>如果编译器找不到 Homebrew 安装的 PCRE2 或 OpenSSL，需要让头文件和库目录分别出现在 <code>CPATH</code> 与 <code>LIBRARY_PATH</code> 中。装在其他路径的机器按实际位置改。</li>
 <li>这版 RTMP 模块的 <code>ngx_rtmp_handler.c</code> 有个变量 <code>nbufs</code> 赋值后没有使用。Clang 把它报成 <code>-Werror,-Wunused-but-set-variable</code>，编译直接中断。我额外给 <code>./configure</code> 加了 <code>--with-cc-opt="-Wno-error=unused-but-set-variable"</code>。这条警告仍然显示，其他错误照常处理。</li>
 </ol>
 <p>下面的配置在这组版本下通过了检查。早年的 Ubuntu 环境单独保留在开头，方便对照。</p>
-<h2 id="用最小配置验一下"><a href="#用最小配置验一下" class="headerlink" title="用最小配置验一下"></a>用最小配置验一下</h2><p>另存为 <code>$HOME/rtmp-lab/local/conf/rtmp-test.conf</code>。先只监听本机，单独测这一份配置。</p>
+<h2 id="s7"><span class="old-anchor" id="用最小配置验一下"></span><a href="#s7" class="headerlink" title="用最小配置验一下"></a>用最小配置验一下</h2><p>另存为 <code>$HOME/rtmp-lab/local/conf/rtmp-test.conf</code>。先只监听本机，单独测这一份配置。</p>
 <figure class="highlight nginx"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="attribute">worker_processes</span> <span class="number">1</span>;</span><br><span class="line"><span class="section">events</span> { <span class="attribute">worker_connections</span> <span class="number">128</span>; }</span><br><span class="line"><span class="section">rtmp</span> {</span><br><span class="line">    <span class="section">server</span> {</span><br><span class="line">        <span class="attribute">listen</span> <span class="number">127.0.0.1:1935</span>;</span><br><span class="line">        <span class="attribute">application</span> live {</span><br><span class="line">            <span class="attribute">live</span> <span class="literal">on</span>;</span><br><span class="line">            <span class="attribute">record</span> <span class="literal">off</span>;</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">"<span class="variable">$prefix</span>/sbin/nginx"</span> -t -c <span class="string">"<span class="variable">$prefix</span>/conf/rtmp-test.conf"</span></span><br></pre></td></tr></tbody></table></figure>
 
 <p><code>-t</code> 通过说明这份配置能被解析、相关文件能打开。要是运行时找不到 <code>libssl.so</code>，先查看实际链接的库和系统版本，别把之前那台机器的私有目录塞进全局搜索路径。</p>
-<h2 id="从自己电脑推回自己电脑"><a href="#从自己电脑推回自己电脑" class="headerlink" title="从自己电脑推回自己电脑"></a>从自己电脑推回自己电脑</h2><p>只监听 <code>127.0.0.1</code>，开三个终端。第一个终端沿用前面的 <code>prefix</code>，在前台启动，测试完按 Ctrl+C 停止。</p>
+<h2 id="s8"><span class="old-anchor" id="从自己电脑推回自己电脑"></span><a href="#s8" class="headerlink" title="从自己电脑推回自己电脑"></a>从自己电脑推回自己电脑</h2><p>只监听 <code>127.0.0.1</code>，开三个终端。第一个终端沿用前面的 <code>prefix</code>，在前台启动，测试完按 Ctrl+C 停止。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">"<span class="variable">$prefix</span>/sbin/nginx"</span> -c <span class="string">"<span class="variable">$prefix</span>/conf/rtmp-test.conf"</span> -g <span class="string">'daemon off; master_process off;'</span></span><br></pre></td></tr></tbody></table></figure>
 
 <p>第二个终端用 FFmpeg 合成 12 秒测试画面。这里的 <code>live</code> 要和配置里的应用名一致，<code>shark</code> 是这次起的流名。</p>
@@ -427,22 +428,22 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86%EF%BC%9A%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C"><span class="toc-text">第一部分：准备工作</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">第一部分：准备工作</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#Nginx-%E6%BA%90%E7%A0%81"><span class="toc-text">Nginx 源码</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">Nginx 源码</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#OpenSSL-%E7%9A%84%E8%B7%AF%E5%BE%84"><span class="toc-text">OpenSSL 的路径</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">OpenSSL 的路径</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#RTMP-%E6%A8%A1%E5%9D%97"><span class="toc-text">RTMP 模块</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">RTMP 模块</span></a>
       
     </li>
   
@@ -451,12 +452,12 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86-%E7%BC%96%E8%AF%91"><span class="toc-text">第二部分 编译</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-text">第二部分 编译</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E8%BF%99%E6%AC%A1%E9%87%8D%E6%96%B0%E7%BC%96%E8%AF%91%E8%B8%A9%E5%88%B0%E7%9A%84%E5%9D%91"><span class="toc-text">这次重新编译踩到的坑</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-text">这次重新编译踩到的坑</span></a>
       
     </li>
   
@@ -465,12 +466,12 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E7%94%A8%E6%9C%80%E5%B0%8F%E9%85%8D%E7%BD%AE%E9%AA%8C%E4%B8%80%E4%B8%8B"><span class="toc-text">用最小配置验一下</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-text">用最小配置验一下</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%BB%8E%E8%87%AA%E5%B7%B1%E7%94%B5%E8%84%91%E6%8E%A8%E5%9B%9E%E8%87%AA%E5%B7%B1%E7%94%B5%E8%84%91"><span class="toc-text">从自己电脑推回自己电脑</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-text">从自己电脑推回自己电脑</span></a>
       
     </li>
   

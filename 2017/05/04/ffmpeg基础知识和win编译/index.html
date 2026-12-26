@@ -262,6 +262,7 @@
     <header class="post-head">
       <div class="post-actions">
         <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></button>
         <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
@@ -288,37 +289,37 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%85%88%E8%AE%A4%E4%B8%80%E4%B8%8B%E5%B7%A5%E5%85%B7"><span class="toc-text">先认一下工具</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">先认一下工具</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%9B%86"><span class="toc-text">常用命令集</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">常用命令集</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E7%9C%8B%E6%B8%85%E6%96%87%E4%BB%B6%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88"><span class="toc-text">看清文件里有什么</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">看清文件里有什么</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%8D%A2%E9%85%8D%E9%9F%B3%EF%BC%8C%E7%94%BB%E9%9D%A2%E4%B8%8D%E5%8A%A8"><span class="toc-text">换配音，画面不动</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">换配音，画面不动</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%8F%90%E5%8F%96%E5%A3%B0%E9%9F%B3%EF%BC%8C%E9%A1%BA%E4%BE%BF%E5%88%86%E6%B8%85%E5%A4%8D%E5%88%B6%E5%92%8C%E8%BD%AC%E7%A0%81"><span class="toc-text">提取声音，顺便分清复制和转码</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-text">提取声音，顺便分清复制和转码</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%8B%86%E6%88%90%E5%9B%BE%E7%89%87%EF%BC%8C%E5%86%8D%E6%8B%BC%E5%9B%9E%E5%8E%BB"><span class="toc-text">拆成图片，再拼回去</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-text">拆成图片，再拼回去</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E8%BE%93%E5%87%BA%E4%B8%80%E4%B8%AA%E5%B0%8F%E9%A2%84%E8%A7%88"><span class="toc-text">输出一个小预览</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-text">输出一个小预览</span></a>
       
     </li>
   
@@ -327,7 +328,7 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%9C%A8-Windows-%E4%B8%8B%E7%BB%99-Android-%E7%BC%96%E8%AF%91-FFmpeg-3-3"><span class="toc-text">在 Windows 下给 Android 编译 FFmpeg 3.3</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-text">在 Windows 下给 Android 编译 FFmpeg 3.3</span></a>
       
     </li>
   
@@ -339,7 +340,7 @@
 <p>这篇拿一段带声音的视频 <code>input.mp4</code> 和一段配音 <code>voice.wav</code> 来试。最后留着当年在 Windows 上给 Android 编译 FFmpeg 3.3 的笔记。</p>
 <span id="more"></span>
 
-<h2 id="先认一下工具"><a href="#先认一下工具" class="headerlink" title="先认一下工具"></a>先认一下工具</h2><p><a href="https://ffmpeg.org/download.html">官方下载页</a>有源码和 Windows 构建链接。只用命令行时，先确认 <code>ffmpeg</code> 和 <code>ffprobe</code> 能运行。动态链接的版本还要带上配套 DLL。写程序调用库时，才需要对应的头文件和链接库。</p>
+<h2 id="s1"><span class="old-anchor" id="先认一下工具"></span><a href="#s1" class="headerlink" title="先认一下工具"></a>先认一下工具</h2><p><a href="https://ffmpeg.org/download.html">官方下载页</a>有源码和 Windows 构建链接。只用命令行时，先确认 <code>ffmpeg</code> 和 <code>ffprobe</code> 能运行。动态链接的版本还要带上配套 DLL。写程序调用库时，才需要对应的头文件和链接库。</p>
 <table>
 <thead>
 <tr>
@@ -380,27 +381,27 @@
 <td>滤镜处理 / 输入输出设备</td>
 </tr>
 </tbody></table>
-<h2 id="常用命令集"><a href="#常用命令集" class="headerlink" title="常用命令集"></a>常用命令集</h2><h3 id="看清文件里有什么"><a href="#看清文件里有什么" class="headerlink" title="看清文件里有什么"></a>看清文件里有什么</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffprobe -v error -show_entries stream=index,codec_type,codec_name,width,height -of json input.mp4</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="s2"><span class="old-anchor" id="常用命令集"></span><a href="#s2" class="headerlink" title="常用命令集"></a>常用命令集</h2><h3 id="s3"><span class="old-anchor" id="看清文件里有什么"></span><a href="#s3" class="headerlink" title="看清文件里有什么"></a>看清文件里有什么</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffprobe -v error -show_entries stream=index,codec_type,codec_name,width,height -of json input.mp4</span><br></pre></td></tr></tbody></table></figure>
 
 <p>先找到视频流和音频流。<code>0:v:0</code> 表示第一个输入的第一条视频流，<code>1:a:0</code> 表示第二个输入的第一条音频流。编号从 0 开始。</p>
-<h3 id="换配音，画面不动"><a href="#换配音，画面不动" class="headerlink" title="换配音，画面不动"></a>换配音，画面不动</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -i voice.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -shortest dubbed.mp4</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s4"><span class="old-anchor" id="换配音，画面不动"></span><a href="#s4" class="headerlink" title="换配音，画面不动"></a>换配音，画面不动</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -i voice.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -shortest dubbed.mp4</span><br></pre></td></tr></tbody></table></figure>
 
 <p>这里最容易漏的是 <code>-map</code>。原视频自带音轨，自动选流未必挑到新配音。<code>-c:v copy</code> 直接复制压缩后的视频流，前提是目标容器能容纳这种编码。<code>-shortest</code> 遇到较短的一路结束就收尾，配音短时画面也会被截短。</p>
-<h3 id="提取声音，顺便分清复制和转码"><a href="#提取声音，顺便分清复制和转码" class="headerlink" title="提取声音，顺便分清复制和转码"></a>提取声音，顺便分清复制和转码</h3><p>已知源音轨为 AAC，想保留原来的编码，可以直接放进 M4A。</p>
+<h3 id="s5"><span class="old-anchor" id="提取声音，顺便分清复制和转码"></span><a href="#s5" class="headerlink" title="提取声音，顺便分清复制和转码"></a>提取声音，顺便分清复制和转码</h3><p>已知源音轨为 AAC，想保留原来的编码，可以直接放进 M4A。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -map 0:a:0 -c:a copy sound.m4a</span><br></pre></td></tr></tbody></table></figure>
 
 <p>如果播放器只认 MP3，那就转一次。注意 <code>-ar 44100</code> 中间的空格，<code>192k</code> 里那个 k 也别丢。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -map 0:a:0 -ar 44100 -ac 2 -c:a libmp3lame -b:a 192k sound.mp3</span><br><span class="line">ffmpeg -i voice.wav -c:a libmp3lame -b:a 192k voice.mp3</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="拆成图片，再拼回去"><a href="#拆成图片，再拼回去" class="headerlink" title="拆成图片，再拼回去"></a>拆成图片，再拼回去</h3><p>在空目录里试，避免旧的连续编号图片混进来。按原帧率 24 fps 的一分钟视频算，光图片就有 1,440 张。</p>
+<h3 id="s6"><span class="old-anchor" id="拆成图片，再拼回去"></span><a href="#s6" class="headerlink" title="拆成图片，再拼回去"></a>拆成图片，再拼回去</h3><p>在空目录里试，避免旧的连续编号图片混进来。按原帧率 24 fps 的一分钟视频算，光图片就有 1,440 张。</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -map 0:v:0 -vsync 0 frame-%04d.png</span><br><span class="line">ffmpeg -framerate 24 -i frame-%04d.png -c:v libx264 -pix_fmt yuv420p frames.mp4</span><br></pre></td></tr></tbody></table></figure>
 
 <p>这里用 FFmpeg 4.4 的 <code>-vsync 0</code>。新版本支持按输出流设置 <code>-fps_mode passthrough</code>。图片序列没带走原音频，也没保存每一帧的时间戳，按固定帧率拼接可变帧率素材时要特别留意时长。</p>
-<h3 id="输出一个小预览"><a href="#输出一个小预览" class="headerlink" title="输出一个小预览"></a>输出一个小预览</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -vf <span class="string">"scale=240:-2"</span> -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac preview.mp4</span><br><span class="line">ffmpeg -i input.mp4 -t 3 -vf <span class="string">"fps=10,scale=240:-1"</span> preview.gif</span><br></pre></td></tr></tbody></table></figure>
+<h3 id="s7"><span class="old-anchor" id="输出一个小预览"></span><a href="#s7" class="headerlink" title="输出一个小预览"></a>输出一个小预览</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ffmpeg -i input.mp4 -vf <span class="string">"scale=240:-2"</span> -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac preview.mp4</span><br><span class="line">ffmpeg -i input.mp4 -t 3 -vf <span class="string">"fps=10,scale=240:-1"</span> preview.gif</span><br></pre></td></tr></tbody></table></figure>
 
 <p><code>-2</code> 让缩放后的高度按比例取到 2 的倍数。上面的命令依赖相应的编码器，例如 <code>libx264</code> 和 <code>libmp3lame</code>。我用合成的一秒素材在 macOS 的 FFmpeg 4.4 上核对，换构建时可以先查 <code>ffmpeg -encoders</code>。</p>
 
-<h2 id="在-Windows-下给-Android-编译-FFmpeg-3-3"><span class="old-anchor" id="win下编译ffmpeg3-3"></span><a href="#在-Windows-下给-Android-编译-FFmpeg-3-3" class="headerlink" title="在 Windows 下给 Android 编译 FFmpeg 3.3"></a>在 Windows 下给 Android 编译 FFmpeg 3.3</h2><p>这是 2017 年那次交叉编译的记录。目标是 Android 的 ARM 共享库，电脑上的命令行工具是另一回事。那会儿用 MinGW、Yasm 和带 GCC 4.9 的 NDK，目标 API 24。</p>
+<h2 id="s8"><span class="old-anchor" id="在-Windows-下给-Android-编译-FFmpeg-3-3"></span><span class="old-anchor" id="win下编译ffmpeg3-3"></span><a href="#s8" class="headerlink" title="在 Windows 下给 Android 编译 FFmpeg 3.3"></a>在 Windows 下给 Android 编译 FFmpeg 3.3</h2><p>这是 2017 年那次交叉编译的记录。目标是 Android 的 ARM 共享库，电脑上的命令行工具是另一回事。那会儿用 MinGW、Yasm 和带 GCC 4.9 的 NDK，目标 API 24。</p>
 <p>当时为了让打包工具认出 <code>.so</code> 文件，动了 <code>configure</code> 里生成动态库名称的几行，把版本号移到了扩展名前面。在旧环境翻脚本时，可以用下面这几处定位。</p>
 <figure class="highlight makefile"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">SLIBNAME_WITH_MAJOR='<span class="variable">$(SLIBPREF)</span><span class="variable">$(FULLNAME)</span>-<span class="variable">$(LIBMAJOR)</span><span class="variable">$(SLIBSUF)</span>'</span><br><span class="line">SLIB_INSTALL_NAME='<span class="variable">$(SLIBNAME_WITH_MAJOR)</span>'</span><br><span class="line">SLIB_INSTALL_LINKS='<span class="variable">$(SLIBNAME)</span>'</span><br></pre></td></tr></tbody></table></figure>
 
@@ -453,37 +454,37 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%85%88%E8%AE%A4%E4%B8%80%E4%B8%8B%E5%B7%A5%E5%85%B7"><span class="toc-text">先认一下工具</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">先认一下工具</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%9B%86"><span class="toc-text">常用命令集</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">常用命令集</span></a>
       
 <ol class="toc-child" style="--depth:1">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E7%9C%8B%E6%B8%85%E6%96%87%E4%BB%B6%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88"><span class="toc-text">看清文件里有什么</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">看清文件里有什么</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%8D%A2%E9%85%8D%E9%9F%B3%EF%BC%8C%E7%94%BB%E9%9D%A2%E4%B8%8D%E5%8A%A8"><span class="toc-text">换配音，画面不动</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">换配音，画面不动</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%8F%90%E5%8F%96%E5%A3%B0%E9%9F%B3%EF%BC%8C%E9%A1%BA%E4%BE%BF%E5%88%86%E6%B8%85%E5%A4%8D%E5%88%B6%E5%92%8C%E8%BD%AC%E7%A0%81"><span class="toc-text">提取声音，顺便分清复制和转码</span></a>
+      <a class="toc-link" href="#s5"><span class="toc-text">提取声音，顺便分清复制和转码</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%8B%86%E6%88%90%E5%9B%BE%E7%89%87%EF%BC%8C%E5%86%8D%E6%8B%BC%E5%9B%9E%E5%8E%BB"><span class="toc-text">拆成图片，再拼回去</span></a>
+      <a class="toc-link" href="#s6"><span class="toc-text">拆成图片，再拼回去</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E8%BE%93%E5%87%BA%E4%B8%80%E4%B8%AA%E5%B0%8F%E9%A2%84%E8%A7%88"><span class="toc-text">输出一个小预览</span></a>
+      <a class="toc-link" href="#s7"><span class="toc-text">输出一个小预览</span></a>
       
     </li>
   
@@ -492,7 +493,7 @@
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%9C%A8-Windows-%E4%B8%8B%E7%BB%99-Android-%E7%BC%96%E8%AF%91-FFmpeg-3-3"><span class="toc-text">在 Windows 下给 Android 编译 FFmpeg 3.3</span></a>
+      <a class="toc-link" href="#s8"><span class="toc-text">在 Windows 下给 Android 编译 FFmpeg 3.3</span></a>
       
     </li>
   

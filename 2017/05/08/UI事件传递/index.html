@@ -262,6 +262,7 @@
     <header class="post-head">
       <div class="post-actions">
         <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></button>
         <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
@@ -288,22 +289,22 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%80%E4%BA%9B%E4%BA%8B%E4%BB%B6%E4%BC%A0%E9%80%92%E6%9C%BA%E5%88%B6%E7%9A%84%E7%BB%93%E8%AE%BA"><span class="toc-text">一些事件传递机制的结论</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">一些事件传递机制的结论</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%89%8B%E6%8C%87%E6%B2%A1%E5%8A%A8%EF%BC%8C%E7%82%B9%E4%BA%86%E4%B8%80%E4%B8%8B"><span class="toc-text">手指没动，点了一下</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">手指没动，点了一下</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%8C%89%E4%B8%8B%E4%B9%8B%E5%90%8E%EF%BC%8C%E6%89%8B%E6%8C%87%E6%BB%91%E8%B5%B0%E4%BA%86"><span class="toc-text">按下之后，手指滑走了</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">按下之后，手指滑走了</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E8%AE%A9%E5%AD%90-View-%E5%85%88%E5%86%B3%E5%AE%9A"><span class="toc-text">让子 View 先决定</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">让子 View 先决定</span></a>
       
     </li>
   
@@ -314,7 +315,7 @@
     <div class="prose"><p>明明按到了按钮，松手时却没收到 <code>onClick</code>，是哪一层把事件拿走了？我一般先找两条日志，按下时谁接住了 <code>DOWN</code>，后来有没有人收到了 <code>CANCEL</code>。</p>
 <span id="more"></span>
 
-<h2 id="一些事件传递机制的结论"><a href="#一些事件传递机制的结论" class="headerlink" title="一些事件传递机制的结论"></a>一些事件传递机制的结论</h2><p>先把问题缩小。只有一根手指，外面是能滚动的 <code>ViewGroup</code>，里面是一个能点的按钮。一次普通触摸从 <code>ACTION_DOWN</code> 开始，中间可能有多个 <code>ACTION_MOVE</code>，以 <code>ACTION_UP</code> 或 <code>ACTION_CANCEL</code> 结束。</p>
+<h2 id="s1"><span class="old-anchor" id="一些事件传递机制的结论"></span><a href="#s1" class="headerlink" title="一些事件传递机制的结论"></a>一些事件传递机制的结论</h2><p>先把问题缩小。只有一根手指，外面是能滚动的 <code>ViewGroup</code>，里面是一个能点的按钮。一次普通触摸从 <code>ACTION_DOWN</code> 开始，中间可能有多个 <code>ACTION_MOVE</code>，以 <code>ACTION_UP</code> 或 <code>ACTION_CANCEL</code> 结束。</p>
 <table>
 <thead>
 <tr>
@@ -340,17 +341,17 @@
 </tr>
 </tbody></table>
 <p>拦截和消耗是两次判断。父容器拦下来，自己还要有处理手势的逻辑。</p>
-<h2 id="手指没动，点了一下"><a href="#手指没动，点了一下" class="headerlink" title="手指没动，点了一下"></a>手指没动，点了一下</h2><ol>
+<h2 id="s2"><span class="old-anchor" id="手指没动，点了一下"></span><a href="#s2" class="headerlink" title="手指没动，点了一下"></a>手指没动，点了一下</h2><ol>
 <li>父容器先收到 <code>DOWN</code>，暂时放行。它按触点和子 View 的分发顺序寻找目标。</li>
 <li>按钮的 <code>dispatchTouchEvent</code> 返回 <code>true</code>，父容器把它记为这次手势的目标。如果它返回 <code>false</code>，父容器还有机会试别的子 View，最后才轮到自己。</li>
 <li>如果父容器一直放行，按钮收到 <code>UP</code>。按钮处于可用状态、按压仍有效、长按等逻辑也没有吃掉这次点击时，才有机会走到 <code>performClick()</code>。</li>
 </ol>
 <p>还有个容易漏的地方。给启用的 View 装了 <code>OnTouchListener</code>，监听器返回 <code>true</code> 时，这一轮默认的 <code>onTouchEvent</code> 就不会再执行。排查「回调没进来」时，可以顺手检查一下监听器的返回值。</p>
-<h2 id="按下之后，手指滑走了"><a href="#按下之后，手指滑走了" class="headerlink" title="按下之后，手指滑走了"></a>按下之后，手指滑走了</h2><p>父容器发现位移超过滑动阈值，决定在一次 <code>MOVE</code> 里拦截。原来接住 <code>DOWN</code> 的按钮会收到 <code>ACTION_CANCEL</code>，该把按下效果清掉了。后续事件由父容器处理，按钮等不到这一轮的 <code>UP</code>。</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">轻点时，按钮收到    DOWN → UP</span><br><span class="line">滑动时，按钮收到    DOWN → MOVE → CANCEL</span><br></pre></td></tr></table></figure>
+<h2 id="s3"><span class="old-anchor" id="按下之后，手指滑走了"></span><a href="#s3" class="headerlink" title="按下之后，手指滑走了"></a>按下之后，手指滑走了</h2><p>父容器发现位移超过滑动阈值，决定在一次 <code>MOVE</code> 里拦截。原来接住 <code>DOWN</code> 的按钮会收到 <code>ACTION_CANCEL</code>，该把按下效果清掉了。后续事件由父容器处理，按钮等不到这一轮的 <code>UP</code>。</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">轻点时，按钮收到    DOWN → UP</span><br><span class="line">滑动时，按钮收到    DOWN → MOVE → CANCEL</span><br></pre></td></tr></tbody></table></figure>
 
 <p>只盯着 <code>UP</code> 打日志，很容易以为事件丢了。自定义 View 里，如果在 <code>DOWN</code> 开了计时器、变了颜色，记得在取消分支里也收拾干净。<code>MOVE</code> 返回 <code>false</code> 也不会自动把这次手势重新分给另一个子 View。</p>
-<h2 id="让子-View-先决定"><a href="#让子-View-先决定" class="headerlink" title="让子 View 先决定"></a>让子 View 先决定</h2><p>子 View 可以用 <code>requestDisallowInterceptTouchEvent(true)</code> 请求祖先暂时别拦截。等它滑到边界，再传 <code>false</code>，让父容器在后续事件里重新判断。下一轮 <code>DOWN</code> 会开始新一轮分发。</p>
+<h2 id="s4"><span class="old-anchor" id="让子-View-先决定"></span><a href="#s4" class="headerlink" title="让子 View 先决定"></a>让子 View 先决定</h2><p>子 View 可以用 <code>requestDisallowInterceptTouchEvent(true)</code> 请求祖先暂时别拦截。等它滑到边界，再传 <code>false</code>，让父容器在后续事件里重新判断。下一轮 <code>DOWN</code> 会开始新一轮分发。</p>
 <p>这个坑我在<a href="/2017/06/14/%E6%BB%91%E5%8A%A8%E5%86%B2%E7%AA%81%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E5%BC%8F/">滑动冲突的解决方式</a>里单独写了一个例子。想把时序弄清楚，也可以对照 Android 的 <a href="https://developer.android.com/training/gestures/viewgroup">ViewGroup 触摸事件指南</a>。</p>
 </div>
     
@@ -396,22 +397,22 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%80%E4%BA%9B%E4%BA%8B%E4%BB%B6%E4%BC%A0%E9%80%92%E6%9C%BA%E5%88%B6%E7%9A%84%E7%BB%93%E8%AE%BA"><span class="toc-text">一些事件传递机制的结论</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">一些事件传递机制的结论</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%89%8B%E6%8C%87%E6%B2%A1%E5%8A%A8%EF%BC%8C%E7%82%B9%E4%BA%86%E4%B8%80%E4%B8%8B"><span class="toc-text">手指没动，点了一下</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">手指没动，点了一下</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E6%8C%89%E4%B8%8B%E4%B9%8B%E5%90%8E%EF%BC%8C%E6%89%8B%E6%8C%87%E6%BB%91%E8%B5%B0%E4%BA%86"><span class="toc-text">按下之后，手指滑走了</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">按下之后，手指滑走了</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E8%AE%A9%E5%AD%90-View-%E5%85%88%E5%86%B3%E5%AE%9A"><span class="toc-text">让子 View 先决定</span></a>
+      <a class="toc-link" href="#s4"><span class="toc-text">让子 View 先决定</span></a>
       
     </li>
   

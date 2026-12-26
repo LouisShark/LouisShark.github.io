@@ -262,6 +262,7 @@
     <header class="post-head">
       <div class="post-actions">
         <a class="see-more" href="/archives/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 文章归档</a>
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></button>
         <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
       </div>
       
@@ -288,17 +289,17 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E4%B8%9C%E8%A5%BF%E8%A6%81%E7%95%99%E7%BB%99%E7%A8%8B%E5%BA%8F%E5%A1%AB"><span class="toc-text">哪些东西要留给程序填</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">哪些东西要留给程序填</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AA%E6%9C%89%E4%B8%89%E4%B8%AA%E7%A9%BA%E6%A0%BC"><span class="toc-text">为什么只有三个空格</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">为什么只有三个空格</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#getQuantityString-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E4%BC%A0%E4%B8%A4%E6%AC%A1%E6%95%B0%E9%87%8F"><span class="toc-text">getQuantityString 为什么要传两次数量</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">getQuantityString 为什么要传两次数量</span></a>
       
     </li>
   
@@ -309,26 +310,26 @@
     <div class="prose"><p>最近翻 Android 文档，撞上了 <code>%2$8s</code>。看了半天，我决定干脆把它打印出来，数数前面到底有几个空格。</p>
 <span id="more"></span>
 
-<h2 id="哪些东西要留给程序填"><a href="#哪些东西要留给程序填" class="headerlink" title="哪些东西要留给程序填"></a>哪些东西要留给程序填</h2><p>做本地化时，一句话里可能夹着变量、产品名或一小段代码。译者要能挪动它，又不能把里面的占位符改坏。可以在 <code>res/values/strings.xml</code> 中用 <code>xliff:g</code> 给它标上含义和示例。</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">resources</span> <span class="attr">xmlns:xliff</span>=<span class="string">&quot;urn:oasis:names:tc:xliff:document:1.2&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">string</span> <span class="attr">name</span>=<span class="string">&quot;countdown&quot;</span>&gt;</span><span class="tag">&lt;<span class="name">xliff:g</span> <span class="attr">id</span>=<span class="string">&quot;time&quot;</span> <span class="attr">example</span>=<span class="string">&quot;5 days&quot;</span>&gt;</span>%2$8s<span class="tag">&lt;/<span class="name">xliff:g</span>&gt;</span> until holiday<span class="tag">&lt;/<span class="name">string</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">resources</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<h2 id="s1"><span class="old-anchor" id="哪些东西要留给程序填"></span><a href="#s1" class="headerlink" title="哪些东西要留给程序填"></a>哪些东西要留给程序填</h2><p>做本地化时，一句话里可能夹着变量、产品名或一小段代码。译者要能挪动它，又不能把里面的占位符改坏。可以在 <code>res/values/strings.xml</code> 中用 <code>xliff:g</code> 给它标上含义和示例。</p>
+<figure class="highlight xml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">resources</span> <span class="attr">xmlns:xliff</span>=<span class="string">"urn:oasis:names:tc:xliff:document:1.2"</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">string</span> <span class="attr">name</span>=<span class="string">"countdown"</span>&gt;</span><span class="tag">&lt;<span class="name">xliff:g</span> <span class="attr">id</span>=<span class="string">"time"</span> <span class="attr">example</span>=<span class="string">"5 days"</span>&gt;</span>%2$8s<span class="tag">&lt;/<span class="name">xliff:g</span>&gt;</span> until holiday<span class="tag">&lt;/<span class="name">string</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">resources</span>&gt;</span></span><br></pre></td></tr></tbody></table></figure>
 
 <p><code>id</code> 告诉译者这段代表什么，<code>example</code> 给出一份样例。实际显示的值来自运行时的格式化参数。在 Activity 里试试这句 Kotlin，我故意给了两个名字，好看清到底取了哪一个。</p>
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> text = getString(R.string.countdown, <span class="string">&quot;shark&quot;</span>, <span class="string">&quot;louis&quot;</span>)</span><br><span class="line">tv.text = <span class="string">&quot;[<span class="variable">$text</span>]&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> text = getString(R.string.countdown, <span class="string">"shark"</span>, <span class="string">"louis"</span>)</span><br><span class="line">tv.text = <span class="string">"[<span class="variable">$text</span>]"</span></span><br></pre></td></tr></tbody></table></figure>
 
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[   louis until holiday]</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[   louis until holiday]</span><br></pre></td></tr></tbody></table></figure>
 
-<h2 id="为什么只有三个空格"><a href="#为什么只有三个空格" class="headerlink" title="为什么只有三个空格"></a>为什么只有三个空格</h2><ul>
+<h2 id="s2"><span class="old-anchor" id="为什么只有三个空格"></span><a href="#s2" class="headerlink" title="为什么只有三个空格"></a>为什么只有三个空格</h2><ul>
 <li><code>2$</code> 取资源 ID 后面的第二个格式化参数，也就是 <code>louis</code>。</li>
 <li><code>8</code> 是最小字段宽度。五个字母已经占了五位，所以左边只补三格。换成更长的单词也不会被截断。</li>
 <li><code>s</code> 表示字符串。换成 <code>%1$04d</code>，整数 7 会变成 <code>0007</code>。浮点数保留两位小数则写 <code>%1$.2f</code>，小数分隔符取决于语言环境。</li>
 </ul>
 <p>真写倒计时时只传一个值，用 <code>%1$s</code> 就行。这里挑第二个，只是为了看清参数序号。</p>
-<h2 id="getQuantityString-为什么要传两次数量"><a href="#getQuantityString-为什么要传两次数量" class="headerlink" title="getQuantityString 为什么要传两次数量"></a>getQuantityString 为什么要传两次数量</h2><p>再试试单复数。把下面这段放进同一个 <code>resources</code> 元素，先用英语环境。</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">plurals</span> <span class="attr">name</span>=<span class="string">&quot;days_left&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">item</span> <span class="attr">quantity</span>=<span class="string">&quot;one&quot;</span>&gt;</span>%1$d day left<span class="tag">&lt;/<span class="name">item</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">item</span> <span class="attr">quantity</span>=<span class="string">&quot;other&quot;</span>&gt;</span>%1$d days left<span class="tag">&lt;/<span class="name">item</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">plurals</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<h2 id="s3"><span class="old-anchor" id="getQuantityString-为什么要传两次数量"></span><a href="#s3" class="headerlink" title="getQuantityString 为什么要传两次数量"></a>getQuantityString 为什么要传两次数量</h2><p>再试试单复数。把下面这段放进同一个 <code>resources</code> 元素，先用英语环境。</p>
+<figure class="highlight xml"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">plurals</span> <span class="attr">name</span>=<span class="string">"days_left"</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">item</span> <span class="attr">quantity</span>=<span class="string">"one"</span>&gt;</span>%1$d day left<span class="tag">&lt;/<span class="name">item</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">item</span> <span class="attr">quantity</span>=<span class="string">"other"</span>&gt;</span>%1$d days left<span class="tag">&lt;/<span class="name">item</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">plurals</span>&gt;</span></span><br></pre></td></tr></tbody></table></figure>
 
-<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (count <span class="keyword">in</span> listOf(<span class="number">0</span>, <span class="number">1</span>, <span class="number">3</span>)) &#123;</span><br><span class="line">    <span class="keyword">val</span> line = resources.getQuantityString(R.plurals.days_left, count, count)</span><br><span class="line">    tv.append(line + <span class="string">&quot;\n&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight kotlin"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (count <span class="keyword">in</span> listOf(<span class="number">0</span>, <span class="number">1</span>, <span class="number">3</span>)) {</span><br><span class="line">    <span class="keyword">val</span> line = resources.getQuantityString(R.plurals.days_left, count, count)</span><br><span class="line">    tv.append(line + <span class="string">"\n"</span>)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">0 days left</span><br><span class="line">1 day left</span><br><span class="line">3 days left</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">0 days left</span><br><span class="line">1 day left</span><br><span class="line">3 days left</span><br></pre></td></tr></tbody></table></figure>
 
 <p>第一个 <code>count</code> 用来<strong>按当前语言的规则挑一句话</strong>，第二个才拿去填 <code>%1$d</code>。如果选中的句子里没有占位符，就没有要填的数。</p>
 <p><code>zero</code>、<code>one</code>、<code>two</code>、<code>few</code>、<code>many</code>、<code>other</code> 都是语法类别。英语里的 0 通常落到 <code>other</code>，即使写了一条 <code>zero</code>，也不能靠它显示「今天就放假」。这种特殊文案得自己判断。</p>
@@ -377,17 +378,17 @@
 <ol class="toc" style="--depth:0">
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E4%B8%9C%E8%A5%BF%E8%A6%81%E7%95%99%E7%BB%99%E7%A8%8B%E5%BA%8F%E5%A1%AB"><span class="toc-text">哪些东西要留给程序填</span></a>
+      <a class="toc-link" href="#s1"><span class="toc-text">哪些东西要留给程序填</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AA%E6%9C%89%E4%B8%89%E4%B8%AA%E7%A9%BA%E6%A0%BC"><span class="toc-text">为什么只有三个空格</span></a>
+      <a class="toc-link" href="#s2"><span class="toc-text">为什么只有三个空格</span></a>
       
     </li>
   
     <li class="toc-item">
-      <a class="toc-link" href="#getQuantityString-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E4%BC%A0%E4%B8%A4%E6%AC%A1%E6%95%B0%E9%87%8F"><span class="toc-text">getQuantityString 为什么要传两次数量</span></a>
+      <a class="toc-link" href="#s3"><span class="toc-text">getQuantityString 为什么要传两次数量</span></a>
       
     </li>
   

@@ -28,6 +28,7 @@
   let insetTop = 0;
   const tools = document.querySelector('.reading-tools');
   const enter = document.querySelector('.reading-enter');
+  const copyPage = document.querySelector('.copy-page');
   const exit = tools.querySelector('.reading-exit');
   const modeSwitch = options.querySelector('.reading-switch');
   const theme = document.querySelector('.switch-mode');
@@ -45,6 +46,40 @@
   shortcut.append(enter.querySelector('.icon-book').cloneNode(true));
   trigger.before(dock);
   dock.append(shortcut, trigger, options);
+
+  // The static links still navigate without scripts. Enhance only article sections.
+  function permalink(button, hash) {
+    let timer;
+    button.addEventListener('click', async () => {
+      const local = location.protocol === 'file:';
+      const url = (local ? canonical : location.origin + location.pathname) + hash;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        window.prompt('请手动复制链接', url);
+        return;
+      }
+      clearTimeout(timer);
+      button.classList.add('copied');
+      button.setAttribute('aria-label', '链接已复制');
+      timer = setTimeout(() => {
+        button.classList.remove('copied');
+        button.setAttribute('aria-label', button.title);
+      }, 1500);
+      if (!local && location.href !== url) history.replaceState(history.state, '', url);
+    });
+  }
+  permalink(copyPage, '');
+  for (const heading of headings) {
+    if (!/^[sg]\d+$/.test(heading.id)) continue;
+    heading.querySelector(':scope > .headerlink')?.remove();
+    const button = copyPage.cloneNode(true);
+    button.className = 'copy-section';
+    button.title = '复制本节链接';
+    button.setAttribute('aria-label', button.title);
+    heading.append(button);
+    permalink(button, '#' + heading.id);
+  }
 
   // Preserve the reading line across changes to typography or page layout.
   function keepPlace() {
@@ -183,8 +218,9 @@
     if (on !== reading()) keepPlace();
     root.toggleAttribute('data-reading', on);
     modeSwitch.setAttribute('aria-checked', String(on));
-    if (on) tools.append(trigger, options, theme);
+    if (on) tools.append(copyPage, trigger, options, theme);
     else {
+      enter.before(copyPage);
       dock.append(trigger, options);
       menu.before(theme);
       dock.classList.remove('retracted');
@@ -249,7 +285,14 @@
     for (const area of [prose, document.body, document.querySelector('.post-head')]) observer.observe(area);
   }
   document.fonts?.ready.then(measure);
-  window.addEventListener('pageshow', measure);
+  window.addEventListener('pageshow', event => {
+    // On reload Chromium restores the document, not the installed reader's
+    // inner scrollport. Leave a restored position or a cached page untouched.
+    if (!event.persisted && scroller === document.body && !scroller.scrollTop) {
+      prose.querySelector(':target')?.scrollIntoView();
+    }
+    measure();
+  });
   prose.addEventListener('toggle', measure, true);
   window.addEventListener('resize', () => {
     measure();
