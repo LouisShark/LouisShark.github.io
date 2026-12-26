@@ -46,10 +46,11 @@ function announce(message) {
   // settles on a link. No speculative execution, comments or third-party URLs.
   const connection = navigator.connection;
   if (location.protocol.startsWith('http') && !connection?.saveData && !/2g/.test(connection?.effectiveType)) {
+    const assets = document.currentScript.dataset;
     const requested = new Set();
     let remaining = 2;
     function warm(url) {
-      if (requested.has(url)) return;
+      if (!url || requested.has(url)) return;
       requested.add(url);
       const hint = document.createElement('link');
       hint.rel = 'prefetch';
@@ -66,9 +67,9 @@ function announce(message) {
           if (!remaining || requested.has(link.href) || document.hidden) return;
           remaining--;
           warm(link.href);
-          if (document.getElementById('home-style')) warm('/css/shark.css');
-          if (!document.querySelector('.reader')) warm('/js/reading.js');
-          if (link.hasAttribute('data-quiz')) warm('/js/quiz.js');
+          if (document.getElementById('home-style')) warm(assets.style);
+          if (!document.querySelector('.reader')) warm(assets.readingJs);
+          if (link.hasAttribute('data-quiz')) warm(assets.quizJs);
         }, 160);
       }
       link.addEventListener('pointerenter', hover);

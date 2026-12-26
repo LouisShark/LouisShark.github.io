@@ -1494,8 +1494,8 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
     padding: 0 .25rem; border: 1px solid var(--line); border-radius: 2rem;
     color: var(--muted); background: var(--paper);
   }
-  .reading-tools .round { width: 38px; height: 44px; }
-  .reading-exit { padding: 0 .5rem; min-height: 44px; font-size: var(--tool); }
+  .reading-tools .round { width: 44px; height: 44px; }
+  .reading-exit { padding: 0 .75rem; min-height: 44px; font-size: var(--tool); }
   .reading-tools #reader-options {
     right: var(--edge); top: calc(2rem + 44px + var(--app-top, 0px));
     max-height: calc(100dvh - 2.5rem - 44px - var(--app-top, 0px));
@@ -1514,7 +1514,6 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
     inset: 0 0 auto; height: var(--reading-top); padding: env(safe-area-inset-top) var(--edge) 0 0;
     justify-content: flex-end; border: 0; border-radius: 0;
   }
-  .reading-tools .round { width: 44px; }
   .reading-tools #reader-options { top: var(--reading-top); max-height: calc(100dvh - var(--reading-top) - .5rem); }
   [data-reading] .reader { margin-top: calc(var(--scroll-offset) + 1.5rem); }
   [data-reading] .code-head { top: var(--scroll-offset); }

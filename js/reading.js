@@ -29,6 +29,9 @@
   const tools = document.querySelector('.reading-tools');
   const enter = document.querySelector('.reading-enter');
   const copyPage = document.querySelector('.copy-page');
+  // Cached pages have a second SVG in place of the inert template.
+  const check = copyPage?.querySelector('template, .icon-check');
+  check?.remove();
   const exit = tools.querySelector('.reading-exit');
   const modeSwitch = options.querySelector('.reading-switch');
   const theme = document.querySelector('.switch-mode');
@@ -49,6 +52,7 @@
 
   // The static links still navigate without scripts. Enhance only article sections.
   function permalink(button, hash) {
+    const linkIcon = button.firstElementChild;
     let timer;
     button.addEventListener('click', async () => {
       const local = location.protocol === 'file:';
@@ -60,17 +64,19 @@
         return;
       }
       clearTimeout(timer);
+      button.replaceChildren((check.content || check).cloneNode(true));
       button.classList.add('copied');
       button.setAttribute('aria-label', '链接已复制');
       timer = setTimeout(() => {
+        button.replaceChildren(linkIcon);
         button.classList.remove('copied');
         button.setAttribute('aria-label', button.title);
       }, 1500);
       if (!local && location.href !== url) history.replaceState(history.state, '', url);
     });
   }
-  permalink(copyPage, '');
-  for (const heading of headings) {
+  if (copyPage) permalink(copyPage, '');
+  for (const heading of copyPage ? headings : []) {
     if (!/^[sg]\d+$/.test(heading.id)) continue;
     heading.querySelector(':scope > .headerlink')?.remove();
     const button = copyPage.cloneNode(true);
@@ -218,9 +224,8 @@
     if (on !== reading()) keepPlace();
     root.toggleAttribute('data-reading', on);
     modeSwitch.setAttribute('aria-checked', String(on));
-    if (on) tools.append(copyPage, trigger, options, theme);
+    if (on) tools.append(trigger, options, theme);
     else {
-      enter.before(copyPage);
       dock.append(trigger, options);
       menu.before(theme);
       dock.classList.remove('retracted');

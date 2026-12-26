@@ -65,7 +65,7 @@
   // On a cold first tap the pointer can already be up when the animation
   // arrives. Keep its intent and the most recent coordinates, not a queue of moves.
   const pet = document.querySelector('.pet-shark');
-  const actorURL = new URL('mascot.js', document.currentScript.src);
+  const actorURL = document.currentScript.dataset.mascot || new URL('mascot.js', document.currentScript.src);
   const input = {near: false, down: false, taps: 0, x: 0, y: 0};
   let pointer = null;
   let wake = function loadActor() {
