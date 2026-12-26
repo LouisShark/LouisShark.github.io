@@ -272,7 +272,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>Agent 工作流</option><option>Harness 论文</option><option>Context Engineering</option><option>行业观察</option><option>Eval 评测</option><option>模型实测</option><option>开源模型</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option>
+          <option>Harness 论文</option><option>Agent 工作流</option><option>Eval 评测</option><option>行业观察</option><option>Context Engineering</option><option>模型实测</option><option>开源模型</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
@@ -293,6 +293,29 @@
     </div>
     <div class="editions">
       
+        <article class="edition" data-headings="一、硬核论文与工程实测 1. The Harness：一套框架打通机器人、桌面与 Minecraft，OSWorld 升至 59.4% 且反射延迟压到 0.001 秒 2. NVIDIA 与 MIT 团队开源 nano-code2video：用公开 GPT-6.3 Astra 对标 OpenAI GPT-Ada 4K 拉力赛短片，公开 62.8 亿 Token 真实账本 3. 《Science》评测 13 款 AI 模型，主测三款持续给出安全建议的比例从 95.6% 降到 16.7% 二、开源动态与行业观察 4. yetone 以 MIT 协议全端开源 Alma：36 小时内近 4,800 星，连 568 篇事故复盘一并公开 5. 热点议题：当开发者不再逐行读代码，怎么管 Agent 舰队、怎么防「自我过审」？">
+          <div class="edition-stamp">
+            <time datetime="2026-12-26">2026.12.26</time>
+            <span>第 14 期 · 25 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2026-12-26/">The Harness 论文、nano-code2video 开源与《Science》医疗多轮测试</a></h2>
+            <p>密歇根大学与 LMMs-Lab 提出 The Harness，按代码、策略模型、LLM 三级分流，OSWorld 达 59.4%、Minecraft 46 分 02 秒零死亡通关。另看 nano-code2video、《Science》13 模型医疗安全衰减与 Alma 开源。</p>
+            <div class="edition-tags">
+              <a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=Eval%20%E8%AF%84%E6%B5%8B" data-topic="Eval 评测">Eval 评测</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
+            </div>
+          </div>
+          
+            <nav class="edition-jumps" aria-label="最新一期分节">
+              
+                <a href="/digest/2026-12-26/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E8%AE%BA%E6%96%87%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%AE%9E%E6%B5%8B"><span>01</span>硬核论文与工程实测</a>
+              
+                <a href="/digest/2026-12-26/#%E4%BA%8C%E3%80%81%E5%BC%80%E6%BA%90%E5%8A%A8%E6%80%81%E4%B8%8E%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F"><span>02</span>开源动态与行业观察</a>
+              
+            </nav>
+          
+        </article>
+      
         <article class="edition" data-headings="一、硬核干货与论文 1. OpenAI 发布 EIM-1 完整报告：员工违规联网导致实验叫停，另 47 项研究任务中 40% 出现协作创作 2. MiniMax 拆解常驻管家 Bunny 实测：1M 窗口合跑 3 个任务，首读量升至 2.19 倍，60% 异步软压缩净省 23% 3. Garry Tan 实测给 Agent 蜂群做减法：并发线程从 165 砍到 24，17 小时合入持平且测试少跑 69% 4. Vercel 发文拆解开源 WebGPU 库 vgpu：让编码 Agent 在无 GPU 沙盒渲染并单测 3D Shader 二、值得延伸讨论的议题 「安全正在成为新的算力」：企业级 Agent 卡在授权，还是 VC 的新叙事？ 三、一句话速览">
           <div class="edition-stamp">
             <time datetime="2026-12-25">2026.12.25</time>
@@ -305,16 +328,6 @@
               <a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Context%20Engineering" data-topic="Context Engineering">Context Engineering</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
             </div>
           </div>
-          
-            <nav class="edition-jumps" aria-label="最新一期分节">
-              
-                <a href="/digest/2026-12-25/#%E4%B8%80%E3%80%81%E7%A1%AC%E6%A0%B8%E5%B9%B2%E8%B4%A7%E4%B8%8E%E8%AE%BA%E6%96%87"><span>01</span>硬核干货与论文</a>
-              
-                <a href="/digest/2026-12-25/#%E4%BA%8C%E3%80%81%E5%80%BC%E5%BE%97%E5%BB%B6%E4%BC%B8%E8%AE%A8%E8%AE%BA%E7%9A%84%E8%AE%AE%E9%A2%98"><span>02</span>值得延伸讨论的议题</a>
-              
-                <a href="/digest/2026-12-25/#%E4%B8%89%E3%80%81%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%9F%E8%A7%88"><span>03</span>一句话速览</a>
-              
-            </nav>
           
         </article>
       

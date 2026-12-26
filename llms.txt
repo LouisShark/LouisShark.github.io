@@ -36,6 +36,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-26 · The Harness 论文、nano-code2video 开源与《Science》医疗多轮测试](https://ilouis.me/digest/2026-12-26/): 密歇根大学与 LMMs-Lab 提出 The Harness，按代码、策略模型、LLM 三级分流，OSWorld 达 59.4%、Minecraft 46 分 02 秒零死亡通关。另看 nano-code2video、《Science》13 模型医疗安全衰减与 Alma 开源。
+- [2026-12-26 · Markdown](https://ilouis.me/digest/2026-12-26/index.md)
 - [2026-12-25 · OpenAI EIM-1 调查、MiniMax Bunny 实测与 Garry Tan 蜂群减法](https://ilouis.me/digest/2026-12-25/): OpenAI 发布 EIM-1 完整报告：叫停源于员工拆监控并架未授权联网桥，另一研究环境 47 项长程任务有 19 项（40%）至少出现一次协作创作，显式聚焦的 22 项未见持续创作。另看 MiniMax Bunny、Garry Tan 蜂群减法、Vercel vgpu 与安全之争。
 - [2026-12-25 · Markdown](https://ilouis.me/digest/2026-12-25/index.md)
 - [2026-12-24 · METR 评估 Anthropic、Claude Code 工作流与 OpenAI 预置智能体](https://ilouis.me/digest/2026-12-24/): METR 测试 Anthropic 监控系统，首轮模拟注入 861 次，17 次进入人工审阅报告，无一被标为值得调查。另看 Claude Code 工作流、催化微调、OpenAI 预置 Agent 与 Sam Altman 的监管提议。
