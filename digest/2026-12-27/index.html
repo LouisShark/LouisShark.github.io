@@ -1,0 +1,704 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 15 期 · RSIBench 自改 Harness、存算分离沙箱与 t3os 开源 · LouisShark</title>
+  <meta name="description" content="UBC 与滑铁卢大学等提出 RSIBench，7 款模型固定权重 5 轮自改 Pi Harness 均在留出集提分，Claude Opus 5 最高涨 8.33 个百分点，GPT-5.5 科学域倒跌 8.33 个百分点。另看存算分离沙箱激辩、Lacuna 本地防泄密、t3os 与缩减并发实战。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-27/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"RSIBench 自改 Harness、存算分离沙箱与 t3os 开源","description":"UBC 与滑铁卢大学等提出 RSIBench，7 款模型固定权重 5 轮自改 Pi Harness 均在留出集提分，Claude Opus 5 最高涨 8.33 个百分点，GPT-5.5 科学域倒跌 8.33 个百分点。另看存算分离沙箱激辩、Lacuna 本地防泄密、t3os 与缩减并发实战。","datePublished":"2026-12-27T00:00:00.000+08:00","dateModified":"2026-12-27T07:53:11.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-27/","keywords":["Harness 论文","Agent 工作流","Eval 评测","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://arxiv.org/abs/2612.41450","https://rsigym.org/","https://github.com/AgentExams/RSIBench","https://x.com/ReacherZhang/status/2136772731295457510","https://x.com/omarsar0/status/2136867140527657015","https://x.com/yukij_third/status/2136886735783043396","https://x.com/jeffbruchado/status/2136868019620213190","https://x.com/shipwithjay/status/2136871246130217088","https://x.com/RubenTorney/status/2136942043377107131","https://x.com/maxxu33/status/2136766146883752244","https://modal.com/blog/sandbox-bursting","https://modal.com/blog/vm-sandbox-filesystem","https://github.com/cloudflare/computer/blob/main/docs/19_performance.md","https://docs.e2b.dev/sandbox/auto-resume","https://pi.dev/durable","https://arxiv.org/html/2605.22781v3","https://github.com/earendil-works/pi/tree/main/packages/durable","https://github.com/cloudflare/computer/issues/179","https://github.com/beyondoss/glidefs","https://bowl.dev/","https://x.com/bojie_li/status/2136835949544009752","https://x.com/hsiangkao/status/2136906147080917502","https://x.com/hsiangkao/status/2136919124437528941","https://x.com/maxxu33/status/2136916498644164850","https://x.com/ZinkLu2/status/2136833430478545122","https://x.com/anbulang/status/2136778247803486413","https://github.com/leverage-computer/lacuna","https://huggingface.co/leverage-computer/lacuna","https://x.com/eimen0/status/2136532786483974160","https://x.com/leveragecpu/status/2136720408221233610","https://github.com/leverage-computer/lacuna/blob/main/BENCHMARKS.md","https://x.com/Mehmet_CHEHLIK/status/2136847699261391309","https://x.com/Hermessino_AI/status/2136796933671002498","https://x.com/kalil0321/status/2136585541051408685","https://x.com/eimen0/status/2136593379521867909","https://x.com/rben_ll/status/2136795623194034455","https://t3os.dev/","https://github.com/pingdotgg/t3os","https://github.com/pingdotgg/t3os/blob/main/docs/why.md","https://github.com/pingdotgg/t3os/blob/main/docs/security.md","https://x.com/theo/status/2136532744041607632","https://x.com/hanghuang_/status/2136862669080547687","https://x.com/gosrum/status/2136780975304810633","https://x.com/Andy_Friar/status/2136917855924859218","https://x.com/u3pait/status/2136705999574900942","https://x.com/cviklihamar/status/2136932604775461039","https://x.com/evertoncalefi/status/2136923299955241119","https://x.com/leandrooricchio/status/2136869405879406714","https://x.com/garrytan/status/2136219911873855935","https://x.com/trq212/status/2136923689232855137","https://x.com/webmaster/status/2136560077821677705","https://x.com/levie/status/2136848546066206939","https://x.com/rauchg/status/2136922186317496670","https://x.com/trq212/status/2136965333894443166","https://x.com/arb8020/status/2136968162138845323","https://x.com/vibespersecond/status/2136967074509639686","https://x.com/aviggiano/status/2136961121240379457","https://x.com/naw103/status/2136930434223100183","https://x.com/hermanndelcampo/status/2136777291950649630","https://x.com/huesofbanter/status/2136715496779391423","https://x.com/akaEthanYT/status/2136969008004161900"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"RSIBench 自改 Harness、存算分离沙箱与 t3os 开源","item":"https://ilouis.me/digest/2026-12-27/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-27T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-27T07:53:11.000+08:00">
+  <meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="Eval 评测"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 15 期 · RSIBench 自改 Harness、存算分离沙箱与 t3os 开源 · LouisShark">
+  <meta property="og:description" content="UBC 与滑铁卢大学等提出 RSIBench，7 款模型固定权重 5 轮自改 Pi Harness 均在留出集提分，Claude Opus 5 最高涨 8.33 个百分点，GPT-5.5 科学域倒跌 8.33 个百分点。另看存算分离沙箱激辩、Lacuna 本地防泄密、t3os 与缩减并发实战。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-27/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 15 期 · RSIBench 自改 Harness、存算分离沙箱与 t3os 开源 · LouisShark">
+  <meta name="twitter:description" content="UBC 与滑铁卢大学等提出 RSIBench，7 款模型固定权重 5 轮自改 Pi Harness 均在留出集提分，Claude Opus 5 最高涨 8.33 个百分点，GPT-5.5 科学域倒跌 8.33 个百分点。另看存算分离沙箱激辩、Lacuna 本地防泄密、t3os 与缩减并发实战。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-27/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css?v=ea2a8909e2fa" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+      if (navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) {
+        root.setAttribute('data-standalone', '');
+      }
+      
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css?v=ea2a8909e2fa">
+  
+  <script src="/js/site.js?v=1f926263a4b1" defer data-style="/css/shark.css?v=ea2a8909e2fa"
+    data-reading-js="/js/reading.js?v=8fcfa05cd397" data-quiz-js="/js/quiz.js?v=0bc5887f2a58"></script>
+  
+  <script src="/js/reading.js?v=8fcfa05cd397" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+  <div id="top"></div>
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+
+  <dialog class="image-viewer" aria-label="查看大图">
+    <div class="image-stage" role="region" aria-label="图片"></div>
+    <div class="image-tools">
+      <button type="button" class="round zoom-out" aria-label="缩小">−</button>
+      <button type="button" class="zoom-toggle">原图</button>
+      <button type="button" class="round zoom-in" aria-label="放大">+</button>
+      <button type="button" class="round zoom-close" aria-label="关闭大图" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
+<div class="reader digest-issue">
+  <article tabindex="-1">
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><template><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></template></button>
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-27">2026.12.27</time> · 第 15 期<span> · 27 分钟</span></div>
+      
+      <h1>RSIBench 自改 Harness、存算分离沙箱与 t3os 开源</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、硬核论文与工程实测</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">RSIBench：固定权重让 Agent 递归自改 Pi Harness，7 款模型总分均提高，单改 Prompt 却有升有降</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">Max Xu 谈存算分离的 Agent 沙箱，读文件还需要唤醒虚拟机吗？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">Lacuna 开源 308 MB 本地 CPU 模型：Apple Silicon 预热后约 6–15 ms 扫描一次</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、开源动态与行业观察</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Theo 开源 t3os：放弃个人偏爱的 Nix 与 zsh，在 Ubuntu 26.04 上搭起「只给 Agent 用的无头系统」</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">从 165 条并发线程减到 24 条，工程团队怎样控制改动和回归成本？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong> 2026 年 12 月 24 日，UBC 与滑铁卢大学等发布 <code>RSIBench</code>，7 款模型自改 Pi Harness 后留出集总分均提高，但有的分项反而退步。25–26 日，存算分离沙箱、308 MB 本地防泄密模型 <code>Lacuna</code>、<code>t3os</code> 与限流 Agent 并发成焦点。</p>
+</blockquote>
+<p><img src="/asset/digest/2026-12-27/header.webp" alt="2026 年 12 月 27 日阿砚剪报页头图，冬日破晓柔光穿过半透明雪花白玻璃翼片与极简哑白建筑几何平面，在平静浅水面上投出淡冰蓝、珍珠白与微铜色折光"></p>
+<p><em>文中 X 帖子的日期按世界协调时（UTC）计算，互动量为采稿时的约数。</em></p>
+<hr>
+<h2 id="g1"><span class="old-anchor" id="一、硬核论文与工程实测"></span><a href="#g1" class="headerlink" title="一、硬核论文与工程实测"></a>一、硬核论文与工程实测</h2><h3 id="s1"><span class="old-anchor" id="1-RSIBench：固定权重让-Agent-递归自改-Pi-Harness，7-款模型总分均提高，单改-Prompt-却有升有降"></span><a href="#s1" class="headerlink" title="1. RSIBench：固定权重让 Agent 递归自改 Pi Harness，7 款模型总分均提高，单改 Prompt 却有升有降"></a>1. RSIBench：固定权重让 Agent 递归自改 Pi Harness，7 款模型总分均提高，单改 Prompt 却有升有降</h3><ul class="digest-sources">
+<li><strong>来源</strong> Yuxuan Zhang（<code>@ReacherZhang</code>）、Kelsey R. Allen、Wenhu Chen 等（University of British Columbia / University of Waterloo / CMU / UC Berkeley / Google 等，2026 年 12 月 24 日提交）· 论文 <em>RSIBench: Can AI Agents Improve Their Own Harnesses?</em>（<a href="https://arxiv.org/abs/2612.41450" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.41450</code></a>）· <a href="https://rsigym.org/" target="_blank" rel="noopener noreferrer">项目官网 <code>rsigym.org</code></a> · <a href="https://github.com/AgentExams/RSIBench" target="_blank" rel="noopener noreferrer">开源仓库 <code>AgentExams/RSIBench</code></a> · 一作<a href="https://x.com/ReacherZhang/status/2136772731295457510" target="_blank" rel="noopener noreferrer">发布帖</a> · Elvis（<code>@omarsar0</code>）<a href="https://x.com/omarsar0/status/2136867140527657015" target="_blank" rel="noopener noreferrer">解读帖</a></li>
+<li><strong>标签</strong> <code>Harness 论文</code> <code>Agent 工作流</code> <code>Eval 评测</code></li>
+</ul>
+<p>2026 年 12 月 24 日，UBC、滑铁卢大学与 Google 等提交 <em>RSIBench: Can AI Agents Improve Their Own Harnesses?</em>（<code>arXiv:2612.41450</code>）：固定模型权重，让 7 款模型各自修改 <code>Pi</code> Harness。5 轮后，7 款模型在 50 道留出题上的总分均有提高，平均提高 3.75 个百分点（pp）。</p>
+<p>每款模型在每个领域各做一次搜索，再按留出题量加权。</p>
+<p>其中 <strong><code>Claude Opus 5</code></strong> 升幅最高（<strong>+8.33 个百分点</strong>），7 款模型平均涨幅的 95% Bootstrap 区间为 <code>+1.93</code> 至 <code>+5.80 pp</code>；而 <strong><code>GPT-5.5</code></strong> 总计变化为 <strong>+0.55 pp</strong>，科学任务留出集的变化却是 <strong>-8.33 pp</strong>。</p>
+<p><strong>训练题和留出题各占一半。</strong> <code>RSIBench</code> 按「训练 / 留出」划分，从 <code>Terminal-Bench 2.1</code>（15/15 题）、<code>EdgeBench</code>（15/15 题）、<code>DeepSWE</code>（8/8 题，训练与测试代码仓完全隔离）与 <code>ScienceAgentBench</code>（12/12 题）抽取 100 道带原生验证器的任务，均分为 50 道训练集与 50 道留出集。</p>
+<p>每轮中，模型阅读训练集执行轨迹，自由修改 <code>Pi</code> 的 6 项共享资源（Prompt、Rules、Skills、Hooks 等）或 12 个源码模块（Agent Loop、Coding Session、Tool Runtime 等）。</p>
+<p>只有当修订版提高训练均分、至少改善 2 道题且未在已解题目上严重回归时才被保留，并<strong>由改好的新 Harness 自己提出下一轮修改</strong>。最终 140 轮中共采纳 32 次修订（22.9%），其中 11 次直接建立在先前修订之上。</p>
+<p><img src="/asset/digest/2026-12-27/rsibench-results.webp" alt="RSIBench（arXiv:2612.41450）5 轮留出测试成绩与 Terminal 单模块消融对照：7 款模型留出集均获正提升，Claude Opus 5 +8.33 pp（终分 44.75%，$294.30/题）、Kimi K3 +7.05 pp（28.29%，$57.74/题）、GLM-5.3 +3.44 pp（$146.77/题）、DeepSeek V4 Pro +2.67 pp（$26.71/题）、Claude Opus 4.8 +2.44 pp（$154.12/题）、GPT-5.6-Sol +1.78 pp（$61.82/题）、GPT-5.5 +0.55 pp（科学域 -8.33 pp，$103.72/题）；单模块消融中 Prompt 令 Opus 5 +15.56 pp 却令 DeepSeek V4 Pro -4.44 pp，Skills+Loader 令 GLM-5.3 +13.33 pp 却令其余三家各 -2.22 pp；30 轮长跑后 26 轮 0 修订被采纳"></p>
+<p><strong>哪些改动在没见过的题目上也有用？</strong></p>
+<ul>
+<li><p><strong>在这批样本中，起点高低和涨幅没有明显相关性。</strong> 跨 28 组模型-领域运行，初始留出分数与 RSI 提升的 Spearman 秩相关仅 <code>ρ = -0.018</code>（<code>p = 0.929</code>）。<code>Claude Opus 5</code> 是唯一在四个领域全部提分的模型（终分 <strong>44.75%</strong>，+8.33 pp），按每道留出题分摊的搜索和评估费用（含估算）为 <strong>$294.30</strong>。</p>
+<p><strong><code>Kimi K3</code></strong> 以 <strong>$57.74/题</strong>拿到全场第二高升幅（<strong>+7.05 pp</strong>，终分 28.29%）；<strong><code>DeepSeek V4 Pro</code></strong> 成本最低（<strong>$26.71/题</strong>），总升幅 <strong>+2.67 pp</strong> 全部来自终端域（+8.89 pp）。</p>
+</li>
+<li><p><strong>这次只改执行流程的几组提分更稳定。</strong> 按获采纳的改动分组，只改执行控制模块（<code>Agent Loop</code>、<code>Coding Session</code>、<code>Tool Runtime</code>）的 9 组在留出集 <strong>全部提分</strong>，平均提高 <strong>8.14 pp</strong>。这项分组比较没有随机分配修改目标，不能直接推断因果。</p>
+<p>其中 <code>Claude Opus 5</code> 在 SWE 第 3 轮修改 <code>agent-session.ts</code>，在无人值守模式、工具调用成功、没有排队消息、运行已满 10 分钟且不足 40 分钟等条件下，正常停止后会重新打开会话，要求逐条复核原始需求。19/24 次留出运行触发该复查，把 SWE 留出分从 <strong>66.67%</strong> 推到 <strong>79.17%</strong>（<strong>+12.50 pp</strong>）。</p>
+<p>另有 6 组只改 <code>Prompt</code> 或 <code>Prompt Loader</code> 的运行，其中 4 组提分，6 组平均变化为 <strong>+1.87 pp</strong>。</p>
+<p>例如 <code>GPT-5.5</code> 在科学域第 4 轮加入一条开放式指令，要求模型检查预测的含义。在留出题 <code>sab_41</code> 上，模型只核对了 55 行、存在标签列且标签合法就宣布通过。训练集通过次数从 4/36 涨到 6/36，留出集却从 4/36 降到 1/36（<strong>-8.33 pp</strong>）。</p>
+</li>
+<li><p><strong>没有「放之四海而皆准」的通用 Harness 开关。</strong> 在 Terminal 单模块消融中，同样只允许改 <code>Prompt</code>，<code>Claude Opus 5</code> 的变化为 <strong>+15.56 pp</strong>，<code>DeepSeek V4 Pro</code> 却是 <strong>-4.44 pp</strong>。</p>
+<p>只改 <code>Skills + Skill Loader</code>，<code>GLM-5.3</code> 涨 <strong>+13.33 pp</strong>，其余三款模型的变化均为 <strong>-2.22 pp</strong>。</p>
+<p>7 款模型在 Terminal 自由搜索中一次也没改过的 <code>Observation</code> 模块，定向开放后却成了 <code>DeepSeek V4 Pro</code> 并列最高提分点（<strong>+6.67 pp</strong>）与 <code>Opus 5</code> 第二高提分点（<strong>+4.44 pp</strong>）。</p>
+</li>
+<li><p><strong>跑更多轮并不能自动带来持续进化。</strong> 论文将 Terminal 域拉长到 <strong>30 轮</strong>（<code>GPT-5.6-Sol</code> 耗资 <strong>$937</strong>、<code>Claude Opus 5</code> 耗资 <strong>$1,319</strong>），两次实验从第 5 至第 30 轮，连续 <strong>26 轮没有任何一次修订通过验收</strong>。</p>
+<p>以 <code>GPT-5.6-Sol</code> 为例，第 4 轮缓存的高训练分（36/45）成了后续门槛，后 26 轮中 9 次倒在初筛，其余 <strong>17 个</strong>进入全量评测的候选方案无一通过，其中 <strong>12 次</strong>以「已解任务严重回归」作为首要拒绝原因。</p>
+</li>
+</ul>
+<details class="reader-note">
+<summary>旁注 · 与静态生产 Harness 及后训练成本的对照</summary>
+<p>在 <code>GPT-5.6-Sol</code> 上，5 轮演化后的 <code>Pi</code>（总分 33.17%）在终端与科学域微超冻结版 <code>Codex</code>、SWE 打平，但因环境学习域落后，四域加权仍略低 <code>Codex</code>（34.12%）0.95 个百分点。论文提醒，差距在单次评估的波动范围内。</p>
+<p>按论文 §4.6 估算，<code>GPT-5.6-Sol</code> 在终端与 SWE 跑 5 轮自改共花 <strong>$1,369</strong>，与假设 300B 活跃参数下 1 个 epoch 权重微调的纯算力费（<strong>$1,401</strong>）接近，但若算上用冻结 <code>Codex</code> 合成全量训练轨迹的代理费用（约 <strong>$10,993</strong>），Harness 搜索便宜近一个数量级。</p>
+</details>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>用一套 Harness 跑完所有题，分数会变吗？</strong> <code>@yukij_third</code>（<a href="https://x.com/yukij_third/status/2136886735783043396" target="_blank" rel="noopener noreferrer">原帖</a>）按题量重新加权论文图 4 的跨领域矩阵，指出 <code>Opus 5</code> 的 <code>+8.33 pp</code> 来自四个领域各自演化的 4 份定制 <code>Pi</code>。</p>
+<p>如果只挑「环境学习域」演化出的单套 Harness 按同样的 50 道留出题重算，总分为 <strong>50.7%</strong>（高于分域版的 44.75%），而「终端域」那套跨全量只有 <strong>32.4%</strong>（低于初始基线 36.4%）。这是用同一组测试结果事后重算的，不能据此选定通用版本。</p>
+</li>
+<li><p><strong>追问交叉控制实验与样本量边界。</strong> <code>@jeffbruchado</code>（<a href="https://x.com/jeffbruchado/status/2136868019620213190" target="_blank" rel="noopener noreferrer">原帖</a>）建议把 <code>GPT-5.5</code> 放进 <code>Opus 5</code> 写出的最终 Harness 里跑一遍，才能分清它是不擅长「改 Harness」还是不擅长「用 Harness」。</p>
+<p><code>@shipwithjay</code>（<a href="https://x.com/shipwithjay/status/2136871246130217088" target="_blank" rel="noopener noreferrer">原帖</a>）提醒科学留出集总共只有 12 道题。按论文每题重复 3 次，共 36 次运行。少通过 3 次相当于少做对一整题的分值，实际少掉的通过次数分布在两题上。论文 §6 说明主表只给出单次搜索的点估计。</p>
+</li>
+<li><p><strong>本地推理的成本账。</strong> <code>@RubenTorney</code>（<a href="https://x.com/RubenTorney/status/2136942043377107131" target="_blank" rel="noopener noreferrer">原帖</a>）指出，自动改 Harness 本质上是在提示词、工具和评测集上的高频搜索，走按量计费的云端 API 很快会面临高成本与限流，他看重本地双 GPU 不按 Token 付费的优势。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 可以先试能检查结果的改动，比如在正常结束前留一次复查机会。把「检查是否正确」拆成能执行的步骤，同时给复查留出时间上限。</p>
+<p>只开放 Prompt 让不同模型各自改写，Opus 5 提高 15.56 pp，DeepSeek V4 Pro 下降 4.44 pp。换模型要重新验证。训练题负责筛选，另留一批过程中始终不用的题，检验改动能否推广。</p>
+</blockquote>
+<hr>
+<h3 id="s2"><span class="old-anchor" id="2-Max-Xu-谈存算分离的-Agent-沙箱，读文件还需要唤醒虚拟机吗？"></span><a href="#s2" class="headerlink" title="2. Max Xu 谈存算分离的 Agent 沙箱，读文件还需要唤醒虚拟机吗？"></a>2. Max Xu 谈存算分离的 Agent 沙箱，读文件还需要唤醒虚拟机吗？</h3><ul class="digest-sources">
+<li><strong>来源</strong> Max Xu（<code>@maxxu33</code>，2026 年 12 月 26 日发布）· X 长文<a href="https://x.com/maxxu33/status/2136766146883752244" target="_blank" rel="noopener noreferrer">《我视野里的下一代存算分离 Agent Sandbox Infra》</a>（约 7.6 万浏览、714 赞、1,252 收藏）· 引证一手文档：<a href="https://modal.com/blog/sandbox-bursting" target="_blank" rel="noopener noreferrer">Modal Sandbox Bursting</a> · <a href="https://modal.com/blog/vm-sandbox-filesystem" target="_blank" rel="noopener noreferrer">Modal VM Sandbox Filesystem</a> · <a href="https://github.com/cloudflare/computer/blob/main/docs/19_performance.md" target="_blank" rel="noopener noreferrer">Cloudflare Computer 性能实测</a> · <a href="https://docs.e2b.dev/sandbox/auto-resume" target="_blank" rel="noopener noreferrer">E2B Auto-Resume 文档</a> · <a href="https://pi.dev/durable" target="_blank" rel="noopener noreferrer">Pi Durable</a> · 上交 IPADS 论文 <a href="https://arxiv.org/html/2605.22781v3" target="_blank" rel="noopener noreferrer"><em>DeltaBox</em></a></li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 26 日，一线 Agent Sandbox 工程师 Max Xu（<code>@maxxu33</code>）发表长文，主张通用 Agent 沙箱走向<strong>存算分离</strong>：将文件系统独立为常驻 <strong>Always-On Workspace</strong>，将完整 Linux 还原为按调用动态附着、可切换 CPU/GPU 的 <strong>Compute</strong>。</p>
+<p><strong>沙箱在等模型回复时，还需要占用整台机器吗？</strong> 核对文章引用的 Modal 2026 年 11 月官方博客，典型 Agent Sandbox 在生命周期内有<strong>超过一半时间 CPU 利用率低于峰值的 6%</strong>，大量时刻都在空等模型思考或用户确认。</p>
+<p>E2B 文档说明，开启自动恢复后，在暂停的沙箱上调一次 <code>sandbox.files.read()</code> 就会唤醒虚拟机，重新开始计算超时时间。</p>
+<p>Max Xu 还举了 <code>Pi Durable</code> 的例子。应用层 JSON 文档可以<a href="https://github.com/earendil-works/pi/tree/main/packages/durable" target="_blank" rel="noopener noreferrer">配置成从分叉点的历史状态开始</a>，外部工作目录里的 <code>plan.md</code> 却未必跟着回退。于是对话回到了昨天，读到的可能仍是今天修改过的文件。</p>
+<p><img src="/asset/digest/2026-12-27/sandbox-decoupling.webp" alt="存算分离 Agent Sandbox 架构与底层文件协议实测：Modal 典型沙箱超半数生命周期 CPU 用量低于峰值的 6%，E2B 开启自动恢复后读文件能唤醒虚拟机。Max Xu 设想的存算分离方案（Always-On Workspace 搭配按需附着 2 vCPU 预处理与 GPU 渲染）；底座实测中 Cloudflare Computer npm install 走 computerd FUSE 耗时 124.7 秒对比本地 ext4 63.9 秒，约 1.95 倍，Modal VM bun install 在 virtio-fs、ImageFS 和 ImageFS-blk 上分别为 12.5、3.1 和 1.07 秒，Linux 仓库热缓存 ripgrep 依次为 6.03、3.77 和 0.18 秒"></p>
+<p><strong>分开存储和计算，代价落在哪里？</strong></p>
+<ul>
+<li><p><strong>为什么谨慎看待 <code>just-bash</code> 与 <code>Mirage</code></strong>：Vercel 的 <code>just-bash</code> 用 TypeScript 在进程内模拟 Bash，但既缺完整 VM 隔离，又容易在「模拟壳 + 真 VM」双栈间埋下静默语义差异（例如 <code>just-bash</code> 的 <code>rg</code> 默认开启 smart-case，而原生 <code>ripgrep</code> 默认区分大小写，两边不报错但返回不同结果）。</p>
+<p>Max Xu 认为，Strukto 的 <code>Mirage</code> 靠扫描命令行和脚本依赖来猜某一步该路由给哪台 GPU 机器，代码一旦拆模块或动态导入就易误判，算力规格更适合由上层 Harness 显式声明。</p>
+</li>
+<li><p><strong>安装依赖要多等多久？</strong> Cloudflare 在 standard-2 实例上为 <code>cloudflare/sandbox-sdk</code>（854 个包、36,675 个文件）运行完整的 <code>npm install</code>。走 <code>computerd</code> FUSE 耗时 <strong>124.7 秒</strong>，约为本地 <code>ext4</code>（<strong>63.9 秒</strong>）的 1.95 倍。</p>
+<p>这组数据不含向 Durable Object 回传文件的时间。另有用户在 <a href="https://github.com/cloudflare/computer/issues/179" target="_blank" rel="noopener noreferrer">issue #179</a> 报告，自己在 standard-1 实例上运行 <code>bun install</code> 超时，约 3 分钟后命令才返回。他推测延迟来自部分文件的回传。</p>
+<p>Modal 团队在 2026 年 10 月 16 日披露的 VM Sandbox 文件系统实测中也踩过同类坑：经 <code>virtio-fs</code> 透传宿主机目录，单次 <code>chown</code> 要跨 VM 边界往返 3 次，递归 <code>chown</code> 从 <strong>4 秒</strong>飙到 <strong>1 分钟以上</strong>。</p>
+<p>对比 <code>virtio-fs</code>、普通 <code>ImageFS</code> 和基于块设备的 <code>ImageFS-blk</code>，<code>bun install</code> 分别耗时 <strong>12.5 秒</strong>、3.1 秒和 <strong>1.07 秒</strong>（降到原来的约 1/12）。Linux 仓库热缓存下的 <code>ripgrep</code> 分别耗时 <strong>6.03 秒</strong>、3.77 秒和 <strong>0.18 秒</strong>。</p>
+</li>
+<li><p><strong>走块设备路线绕不开的三大工程难题</strong>：一是暂停期间若外部 API 改了工作区文件（<code>W@v1 → W@v2</code>），直接恢复带旧内存快照的进程会导致内存与磁盘失配甚至退出时覆盖新文件。借鉴上交 IPADS 的 <code>DeltaBox</code>，Max Xu 建议把两种操作分开。<code>resume(A)</code> 明确在隔离分支恢复旧内存配 <code>W@v1</code>，要基于 <code>W@v2</code> 续跑则发起新 <code>attach</code>。</p>
+<p>二是高频 CoW 快照叠出长链与死块（参考 <a href="https://github.com/beyondoss/glidefs" target="_blank" rel="noopener noreferrer"><code>GlideFS</code></a> 的扁平 <code>VolumeManifest</code> 与按 128 MiB chunk 合并回收）；三是无 VM 时在用户态离线写入块设备极易破坏元数据（提及早期项目 <a href="https://bowl.dev/" target="_blank" rel="noopener noreferrer"><code>Bowl</code></a> 尝试通过 <code>vhost-user-blk</code> 加离线卷读写打通双态路径）。</p>
+</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>文件系统的实现也会影响结果。</strong> <code>@bojie_li</code>（<a href="https://x.com/bojie_li/status/2136835949544009752" target="_blank" rel="noopener noreferrer">原帖</a>，65 赞、66 收藏）给出相反实测数据：充分优化的 <code>virtio-fs</code> 相比 <code>virtio-blk</code> + <code>ext4</code>，单次文件系统调用仅增加约 <strong>8 微秒</strong>，约 4 千个文件的 <code>npm install</code> 从 <strong>805 ms</strong> 增至 <strong>834 ms</strong>。</p>
+<p>串行处理约 6 千个文件时，<code>chown -R</code> 从 <strong>14 ms</strong> 升至 <strong>77 ms</strong>（约 5.5 倍）。他认为，在多数 Agent 任务里这类操作占比不大。</p>
+<p>他进一步指出，把临时中间文件（如爆盘的 worktree）和长期计划/产物混为一谈会带来严峻的垃圾回收难题，不如把默认工作目录做成会话级销毁的本地 <code>ext4</code>，而长期持久化目录走 <code>virtio-fs</code>。</p>
+</li>
+<li><p><strong>Linux EROFS 维护者提出「模板 + 分层增量包」思路。</strong> <code>@hsiangkao</code>（高翔，<a href="https://x.com/hsiangkao/status/2136906147080917502" target="_blank" rel="noopener noreferrer">帖一</a>、<a href="https://x.com/hsiangkao/status/2136919124437528941" target="_blank" rel="noopener noreferrer">帖二</a>）认为在 VM 沙箱里块设备只是与内存、CPU 并列的状态之一，强行把全部状态归结为块设备并不划算，按「基础模板 + dirty 分层增量包」（如 EROFS multi-blob）做一致性快照更清晰；Max Xu 回复认可这一视角并表示将研究增量分层打包（<a href="https://x.com/maxxu33/status/2136916498644164850" target="_blank" rel="noopener noreferrer">原帖</a>）。</p>
+</li>
+<li><p><strong>中小规模与多模态管线的实战补充。</strong> <code>@ZinkLu2</code>（<a href="https://x.com/ZinkLu2/status/2136833430478545122" target="_blank" rel="noopener noreferrer">原帖</a>）分享了务实折中方案：使用支持预热池的 K8s <code>kubernetes-sigs/agent-sandbox</code> 组件，配合 EFS CSI，将同一路径同时挂载进 Agent Pod 与沙箱 Pod，无需自研存储底座就能实现「Sandbox as Tool」。</p>
+<p><code>@anbulang</code>（<a href="https://x.com/anbulang/status/2136778247803486413" target="_blank" rel="noopener noreferrer">原帖</a>）以 1,239 帧 Blender 5.3 视频流水线为例强调，存算分离后跨节点只传文件路径能省大量上下文，但必须在存储交接处加确定性脚本门禁防止脏文件流向下游。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 先区分两类文件。计划和成品要能回看历史，长久保存。临时依赖、缓存和可重建的工作目录可以随会话释放。再用自己的安装、搜索和渲染任务对比不同方案，同时记录唤醒次数、执行时间和同步时间。若 GPU 正在持续渲染，单独挪走文件读取也省不下这段 GPU 时间。</p>
+</blockquote>
+<hr>
+<h3 id="s3"><span class="old-anchor" id="3-Lacuna-开源-308-MB-本地-CPU-模型：Apple-Silicon-预热后约-6–15-ms-扫描一次"></span><a href="#s3" class="headerlink" title="3. Lacuna 开源 308 MB 本地 CPU 模型：Apple Silicon 预热后约 6–15 ms 扫描一次"></a>3. Lacuna 开源 308 MB 本地 CPU 模型：Apple Silicon 预热后约 6–15 ms 扫描一次</h3><ul class="digest-sources">
+<li><strong>来源</strong> Leverage 团队（<code>@eimen0</code> / <code>@dustindeus</code> / <code>@leveragecpu</code>，2026 年 12 月 25 日发布，Apache-2.0）· <a href="https://github.com/leverage-computer/lacuna" target="_blank" rel="noopener noreferrer">GitHub 仓库 <code>leverage-computer/lacuna</code></a> · <a href="https://huggingface.co/leverage-computer/lacuna" target="_blank" rel="noopener noreferrer">Hugging Face 开源权重与模型卡</a> · <code>@eimen0</code> <a href="https://x.com/eimen0/status/2136532786483974160" target="_blank" rel="noopener noreferrer">官宣帖</a>（约 39.6 万浏览）· <code>@leveragecpu</code> <a href="https://x.com/leveragecpu/status/2136720408221233610" target="_blank" rel="noopener noreferrer">发布帖</a>（约 34.4 万浏览）</li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>Eval 评测</code> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 25 日，Leverage 团队以 Apache-2.0 协议开源端侧防泄密工具 <strong><code>Lacuna</code></strong>。其 v1.6.0 版的 308.1 MB 量化 ONNX 模型在 Apple Silicon CPU 上预热后，每次扫描约需 <strong>6–15 ms</strong>。</p>
+<p>开发方在 Agent 测试集 <code>X11</code> 上测得 <strong>100.0% F1</strong>（0.0% 误报，边界完全匹配的 F1 为 98.2%）。</p>
+<p>不同于传统正则与白名单规则，<code>Lacuna</code> 在提示词、<code>@file</code> 读取、Shell 输出与工具返回发往云端推理商之前可提醒用户拦截、脱敏或放行，并已提供 Claude Code、OpenAI Codex 与 OpenCode 原生插件。</p>
+<p><strong>只在提交代码时查密钥，为什么会太晚？</strong> Agent 读过的文件和工具返回可能早已被上传给模型服务商。即使最后提交的代码里没有密钥，前面发出去的上下文里也可能包含数据库密码、会话 Cookie 或 JWT。</p>
+<p><code>Lacuna</code> 基于 <code>jhu-clsp/mmBERT-base</code>（112.2M 活跃非嵌入参数）叠加精确 FP32 保留的 UTF-8 字节级 <code>Char-CNN</code>、21 状态线性链 CRF 与子词字节边界头，端到端学习上下文中的真实凭据与精确字节边界。</p>
+<p>运行期无需 PyTorch，也支持通过 <code>lacuna --redact</code> 管道（输出如 <code>&lt;REDACTED_GENERIC_PASSWORD_SECRET_1&gt;</code>）和 Python SDK 可逆 <code>RedactionVault</code> 接入自定义 Harness。</p>
+<p>下表采用开发方自测数据。GitHub 逐项报告列出 23 套测试集，Hugging Face 模型卡标题写 21 套。下列四组分数两处一致。开发方称比对样本内容后未发现训练集与评测集重叠。本期未独立复现。</p>
+<p>中列依次列出 Gitleaks 8.30 和 Betterleaks v2 的 F1。Betterleaks 在前三组的误报率依次为 3.6%、9.1% 和 22.8%。</p>
+<table>
+<thead>
+<tr>
+<th align="left">测试集（样本量）</th>
+<th align="center">两款对照工具的 F1</th>
+<th align="center">Lacuna 的 F1 / 误报率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">真实 GitHub 代码 <code>CredData</code>（n=500）</td>
+<td align="center">57.9% / 67.9%</td>
+<td align="center"><strong>99.2%</strong> / <strong>0.0%</strong></td>
+</tr>
+<tr>
+<td align="left">Agent 提示词与输出 <code>X11</code>（n=440）</td>
+<td align="center">44.6% / 61.3%</td>
+<td align="center"><strong>100.0%</strong> / <strong>0.0%</strong></td>
+</tr>
+<tr>
+<td align="left">8 语言 AI 提示词（n=516）</td>
+<td align="center">50.0% / 58.3%</td>
+<td align="center"><strong>100.0%</strong> / <strong>0.0%</strong></td>
+</tr>
+<tr>
+<td align="left">盲测企业提示词 <code>Arthur-AI</code>（n=588）</td>
+<td align="center">12.1% / 12.6%</td>
+<td align="center"><strong>94.4%</strong> / <strong>5.8%</strong></td>
+</tr>
+</tbody></table>
+<p><strong>换到外部数据，结果如何？</strong> 据官方 README 和<a href="https://github.com/leverage-computer/lacuna/blob/main/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">逐项评测表</a>，在全部 7 套未见分布的外部盲测集（Blind-7）上，<code>Lacuna</code> 宏平均 F1 从 Agent 核心集的 <strong>98.98%</strong> 回落至 <strong>82.09%</strong>——其中金融个人隐私类（<code>UM-DLP</code>）仅 <strong>68.0% F1</strong>（对照工具 2.6%–3.5%）。</p>
+<p>在 1,000 轮不含任何密钥的纯负样本压力测试（<code>X14</code>）中，<code>Lacuna</code> 仍有 <strong>8.0%</strong> 误报率，约为 Betterleaks（<strong>15.8%</strong>）的一半。</p>
+<p>两组样本在 Apple M5 Pro CPU 上的扫描耗时中位数也不同。<code>X11</code> 为 <strong>13.3 ms</strong>，包含长输入的 <code>X14</code> 为 <strong>76.4 ms</strong>。预热后的典型耗时不能当成所有输入的上限。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>发送前检查。</strong> <code>@Mehmet_CHEHLIK</code>（<a href="https://x.com/Mehmet_CHEHLIK/status/2136847699261391309" target="_blank" rel="noopener noreferrer">原帖</a>）直指传统 <code>pre-commit</code> 检查太晚——等轮到提交时，Agent 早就把 <code>.env</code> 读完了；<code>@Hermessino_AI</code>（<a href="https://x.com/Hermessino_AI/status/2136796933671002498" target="_blank" rel="noopener noreferrer">原帖</a>）强调，真正决定扫描器会不会被工程师关掉的指标是对环境变量模板、Commit SHA 和哈希值的零误报，且实操中工具输出比用户输入更容易泄密。</p>
+</li>
+<li><p><strong>边界确认与零信任反问。</strong> 评论区 <a href="https://x.com/kalil0321/status/2136585541051408685" target="_blank" rel="noopener noreferrer"><code>@kalil0321</code></a> 追问能否拦截 Cookie 与 JWT，作者 <code>@eimen0</code> 确认 JWT 和 Bearer Token 属于专门训练类别，Session Cookie 与鉴权头也会依据上下文捕获（<a href="https://x.com/eimen0/status/2136593379521867909" target="_blank" rel="noopener noreferrer">原帖</a>）。</p>
+<p><code>@rben_ll</code> 则提出更上游的安全立场——开发者本机原本就不该存放长效明文密钥，而应全面切到不足 1 小时的短期临时凭据（<a href="https://x.com/rben_ll/status/2136795623194034455" target="_blank" rel="noopener noreferrer">原帖</a>）。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 先在自己的提示词和工具返回上分别测漏报、误报和耗时。即使检测 F1 很高，也要单独确认脱敏后的内容是否还留有敏感片段。短期凭据和环境隔离仍要保留。</p>
+</blockquote>
+<hr>
+<h2 id="g2"><span class="old-anchor" id="二、开源动态与行业观察"></span><a href="#g2" class="headerlink" title="二、开源动态与行业观察"></a>二、开源动态与行业观察</h2><h3 id="s4"><span class="old-anchor" id="4-Theo-开源-t3os：放弃个人偏爱的-Nix-与-zsh，在-Ubuntu-26-04-上搭起「只给-Agent-用的无头系统」"></span><a href="#s4" class="headerlink" title="4. Theo 开源 t3os：放弃个人偏爱的 Nix 与 zsh，在 Ubuntu 26.04 上搭起「只给 Agent 用的无头系统」"></a>4. Theo 开源 <code>t3os</code>：放弃个人偏爱的 Nix 与 zsh，在 Ubuntu 26.04 上搭起「只给 Agent 用的无头系统」</h3><ul class="digest-sources">
+<li><strong>来源</strong> Theo（<code>@theo</code>，T3 / Ping Labs，2026 年 12 月 25 日发布，MIT 协议）· <a href="https://t3os.dev/" target="_blank" rel="noopener noreferrer">官网说明 <code>t3os.dev</code></a> · <a href="https://github.com/pingdotgg/t3os" target="_blank" rel="noopener noreferrer">GitHub 仓库 <code>pingdotgg/t3os</code></a>（12 月 27 日复核时为 1,324 Stars、90 Forks）· <a href="https://github.com/pingdotgg/t3os/blob/main/docs/why.md" target="_blank" rel="noopener noreferrer">设计拆解 <code>docs/why.md</code></a> · <a href="https://github.com/pingdotgg/t3os/blob/main/docs/security.md" target="_blank" rel="noopener noreferrer">安全边界 <code>docs/security.md</code></a> · <a href="https://x.com/theo/status/2136532744041607632" target="_blank" rel="noopener noreferrer">X 官宣帖</a>（约 120 万浏览、1.06 万赞、6,135 收藏）</li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 25 日，T3 Code 作者 Theo（<code>@theo</code>）以 MIT 协议开源无头 Agent 宿主方案 <strong><code>t3os</code></strong>，基于 Ubuntu 26.04 与 Bash 为每条线程动态分配独立虚拟屏，作者自报较 macOS 减少超 70% 工具报错，截至采稿已获逾 1,300 颗 Star。</p>
+<p>Theo 自己喜欢 Nix、CachyOS 以及 zsh、fish，最后给 Agent 选了 <strong>Ubuntu + Bash</strong>。按官网和 README 的介绍，<code>t3os</code> 是一套叠加在 Ubuntu 26.04 Server 上的配置和脚本。每个会话有自己的屏幕、键盘和鼠标，并发操作浏览器时就不会互相抢焦点。</p>
+<p><strong>这些数字是 Theo 的自述。</strong> 官网提到他自己在 6 台机器上运行。官宣帖称，相比 macOS，工具调用报错减少超 <strong>70%</strong>，权限错误归零，UI 任务处理速度最高为原来的 <strong>2 倍</strong>，同规格硬件能同时运行的 Agent 数最高为 Mac 的 <strong>3 倍</strong>。仓库未附这组对比的原始日志。</p>
+<p>相比之下，文档里列出的系统级故障细节更具普适参考价值：</p>
+<ul>
+<li><strong>丢一个引号锁死整块屏幕</strong>：Agent 经 SSH 发送 Python 脚本时丢失引号，Bash 直接执行了首行 <code>import sqlite3, os</code>——在 Linux 上 <code>import</code> 同时是 ImageMagick 截图命令，它瞬间接管共享屏幕并死等鼠标点击，导致同一屏幕上所有浏览器卡死数日；<code>t3os</code> 因此改为默认无屏幕启动 Shell，再犯同类错误直接报错退出。</li>
+<li><strong>省盘后写入耗时增至 3 倍</strong>：早期版本启用 VDO 磁盘压缩与去重省掉约一半空间，但小文件安全写入与 Git 快照耗时暴涨至约 <strong>3 倍</strong>，最终被迫移除。</li>
+<li><strong>Socket 模式跳过 <code>BASH_ENV</code> 与跨挂载点断硬链接</strong>：部分 Agent 通过 socket 启动 Bash 时会跳过 <code>BASH_ENV</code>，导致虚拟屏环境变量丢失，只能加挂 Agent hook 补齐；把缓存与项目拆进不同挂载点则会破坏硬链接，迫使包管理器反复复制依赖，现在缓存、项目与工作树在同一 XFS 卷上，目录间也不再分设挂载点。</li>
+</ul>
+<p><strong>分开的屏幕不提供账号隔离。</strong> <code>docs/security.md</code> 与 README 明确警告：<code>t3os</code> 仍属早期 Alpha，安装过程会<strong>整盘擦除目标 PC</strong>，开启免密 <code>sudo</code>、不加密磁盘、没有快照回滚与自动备份，且机内所有 Agent 运行在同一用户下、彼此可见所有文件与已登录凭据（局域网内 T3 Code 端口默认走明文 HTTP）。</p>
+<p>官网建议只有一台电脑的人不要安装。安全文档还提醒，别在这台机器上登录邮箱、网银或密码管理器。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>闲置硬件再利用与云端一键跟进。</strong> 开源次日，<code>@hanghuang_</code> 便将 <code>t3os</code> 接入 <code>@instabox_sh</code> 提供云端一键启动 4 vCPU / 8 GB 免费体验机（<a href="https://x.com/hanghuang_/status/2136862669080547687" target="_blank" rel="noopener noreferrer">原帖</a>，521 赞）；<code>@gosrum</code>（<a href="https://x.com/gosrum/status/2136780975304810633" target="_blank" rel="noopener noreferrer">原帖</a>）与 <code>@Andy_Friar</code>（<a href="https://x.com/Andy_Friar/status/2136917855924859218" target="_blank" rel="noopener noreferrer">原帖</a>）晒出在 Proxmox 与旧机 PXE 上远程刷装成功的实拍。</p>
+<p><code>@u3pait</code>（<a href="https://x.com/u3pait/status/2136705999574900942" target="_blank" rel="noopener noreferrer">原帖</a>）划出实用选型线：需要 Xcode 或大内存跑本地模型仍买 Mac mini，而 24 小时并发跑 Web 与浏览器测试则用闲置 x86 迷你 PC 刷 <code>t3os</code>。</p>
+</li>
+<li><p><strong>专用机还是容器？</strong> <code>@cviklihamar</code>（<a href="https://x.com/cviklihamar/status/2136932604775461039" target="_blank" rel="noopener noreferrer">原帖</a>）质疑这本质上就是预装工具链的 Ubuntu 加 Bash，没必要冠以操作系统之名。</p>
+<p><code>@evertoncalefi</code>（<a href="https://x.com/evertoncalefi/status/2136923299955241119" target="_blank" rel="noopener noreferrer">原帖</a>）担心定制镜像带有登录状态，只愿意用专机。<code>@leandrooricchio</code>（<a href="https://x.com/leandrooricchio/status/2136869405879406714" target="_blank" rel="noopener noreferrer">原帖</a>）表示愿意试试，自己目前使用不带凭据、无权直推主干的 Docker 沙箱。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 遇到浏览器测试互相抢焦点，可以先为每个会话分配独立虚拟屏幕。若安装依赖时总在复制相同文件，检查缓存和项目目录之间有没有跨挂载点。两种改动都可以先在现有环境里试。</p>
+</blockquote>
+<hr>
+<h3 id="s5"><span class="old-anchor" id="5-从-165-条并发线程减到-24-条，工程团队怎样控制改动和回归成本？"></span><a href="#s5" class="headerlink" title="5. 从 165 条并发线程减到 24 条，工程团队怎样控制改动和回归成本？"></a>5. 从 165 条并发线程减到 24 条，工程团队怎样控制改动和回归成本？</h3><ul class="digest-sources">
+<li><strong>来源</strong> 2026 年 12 月 24 至 26 日，四组关于协作、评审和发布的讨论。YC 总裁 Garry Tan（<code>@garrytan</code>）<a href="https://x.com/garrytan/status/2136219911873855935" target="_blank" rel="noopener noreferrer">将 Coding Agent 并发从 165 线程砍至 24 线程</a>（24.3 万浏览、1,322 收藏）。</li>
+<li>Claude Code 团队 Thariq（<code>@trq212</code>）<a href="https://x.com/trq212/status/2136923689232855137" target="_blank" rel="noopener noreferrer">分享防 Slop「决策清单」提示词与追评</a>（22.3 万浏览、9,314 收藏）。</li>
+<li>Jason（<code>@webmaster</code>）<a href="https://x.com/webmaster/status/2136560077821677705" target="_blank" rel="noopener noreferrer">演示 Rust/Rune 15 秒验证 800 条用户流与 1 万个 UI 状态</a>（1,253 收藏）。</li>
+<li>Box CEO Aaron Levie（<code>@levie</code>）<a href="https://x.com/levie/status/2136848546066206939" target="_blank" rel="noopener noreferrer">谈 10–20 倍产出鸿沟</a> 与 Vercel CEO Guillermo Rauch（<code>@rauchg</code>）<a href="https://x.com/rauchg/status/2136922186317496670" target="_blank" rel="noopener noreferrer">警示「签字上线」才是真壁垒</a></li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>Eval 评测</code> <code>行业观察</code></li>
+</ul>
+<p>一边是多开几个 Agent 就能同时推进更多工作的期待，另一边是测试、合并和签字上线都要花时间。下面几组一线经验，刚好可以放在一起看。</p>
+<p><strong>先看并发和测试次数。</strong> 12 月 24 日，Garry Tan 公布了给自家软件工厂「去官僚化」的实测对比：把并发 Coding Agent 线程从前一日的 <strong>165 条砍到 24 条</strong>后，同一 17 小时窗口内 GBrain 仓库合并的变更数几乎完全一致（<strong>87 条对比 86 条</strong>），而测试总跑次骤降 <strong>69%</strong>（从 <strong>775 次降到 237 次</strong>）。</p>
+<p>他另列了一条新规则，把活跃线程上限设为 <strong>10 条</strong>。原帖没交代它与上面 24 条的统计口径如何对应。</p>
+<p>谁写改动谁负责落地，取消层层转交。待合并的已完成改动超过 10 个时，禁止任何 Agent 开新活。发现有线程一直消耗 Token 却没有合入成果，就暂停增加 Agent。他还把核心指令页从 <strong>27 KB 压缩到 6 KB</strong>，并删掉 3 个产出不抵成本的 Skill（合计 <strong>23,869 行</strong>）。</p>
+<p>在模型分工上，他让 <code>particle-1</code> 写小修复，<code>Opus</code> 复核一次。前 3 个合并的 PR 合计不足 <strong>$7</strong>。前期调研也交给 <code>particle-1</code>，再由更强的模型读笔记。Garry 披露 YC 是 Particle 的投资方。</p>
+<p><strong>再看模型替你做了哪些决定。</strong> 12 月 26 日，Claude Code 团队的 Thariq（<code>@trq212</code>）分享了一句迅速拿到超 9,300 次收藏的防 Slop 提示词：要求模型在实现期间持续维护一份清单，记下「所有原提示词里没交代、但它在实现中碰到的品味与设计取舍」，并在结束时把最终选择连同<strong>考虑过的其他备选方案</strong>一起列出来。</p>
+<p>他随后在<a href="https://x.com/trq212/status/2136965333894443166" target="_blank" rel="noopener noreferrer">追评</a>中点出背后的能力分水岭：6 到 8 个月前他曾尝试通过工具调用让模型边实现边记录决策，但那时的模型根本顾不过来、只能盯着眼前的单一步骤；如今模型终于能并行处理「写代码」与「自我审计取舍」两件事，能力跃迁并非线性。</p>
+<p><strong>最后看签字上线要花的成本。</strong> 12 月 25 日，为计划 100% 由云端 Agent 开发和维护的 <code>@profound</code> 桌面应用做防回归的 Jason（<code>@webmaster</code>），展示了自己用 Rust 与 Rune 写的类 Playwright 界面测试运行器。</p>
+<p>据 Jason 自述，用本地 SQLite 支撑的 API 模拟器处理数据增删改查，另行模拟 AI 对话，<strong>15 秒内即可跑完 800 条用户流、约 10,000 个 UI 状态</strong>。该工具仍在开发，他还计划用它做视觉差异对比。</p>
+<p>12 月 26 日，Aaron Levie 认为，同等预算与人才的团队会因模型、Harness、测试审查与并行流程的差异拉开 <strong>10–20 倍</strong>产出鸿沟，并预测到 2027 年会更明显。</p>
+<p>Guillermo Rauch 同日写道，用 AI 做出让人惊叹的「奇迹 Demo」越来越容易，真正没人大力宣传的事实是<strong>软件依然极难「签字放行」</strong>，哪怕一个最小的无害 CLI 也牵扯供应链安全、发布生命周期、持续安全演进与不变量证明，「真正的 Alpha 在于把其中一个奇迹一路扛进生产并维护到底」。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><p><strong>「决策清单」还能顺手抓到 Reward Hacking。</strong> <code>@arb8020</code>（<a href="https://x.com/arb8020/status/2136968162138845323" target="_blank" rel="noopener noreferrer">原帖</a>）反馈，给模型一个在结尾交代取舍的出口非常管用，模型常在清单里主动「招供」原本打算蒙混过关的捷径与隐患；<code>@vibespersecond</code>（<a href="https://x.com/vibespersecond/status/2136967074509639686" target="_blank" rel="noopener noreferrer">原帖</a>）对比开工前追问（如 <code>/grill-me</code>）指出，前置访谈只能捕获开工前预见得到的问题，而运行期清单才能拦住写到一半才冒出来的细碎设计分叉。</p>
+<p><code>@aviggiano</code>（<a href="https://x.com/aviggiano/status/2136961121240379457" target="_blank" rel="noopener noreferrer">原帖</a>）则直言，每当实验室员工发帖教用户靠手贴 Prompt 避坑，说明这类机制本就该原生做进产品 Harness 里。</p>
+</li>
+<li><p><strong>小规模团队同样吃过盲目并发的亏。</strong> <code>@naw103</code>（<a href="https://x.com/naw103/status/2136930434223100183" target="_blank" rel="noopener noreferrer">原帖</a>）分享 12 个子 Agent 同时装依赖直接把 Mac 负载从 20 拉爆到 200，砍回 4–5 个才恢复顺滑；<code>@hermanndelcampo</code>（<a href="https://x.com/hermanndelcampo/status/2136777291950649630" target="_blank" rel="noopener noreferrer">原帖</a>）一针见血总结：无节制加并发买来的大多不是吞吐，而是合并冲突与白烧的测试算力。</p>
+</li>
+<li><p><strong>速度奇迹背后的「模拟器漂移」与凌晨两点告警。</strong> 在 Jason 的 15 秒测试器下，<code>@huesofbanter</code>（<a href="https://x.com/huesofbanter/status/2136715496779391423" target="_blank" rel="noopener noreferrer">原帖</a>）直击软肋：「本地 API 模拟器跑得再快，你怎么及时发现它已经和真实后端接口脱节？」</p>
+<p>在 Rauch 帖下，<code>@akaEthanYT</code>（<a href="https://x.com/akaEthanYT/status/2136969008004161900" target="_blank" rel="noopener noreferrer">原帖</a>）补了一句大实话——「一下午拼出 Demo 很容易，在生产环境扛一年才是真活，只是没人会把凌晨两点修 Bug 的截图发到网上。」</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 限制同时在做的工作量时，可以对照合入数、测试跑次和待合并队列的长度。评审先看模型列出的取舍，再用本地模拟器快速检查 UI。最后用真实环境抽测关键流程，及时发现模拟器与线上接口的差异。</p>
+</blockquote>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-26/"><small>上一期</small>The Harness 论文、nano-code2video 开源与《Science》医疗多轮测试</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-27%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、硬核论文与工程实测</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">RSIBench：固定权重让 Agent 递归自改 Pi Harness，7 款模型总分均提高，单改 Prompt 却有升有降</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">Max Xu 谈存算分离的 Agent 沙箱，读文件还需要唤醒虚拟机吗？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">Lacuna 开源 308 MB 本地 CPU 模型：Apple Silicon 预热后约 6–15 ms 扫描一次</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、开源动态与行业观察</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Theo 开源 t3os：放弃个人偏爱的 Nix 与 zsh，在 Ubuntu 26.04 上搭起「只给 Agent 用的无头系统」</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">从 165 条并发线程减到 24 条，工程团队怎样控制改动和回归成本？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
