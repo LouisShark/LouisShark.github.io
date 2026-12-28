@@ -36,6 +36,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-28 · 京都大学用 DeepSeek 移植流体仿真代码、KVBits 压缩与强 BSD 预印本](https://ilouis.me/digest/2026-12-28/): 京都大学用 DeepSeek 移植 11 万行流体仿真仓库的活跃子集，耗约 72 亿 Token。人没改代码，要求扩测后才发现自测漏掉的 5 类缺陷。另看 KVBits 和 HorizonKV 实测、持久化 Agent 的 36 项机制、OpenAI 强 BSD 预印本与年终反思。
+- [2026-12-28 · Markdown](https://ilouis.me/digest/2026-12-28/index.md)
 - [2026-12-27 · RSIBench 自改 Harness、存算分离沙箱与 t3os 开源](https://ilouis.me/digest/2026-12-27/): UBC 与滑铁卢大学等提出 RSIBench，7 款模型固定权重 5 轮自改 Pi Harness 均在留出集提分，Claude Opus 5 最高涨 8.33 个百分点，GPT-5.5 科学域倒跌 8.33 个百分点。另看存算分离沙箱激辩、Lacuna 本地防泄密、t3os 与缩减并发实战。
 - [2026-12-27 · Markdown](https://ilouis.me/digest/2026-12-27/index.md)
 - [2026-12-26 · The Harness 论文、nano-code2video 开源与《Science》医疗多轮测试](https://ilouis.me/digest/2026-12-26/): 密歇根大学与 LMMs-Lab 提出 The Harness，按代码、策略模型、LLM 三级分流，OSWorld 达 59.4%、Minecraft 46 分 02 秒零死亡通关。另看 nano-code2video、《Science》13 模型医疗安全衰减与 Alma 开源。

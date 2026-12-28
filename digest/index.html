@@ -273,7 +273,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>Harness 论文</option><option>Agent 工作流</option><option>Eval 评测</option><option>行业观察</option><option>Context Engineering</option><option>模型实测</option><option>开源模型</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option>
+          <option>Harness 论文</option><option>Context Engineering</option><option>Agent 工作流</option><option>行业观察</option><option>Eval 评测</option><option>模型实测</option><option>开源模型</option><option>产品演进</option><option>模型路由</option><option>Agent 记忆</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
@@ -294,6 +294,29 @@
     </div>
     <div class="editions">
       
+        <article class="edition" data-headings="一、硬核论文与工程实测 1. 京都大学用 DeepSeek 移植流体仿真代码，扩大测试才发现 5 类缺陷 2. KVBits 和 HorizonKV 如何省显存？先看并发批量，再看刷新频率 3. Le Don 拆解持久化 Agent 的 36 项机制，谁来验收模型的提议？ 二、开源动态与行业观察 4. OpenAI 发布 8 篇强 BSD 相关预印本，11 项 Lean 声明覆盖了什么？ 5. Armin Ronacher 年终反思，写得快了，验证能跟上吗？">
+          <div class="edition-stamp">
+            <time datetime="2026-12-28">2026.12.28</time>
+            <span>第 16 期 · 27 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2026-12-28/">京都大学用 DeepSeek 移植流体仿真代码、KVBits 压缩与强 BSD 预印本</a></h2>
+            <p>京都大学用 DeepSeek 移植 11 万行流体仿真仓库的活跃子集，耗约 72 亿 Token。人没改代码，要求扩测后才发现自测漏掉的 5 类缺陷。另看 KVBits 和 HorizonKV 实测、持久化 Agent 的 36 项机制、OpenAI 强 BSD 预印本与年终反思。</p>
+            <div class="edition-tags">
+              <a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Context%20Engineering" data-topic="Context Engineering">Context Engineering</a><a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
+            </div>
+          </div>
+          
+            <nav class="edition-jumps" aria-label="最新一期分节">
+              
+                <a href="/digest/2026-12-28/#g1"><span>01</span>硬核论文与工程实测</a>
+              
+                <a href="/digest/2026-12-28/#g2"><span>02</span>开源动态与行业观察</a>
+              
+            </nav>
+          
+        </article>
+      
         <article class="edition" data-headings="一、硬核论文与工程实测 1. RSIBench：固定权重让 Agent 递归自改 Pi Harness，7 款模型总分均提高，单改 Prompt 却有升有降 2. Max Xu 谈存算分离的 Agent 沙箱，读文件还需要唤醒虚拟机吗？ 3. Lacuna 开源 308 MB 本地 CPU 模型：Apple Silicon 预热后约 6–15 ms 扫描一次 二、开源动态与行业观察 4. Theo 开源 t3os：放弃个人偏爱的 Nix 与 zsh，在 Ubuntu 26.04 上搭起「只给 Agent 用的无头系统」 5. 从 165 条并发线程减到 24 条，工程团队怎样控制改动和回归成本？">
           <div class="edition-stamp">
             <time datetime="2026-12-27">2026.12.27</time>
@@ -306,14 +329,6 @@
               <a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=Eval%20%E8%AF%84%E6%B5%8B" data-topic="Eval 评测">Eval 评测</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
             </div>
           </div>
-          
-            <nav class="edition-jumps" aria-label="最新一期分节">
-              
-                <a href="/digest/2026-12-27/#g1"><span>01</span>硬核论文与工程实测</a>
-              
-                <a href="/digest/2026-12-27/#g2"><span>02</span>开源动态与行业观察</a>
-              
-            </nav>
           
         </article>
       
