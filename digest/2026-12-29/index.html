@@ -1,0 +1,749 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 17 期 · Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract · LouisShark</title>
+  <meta name="description" content="OpenAI 推出 Codex Cloud 的 iOS 交互预览，无需配置 Xcode。开发者报告了 SwiftUI 预览的限制。另看桌面客户端遥测、Tablextract 评测、3D 手的六档成本和 Gartner 曲线回测。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-29/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract","description":"OpenAI 推出 Codex Cloud 的 iOS 交互预览，无需配置 Xcode。开发者报告了 SwiftUI 预览的限制。另看桌面客户端遥测、Tablextract 评测、3D 手的六档成本和 Gartner 曲线回测。","datePublished":"2026-12-29T00:00:00.000+08:00","dateModified":"2026-12-29T07:52:44.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-29/","keywords":["产品演进","Agent 工作流","模型实测","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://x.com/OpenAIDevs/status/2137619257206976604","https://x.com/OpenAIDevs/status/2137619269257191865","https://learn.chatgpt.com/docs/cloud","https://x.com/gdb/status/2137635018843603293","https://developer.apple.com/xcode-cloud/","https://x.com/NickADobos/status/2137691669747396769","https://x.com/mahapmanoj/status/2137687745845973015","https://x.com/CacheCrow/status/2137627616039387566","https://x.com/nathanbenaich/status/2137435161944006828","https://github.com/LiteLoaderCC/claude-risk-control-report","https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/umber-finch/20.3155.2/verification.json","https://x.com/WildVariable01/status/2137028909870858703","https://x.com/addyosmani/status/2137276318526148657","https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse","https://x.com/superalesha/status/2137488595514708281","https://github.com/deepseek-ai/deepseek-harness","https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-log-deepseek/README.md","https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry-otel/README.md","https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/llm/auxiliary-model/README.md","https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/src/mandatory-update-policy.ts","https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/bundle/base/cordis.patch.yml","https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-log-deepseek/src/index.ts","https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry-otel/src/index.ts","https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-title-llm/src/index.ts","https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/llm/auxiliary-model/src/index.ts","https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.md","https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/src/main.ts","https://x.com/Killa_RunaX/status/2137591664801661119","https://x.com/itsfahadb/status/2137482163989659816","https://x.com/rajangdavis/status/2137677749146063241","https://x.com/Aibrat0/status/2137580176896602519","https://github.com/context-dot-dev/tablextract","https://github.com/context-dot-dev/tablextract/blob/main/docs/benchmarks.json","https://www.aadithyanr.dev/blog/tablextract","https://x.com/aadithyanr_/status/2137224409836560438","https://x.com/aadithyanr_/status/2137622613891358967","https://github.com/context-dot-dev/tablextract/blob/main/models/cursed.bin","https://github.com/context-dot-dev/tablextract/blob/main/src/runtime/index.ts","https://x.com/Davisjerry237/status/2137277354259239257","https://github.com/context-dot-dev/tablextract/pull/8","https://github.com/context-dot-dev/tablextract/pull/9","https://github.com/context-dot-dev/tablextract/pull/10","https://github.com/context-dot-dev/tablextract/pull/11","https://x.com/cs4dev/status/2137540990277665273","https://x.com/gezerui888/status/2137531190492221668","https://github.com/context-dot-dev/tablextract/issues/13","https://github.com/petergpt/astra-hand","https://github.com/petergpt/astra-hand/blob/main/REFERENCE.md","https://hand-movement.petergostev.chatgpt.site/","https://x.com/petergostev/status/2137330455955337246","https://x.com/gdb/status/2137395205393526786","https://x.com/petergostev/status/2137446892770382256","https://github.com/petergpt/astra-hand/blob/main/examples/six-snaps.jpg","https://github.com/petergpt/astra-hand/blob/main/LICENSE","https://github.com/petergpt/astra-hand/blob/main/reference/usage.csv","https://x.com/AIHugoOPS/status/2137625726132359575","https://x.com/TimYourCOO/status/2137593878123356581","https://x.com/_vinknut/status/2137542052401303755","https://x.com/__p_i_o_t_r__/status/2137512516305428880","https://x.com/nicbstme/status/2137288082005328206","https://x.com/levie/status/2137398295471509893","https://x.com/antislopthesis/status/2136539264741785884","https://x.com/studio_yebisu/status/2137205964571095294","https://x.com/emollick/status/2137568257704165653","https://code.claude.com/docs/en/claude-directory#cleaned-up-automatically","https://code.claude.com/docs/en/checkpointing","https://x.com/max_mc2/status/2137615760285630501","https://x.com/dvirdc/status/2137632168943763688","https://x.com/0mbre/status/2137660807844426132","https://x.com/j_yunth/status/2137653134554223037","https://x.com/walkojas/status/2137602360344252902"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract","item":"https://ilouis.me/digest/2026-12-29/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-29T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-29T07:52:44.000+08:00">
+  <meta property="article:tag" content="产品演进"><meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="模型实测"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 17 期 · Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract · LouisShark">
+  <meta property="og:description" content="OpenAI 推出 Codex Cloud 的 iOS 交互预览，无需配置 Xcode。开发者报告了 SwiftUI 预览的限制。另看桌面客户端遥测、Tablextract 评测、3D 手的六档成本和 Gartner 曲线回测。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-29/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 17 期 · Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract · LouisShark">
+  <meta name="twitter:description" content="OpenAI 推出 Codex Cloud 的 iOS 交互预览，无需配置 Xcode。开发者报告了 SwiftUI 预览的限制。另看桌面客户端遥测、Tablextract 评测、3D 手的六档成本和 Gartner 曲线回测。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-29/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css?v=ea2a8909e2fa" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+      if (navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) {
+        root.setAttribute('data-standalone', '');
+      }
+      
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css?v=ea2a8909e2fa">
+  
+  <script src="/js/site.js?v=1f926263a4b1" defer data-style="/css/shark.css?v=ea2a8909e2fa"
+    data-reading-js="/js/reading.js?v=8fcfa05cd397" data-quiz-js="/js/quiz.js?v=0bc5887f2a58"></script>
+  
+  <script src="/js/reading.js?v=8fcfa05cd397" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+  <div id="top"></div>
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+
+  <dialog class="image-viewer" aria-label="查看大图">
+    <div class="image-stage" role="region" aria-label="图片"></div>
+    <div class="image-tools">
+      <button type="button" class="round zoom-out" aria-label="缩小">−</button>
+      <button type="button" class="zoom-toggle">原图</button>
+      <button type="button" class="round zoom-in" aria-label="放大">+</button>
+      <button type="button" class="round zoom-close" aria-label="关闭大图" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
+<div class="reader digest-issue">
+  <article tabindex="-1">
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><template><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></template></button>
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-29">2026.12.29</time> · 第 17 期<span> · 21 分钟</span></div>
+      
+      <h1>Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、产品发布与安全审计</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">Codex Cloud 预览 iOS 应用无需配置 Xcode，开发者试出了哪些限制？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">Claude Desktop 移除 Umber Finch，DeepSeek Harness 在什么条件下上传日志？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、小模型实测、算力曲线与行业观察</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">Tablextract 的 39 KB 模型，抽取表格记录和还原网格各得几分？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Peter Gostev 用 Astra 打磨同一只 3D 手，从 10 美元到 500 美元多了哪些细节？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">行业速览｜哪些 Agent 脚手架能拆、/rewind 何时失效，以及 32 张 Gartner 曲线的回测</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong> 2026 年 12 月 28 日，OpenAI 宣布 Codex Cloud 支持预览 iPhone 和 iPad 应用。社区在 Claude Desktop 20.3155.2 的两款安装包中确认移除了 Umber Finch。</p>
+</blockquote>
+<p><img src="/asset/digest/2026-12-29/header.webp" alt="2026 年 12 月 29 日阿砚剪报页头图，冬日破晓柔光斜射在曲面哑白陶瓷墙与半透明磨砂玻璃翼片上，倒映于浅石镜池，透出淡冰蓝与微香槟金晨光"></p>
+<p><em>文中 X 帖子的日期按世界协调时（UTC）计算，互动量为采稿时的约数。</em></p>
+<hr>
+<h2 id="g1"><span class="old-anchor" id="一、产品发布与安全审计"></span><a href="#g1" class="headerlink" title="一、产品发布与安全审计"></a>一、产品发布与安全审计</h2><h3 id="s1"><span class="old-anchor" id="1-Codex-Cloud-预览-iOS-应用无需配置-Xcode，开发者试出了哪些限制？"></span><a href="#s1" class="headerlink" title="1. Codex Cloud 预览 iOS 应用无需配置 Xcode，开发者试出了哪些限制？"></a>1. Codex Cloud 预览 iOS 应用无需配置 Xcode，开发者试出了哪些限制？</h3><ul class="digest-sources">
+<li><strong>来源</strong> OpenAI Developers（<code>@OpenAIDevs</code>，2026 年 12 月 28 日发布）· <a href="https://x.com/OpenAIDevs/status/2137619257206976604" target="_blank" rel="noopener noreferrer">官宣主帖</a>（约 180 万浏览、1.54 万赞、7,493 收藏）· <a href="https://x.com/OpenAIDevs/status/2137619269257191865" target="_blank" rel="noopener noreferrer">订阅与文档说明</a> · <a href="https://learn.chatgpt.com/docs/cloud" target="_blank" rel="noopener noreferrer">Codex Cloud 官方文档</a> · Greg Brockman（<code>@gdb</code>，<a href="https://x.com/gdb/status/2137635018843603293" target="_blank" rel="noopener noreferrer">体验帖</a>，约 18.7 万浏览、3,105 赞）</li>
+<li><strong>标签</strong> <code>产品演进</code> <code>Agent 工作流</code></li>
+</ul>
+<p>2026 年 12 月 28 日，OpenAI 在 <strong>Codex Cloud</strong> 中开放 iPhone 与 iPad 应用的云端构建与实时交互预览。ChatGPT Plus、Pro 与 Business 订阅用户在桌面或手机端选中云环境后，无需配置本地 Xcode，即可在对话框旁直接操作生成的应用界面并边聊边改。</p>
+<p>OpenAI 总裁 Greg Brockman 当日转发称，自己写了近 20 年代码却从未做过 iOS 应用，这次直接在手机上完成了第一个。</p>
+<p><strong>现场截图能确定什么？</strong> Nick Dobos 贴出在手机浏览器里运行的 Pocket Bloom 示例。页面有 <code>Phone</code>、<code>View</code> 和 <code>Reload</code> 控件，预览区标为 400 × 864。</p>
+<p><strong>SwiftUI 子集与 WebAssembly 是开发者的解释。</strong> Dobos 判断，系统把部分 SwiftUI 代码编译成 WebAssembly，在浏览器中运行。另一位用户推测编译发生在 Linux 上。OpenAI 的公告和上面的云环境文档均未说明这套渲染流程，单凭截图也无法确认。</p>
+<ul>
+<li><strong>适合先试的部分</strong>包括界面布局、按钮操作和简单交互。例如，示例页面提示用户点花朵让它生长，也提供了重置按钮。</li>
+<li><strong>Dobos 遇到的限制</strong>包括无法使用 UIKit、<code>UIViewRepresentable</code>、第三方包、Core Data 和地图功能。业务项目还要在原生环境核对布局、数据存储和权限行为。</li>
+<li><strong>预览与交付分开。</strong> 预览页不能直接当成可安装的 iOS 应用。要分发到 TestFlight 或 App Store，还要完成原生构建、签名和提交。构建可以交给 <a href="https://developer.apple.com/xcode-cloud/" target="_blank" rel="noopener noreferrer">Apple 的 Xcode Cloud</a>。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>原生开发者的顾虑。</strong> 开发者 Nick Dobos（<code>@NickADobos</code>，<a href="https://x.com/NickADobos/status/2137691669747396769" target="_blank" rel="noopener noreferrer">实测帖</a>）担心预览和真机的排版与行为不一致。他还希望加上全屏模式，让用户能把预览页作为全屏网页应用存到 iPhone 主屏。他愿意试试单页 UI，暂不考虑用它做企业项目。</li>
+<li><strong>认可轻量化思路。</strong> <code>@mahapmanoj</code>（<a href="https://x.com/mahapmanoj/status/2137687745845973015" target="_blank" rel="noopener noreferrer">回复</a>）很欣赏他所推测的 Linux 编译、浏览器执行方案。</li>
+<li><strong>市场冲击与客户端短板。</strong> <code>@CacheCrow</code>（<a href="https://x.com/CacheCrow/status/2137627616039387566" target="_blank" rel="noopener noreferrer">原帖</a>）开玩笑说，半数靠包装移动端 AI 编程体验的产品都要受冲击了。Nathan Benaich（<code>@nathanbenaich</code>，<a href="https://x.com/nathanbenaich/status/2137435161944006828" target="_blank" rel="noopener noreferrer">原帖</a>）在公告前就抱怨过 Codex iOS 端加载聊天记录太慢。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 把要验证的问题拆开。让产品同事在预览里试「能否发现重置按钮」，让开发者在原生环境验证「切到后台再回来，状态还在不在」。这两次验证可以并行。</p>
+</blockquote>
+<hr>
+<h3 id="s2"><span class="old-anchor" id="2-Claude-Desktop-移除-Umber-Finch，DeepSeek-Harness-在什么条件下上传日志？"></span><a href="#s2" class="headerlink" title="2. Claude Desktop 移除 Umber Finch，DeepSeek Harness 在什么条件下上传日志？"></a>2. Claude Desktop 移除 Umber Finch，DeepSeek Harness 在什么条件下上传日志？</h3><ul class="digest-sources">
+<li><strong>来源</strong><ul>
+<li><strong>Claude Desktop <code>Umber Finch</code></strong> · 社区拆解报告 <a href="https://github.com/LiteLoaderCC/claude-risk-control-report" target="_blank" rel="noopener noreferrer"><code>LiteLoaderCC/claude-risk-control-report</code></a>（<a href="https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/umber-finch/20.3155.2/verification.json" target="_blank" rel="noopener noreferrer">20.3155.2 安装包核验记录</a>）</li>
+<li><code>@WildVariable01</code> <a href="https://x.com/WildVariable01/status/2137028909870858703" target="_blank" rel="noopener noreferrer">整理帖</a>（约 410 万浏览、2.32 万赞）· Anthropic 员工 Addy Osmani（<code>@addyosmani</code>，<a href="https://x.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener noreferrer">回应帖</a>，约 590 万浏览）· <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse" target="_blank" rel="noopener noreferrer">Tom’s Hardware 报道</a></li>
+<li><strong>DeepSeek Harness</strong> · Alexey Fateev（<code>@superalesha</code>，2026 年 12 月 28 日<a href="https://x.com/superalesha/status/2137488595514708281" target="_blank" rel="noopener noreferrer">源码核查帖</a>，约 20 万浏览、2,116 赞）· 官方开源仓库 <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer"><code>deepseek-ai/deepseek-harness</code></a>（<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-log-deepseek/README.md" target="_blank" rel="noopener noreferrer">会话日志插件文档</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry-otel/README.md" target="_blank" rel="noopener noreferrer">OTel 遥测文档</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/llm/auxiliary-model/README.md" target="_blank" rel="noopener noreferrer">辅助模型文档</a>、<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/src/mandatory-update-policy.ts" target="_blank" rel="noopener noreferrer">强制更新源码</a>）</li>
+</ul>
+</li>
+<li><strong>标签</strong> <code>产品演进</code> <code>行业观察</code></li>
+</ul>
+<p>12 月 27 至 28 日，两份客户端调查引发讨论。LiteLoaderCC 核对了 Claude Desktop 安装包的变化，Alexey Fateev 则检查了 DeepSeek Harness 的公开源码。两份材料能回答的问题不同。</p>
+<p><strong>Claude Desktop 的设备检查。</strong> LiteLoaderCC 的报告涉及 <code>19.39161.4</code> 与 <code>20.3155.1</code>。这两个版本的安装包都带有设备检查模块 <code>Umber Finch</code>。</p>
+<p>报告记录的一次线上响应列出了 <strong>26 项检查</strong>。另一次在 Windows 离线测试环境中运行该模块，得到了 <strong>153 次系统查询、136 个报告字段</strong>。后两项是测试进程的结果，不能据此推算真实用户上传了多少数据。</p>
+<p>检查范围包括硬件和系统配置、已加载模块、环境变量与网络状态。报告还发现，模块会统计主窗口 5 秒内的键鼠事件次数，未见它记录输入字符或鼠标坐标。</p>
+<p>12 月 27 日 19:55 UTC，Anthropic 的 Addy Osmani 回应称，公司在部分桌面账号上测试识别批量养号和转售行为，没有读取聊天内容，测试已关闭。</p>
+<p>据 <strong>12 月 28 日</strong> 的 <code>verification.json</code>，<code>20.3155.2</code> 的 macOS arm64 与 Windows x64 安装包里，都已找不到 <code>umber-finch.bin</code>。两份 <code>app.asar</code> 中，<code>umberFinch</code>、<code>sendUmberFinch</code> 和对应开关编号 <code>4002574122</code> 的命中数均为 0。</p>
+<p>两个安装包的 <code>ion-dist.asar</code> 中仍各有 1 处 <code>device_check_token</code> 引用。单个字符串不能证明检查仍在运行。这份核验也没有覆盖其他遥测通道或已采集数据的去向。</p>
+<p><strong>DeepSeek Harness 的四项机制。</strong> 12 月 28 日 09:59 UTC，Fateev 发布核查帖。以下按 12 月 26 日的 <code>master</code> 提交 <code>a27af8b</code> 与<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/bundle/base/cordis.patch.yml" target="_blank" rel="noopener noreferrer">基础配置</a>核对。实际发送还取决于安装版本、配置和当时的操作。</p>
+<ul>
+<li><strong>模型请求可附带增量日志。</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-log-deepseek/src/index.ts" target="_blank" rel="noopener noreferrer"><code>dsh_session_log</code> 插件</a>默认开启。预设目标限于 <code>deepseek.com</code> 及其子域，可另配主机。请求须关联有效会话且未被排除。日志可含消息、工具结果和运行环境等，<strong>单次日志字段的默认上限为 8 MiB</strong>。积压事件可分批续传，若单个事件已超限则会卡在该处。关闭开关后再开启，关闭期间记录的未确认事件也可能补传。</li>
+<li><strong>提交、修改或撤回评分都能触发另一条上报。</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry-otel/src/index.ts" target="_blank" rel="noopener noreferrer">会话遥测插件</a>默认采用 <code>FEEDBACK_ONLY</code>，也适用于本地和第三方模型。撤回评分会产生 <code>feedback/message-delete</code> 事件。OpenTelemetry（OTel）可分批发送截至该次反馈、尚未交给发送器的会话记录和宿主环境快照，不保证送达。可将这条通道单独设为 <code>DISABLED</code>。</li>
+<li><strong>主对话用本地模型，标题仍可能由云端生成。</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-title-llm/src/index.ts" target="_blank" rel="noopener noreferrer">标题任务</a>默认使用共享辅助模型。<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/llm/auxiliary-model/src/index.ts" target="_blank" rel="noopener noreferrer">自动选择</a>时依次检查账号和官方 API 渠道是否列出 <code>deepseek-flash</code>，都不匹配才回到主模型。请求报错会停止任务。按<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/providers.md" target="_blank" rel="noopener noreferrer">设置说明</a>把标题任务改成 <code>primary</code>，即可让它跟随主模型。只关日志上传，起标题所需的输入仍会发给所选模型。</li>
+<li><strong><code>40005</code> 是桌面端强制更新响应码。</strong> <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/src/main.ts" target="_blank" rel="noopener noreferrer">桌面应用</a>在配置了更新策略时才启动检查。收到该码会阻挡界面，随后断网或解析失败会在当前进程内保留已有状态，直到收到有效的解除响应。仅凭这段代码，不能断定离线重启后仍会阻挡，也不能推断它能终止已有任务。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>核对项</th>
+<th>Claude Desktop</th>
+<th>DeepSeek Harness</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>证据</td>
+<td>两个平台的安装包</td>
+<td>开发者预览版源码</td>
+</tr>
+<tr>
+<td>触发条件</td>
+<td>部分账号参与测试</td>
+<td>模型请求或主动反馈</td>
+</tr>
+<tr>
+<td>使用前先查</td>
+<td>客户端版本</td>
+<td>日志、反馈与辅助模型</td>
+</tr>
+</tbody></table>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>企业要能看见设备检查。</strong> <code>@Killa_RunaX</code>（<a href="https://x.com/Killa_RunaX/status/2137591664801661119" target="_blank" rel="noopener noreferrer">原帖</a>）认为，即使不读取聊天内容，企业也需要事先了解哪些检查会远程开启、有哪些控制选项，以及新版本具体移除了什么。</li>
+<li><strong>用户怎么知道自己是否被检查过？</strong> <code>@itsfahadb</code>（<a href="https://x.com/itsfahadb/status/2137482163989659816" target="_blank" rel="noopener noreferrer">原帖</a>）批评先测试、后决定是否说明的做法，担心缺少本地审计记录会让用户难以追查。</li>
+<li><strong>选本地模型后，还得看设置。</strong> 在 X 上，<code>@rajangdavis</code>（<a href="https://x.com/rajangdavis/status/2137677749146063241" target="_blank" rel="noopener noreferrer">回复</a>）认为开源仓库里明写的遥测不能和加密隐藏模块混为一谈。<code>@Aibrat0</code>（<a href="https://x.com/Aibrat0/status/2137580176896602519" target="_blank" rel="noopener noreferrer">原帖</a>）提醒，使用 DeepSeek Harness 跑本地模型时，第一件事就是进设置把辅助模型改成主模型并关掉会话日志上传。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 用不含敏感内容的测试会话，分别观察打开客户端、发送消息、自动起标题和撤回评分时的网络请求。把每次请求与对应设置逐项核对，尤其留意主模型已选本地、辅助模型仍处于自动选择的情况。</p>
+</blockquote>
+<hr>
+<h2 id="g2"><span class="old-anchor" id="二、小模型实测、算力曲线与行业观察"></span><a href="#g2" class="headerlink" title="二、小模型实测、算力曲线与行业观察"></a>二、小模型实测、算力曲线与行业观察</h2><h3 id="s3"><span class="old-anchor" id="3-Tablextract-的-39-KB-模型，抽取表格记录和还原网格各得几分？"></span><a href="#s3" class="headerlink" title="3. Tablextract 的 39 KB 模型，抽取表格记录和还原网格各得几分？"></a>3. Tablextract 的 39 KB 模型，抽取表格记录和还原网格各得几分？</h3><ul class="digest-sources">
+<li><strong>来源</strong> Context.dev / Aadithyan Rajesh（<code>@aadithyanr_</code>）· <a href="https://github.com/context-dot-dev/tablextract" target="_blank" rel="noopener noreferrer">GitHub 仓库 <code>context-dot-dev/tablextract</code></a>（MIT）· <a href="https://github.com/context-dot-dev/tablextract/blob/main/docs/benchmarks.json" target="_blank" rel="noopener noreferrer">完整评测数据 <code>docs/benchmarks.json</code></a><ul>
+<li>作者 12 月 28 日工程复盘长文 <a href="https://www.aadithyanr.dev/blog/tablextract" target="_blank" rel="noopener noreferrer"><em>how i built a 39 kb model to read messy tables</em></a>（<a href="https://x.com/aadithyanr_/status/2137224409836560438" target="_blank" rel="noopener noreferrer">12 月 27 日发布帖</a>，约 5.3 万浏览、742 赞、865 收藏，<a href="https://x.com/aadithyanr_/status/2137622613891358967" target="_blank" rel="noopener noreferrer">复盘帖</a>）</li>
+</ul>
+</li>
+<li><strong>标签</strong> <code>模型实测</code> <code>Agent 工作流</code></li>
+</ul>
+<p>12 月 27 日，Context.dev 发布离线表格抽取库 <strong>Tablextract</strong>（MIT 协议），核心权重 <a href="https://github.com/context-dot-dev/tablextract/blob/main/models/cursed.bin" target="_blank" rel="noopener noreferrer"><code>cursed.bin</code></a> 只有 <strong>39,890 字节</strong>。在浏览器和 Node.js 中运行都不需要 GPU 或 API Key。</p>
+<p>次日，Aadithyan Rajesh 写下两晚 192 次训练的经历。OpenRouter 与编程智能体的费用略超 400 美元，未计入 Context 额度。</p>
+<p><strong>39 KB 装下了什么？</strong> 这是模型权重的体积。网格拆解、合并单元格还原与 JSON 拼装都交给 JavaScript 代码，PDF 解析还依赖 PDF.js。</p>
+<p>以判断小计行为例，程序会算出上方各行的数字之和，看是否等于本行的数字。加上数字占比、缩进、加粗等信息，作者为每行计算 <strong>130 项特征</strong>。按<a href="https://github.com/context-dot-dev/tablextract/blob/main/src/runtime/index.ts" target="_blank" rel="noopener noreferrer">推理代码</a>，LightGBM 决策树参与判断表格类型、方向、行与列的角色，规则再做修正。</p>
+<p><img src="/asset/digest/2026-12-29/tablextract-benchmark.webp" alt="Tablextract 39 KB 模型 PDF 表格抽取双维对比图。左图展示 195 张真实文本 PDF 表格的表均记录 F1 与中位单页耗时。Tablextract 达 0.709 且仅需 0.04 秒每页，高于 Claude Haiku 5.5 的 0.689（6.69 秒）、GPT-6 luna 的 0.683（7.89 秒）、Datalab Marker 的 0.515（2.23 秒）、AWS Textract 的 0.432（3.09 秒）、Extend Parse 的 0.420（3.72 秒）、LlamaParse agentic_plus 的 0.408（21.3 秒）与 Docling 的 0.397（0.84 秒）。Tablextract 与 Haiku 的汇总 F1 为 0.777 对 0.691，HTML 去样式压测为 0.881 对 pandas 0.017。右图展示人工标注独立结构集 ICDAR 2013（152 表）单元格邻接 F1 对照。LlamaParse 0.975、Datalab 0.969、Extend 0.965、AWS Textract 0.953、Docling 0.949，而 Tablextract 为 0.886，仅支持文本型 PDF，不做 OCR，FinTabNet 为 0.795、PubTables-1M 为 0.826，另在临床表格记录抽取中得 0.40 弱于 Haiku 5.5 的 0.87。"></p>
+<p>按仓库 <code>docs/benchmarks.json</code>（v0.1.0，2026 年 12 月 24 日生成），在来自 <strong>179 页文本型 PDF 的 195 张表格</strong>上，Tablextract 的<strong>表均记录 F1 为 0.709</strong>，单页中位耗时 <strong>0.04 秒</strong>。每张表权重相同。把所有值放在一起算，汇总 F1 为 <strong>0.777</strong>，Claude Haiku 5.5 为 0.691。</p>
+<p>一个数值要得分，必须落到正确的列标题和行标签下。按表均记录 F1，Claude Haiku 5.5 得 0.689（6.69 秒/页），GPT-6 luna 得 0.683（7.89 秒/页）。托管服务的耗时包含网络往返。在其中 84 张表上，Tablextract 得 0.765，GPT-6.3 astra 得 0.728，Claude Opus 5.6 得 0.713。</p>
+<details class="reader-note">
+<summary>旁注 · 仓库和作者博客的数字有出入</summary>
+<p>上图和正文的 PDF 对比沿用仓库数据。另一个单线程计时字段 <code>pdf_table_ms</code> 是每表 37 毫秒，包含解析。12 月 28 日的博客另报 PDF 得分 0.779、耗时中位数 42 毫秒，未解释差异。图中的 HTML 去样式实验来自这篇博客。</p>
+</details>
+<p>作者还把 <strong>198 张 HTML 表格</strong>里的 <code>&lt;th&gt;</code>、<code>&lt;thead&gt;</code>、加粗与样式全部去掉，保留文字、数字和合并单元格。<code>pandas</code> 的得分从 0.374 降至 <strong>0.017</strong>，Tablextract 从 0.891 降至 <strong>0.881</strong>。作者也对不少训练表做过类似处理。</p>
+<p>在独立基准 <strong>HiTab</strong> 的 1,076 张层级统计表上，Tablextract 汇总 F1 达到 <strong>0.993</strong>。</p>
+<p><strong>读评测时要留意的几个细节</strong></p>
+<ul>
+<li><strong>丢了 73% 的表格。</strong> 初版导出脚本在写入 <code>stdout</code> 后立刻调用 <code>process.exit()</code>，macOS 管道还没写完，进程就退出了。首批少了 <strong>17,928 张表</strong>。Python 和 JavaScript 两套特征计算在 <strong>413,982 条</strong>测试向量上全部一致，却没能暴露导出数量的问题。</li>
+<li><strong>训练标签有分歧。</strong> <code>gpt-oss 120b</code> 和 <code>Qwen3 235B</code> 在 HTML 上的标注一致率约 95%。在一批难表上，Qwen 使用同一提示词、温度为 0，走不同服务商时自身一致率只有 83%。作者把学习率从 0.08 提到 0.25，做出体积略超早期模型一半、得分略高的版本，之后又逐树量化并加入 PDF 支持。</li>
+<li><strong>195 张表的评测有偏差。</strong> 表格区域由自家解析器预选，漏掉的表可能不进考题。评分也沿用自家的输出格式。另一边，参与比较的部分大模型也参与制作答案，只给三方一致的行计分。</li>
+<li><strong>还原结构要另看一组数据。</strong> 在人工标注的 <strong>ICDAR 2013（152 表）</strong> 上，按单元格邻接 F1，Tablextract 得 <strong>0.886</strong>，落后于 LlamaParse（0.975）和 Docling（0.949）。扫描件需要另做 OCR。</li>
+<li><strong>临床表格的得分为 0.40，Haiku 为 0.87。</strong> 作者还举了一张得零分的表。<code>cyp 2d6</code> 在单元格里换了行，前置解析器把它拆成两行，小模型已经看不到原始页面。这个例子中 Haiku 得了满分。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>248 份 PDF 的实测。</strong> Jerry Davis（<code>@Davisjerry237</code>，<a href="https://x.com/Davisjerry237/status/2137277354259239257" target="_blank" rel="noopener noreferrer">原帖</a>）跑了 16,305 页、12,893 张表，发现 4 个问题。GitHub 上 MENGUEDAVIS 提出 <a href="https://github.com/context-dot-dev/tablextract/pull/8" target="_blank" rel="noopener noreferrer">#8</a>、<a href="https://github.com/context-dot-dev/tablextract/pull/9" target="_blank" rel="noopener noreferrer">#9</a>、<a href="https://github.com/context-dot-dev/tablextract/pull/10" target="_blank" rel="noopener noreferrer">#10</a> 与 <a href="https://github.com/context-dot-dev/tablextract/pull/11" target="_blank" rel="noopener noreferrer">#11</a> 四项修复。最后一项处理西非央行财报中金额保留、年份丢失的问题，目标样本的年份关联正确率从 29/43 升到 37/43。</li>
+<li><strong>肯定坦诚，提醒自测漏表率。</strong> <code>@cs4dev</code>（<a href="https://x.com/cs4dev/status/2137540990277665273" target="_blank" rel="noopener noreferrer">原帖</a>）赞赏 README 中对偏差的说明。<code>@gezerui888</code>（<a href="https://x.com/gezerui888/status/2137531190492221668" target="_blank" rel="noopener noreferrer">原帖</a>）举例说，一份 PDF 有 12 张表，解析器只框出 10 张。如果只给已框区域打分，漏掉的 2 张可能根本不会扣分。</li>
+<li><strong>脚注上标可能混入数字。</strong> GitHub <a href="https://github.com/context-dot-dev/tablextract/issues/13" target="_blank" rel="noopener noreferrer">Issue #13</a> 在 12 月 28 日反馈，在浏览器默认字号下，PDF 脚注上标可能被当成紧邻的数字（<code>6¹</code> 变成 <code>61</code>）。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 评估财报抽取工具，先人工数一遍整份文件有多少张表，再核对关键金额有没有落在正确的年份下。前一项能发现漏表，后一项能发现数字全对、报表却错了一年的情况。</p>
+</blockquote>
+<hr>
+<h3 id="s4"><span class="old-anchor" id="4-Peter-Gostev-用-Astra-打磨同一只-3D-手，从-10-美元到-500-美元多了哪些细节？"></span><a href="#s4" class="headerlink" title="4. Peter Gostev 用 Astra 打磨同一只 3D 手，从 10 美元到 500 美元多了哪些细节？"></a>4. Peter Gostev 用 Astra 打磨同一只 3D 手，从 10 美元到 500 美元多了哪些细节？</h3><ul class="digest-sources">
+<li><strong>来源</strong> Peter Gostev（<code>@petergostev</code>，2026 年 12 月 27 日发布）· <a href="https://github.com/petergpt/astra-hand" target="_blank" rel="noopener noreferrer">GitHub 仓库 <code>petergpt/astra-hand</code></a>（MIT）· <a href="https://github.com/petergpt/astra-hand/blob/main/REFERENCE.md" target="_blank" rel="noopener noreferrer">耗时与 Token 账单 <code>REFERENCE.md</code></a> · <a href="https://hand-movement.petergostev.chatgpt.site/" target="_blank" rel="noopener noreferrer">在线 3D 交互对比站</a><ul>
+<li><a href="https://x.com/petergostev/status/2137330455955337246" target="_blank" rel="noopener noreferrer">作者首发帖</a>（约 36.3 万浏览、1,002 赞）· Greg Brockman（<code>@gdb</code>，<a href="https://x.com/gdb/status/2137395205393526786" target="_blank" rel="noopener noreferrer">转发帖</a>，约 29.8 万浏览、2,211 赞）</li>
+</ul>
+</li>
+<li><strong>标签</strong> <code>模型实测</code> <code>行业观察</code></li>
+</ul>
+<p>12 月 27 日，Peter Gostev 发布 <code>petergpt/astra-hand</code>。据他在<a href="https://x.com/petergostev/status/2137446892770382256" target="_blank" rel="noopener noreferrer">补充回复</a>中的描述，实验没有使用参考图。GPT-6.3-Astra 用 C++20 写了 CPU 渲染器，连续迭代出 6 版手部模型，无需外部模型或贴图。每版演示 8 个动作，每个动作 96 帧。</p>
+<p><img src="/asset/digest/2026-12-29/astra-hand-six-snaps.webp" alt="Peter Gostev 开源项目官方对比图（MIT 协议，来自 petergpt/astra-hand）。同一响指动作编号为 10 的帧在累计等效 API 成本 10 美元、30 美元、70 美元、140 美元、290 美元与 500 美元六个档位下的纯 C++20 渲染特写，可比较皮肤纹理、指节褶皱与指甲边缘的变化"></p>
+<p>图源为 Peter Gostev 的 <a href="https://github.com/petergpt/astra-hand/blob/main/examples/six-snaps.jpg" target="_blank" rel="noopener noreferrer"><code>examples/six-snaps.jpg</code></a>，本文转为 WebP。Copyright (c) 2026 · <a href="https://github.com/petergpt/astra-hand/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可与声明</a>。</p>
+<p>实验跑在 Codex 订阅上。按<a href="https://github.com/petergpt/astra-hand/blob/main/reference/usage.csv" target="_blank" rel="noopener noreferrer">原始用量表</a>，六版合计 <strong>52 小时 47 分 55 秒</strong>，共 <strong>833,949,574 个 Token</strong>，其中输入 832,696,533 个，输出 1,253,041 个。按作者采用的 API 单价，每百万非缓存输入、缓存输入和输出分别为 8、0.40 和 40 美元，折算共 <strong>499.92 美元</strong>。</p>
+<p>图中档位把累计成本取整到最接近的 10 美元。表中金额单位为美元，显示到美分。每轮时长单独取整，相加会比按原始秒数算出的总时长多 1 秒。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>本轮耗时</th>
+<th>本轮 / 累计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v1</td>
+<td>00:47:20</td>
+<td>9.95 / 9.95</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>01:47:23</td>
+<td>19.94 / 29.89</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>03:41:18</td>
+<td>39.90 / 69.79</td>
+</tr>
+<tr>
+<td>v4</td>
+<td>06:21:26</td>
+<td>68.26 / 138.06</td>
+</tr>
+<tr>
+<td>v5</td>
+<td>14:33:10</td>
+<td>149.82 / 287.88</td>
+</tr>
+<tr>
+<td>v6</td>
+<td>25:37:19</td>
+<td>212.05 / 499.92</td>
+</tr>
+</tbody></table>
+<p>各版新增 Token 如下。括号里是输入中命中缓存的部分，已经计入输入总数。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>输入（含缓存）</th>
+<th>输出 Token</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v1</td>
+<td>14,703,636 （14,498,982）</td>
+<td>62,750</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>30,774,574 （30,203,163）</td>
+<td>82,265</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>66,445,969 （65,337,659）</td>
+<td>122,546</td>
+</tr>
+<tr>
+<td>v4</td>
+<td>111,080,294 （108,888,121）</td>
+<td>179,256</td>
+</tr>
+<tr>
+<td>v5</td>
+<td>256,177,449 （251,464,389）</td>
+<td>288,280</td>
+</tr>
+<tr>
+<td>v6</td>
+<td>353,514,611 （346,945,936）</td>
+<td>517,944</td>
+</tr>
+</tbody></table>
+<p>观察同一帧，从 10 美元到 140 美元，最容易看出变化的是拇指的指甲边缘、指节褶皱和皮肤纹理。作者也觉得这两档差别很大，500 美元那一档可能没必要。</p>
+<p>从 v4 到 v6，累计等效费用变成约 <strong>3.6 倍</strong>。单是 v6 就用了 25 小时 37 分 19 秒，新增 212.05 美元。这里比较的是同一项目逐步打磨的结果，没有独立的画质评分。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>看爆款 AI 演示的三道必问。</strong> <code>@AIHugoOPS</code>（<a href="https://x.com/AIHugoOPS/status/2137625726132359575" target="_blank" rel="noopener noreferrer">原帖</a>）建议先问算上重试一共用了多少 Token，哪一轮开始提升变小，轮次之间有没有人手动改提示。他也提醒，这是单人实验。</li>
+<li><strong>先约定什么程度算够用。</strong> <code>@TimYourCOO</code>（<a href="https://x.com/TimYourCOO/status/2137593878123356581" target="_blank" rel="noopener noreferrer">原帖</a>）指出，同一模型同一任务，v1 只要 47 分钟、v6 单轮就要 25 小时，因此建议团队按任务类型提前定好预算上限和验收标准。</li>
+<li><strong>视觉真实度仍有争议。</strong> <code>@_vinknut</code>（<a href="https://x.com/_vinknut/status/2137542052401303755" target="_blank" rel="noopener noreferrer">回复</a>）与 <code>@__p_i_o_t_r__</code>（<a href="https://x.com/__p_i_o_t_r__/status/2137512516305428880" target="_blank" rel="noopener noreferrer">回复</a>）都觉得手指的外观或动作仍不够自然。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 给一次迭代留两份记录。一份写这轮多用了多少时间和 Token，另一份展示同个机位、同一帧多了什么。评审时先隐藏成本标签，让使用者挑出能接受的版本，再看继续打磨要花多少钱。</p>
+</blockquote>
+<hr>
+<h3 id="s5"><span class="old-anchor" id="5-行业速览｜哪些-Agent-脚手架能拆、-rewind-何时失效，以及-32-张-Gartner-曲线的回测"></span><a href="#s5" class="headerlink" title="5. 行业速览｜哪些 Agent 脚手架能拆、/rewind 何时失效，以及 32 张 Gartner 曲线的回测"></a>5. 行业速览｜哪些 Agent 脚手架能拆、<code>/rewind</code> 何时失效，以及 32 张 Gartner 曲线的回测</h3><ul class="digest-sources">
+<li><strong>来源</strong> 2026 年 12 月 25–28 日的三组讨论<ul>
+<li>Nicolas Bustamante（<code>@nicbstme</code>，<a href="https://x.com/nicbstme/status/2137288082005328206" target="_blank" rel="noopener noreferrer">原帖</a>，约 19.2 万浏览、1,810 赞）与 Box CEO Aaron Levie（<code>@levie</code>，<a href="https://x.com/levie/status/2137398295471509893" target="_blank" rel="noopener noreferrer">评论帖</a>，约 12.2 万浏览、1,024 赞）</li>
+<li>Luciano（<code>@antislopthesis</code>，12 月 25 日 <a href="https://x.com/antislopthesis/status/2136539264741785884" target="_blank" rel="noopener noreferrer">X 长文</a>）与 <code>@studio_yebisu</code>（12 月 27 日<a href="https://x.com/studio_yebisu/status/2137205964571095294" target="_blank" rel="noopener noreferrer">风险核查帖</a>，约 45.8 万浏览、5,662 收藏）</li>
+<li>沃顿教授 Ethan Mollick（<code>@emollick</code>，12 月 28 日<a href="https://x.com/emollick/status/2137568257704165653" target="_blank" rel="noopener noreferrer">实测帖</a>，约 4.5 万浏览、245 回复）</li>
+</ul>
+</li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>行业观察</code></li>
+</ul>
+<p>12 月 27 至 28 日，X 上的三组讨论分别检验了 Agent 架构、macOS 调优建议和 Gartner 技术成熟度曲线。</p>
+<p><strong>哪些脚手架可以拆？</strong> Nicolas Bustamante 观察到，有些团队只用 Markdown 文件存记忆，用 JSON 文件传消息和共享任务，就能让多个编程智能体协作。他建议减少为当前模型局限而写的复杂编排。</p>
+<p>Box CEO Aaron Levie 估计，随着模型更新，团队可能每 <strong>3–6 个月</strong>就得大改一次 Agent 架构。两年前大家主要想约束模型的动作，如今更关心如何安全地扩大自主权。这个周期是他的判断。</p>
+<p><strong>缩短日志保留时间，还会影响 <code>/rewind</code>。</strong> Luciano 在 12 月 25 日的长文中建议调整 Spotlight 索引范围、把仓库移出 iCloud 同步目录、检查遗留浏览器和模拟器进程，并为内存交换留出 60–80 GB 的 SSD 空间。这是他的使用经验。</p>
+<p>12 月 27 日，<code>@studio_yebisu</code> 指出原文一个容易忽略的副作用。把 <code>~/.claude/settings.json</code> 中的 <code>cleanupPeriodDays</code> 从默认 30 天改为 7 天，也缩短了文件快照的保留期。</p>
+<p>按 Claude Code 的<a href="https://code.claude.com/docs/en/claude-directory#cleaned-up-automatically" target="_blank" rel="noopener noreferrer">自动清理规则</a>和<a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener noreferrer">检查点说明</a>，<code>file-history/</code> 中的文件快照用于回退代码。保留期按会话最近一次保存快照的时间计算，清理程序删除所需快照后，<code>/rewind</code> 可能报 <code>No files were restored</code>。即使未到期，单个会话也只保留最近 100 个检查点所需的快照，另会保留各文件的首份快照。</p>
+<p><strong>Ethan Mollick 让 Astra 回看 32 张 Gartner 曲线。</strong> 12 月 28 日，Mollick 公布了一次探索性回测，涵盖新兴技术（2005–2026 年）与 AI（2017–2026 年）两个系列，共 <strong>1,061 个技术落点</strong>。以下数字来自原帖第二张图。</p>
+<ul>
+<li><strong>能预测招聘需求吗？</strong> 对 51 项技术做 544 次两两比较，预测三年后哪项会出现在更多英国长期 IT 职位广告里。只用曲线阶段，准确率为 <strong>55.0%</strong>（随机为 50%）。只用当前广告占比为 <strong>81.6%</strong>，叠加曲线阶段为 <strong>78.5%</strong>。变化为 −3.1 个百分点，95% 区间从 −8.1 到 +1.1，看不出明确增益。</li>
+<li><strong>到顶峰后更容易降温吗？</strong> 以首次进入某阶段当年为基准，比较随后两年在 Hacker News 标题中所占的平均份额。顶峰期后下降的有 <strong>52.1%</strong>（25/48），创新触发期后为 <strong>55.3%</strong>（21/38）。相差 −3.2 个百分点，95% 区间从 −22.9 到 +16.5。</li>
+<li><strong>有多少名称依次走完五个阶段？</strong> 首次出现在触发期的 261 个技术名称中，29 个在同一系列出现至少 5 次。其中仅知识图谱（Knowledge Graphs）按顺序走到第 4 阶段，走完第 5 阶段的为 <strong>0 个</strong>。Gartner 可能中途更名或撤下条目，图表能跟踪到的路径有限。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>给模型的说明变短，运行时的工作变多。</strong> <code>@max_mc2</code>（<a href="https://x.com/max_mc2/status/2137615760285630501" target="_blank" rel="noopener noreferrer">原帖</a>）观察到，工具说明在缩短，运行时承担了异步执行、会话保存、后台压缩、沙箱和审批等工作。<code>@dvirdc</code>（<a href="https://x.com/dvirdc/status/2137632168943763688" target="_blank" rel="noopener noreferrer">原帖</a>）说自己每次模型升级都在删编排代码，底层 API 和业务状态仍然保留。<code>@0mbre</code>（<a href="https://x.com/0mbre/status/2137660807844426132" target="_blank" rel="noopener noreferrer">原帖</a>）则说，要搞清楚智能体能用什么工具、实际调用了什么，人还得多搭一套记录系统。</li>
+<li><strong>用一个下午查一张常见的图。</strong> <code>@j_yunth</code>（<a href="https://x.com/j_yunth/status/2137653134554223037" target="_blank" rel="noopener noreferrer">回复</a>）好奇，生成式 AI 在 2026 年图中已接近谷底，建立在它之上的 AI Agent 怎么还在顶峰附近？<code>@walkojas</code>（<a href="https://x.com/walkojas/status/2137602360344252902" target="_blank" rel="noopener noreferrer">原帖</a>）感慨，以前检验一张行业常用图表要做成大项目，现在一个下午就能开始交叉验证。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 模型换代后，先用旧任务试着撤掉一条提示词补丁或一个编排步骤，比较成功率和失败原因。再单独检查权限、账单、日志和回滚。比如清理文件时，日志体积变小了，还得试一次旧会话能否恢复。</p>
+</blockquote>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-28/"><small>上一期</small>京都大学用 DeepSeek 移植流体仿真代码、KVBits 压缩与强 BSD 预印本</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-29%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、产品发布与安全审计</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">Codex Cloud 预览 iOS 应用无需配置 Xcode，开发者试出了哪些限制？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">Claude Desktop 移除 Umber Finch，DeepSeek Harness 在什么条件下上传日志？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、小模型实测、算力曲线与行业观察</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">Tablextract 的 39 KB 模型，抽取表格记录和还原网格各得几分？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Peter Gostev 用 Astra 打磨同一只 3D 手，从 10 美元到 500 美元多了哪些细节？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">行业速览｜哪些 Agent 脚手架能拆、/rewind 何时失效，以及 32 张 Gartner 曲线的回测</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
