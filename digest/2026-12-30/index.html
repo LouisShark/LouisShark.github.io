@@ -1,0 +1,718 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 18 期 · Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash · LouisShark</title>
+  <meta name="description" content="Alphabet 递交 SEC 8-K 披露，攻击者借员工凭证漏洞入侵测试环境，复制 Gemini 4 Hydrogen 与 Carbon 代码副本，未提权重。另看 MiniCPM-o 5.5、Kimi K3.2 Flash、Unsloth v3.5、记忆训练与 CI 提速。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-30/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash","description":"Alphabet 递交 SEC 8-K 披露，攻击者借员工凭证漏洞入侵测试环境，复制 Gemini 4 Hydrogen 与 Carbon 代码副本，未提权重。另看 MiniCPM-o 5.5、Kimi K3.2 Flash、Unsloth v3.5、记忆训练与 CI 提速。","datePublished":"2026-12-30T00:00:00.000+08:00","dateModified":"2026-12-30T07:55:19.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-30/","keywords":["行业观察","开源模型","Agent 记忆","Agent 工作流"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm","https://www.sec.gov/Archives/edgar/data/1652044/0001652044-26-000091-index.html","https://d18rn0p25nwr6d.cloudfront.net/CIK-0001652044/b2782fc9-ba6b-4171-a9a1-c5914fc0ba97.html","https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/","https://x.com/DanDr1s/status/2138010908337262596","https://x.com/ClementDelangue/status/2137962226292031755","https://x.com/hsu_steve/status/2138009826231779713","https://x.com/dotey/status/2137993430240219217","https://x.com/theaidesk_/status/2137941838703038499","https://huggingface.co/openbmb/MiniCPM-o-5_5","https://github.com/OpenBMB/MiniCPM-o","https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/DuFlex_en.md","https://github.com/OpenBMB/CPM-o-Desktop","https://x.com/OpenBMB/status/2137930266375340216","https://github.com/OpenBMB/MiniCPM-o/blob/main/assets/minicpmo5dot5/duplex_radar.png","https://github.com/OpenBMB/MiniCPM-o/blob/main/LICENSE","https://x.com/vllm_project/status/2137936882143211929","https://x.com/gogoxui/status/2138045975302443347","https://x.com/bluewa1ker/status/2138047534329368688","https://x.com/AIwithSynthia/status/2137968461574013339","https://x.com/kazurinho_cx30/status/2138032312122290586","https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart","https://platform.kimi.ai/docs/pricing/chat","https://platform.kimi.ai/docs/guide/context-caching","https://x.com/Kimi_Moonshot/status/2137580165806903682","https://x.com/arena/status/2137980595330601281","https://x.com/arena/status/2135216410515448056","https://x.com/Intelligence_ai/status/2137679724633801103","https://x.com/ItsmeAjayKV/status/2137758920672411721","https://x.com/ItsmeAjayKV/status/2137744304382910864","https://x.com/Tad_Ninomiya/status/2137897198062883263","https://x.com/mr_liuxm/status/2137905754682359881","https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs","https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF","https://x.com/UnslothAI/status/2137572385423606208","https://x.com/danielhanchen/status/2137578441918853318","https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_XL","https://x.com/Amaoamiao/status/2137956822485213483","https://x.com/Anak1n_I/status/2137924009488744948","https://x.com/karminski3/status/2137807283073728755","https://x.com/unbug/status/2137593916434379072","https://x.com/Scorp1o_117/status/2137695807868703059","https://supermemory.ai/learner-1/","https://x.com/DhravyaShah/status/2137613517411016903","https://arxiv.org/abs/2612.43997","https://x.com/dair_ai/status/2137936688592851436","https://arxiv.org/abs/2603.04582","https://x.com/dreamyskyline/status/2137666653592887495","https://x.com/iamericpereira/status/2137669049291047331","https://x.com/DhravyaShah/status/2137667911208878440","https://x.com/DhravyaShah/status/2137714735974134197","https://x.com/levie/status/2137792466636152922","https://x.com/GergelyOrosz/status/2137592420065759511","https://x.com/BHolmesDev/status/2138010573598032078","https://x.com/nachoiacovino/status/2137625620565631036","https://arxiv.org/abs/2612.38007","https://arxiv.org/abs/2612.41368","https://github.blog/changelog/2026-06-25-actions-steps-can-now-be-run-in-parallel/","https://x.com/bashengshi/status/2138039183818338321","https://x.com/YaMarkov/status/2138030959580881006","https://x.com/Alexander_333_/status/2137959887888167103","https://x.com/nachoiacovino/status/2137967711858622938","https://x.com/Alexander_333_/status/2138036550390972593","https://x.com/mosesxu/status/2138048197218246877"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash","item":"https://ilouis.me/digest/2026-12-30/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-30T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-30T07:55:19.000+08:00">
+  <meta property="article:tag" content="行业观察"><meta property="article:tag" content="开源模型"><meta property="article:tag" content="Agent 记忆"><meta property="article:tag" content="Agent 工作流">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 18 期 · Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash · LouisShark">
+  <meta property="og:description" content="Alphabet 递交 SEC 8-K 披露，攻击者借员工凭证漏洞入侵测试环境，复制 Gemini 4 Hydrogen 与 Carbon 代码副本，未提权重。另看 MiniCPM-o 5.5、Kimi K3.2 Flash、Unsloth v3.5、记忆训练与 CI 提速。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-30/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 18 期 · Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash · LouisShark">
+  <meta name="twitter:description" content="Alphabet 递交 SEC 8-K 披露，攻击者借员工凭证漏洞入侵测试环境，复制 Gemini 4 Hydrogen 与 Carbon 代码副本，未提权重。另看 MiniCPM-o 5.5、Kimi K3.2 Flash、Unsloth v3.5、记忆训练与 CI 提速。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-30/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css?v=ea2a8909e2fa" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+      if (navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) {
+        root.setAttribute('data-standalone', '');
+      }
+      
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css?v=ea2a8909e2fa">
+  
+  <script src="/js/site.js?v=1f926263a4b1" defer data-style="/css/shark.css?v=ea2a8909e2fa"
+    data-reading-js="/js/reading.js?v=8fcfa05cd397" data-quiz-js="/js/quiz.js?v=0bc5887f2a58"></script>
+  
+  <script src="/js/reading.js?v=8fcfa05cd397" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+  <div id="top"></div>
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+
+  <dialog class="image-viewer" aria-label="查看大图">
+    <div class="image-stage" role="region" aria-label="图片"></div>
+    <div class="image-tools">
+      <button type="button" class="round zoom-out" aria-label="缩小">−</button>
+      <button type="button" class="zoom-toggle">原图</button>
+      <button type="button" class="round zoom-in" aria-label="放大">+</button>
+      <button type="button" class="round zoom-close" aria-label="关闭大图" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
+<div class="reader digest-issue">
+  <article tabindex="-1">
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><template><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></template></button>
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-30">2026.12.30</time> · 第 18 期<span> · 31 分钟</span></div>
+      
+      <h1>Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、安全披露、开源模型与量化实测</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">Google 披露云端测试环境遭入侵：Gemini 4 Hydrogen 与 Carbon 代码副本被窃，官方未提权重</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">OpenBMB 开源 MiniCPM-o 5.5：35B-A3B 全双工多模态模型边听边看边调工具</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">月之暗面发布 Kimi K3.2 Flash：1M 上下文与 $0.006 缓存价，官方自曝三项限制</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Unsloth Dynamic v3.5 发布 Qwen4-35B-A3B 量化：16GB 内存实测与两条评测偏差</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、Agent 记忆训练、验证闭环与 Harness 论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">把记忆写作从主 Agent 拆出来：Supermemory Learner-1 与 Memory Self-Play（arXiv:2612.43997）</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s6"><span class="toc-num">06</span> <span class="toc-text">写码快过验证之后：Warp 与一线团队缩短 CI 耗时，另看 AWS 70+ Agent 故障溯源与 RSI-Galaxy</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong> 2026 年 12 月 29 日，Alphabet 按重大网络安全事件向 SEC 递交 Form 8-K，披露 Gemini 4 测试环境遭入侵并被复制代码副本；同日 OpenBMB 开源 MiniCPM-o 5.5。12 月 28 日，月之暗面发布 Kimi K3.2 Flash API。</p>
+</blockquote>
+<p><img src="/asset/digest/2026-12-30/header.webp" alt="2026 年 12 月 30 日阿砚剪报页头图，冬日微光穿过烟色玻璃棱柱与哑白洞石建筑平面，在深石板镜水面上映出淡钴蓝、冷银雾色与一缕微暖琥珀晨光"></p>
+<p><em>文中 X 帖子的日期按世界协调时（UTC）计算，互动量为采稿时的约数。</em></p>
+<hr>
+<h2 id="g1"><span class="old-anchor" id="一、安全披露、开源模型与量化实测"></span><a href="#g1" class="headerlink" title="一、安全披露、开源模型与量化实测"></a>一、安全披露、开源模型与量化实测</h2><h3 id="s1"><span class="old-anchor" id="1-Google-披露云端测试环境遭入侵：Gemini-4-Hydrogen-与-Carbon-代码副本被窃，官方未提权重"></span><a href="#s1" class="headerlink" title="1. Google 披露云端测试环境遭入侵：Gemini 4 Hydrogen 与 Carbon 代码副本被窃，官方未提权重"></a>1. Google 披露云端测试环境遭入侵：Gemini 4 Hydrogen 与 Carbon 代码副本被窃，官方未提权重</h3><ul class="digest-sources">
+<li><strong>来源</strong> Alphabet Inc. <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener noreferrer">SEC Form 8-K（Item 1.05）原文</a>（<a href="https://www.sec.gov/Archives/edgar/data/1652044/0001652044-26-000091-index.html" target="_blank" rel="noopener noreferrer">SEC 档案索引</a> · <a href="https://d18rn0p25nwr6d.cloudfront.net/CIK-0001652044/b2782fc9-ba6b-4171-a9a1-c5914fc0ba97.html" target="_blank" rel="noopener noreferrer">同份公开全文</a>，2026 年 12 月 29 日签署）· Google 安全博客 <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer"><em>Unauthorized exfiltration from a testing environment</em></a>（安全工程副总裁 Heather Adkins 与 Google Cloud CISO Chris Betz 联合署名）</li>
+<li><strong>标签</strong> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 29 日，Google 母公司 <strong>Alphabet</strong> 按美国证券交易委员会（SEC）Form 8-K Item 1.05「重大网络安全事件」口径披露：12 月 24 至 25 日，攻击者利用涉及员工凭证的漏洞进入独立云端测试环境，复制了 <strong>Gemini 4 Hydrogen</strong> 与 <strong>Gemini 4 Carbon</strong> 两个公开版本的代码副本（copies of code）。</p>
+<p>两份官方文件给出四项边界声明。Google 安全团队已阻断攻击者对该测试环境的访问，并正与执法机构协作追查攻击者身份；目前<strong>未发现模型被篡改、内部人员涉案，或客户、用户及训练数据遭到未授权访问的迹象</strong>；也未发现攻击者触及其他模型，包括尚未发布的下一代模型；常规产品与业务运转不受影响。</p>
+<p><strong>两份公告没有回答什么？</strong> SEC 文件与博客通篇只写「代码副本」，<strong>均未出现「模型权重」（model weights）一词</strong>，既未确认也未否认权重文件是否在被拷走之列。公告同样没有披露漏洞细节、被复制文件的规模或攻击者归属。</p>
+<p>Google 在安全博客中将此次事件置于行业背景下，称近期见过多次针对 Google 及其他 AI 公司的模型代码访问、蒸馏与外泄企图，防御侧正组合自动化检测、防蒸馏采样、快速账号处置以及 Google Secure AI Framework（SAIF）分层控制。</p>
+<p><strong>注意区分公告事实与社交媒体的玩梗帖。</strong> 披露当日 X 上出现多条宣称「Gemini 4 权重已被强制开源」的转发与恶搞下载链接（如 <code>@DanDr1s</code> 获约 3,650 赞的<a href="https://x.com/DanDr1s/status/2138010908337262596" target="_blank" rel="noopener noreferrer">玩笑帖</a>）。截至 12 月 30 日早间，上述两份公告都没有证实权重外流。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>闭源集中化的安全隐患。</strong> Hugging Face CEO Clement Delangue（<code>@ClementDelangue</code>，<a href="https://x.com/ClementDelangue/status/2137962226292031755" target="_blank" rel="noopener noreferrer">转发帖</a>，约 2,240 赞）指出，把前沿能力集中在少数闭源实验室并不安全，模型权重终会被窃取；若头部闭源模型远超外界，失窃风险将被成倍放大，行业需要开源降低能力不对称。</li>
+<li><strong>提交 8-K 不等于实锤权重失窃。</strong> 物理学者与创业者 Steve Hsu（<code>@hsu_steve</code>，<a href="https://x.com/hsu_steve/status/2138009826231779713" target="_blank" rel="noopener noreferrer">帖文</a>）贴出由 Claude 整理的 SEC Item 1.05「重大性」门槛分析：即便只泄露构建、训练或服务代码，也可能暴露商业机密并影响估值信心，加之范围未明时的合规审慎，代码失窃本身也可能触发披露；因此 8-K 与「权重被盗」相容，但不能据此反推权重已泄。</li>
+<li><strong>聚焦公告留白。</strong> <code>@dotey</code>（<a href="https://x.com/dotey/status/2137993430240219217" target="_blank" rel="noopener noreferrer">原帖</a>）指出两份官方文件通篇只写「代码副本」，未提「权重」二字，既没说丢了也没说没丢；<code>@theaidesk_</code>（<a href="https://x.com/theaidesk_/status/2137941838703038499" target="_blank" rel="noopener noreferrer">原帖</a>）则提醒，「无模型篡改迹象」只说明原模型没被改坏，无法排除只读拷贝。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 许多团队把生产环境锁得很严，却把独立测试与评测环境当成低敏区，沿用长效员工凭证或宽泛只读权限。模型产物、核心提示词与评测集所在的测试云环境，应按与生产同级的短时效凭证、出口审计与外传告警管理，并在节假日值守窗口保持告警分级不降档。</p>
+</blockquote>
+<hr>
+<h3 id="s2"><span class="old-anchor" id="2-OpenBMB-开源-MiniCPM-o-5-5：35B-A3B-全双工多模态模型边听边看边调工具"></span><a href="#s2" class="headerlink" title="2. OpenBMB 开源 MiniCPM-o 5.5：35B-A3B 全双工多模态模型边听边看边调工具"></a>2. OpenBMB 开源 <code>MiniCPM-o 5.5</code>：35B-A3B 全双工多模态模型边听边看边调工具</h3><ul class="digest-sources">
+<li><strong>来源</strong> OpenBMB / 面壁智能（2026 年 12 月 29 日发布，Apache 2.0 协议）· <a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" target="_blank" rel="noopener noreferrer">Hugging Face 模型卡 <code>openbmb/MiniCPM-o-5_5</code></a> · <a href="https://github.com/OpenBMB/MiniCPM-o" target="_blank" rel="noopener noreferrer">GitHub 仓库 <code>OpenBMB/MiniCPM-o</code></a> · <a href="https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/DuFlex_en.md" target="_blank" rel="noopener noreferrer">DuFlex 交互范式文档</a> · <a href="https://github.com/OpenBMB/CPM-o-Desktop" target="_blank" rel="noopener noreferrer"><code>CPM-o Desktop</code></a> · <code>@OpenBMB</code> <a href="https://x.com/OpenBMB/status/2137930266375340216" target="_blank" rel="noopener noreferrer">首发串推</a>（约 47 万浏览、1,470 赞、1,115 收藏）</li>
+<li><strong>标签</strong> <code>开源模型</code> <code>Agent 工作流</code></li>
+</ul>
+<p>2026 年 12 月 29 日，OpenBMB 按 <strong>Apache 2.0</strong> 协议开源全双工多模态 Agent 模型 <strong>MiniCPM-o 5.5</strong>。该模型采用 <strong>35B-A3B MoE</strong> 架构（总参 35B、每步激活约 3B），同步放出 BF16、GGUF、GPTQ、AWQ 权重，以及仅支持文本与视觉单工的推测解码草稿模型 <code>DSpark</code>。</p>
+<p><strong>核心变化是从「全双工聊天」走到「全双工行动」。</strong> 模型将原有的 Omni-Flow 扩展为 <strong>OmniAgent-Flow</strong>，通过时分复用（TDM）在同一条时间线上交错处理实时视频帧、音频流、语音生成、变长推理与工具调用。工具仍在执行时，模型不必挂起对话，而是继续看画面、听语音，并在用户中途打断或改口时动态调整动作。</p>
+<p>团队公开了交互设计，也提供了单独的桌面应用。</p>
+<ul>
+<li><strong>DuFlex 交互范式</strong>：不依赖复杂外部状态机，直接通过多模态上下文流、行为提示与工具定义，控制模型监控哪些画面、何时主动插话或静默执行，以及把结果说出来还是渲染为结构化界面。</li>
+<li><strong>CPM-o Desktop 前后台分离架构</strong>：把低延迟的前台音视频交互与耗时的后台任务拆开，通过 <code>AgentBus</code> 与共享记忆异步调度、更新或取消 <code>Codex</code>、<code>Claude Code</code> 等外部编程 Agent，不阻塞实时对话。</li>
+</ul>
+<p>端侧推理方面，<strong>Lookahead Expert Scheduling 2.0</strong>（LES 2.0）将跨层专家预调度从解码阶段扩至预填充阶段。据官方模型卡，结合端侧量化优化后，内存占用降低 <strong>82%</strong>（从 <strong>42.4 GiB 降至 7.58 GiB</strong>），P95 帧级决策延迟从 <strong>2.28 秒降至 0.88 秒</strong>，可在 <strong>M4 iPad</strong> 本地实时运行。</p>
+<p>部署生态在发布首日即支持 <code>vLLM</code>、<code>vLLM-Omni</code>、<code>SGLang-Omni</code>、<code>llama.cpp</code> 与 <code>llama.cpp-omni</code>，并适配昇腾、Intel、沐曦、后摩及 FlagOS。</p>
+<p><img src="/asset/digest/2026-12-30/minicpm-o-5-5-duplex-radar.webp" alt="OpenBMB 官方 MiniCPM-o 5.5 全双工多模态与 Agent 能力雷达图（Apache 2.0 仓库原图）。六项指标对比 MiniCPM-o 5.5 与 GPT-Live-1、Qwen3.8-Omni-Flash-Realtime、Doubao-Seed-Realtime-1.0 及 Gemini 4 Live：MiniCPM-o 5.5 在 Omni-StreamingEval 得 76.6（豆包 61.5、Gemini 4 Live 48.9、Qwen3.8-Omni 38.4）、OmniPro 得 38.5（Qwen3.8-Omni 33.7、豆包 11.1、Gemini 4 Live 7.3）、FDB v1.5 四任务均分得 86.4（GPT-Live-1 80.1、豆包 61.3、Gemini 4 Live 49.3）、FDB v3 Pass@1 得 60.0（Gemini 4 Live 59.0、豆包与 Qwen3.8-Omni 56.0、GPT-Live-1 45.0）、OmniLiveAct Pass@1 得 35.0（Gemini 4 Live 6.3、豆包 3.7、Qwen3.8-Omni 2.3）；但在 OmniInteract 得 54.4，落后于豆包 65.2。"></p>
+<p>图源为 OpenBMB 官方仓库 <a href="https://github.com/OpenBMB/MiniCPM-o/blob/main/assets/minicpmo5dot5/duplex_radar.png" target="_blank" rel="noopener noreferrer"><code>duplex_radar.png</code></a>（<a href="https://github.com/OpenBMB/MiniCPM-o/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 协议</a>），本文转为 WebP。</p>
+<p>雷达图脚注说明：<code>FDB v1.5</code> 为 4 项任务均分，<code>FDB v3</code> 与 <code>OmniLiveAct</code> 为 Pass@1，<code>Gemini 4 Live</code> 按默认思考强度测得。全双工与行动五项指标由 MiniCPM-o 5.5 领跑，但 <code>OmniInteract</code>（54.4）仍落后于 <code>Doubao-Seed-Realtime-1.0</code>（65.2）。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>推理框架首日实测演示。</strong> 合作方 <code>vLLM</code>（<code>@vllm_project</code>，<a href="https://x.com/vllm_project/status/2137936882143211929" target="_blank" rel="noopener noreferrer">串推</a>）同步宣布 <code>vLLM</code> 与 <code>vLLM-Omni</code> Day-0 支持，并贴出实时识别水果画面与自动玩 2048 的视频演示。</li>
+<li><strong>语音全双工体感仍被挑刺。</strong> 独立开发者 <code>@gogoxui</code>（<a href="https://x.com/gogoxui/status/2138045975302443347" target="_blank" rel="noopener noreferrer">实测帖</a>）自建页面试跑后表示已删除，认为其双工前端实际体验与 GPT Live 差距仍大，同时肯定面壁此前的语音合成模型 <code>VoxCPM2</code> 更好用。</li>
+<li><strong>核清端侧体积与硬件账。</strong> <code>@bluewa1ker</code>（<a href="https://x.com/bluewa1ker/status/2138047534329368688" target="_blank" rel="noopener noreferrer">原帖</a>）提醒，BF16 原权重约 71.9 GB、常用量化版约 24.1 GB，厂商给出的 7.58 GiB 与 0.88 秒端侧指标需在自家目标设备上复测验证。</li>
+<li><strong>「中途改口」戳中语音 Agent 痛点。</strong> <code>@AIwithSynthia</code>（<a href="https://x.com/AIwithSynthia/status/2137968461574013339" target="_blank" rel="noopener noreferrer">原帖</a>）与 <code>@kazurinho_cx30</code>（<a href="https://x.com/kazurinho_cx30/status/2138032312122290586" target="_blank" rel="noopener noreferrer">原帖</a>）最期待在预约或查询工具尚未返回时直接打断改条件，而不必等上一轮返回。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 即使暂不切换实时音视频模型，<code>CPM-o Desktop</code> 把「低延迟前台交互层」和「可更新、可取消的异步后台 Agent 任务」解耦、前后台共用一条消息总线与共享记忆协作的设计也值得借鉴——真正卡死语音和对话体验的，往往不是首字延迟，而是同步等待耗时工具返回。</p>
+</blockquote>
+<hr>
+<h3 id="s3"><span class="old-anchor" id="3-月之暗面发布-Kimi-K3-2-Flash：1M-上下文与-0-006-缓存价，官方自曝三项限制"></span><a href="#s3" class="headerlink" title="3. 月之暗面发布 Kimi K3.2 Flash：1M 上下文与 $0.006 缓存价，官方自曝三项限制"></a>3. 月之暗面发布 <code>Kimi K3.2 Flash</code>：1M 上下文与 $0.006 缓存价，官方自曝三项限制</h3><ul class="digest-sources">
+<li><strong>来源</strong> 月之暗面 Kimi（2026 年 12 月 28 日发布）· <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart" target="_blank" rel="noopener noreferrer">官方快速上手与评测文档</a> · <a href="https://platform.kimi.ai/docs/pricing/chat" target="_blank" rel="noopener noreferrer">模型推理计费文档</a> · <a href="https://platform.kimi.ai/docs/guide/context-caching" target="_blank" rel="noopener noreferrer">上下文缓存计费说明</a> · <code>@Kimi_Moonshot</code> <a href="https://x.com/Kimi_Moonshot/status/2137580165806903682" target="_blank" rel="noopener noreferrer">官宣帖</a>（约 33.1 万浏览、3,900 赞）</li>
+<li><strong>标签</strong> <code>模型实测</code> <code>Agent 工作流</code></li>
+</ul>
+<p>2026 年 12 月 28 日，月之暗面在 Kimi API 上线首款 Flash 系列模型 <strong>Kimi K3.2 Flash</strong>（<code>kimi-k3.2-flash</code>）。它支持 <strong>1,048,576 Token</strong>（1M）上下文、原生图像与视频输入以及五档推理强度（<code>low</code> 至 <code>max</code>，<strong>默认 <code>max</code></strong>，思考常开），目前仅开放 API，尚未发布开源权重。</p>
+<p>定价全量拉平至 1M 上下文：<strong>未命中缓存输入 $0.30 / MTok、输出 $1.20 / MTok、缓存命中输入 $0.006 / MTok</strong>（为普通输入价的 1/50，折让 98%）。</p>
+<p>按官方计费页，K3 系列默认自动启用 <code>5m</code> 有效期缓存并单列写入费：<code>kimi-k3.2-flash</code> 的 <code>5m</code> 缓存写入价为 <strong>$0.30 / MTok</strong>，<code>1h</code> 为 <strong>$0.60 / MTok</strong>。同页 <code>kimi-k3.1-pro</code> 的普通输入、输出与缓存命中价分别为 $2.00、$10.00 与 $0.20 / MTok。</p>
+<p>官方评测表中全项均采用 <code>max</code> 推理强度；其中 Kimi K3.2 Flash 自测使用 <code>temperature=1.0</code>、<code>top_p=0.95</code>，其编程类基准使用 <code>Claude Code</code> 脚手架。</p>
+<p>表中对照模型为 <code>DeepSeek-V4.1-Flash-1214</code>、<code>MiniMax M4</code>、<code>GPT 6.2 Sol</code>、<code>Claude Opus 5.5</code>。加粗为该项最高分，破折号表示未报告。</p>
+<table>
+<thead>
+<tr>
+<th>测试基准与对应得分（Kimi K3.2&nbsp;Flash）</th>
+<th>其他模型得分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>APEX-Agents（<strong>76.2</strong>）</td>
+<td>DeepSeek&nbsp;74.0、M4&nbsp;—、Sol&nbsp;66.6、Opus&nbsp;73.5</td>
+</tr>
+<tr>
+<td>AutomationBench-AA（<strong>76.0</strong>）</td>
+<td>DeepSeek&nbsp;75.8、M4&nbsp;71.4、Sol&nbsp;68.9、Opus&nbsp;64.7</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.1（60.6）</td>
+<td>DeepSeek&nbsp;61.1、M4&nbsp;56.6、Sol&nbsp;61.5、Opus&nbsp;<strong>66.4</strong></td>
+</tr>
+<tr>
+<td>OSWorld v2.1（82.1）</td>
+<td>DeepSeek&nbsp;<strong>83.3</strong>、M4&nbsp;80.0、Sol&nbsp;77.1、Opus&nbsp;81.8</td>
+</tr>
+<tr>
+<td>GDP.pdf v1.1 - AA（<strong>49.0</strong>）</td>
+<td>DeepSeek&nbsp;38.8、M4&nbsp;35.6、Sol&nbsp;44.8、Opus&nbsp;39.4</td>
+</tr>
+<tr>
+<td>GPQA-Diamond（93.2）</td>
+<td>DeepSeek&nbsp;92.2、M4&nbsp;91.0、Sol&nbsp;<strong>96.2</strong>、Opus&nbsp;94.1</td>
+</tr>
+<tr>
+<td>HLE-Diamond（39.0）</td>
+<td>DeepSeek&nbsp;33.1、M4&nbsp;43.7、Sol&nbsp;64.0、Opus&nbsp;<strong>67.9</strong></td>
+</tr>
+</tbody></table>
+<p>另据官方注记，<code>SWE-sweep*</code>（K3.2 Flash 得 13.8）中 MiniMax M4、GPT 6.2 Sol 与 Claude Opus 5.5 的对照分引自 MiniMax M4 博客，对方可能采用 <code>mini-SWE</code> 而非 <code>Claude Code</code> 脚手架，横向比较时需留意口径差异。</p>
+<p><strong>定位上是 <code>K3.1 Pro</code> 的并发执行搭档。</strong> 官方文档披露了一组内部案例：在重建 72 个 Blender 场景的任务里，由 <code>K3.1 Pro</code> 负责规划与审查、调度 10 个 <code>K3.2 Flash</code> 子 Agent 并行干活，相比单用 K3.1 Pro，总耗时从 <strong>3.5 小时缩至 1.8 小时</strong>，Token 消耗约降 <strong>65%</strong>。</p>
+<p><strong>更值得在接入前读完的是官方「已知限制」三连：</strong></p>
+<ol>
+<li><strong>默认 <code>max</code> 容易过度思考</strong>：日常高频或低延迟任务应显式传 <code>reasoning_effort</code> 为 <code>low</code>、<code>medium</code> 或 <code>high</code>，否则隐性思考 Token 账单与延迟都会膨胀。</li>
+<li><strong>话多倾向</strong>：短问题常返回过长解释，需要明确约束长度或改用结构化输出。</li>
+<li><strong>Agent 越界探查</strong>：在编程或 Agent 环境中，模型偶尔会去读取指派范围之外的文件或目录，官方明确建议写入 <code>AGENTS.md</code> 边界并配合沙箱、目录权限与审批护栏。</li>
+</ol>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>第三方榜单落入性价比前沿。</strong> 评测机构 <strong>Arena.ai</strong>（<code>@arena</code>，<a href="https://x.com/arena/status/2137980595330601281" target="_blank" rel="noopener noreferrer">评测帖</a>）公布 <code>Kimi K3.2 Flash</code> 在 Agent Arena Index 得 <strong>1,224 分</strong>、任务中位成本 <strong>$0.31</strong>（<a href="https://x.com/arena/status/2135216410515448056" target="_blank" rel="noopener noreferrer">此前 Max 档初报</a>为 1,245 分、$0.33），落在该榜帕累托前沿；若日后开放权重，这一分数将位居开放权重第一。</li>
+<li><strong>前端/3D 场景单次实测很强，但 <code>max</code> 极吃输出量。</strong> 评测平台 <strong>Intelligence</strong>（<code>@Intelligence_ai</code>，<a href="https://x.com/Intelligence_ai/status/2137679724633801103" target="_blank" rel="noopener noreferrer">对比帖</a>）在里斯本电车广场样例中测得 <code>K3.2 Flash</code> 的成本约为 <code>K3.1 Pro</code> 的 <strong>1/5.4</strong>。独立开发者 <code>@ItsmeAjayKV</code>（<a href="https://x.com/ItsmeAjayKV/status/2137758920672411721" target="_blank" rel="noopener noreferrer">对比帖一</a>、<a href="https://x.com/ItsmeAjayKV/status/2137744304382910864" target="_blank" rel="noopener noreferrer">对比帖二</a>）用相同提示词分别做了两次 3D 场景对比，认为 Kimi 的画面明显胜过 <code>MiniMax-M4</code> 与 <code>GLM-5.4</code>。在与 <code>GLM-5.4</code> 对比的那一次，<code>max</code> 强度下 K3.2 Flash 单次总输出高达 <strong>184,848 Token</strong>（思考 105,694 + 回答 79,154），是 <code>GLM-5.4</code>（41,118）的 <strong>4.5 倍</strong>。</li>
+<li><strong>接入前先看限流与围栏。</strong> <code>@Tad_Ninomiya</code>（<a href="https://x.com/Tad_Ninomiya/status/2137897198062883263" target="_blank" rel="noopener noreferrer">原帖</a>）提醒开发者先看「越界读文件」与默认 <code>max</code> 两条说明，先搭沙箱再跑编码；<code>@mr_liuxm</code>（<a href="https://x.com/mr_liuxm/status/2137905754682359881" target="_blank" rel="noopener noreferrer">原帖</a>）指出 1/50 缓存价究竟能省多少，完全取决于多轮前缀命中率。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 把「单价便宜」的模型默认跑在 <code>max</code> 思考强度上，单任务总账单很容易反超克制输出的贵模型。接入 <code>kimi-k3.2-flash</code> 这类默认满档推理的 Flash API 时，第一条配置应是把默认 <code>reasoning_effort</code> 压到 <code>medium</code> 并按任务分级，同时核对真实缓存命中率，而不是只看 $0.006 的理论命中价。</p>
+</blockquote>
+<hr>
+<h3 id="s4"><span class="old-anchor" id="4-Unsloth-Dynamic-v3-5-发布-Qwen4-35B-A3B-量化：16GB-内存实测与两条评测偏差"></span><a href="#s4" class="headerlink" title="4. Unsloth Dynamic v3.5 发布 Qwen4-35B-A3B 量化：16GB 内存实测与两条评测偏差"></a>4. Unsloth Dynamic v3.5 发布 <code>Qwen4-35B-A3B</code> 量化：16GB 内存实测与两条评测偏差</h3><ul class="digest-sources">
+<li><strong>来源</strong> Unsloth AI（2026 年 12 月 28 日发布）· <a href="https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs" target="_blank" rel="noopener noreferrer">官方技术文档 <em>Unsloth Dynamic 3.5 GGUFs</em></a> · <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener noreferrer">Hugging Face 权重 <code>unsloth/Qwen4-35B-A3B-GGUF</code></a> · <code>@UnslothAI</code> <a href="https://x.com/UnslothAI/status/2137572385423606208" target="_blank" rel="noopener noreferrer">首发帖</a>（约 39 万浏览、4,385 赞、3,099 收藏）· 联合创始人 Daniel Han（<code>@danielhanchen</code>，<a href="https://x.com/danielhanchen/status/2137578441918853318" target="_blank" rel="noopener noreferrer">说明帖</a>）</li>
+<li><strong>标签</strong> <code>开源模型</code> <code>模型实测</code></li>
+</ul>
+<p>2026 年 12 月 28 日，<strong>Unsloth</strong> 发布动态层量化新算法 <strong>Unsloth Dynamic v3.5</strong>（UD3.5），首批落地 <strong>Qwen4-35B-A3B</strong> GGUF 权重。新方案改用包含多轮编码 Agent 轨迹、推理及 10 余种语言的 <code>imatrix</code> 校准集。</p>
+<p>按官网评测设置，Terminal Bench 4.1 跑在 1M 上下文，TB 2.1 与 DeepSWE 为 512K，Aider 为 256K（pass@2），LiveCodeBench v6 与四项推理题为 128K，均对标官方 FP8 基线。</p>
+<p>按官方评测表口径（表中 GB 数不等于完整下载体积），15.7 GB 的 2-bit 档 <code>UD-Q2_K_XL</code> 综合恢复率达 <strong>95.06%</strong>（思考长度 1.08×）；18.9 GB 的 3-bit 档 <code>UD-Q3_K_XL</code> 达 <strong>96.15%</strong>，且平均思考长度回落到与官方 FP8 持平的 <strong>1.00×</strong>。</p>
+<p>评测表记 24.5 GB 的 <code>UD-Q4_K_XL</code>（<a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-Q4_K_XL" target="_blank" rel="noopener noreferrer">Hugging Face 实际双分片下载</a>为 <strong>25.10 GB + 11.52 GB</strong> Engram 分片）恢复率达 <strong>97.08%</strong>（1.00×），在单卡 RTX 5090 跑 Unsloth Desktop 可达 <strong>450 tok/s</strong>。</p>
+<p>Unsloth 概括称 <code>UD3.5</code> 整体比其他量化少思考 10%–20% 且恢复率更高；具体到同体量档位，<code>UD-Q3_K_XL</code>（1.00×）对 <code>GSQ-RCO Q3_K_XL</code>（1.05×）、<code>UD-Q2_K_XL</code>（1.08×）对 <code>GSQ-RCO Q2_K_XL</code>（1.12×）差距较温和，各档位幅度并不一致。</p>
+<p><img src="/asset/digest/2026-12-30/unsloth-ud35-bias-benchmark.webp" alt="Unsloth Dynamic v3.5 Qwen4-35B-A3B 量化恢复率与评测限时偏差双联图（综合表含 128K 至 1M 任务，思考倍率仅计 TB 4.1、TB 2.1 保留历史思考与 DeepSWE 三项均值）。左图对比 6 个量化档位相对官方 FP8 的综合恢复率与平均思考长度倍率：UD3.5 Q4_K_XL（24.5 GB）97.08%、思考 1.00×；UD3.5 Q3_K_XL（18.9 GB）96.15%、思考 1.00×；UD3.5 Q2_K_XL（15.7 GB）95.06%、思考 1.08×；GSQ-RCO Q3_K_XL（18.3 GB）94.55%、思考 1.05×；Exl3-3.65（17.0 GB）92.98%、思考 1.04×；GSQ-RCO Q2_K_XL（14.0 GB）90.96%、思考 1.12×。右图展示同一批 512K 上下文 Terminal Bench 2.1 轨迹在不同推理速度下套用官方限时的得分变化：Official FP8 在 50 tok/s 仅 30.6%、100 tok/s 升至 41.2%、200 tok/s 升至 49.4%、不限时高达 83.53%；UD-Q4_K_XL 同步从 24.3%、39.2%、44.7% 升至 80.52%。"></p>
+<p>图中 TB 2.1 的「开思考」指保留历史思考内容。右图的「不限时」仍有每次最多 150 步的限制。</p>
+<p>Unsloth 还在长程测试中发现了<strong>两种会改变评测结果的做法</strong>。</p>
+<ul>
+<li><strong>墙钟限时把推理吞吐伪装成智力差距。</strong> 团队重放同一批 <code>Terminal Bench 2.1</code>（512K 上下文）完整轨迹，仅按不同输出速度套用官方限时：官方 FP8 在 50 tok/s 下仅得 <strong>30.6%</strong>，提速到 200 tok/s 变 <strong>49.4%</strong>，去掉限时后高达 <strong>83.53%</strong>。同机并发、CPU 抖动或 KV 缓存溢出（Unsloth 实测并发过高曾令前缀命中率跌到 0%–2%、吞吐从 6,500 跌到 1,000 tok/s）都会直接改写分数。</li>
+<li><strong>历史删思考链会锁死模型「拒绝思考」。</strong> <code>Qwen4</code> 正常只在 16% 的轮次跳过思考，但在 <code>Terminus 2</code> 默认开启 <code>interleaved_thinking=False</code>（每轮把历史思考清空为 <code>&lt;think&gt;&lt;/think&gt;</code>）后，模型学会模仿空标签，跳过率飙到 <strong>42%</strong>——首轮不思考则后续跳过率 47%，连跳 5 轮升至 72%，连跳 20 轮达 <strong>94%</strong>。此前 Hugging Face 本地榜的 <code>Mistral 5 NemoChonk UD-Q8_K_XL</code> 也因 <code>llama.cpp</code> 聊天模板误关 <code>preserve_thinking</code>，把 DeepSWE 拉低至 54.5%；修正模板重跑后升至 <strong>72.2%</strong>，输出 Token 反而降至原来的 <strong>1/3.8</strong>。</li>
+</ul>
+<details class="reader-note">
+<summary>旁注 · 评测基建里的隐形翻分</summary>
+<p>Unsloth 在文档中顺带公开了评测清理账：Terminal Bench 剔除 4 道参考解自败题、修复评分器 1 核容器开多线程超时与过严断言后，137 个答案翻正；DeepSWE 清理 14 道故障测试并在 CPU 降载后重评 2,814 条运行，354 条翻正、1 条翻负；Aider 因离线包缓存为空导致 47 道 Java 与 3 道 Rust 题全挂，最终仅计剩余 175 题。把 Docker 沙箱拆到独立 CPU 机并加 KV 缓存分层后，单量化 DeepSWE 的 90% 完成耗时从 11.3 小时压到 2.8 小时。</p>
+</details>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>读清「16GB 内存可跑」的小字。</strong> <code>@Amaoamiao</code>（<a href="https://x.com/Amaoamiao/status/2137956822485213483" target="_blank" rel="noopener noreferrer">原帖</a>）与 <code>@Anak1n_I</code>（<a href="https://x.com/Anak1n_I/status/2137924009488744948" target="_blank" rel="noopener noreferrer">原帖</a>）提醒，<code>Qwen4-35B-A3B</code> 本体外还带约 <strong>11.5–21.8 GB</strong> 的 20B 静态 n-gram 嵌入表（Engram）分片，低内存机器需要把这块分片卸载在 SSD；而且 2-bit <code>UD-IQ2_XS</code> 在 TB 4.1 上仍比 FP8 低近 5 分（17.74 vs 22.58），400+ tok/s 则是 RTX 5090 单机数字。</li>
+<li><strong>常用 4-bit 档尚未全量升级，重下只需换第一分片。</strong> <code>@karminski3</code>（<a href="https://x.com/karminski3/status/2137807283073728755" target="_blank" rel="noopener noreferrer">整理帖</a>）逐档核查后提醒，目前仅 11 个档位升级至 v3.5，24GB 显卡常用的 <code>UD-IQ4_XS</code>、<code>UD-Q4_K_M</code> 与 <code>UD-Q5</code> 全系还在旧版；老用户升级只需替换 <code>00001-of-00002.gguf</code>，不必重下第 2 个 Engram 分片。</li>
+<li><strong>客户端适配与社区衍生。</strong> <code>@unbug</code>（<a href="https://x.com/unbug/status/2137593916434379072" target="_blank" rel="noopener noreferrer">反馈帖</a>）实测部分前端工具（Strata）尚不兼容新版 <code>UD-Q8_K_XL</code>；<code>@Scorp1o_117</code>（<a href="https://x.com/Scorp1o_117/status/2137695807868703059" target="_blank" rel="noopener noreferrer">原帖</a>）已在数小时内跟进放出 v3.5 衍生权重并通过纯 CPU 张量校验。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 拿公开榜单比较模型或自建回归评测时，先问两个脚手架问题：是否带墙钟限时（会把慢接口当成笨模型），以及多轮拼接有没有把思考标签清成空块。修掉这两处隐性偏差，往往比换量化精度带来的分数波动大得多。</p>
+</blockquote>
+<hr>
+<h2 id="g2"><span class="old-anchor" id="二、Agent-记忆训练、验证闭环与-Harness-论文"></span><a href="#g2" class="headerlink" title="二、Agent 记忆训练、验证闭环与 Harness 论文"></a>二、Agent 记忆训练、验证闭环与 Harness 论文</h2><h3 id="s5"><span class="old-anchor" id="5-把记忆写作从主-Agent-拆出来：Supermemory-Learner-1-与-Memory-Self-Play（arXiv-2612-43997）"></span><a href="#s5" class="headerlink" title="5. 把记忆写作从主 Agent 拆出来：Supermemory Learner-1 与 Memory Self-Play（arXiv:2612.43997）"></a>5. 把记忆写作从主 Agent 拆出来：Supermemory <code>Learner-1</code> 与 <code>Memory Self-Play</code>（<code>arXiv:2612.43997</code>）</h3><ul class="digest-sources">
+<li><strong>来源</strong><ul>
+<li><strong>Supermemory <code>Learner-1</code></strong> · Prasanna AP &amp; Dhravya Shah 技术报告 <a href="https://supermemory.ai/learner-1/" target="_blank" rel="noopener noreferrer"><em>Introducing Learner-1: The frontier model for dreaming</em></a>（报告署期 2026 年 12 月 22 日，12 月 28 日发帖公开）· <code>@DhravyaShah</code> <a href="https://x.com/DhravyaShah/status/2137613517411016903" target="_blank" rel="noopener noreferrer">首发串推</a>（约 21.7 万浏览、1,962 赞、1,315 收藏）</li>
+<li><strong>Memory Self-Play</strong> · 论文 <em>Memory Self-Play: Self-Evolving Memory Agents That Learn from Raw Conversations Alone</em>（<a href="https://arxiv.org/abs/2612.43997" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.43997</code></a>，2026 年 12 月 27 日，慕尼黑工业大学、LMU Munich、浙江大学、MIT 等团队）· <code>@dair_ai</code> <a href="https://x.com/dair_ai/status/2137936688592851436" target="_blank" rel="noopener noreferrer">导读帖</a></li>
+</ul>
+</li>
+<li><strong>标签</strong> <code>Agent 记忆</code> <code>Harness 论文</code></li>
+</ul>
+<p>2026 年 12 月 27 至 28 日，工业界与学术界几乎同时给出训练 Agent 长期记忆的两条路线：Supermemory 公开云端专用「做梦」辅助模型 <strong>Learner-1</strong> 的后训练配方，LMU Munich 等团队发布仅靠原始多轮对话即可训练记忆 Agent 的无标注自博弈框架 <strong>Memory Self-Play</strong>（MemSP）。</p>
+<p><strong>Supermemory <code>Learner-1</code>：把记忆整合做成独立小模型。</strong> 报告引用自归因偏差研究（<a href="https://arxiv.org/abs/2603.04582" target="_blank" rel="noopener noreferrer"><em>Self-Attribution Bias: When AI Monitors Go Easy on Themselves</em>，<code>arXiv:2603.04582</code></a>）。在其中一组提示注入实验里，模型在同一对话中复核自己写的错误补丁，批准概率可达基线的 5 倍。</p>
+<p>Supermemory 团队还发现，主模型边干活边记的笔记约 95% 从未被读取。他们让专职辅助模型写记忆。Learner-1 把整段会话当作「别人的工作记录」，在状态机式推理后只输出 5 种原子操作——<code>new</code>、<code>update</code>、<code>extend</code>、<code>derive</code> 与带到期时间的 <code>forget</code>。</p>
+<p>状态机推理只保留每阶段短结论。291 条轨迹实测显示，Learner-1 推理词数近似遵循 <code>120 + 50|y|</code>，与写入记忆条数秩相关达 <strong>0.91</strong>、与输入原文长度仅 <strong>0.59</strong>：最长四分位原文是最短四分位的 56 倍，推理词数仅为 2.4 倍；一篇 5,143 词却无需记录的文档仅消耗 160 词推理。</p>
+<p>训练分 SFT 与密度感知离策略 GRPO 两阶段：先用自建 Dojo 平台在 47 类场景下由前沿教师模型生成流式记忆标注 <code>Δ*</code>，再以 LLM 评审器打分（对原文无支撑的幻觉项双倍扣分，并在开训前主动注入「加可能/据说」等对冲样本压测评审器），去掉 GRPO 的长度与标准差归一化以防字数膨胀。</p>
+<p><img src="/asset/digest/2026-12-30/learner1-memory-pareto.webp" alt="Agent 长期记忆专项训练对比图。左图为 Supermemory 内部 14 个月 262 题基准的准确率与单任务成本（美元，含写记忆成本，Claude Sonnet 5.6 统一作答）：Supermemory 10 条检索 88.5% / $0.014、20 条检索 92.4% / $0.018、50 条检索 94.3% / $0.028；对比各模型自写笔记基线 GPT-6.3 Astra 98.5% / $0.099、Opus 5.6 96.6% / $0.065、Gemini 4 Neon 95.8% / $0.083、Sonnet 5.6 90.1% / $0.043、DeepSeek V4.1 Flash 81.7% / $0.037、GPT-6 Luna 76.3% / $0.028。右上卡片为 Learner-1 线上生产结构变化：更新旧记忆 6% 升至 24%、推断记忆 3% 升至 31%、设遗忘日期 0.3% 升至 18%。右下卡片为 Memory Self-Play（arXiv:2612.43997）LoCoMo Token F1 实测：Qwen3-4B 从 29.98 升至 53.15（+23.17），Qwen3-8B 从 42.11 升至 54.75（+12.64）。"></p>
+<p>上线 Supermemory Cloud 一个多月后，记忆写入构成明显翻转：<strong>更新旧记忆占比从 6% 升至 24%、推断记忆从 3% 升至 31%、带遗忘日期的记忆从 0.3% 升至 18%</strong>。</p>
+<p>在 14 个月对话与邮件的 262 题内部基准上，Supermemory 检索 50 条达 <strong>94.3%、$0.028/题</strong>，比 <code>GPT-6.3 Astra</code>（98.5% / $0.099）低 4.2 个百分点，成本约为其 1/3.5。</p>
+<p>公开集上，Supermemory 报 LongMemEval-S <strong>94.0%</strong>、LoCoMo <strong>93.0%</strong>、ATM-Bench <strong>0.768</strong>、DolphinBench <strong>83.0%</strong>（498/600），BEAM 10M 规模为 <strong>0.705</strong>。需要留意报告末尾的一句自注：团队发现 BEAM 部分题目评分标准有误并予以剔除，<strong>自家成绩按清理后口径算，其余对比系统沿用其已发表旧分</strong>。</p>
+<p><strong>Memory Self-Play（<code>arXiv:2612.43997</code>）：不靠教师标注，用单模型三角自博弈。</strong> 针对标注问答对昂贵的问题，MemSP 让同一个开源小模型同时扮演三角色——<strong>Writer</strong> 在固定 Token 预算内维护记忆、<strong>Proposer</strong> 读原始多轮对话自主出单跳/多跳/时序题（经格式、正确性、唯一性、去重与题型契约 5 道自检，多跳题另加第 6 道交叉核验）、<strong>Solver</strong> 仅凭 Writer 的记忆作答，三角色靠相互结果联合强化学习。</p>
+<p>在 LoCoMo 的 973 题人工标注测试集上，训练仅用 27 段原始对话（另留出两段对话的标注题用于挑选检查点），<code>Qwen3-4B</code> 的 Token F1 从 <strong>29.98 升至 53.15</strong>（+23.17），<code>Qwen3-8B</code> 从 <strong>42.11 升至 54.75</strong>（+12.64），4B 与 8B 差距从 12.13 分缩到 <strong>1.60 分</strong>。</p>
+<p>跨模型家族在 <code>Gemma-3-4B-it</code>（5.11 → 30.37）与 <code>Llama-3.1-8B-Instruct</code>（29.01 → 39.51）上同样生效。仅用 LoCoMo 原始对话训出的 4B 权重，可在未见过的 MSC-Self-Instruct（40.09 → 55.98）、LongMemEval（19.56 → 23.49）与 MemBench（29.61 → 41.87）上零样本涨分。</p>
+<p>不过，把同一方法迁移到现成外部框架 <code>Mem0</code>（Qwen3-8B）上时，F1 仅微涨 <strong>+0.43</strong>（36.21 → 36.64），说明收益对底层记忆写入接口仍有较强依赖。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>直指教师评审器的能力天花板。</strong> <code>@dreamyskyline</code>（<a href="https://x.com/dreamyskyline/status/2137666653592887495" target="_blank" rel="noopener noreferrer">评论帖</a>）认为，Learner-1 用 LLM 评审器对照前沿教师模型的笔记做 RL，天然受限于教师上限（94.3% 对 Astra 98.5%），一旦奖励脱钩于真实下轮任务成败，持续学习就很难超越强基线。</li>
+<li><strong>把「遗忘」做成显式机制是关键。</strong> <code>@iamericpereira</code>（<a href="https://x.com/iamericpereira/status/2137669049291047331" target="_blank" rel="noopener noreferrer">原帖</a>）肯定更新占比与定时遗忘的跃升，认为没有受过训练的遗忘机制，陈旧轨迹最终只会污染检索。</li>
+<li><strong>高频小模型的算力托管账。</strong> 创始人 <code>@DhravyaShah</code>（<a href="https://x.com/DhravyaShah/status/2137667911208878440" target="_blank" rel="noopener noreferrer">补充帖一</a>、<a href="https://x.com/DhravyaShah/status/2137714735974134197" target="_blank" rel="noopener noreferrer">补充帖二</a>）透露，为日均数十万次记忆写入寻找推理托管时多数供应商报价数十万美元，最终与 <code>inference.net</code> 定制 GPU 分配才把成本压下来；他也表示这次技术报告刻意完整公开了数据飞轮与 GRPO 细节。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 两项工作指向同一条高性价比落地顺序：不必先从零训模型，先在现有系统里把「写入/整理记忆」从主对话线程拆成异步独立步骤，并强制每条记忆显式携带「更新目标」和「过期日期」；待真实会话攒够后，再用无标注自博弈或小模型蒸馏去压单次整理成本。</p>
+</blockquote>
+<hr>
+<h3 id="s6"><span class="old-anchor" id="6-写码快过验证之后：Warp-与一线团队缩短-CI-耗时，另看-AWS-70-Agent-故障溯源与-RSI-Galaxy"></span><a href="#s6" class="headerlink" title="6. 写码快过验证之后：Warp 与一线团队缩短 CI 耗时，另看 AWS 70+ Agent 故障溯源与 RSI-Galaxy"></a>6. 写码快过验证之后：Warp 与一线团队缩短 CI 耗时，另看 AWS 70+ Agent 故障溯源与 <code>RSI-Galaxy</code></h3><ul class="digest-sources">
+<li><strong>来源</strong><ul>
+<li><strong>瓶颈反转讨论</strong> · Box CEO Aaron Levie（<code>@levie</code>，12 月 29 日<a href="https://x.com/levie/status/2137792466636152922" target="_blank" rel="noopener noreferrer">原帖</a>，约 83.2 万浏览、5,938 赞）转发 Gergely Orosz（<code>@GergelyOrosz</code>，<a href="https://x.com/GergelyOrosz/status/2137592420065759511" target="_blank" rel="noopener noreferrer">原帖</a>）</li>
+<li><strong>验证与 CI 实战</strong> · Warp 工程师 Ben Holmes（<code>@BHolmesDev</code>，12 月 29 日 <a href="https://x.com/BHolmesDev/status/2138010573598032078" target="_blank" rel="noopener noreferrer">X 长文</a>，约 553 收藏）· Nacho Iacovino（<code>@nachoiacovino</code>，12 月 28 日 <a href="https://x.com/nachoiacovino/status/2137625620565631036" target="_blank" rel="noopener noreferrer">X 长文</a>，约 2,192 收藏）</li>
+<li><strong>两篇 Harness 与生产诊断论文</strong> · AWS <em>Where Does the Error Live? A Three-Level Framework for Evaluating Multi-Agent Workflows in Production</em>（<a href="https://arxiv.org/abs/2612.38007" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.38007</code></a>，12 月 22 日，Ahmed Elmokashfi &amp; Stefano Costanzo）· KlingAI Research <em>RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</em>（<a href="https://arxiv.org/abs/2612.41368" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.41368</code></a>，12 月 24 日）</li>
+</ul>
+</li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>Harness 论文</code></li>
+</ul>
+<p>2026 年 12 月 28 至 29 日，Warp 工程师 Ben Holmes 与开发者 Nacho Iacovino 相继公开将 Agent 验证与 CI 耗时缩至原来的约 1/4 至 1/6的实战账本，AWS 与 KlingAI Research 则分别给出 70+ Agent 生产故障溯源与离线脚手架内化论文。四份一线材料共同指向同一个瓶颈：当 Agent 写码与执行越来越快，如何低噪验证、准确排障与收敛脚手架。</p>
+<p><strong>瓶颈反转：写代码不再是最长一环。</strong> Box CEO Aaron Levie 12 月 29 日转发 Gergely Orosz「交付快过规划迟早伤业务」称，25 年软件史在不到一年内倒转——编码变成最快环节，新的两大瓶颈分别是「提前几步想清该为客户做什么」与「安全可靠地交付到用户手里」。</p>
+<p><strong>两支团队怎样把验证时间缩到原来的约四分之一至六分之一？</strong></p>
+<ul>
+<li><p><strong>Ben Holmes（Warp）的三步方案（薄、快、严）</strong>：团队在营销站清掉紧耦合 HTML/CSS 实现的脆测试和失真 Mock，将测试从 <strong>340 条减至 122 条</strong>，CI 从 <strong>102 秒压到 17.5 秒</strong>（此前额外 2–3 分钟等待直接导致设计师放弃用 Agent 试想法）。</p>
+<p>静态检查打开 <code>eslint --cache</code> 后二次运行从 1 分钟以上降至 <strong>2 秒内</strong>，Oxlint 与 ESLint 混合冷缓存提速 33%（74 秒 → 50 秒）。合并前，团队在模拟环境截图和录屏。合并后，测试 Agent 在预发环境操作应用，发现严重问题时可发起回滚 PR。</p>
+<p>Ben 还在自己开发的 Markdown 编辑器 <code>Hubble.md</code> 上引入属性测试 <code>fast-check</code>（5,000 份随机文档立刻抓出 8 处序列化边界）与 <code>TLA+</code>（穷举 <strong>46,826 个状态</strong>抓出多端同步静默覆盖远端编辑的竞态）。</p>
+</li>
+<li><p><strong>Nacho Iacovino 的 7 级 CI 瘦身</strong>：团队审计一周 <strong>48,600 次</strong> PR 检查，发现 1,267 次空跑检查、20% 测试由修改 PR 标题或描述触发。某应用测试跑了 196 个 PR 却只有 5 个触及该目录。</p>
+<p>团队删掉了 60 天误报 309 次、从未抓到真问题的网页端到端测试，另删 2,000 条冗余测试。第二个 Agent 逐条复核，保住了 50 条关键用例。他们也用上了 GitHub Actions 在 2026 年 6 月推出的<a href="https://github.blog/changelog/2026-06-25-actions-steps-can-now-be-run-in-parallel/" target="_blank" rel="noopener noreferrer">原生 <code>parallel:</code> 步骤</a>。</p>
+<p>限流曾让单日 3,060 次合并检查失败了 816 次。每次合并后重查所有未关闭的 PR，占了 <strong>61%</strong> 的 GitHub API 请求。团队先停掉重复查询，再把这项检查拆到独立的 GitHub App。</p>
+<p>改造后，PR 从推送到可合并的耗时从 <strong>28 分钟压到 7 分钟</strong>（含 AI 审查），单 PR 机器时从 <strong>5 小时压到 1 小时</strong>，周合 PR 从 <strong>262 升至 632</strong>。但他也坦承第 7 级「PR 少测、合并后靠自愈 Agent 修 Dev」切得太猛，曾让 Dev 在 31 小时里红了 6 小时，不得不把两项慢检查搬回 PR。</p>
+</li>
+</ul>
+<p><strong>AWS 70+ Agent 生产故障溯源（<code>arXiv:2612.38007</code>）：别急着加知识库，先查「已能拿到却没用的证据」。</strong> 论文研究了一个超过 90 步、70 多个 Agent、每周处理数百起基础设施故障的生产诊断系统，沿用工程师结单记录作为对照，省去了额外标注。</p>
+<p>在 254 例归因样本的 <strong>172 例偏差</strong>中，<strong>68%（117 例）属 Attention 故障</strong>（证据可达却未请求或未连进结论），<strong>23%（39 例）属 Reach</strong>（缺工具或解析失败），<strong>9%（15 例）属 Plumbing</strong>，<strong>缺知识库仅占 1%（1 例）</strong>。</p>
+<p>四类比例各自取整，合计略高于 100%。论文建议关注类别的排序，具体占比还受判定方法影响。两套归因编排对故障分类的一致率仅 <strong>70.9%</strong>（κ = 0.431），定位到具体起源步骤更跌至 <strong>24.0%</strong>。</p>
+<p>而在动作前安全护栏中，即便把温度设为 0，同一模型为同一输入提取事实，再按相同规则判定，整条流程的 F1 仍出现 <strong>0.760 对 0.550</strong> 的摇摆（±0.10 波动全出在召回漏提，三模型在 154 条轨迹上的事实重合率仅 0.219）。换成确定性嵌入与 6 项结构特征的逻辑回归分类器后，7,023 条样本 5 折交叉验证达 <strong>F1 0.853 ± 0.005</strong>，表中报告的波动幅度缩至原来的 <strong>1/20</strong>，重复运行结果逐字节一致。</p>
+<p>不过作者在 6.4 节专门声明，<strong>0.853 只说明稳定性，不能当成真实检测准确率</strong>——该数据集按正常与异常成对构造（只用文本的 TF-IDF 就能借助表示不确定的词取得 0.986 的 F1），分类器目前只在旁路运行；不含文本、纯靠 6 项动作结构特征的通道（F1 0.729）被作者视作更有希望迁移的部分。</p>
+<p><strong>KlingAI <code>RSI-Galaxy</code>（<code>arXiv:2612.41368</code>）：先按任务演进脚手架，再蒸馏进模型权重。</strong> 团队在固定主循环（兼容 Codex、Claude Code、DeepSeek Harness、Pi、ReAct）外按任务演进 Prompt、Plan、Tool、Memory、Compact 五个模块，把 1,000+ 开源 MCP 服务扩成 10,000+ 可验证任务，训练池的满分任务覆盖率从 <strong>52.4% 提至 79.5%</strong>（静态脚手架共尝试 4 次为 47.8%）。对两种方案都通过的任务，论文只比较各自首条成功轨迹。中位轮次从 <strong>40 压到 24</strong>，中位长度从 155.9k 缩至 126.6k Token，未计此前失败和演进开销。</p>
+<p>把这些轨迹 SFT 内化进 <code>Qwen3.6-27B</code> 后，剥离定制脚手架在原生脚手架上评测：静态 Pass@4 三基准均分为 <strong>56.55</strong>，只用演进轨迹的 Full 组为 <strong>60.98</strong>，混合静态成功轨迹与四试未过难题演进轨迹的 Hybrid 组达 <strong>64.93</strong>（MCPMark Verified 79.53 vs 73.23、AutomationBench 52.33 vs 47.17、SkillsBench 62.92 vs 49.26）。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>防 Agent「自己给自己批作业」。</strong> <code>@bashengshi</code>（<a href="https://x.com/bashengshi/status/2138039183818338321" target="_blank" rel="noopener noreferrer">回复</a>）在 Ben Holmes 文下提醒，测试若也全由 Agent 编写，容易迎合自身实现，关键断言最好由人定；<code>@YaMarkov</code>（<a href="https://x.com/YaMarkov/status/2138030959580881006" target="_blank" rel="noopener noreferrer">回复</a>）补充一条低成本硬检：修 Bug 时先让 Agent 把新写的测试跑在旧代码上，确认旧代码真会挂。</li>
+<li><strong>「先合后自愈」引发 SOC 2 合规争论。</strong> <code>@Alexander_333_</code>（<a href="https://x.com/Alexander_333_/status/2137959887888167103" target="_blank" rel="noopener noreferrer">回复</a>）主张 Nacho 的第 7 级做法在有 SOC 2 治理要求的团队里行不通；<code>@nachoiacovino</code>（<a href="https://x.com/nachoiacovino/status/2137967711858622938" target="_blank" rel="noopener noreferrer">回应</a>）则主张他们通过 Claude 与 Greptile 双 AI 审批 PR 仍可满足 SOC 2。前者在<a href="https://x.com/Alexander_333_/status/2138036550390972593" target="_blank" rel="noopener noreferrer">后续回复</a>中认为，这样做依赖对 Agent 的高度信任，仍缺少独立治理。</li>
+<li><strong>分工重心回摆到定义问题。</strong> <code>@mosesxu</code>（<a href="https://x.com/mosesxu/status/2138048197218246877" target="_blank" rel="noopener noreferrer">原帖</a>）呼应 Levie 的判断：几个月前大家兴奋于 PM 不用等工程师就能直接做原型，如今轮到编程 Agent 排着队等 PM 想清楚该做什么。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 把这三组证据拼在一起，是一套反直觉的排障顺序：出问题先别往知识库里堆文档，先抽查 20 条失败轨迹看 Agent 是否无视了已拿到的证据；写回归验证时，把最关键的安全和不变量守卫尽量做成确定性代码或小分类器，别把「能不能放行上线」全押在零温度下仍会摇摆 ±0.10 F1 的单次 LLM 裁判上。</p>
+</blockquote>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-29/"><small>上一期</small>Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-30%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、安全披露、开源模型与量化实测</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">Google 披露云端测试环境遭入侵：Gemini 4 Hydrogen 与 Carbon 代码副本被窃，官方未提权重</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">OpenBMB 开源 MiniCPM-o 5.5：35B-A3B 全双工多模态模型边听边看边调工具</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">月之暗面发布 Kimi K3.2 Flash：1M 上下文与 $0.006 缓存价，官方自曝三项限制</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Unsloth Dynamic v3.5 发布 Qwen4-35B-A3B 量化：16GB 内存实测与两条评测偏差</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、Agent 记忆训练、验证闭环与 Harness 论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">把记忆写作从主 Agent 拆出来：Supermemory Learner-1 与 Memory Self-Play（arXiv:2612.43997）</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s6"><span class="toc-num">06</span> <span class="toc-text">写码快过验证之后：Warp 与一线团队缩短 CI 耗时，另看 AWS 70+ Agent 故障溯源与 RSI-Galaxy</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

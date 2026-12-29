@@ -36,6 +36,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-30 · Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash](https://ilouis.me/digest/2026-12-30/): Alphabet 递交 SEC 8-K 披露，攻击者借员工凭证漏洞入侵测试环境，复制 Gemini 4 Hydrogen 与 Carbon 代码副本，未提权重。另看 MiniCPM-o 5.5、Kimi K3.2 Flash、Unsloth v3.5、记忆训练与 CI 提速。
+- [2026-12-30 · Markdown](https://ilouis.me/digest/2026-12-30/index.md)
 - [2026-12-29 · Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract](https://ilouis.me/digest/2026-12-29/): OpenAI 推出 Codex Cloud 的 iOS 交互预览，无需配置 Xcode。开发者报告了 SwiftUI 预览的限制。另看桌面客户端遥测、Tablextract 评测、3D 手的六档成本和 Gartner 曲线回测。
 - [2026-12-29 · Markdown](https://ilouis.me/digest/2026-12-29/index.md)
 - [2026-12-28 · 京都大学用 DeepSeek 移植流体仿真代码、KVBits 压缩与强 BSD 预印本](https://ilouis.me/digest/2026-12-28/): 京都大学用 DeepSeek 移植 11 万行流体仿真仓库的活跃子集，耗约 72 亿 Token。人没改代码，要求扩测后才发现自测漏掉的 5 类缺陷。另看 KVBits 和 HorizonKV 实测、持久化 Agent 的 36 项机制、OpenAI 强 BSD 预印本与年终反思。
