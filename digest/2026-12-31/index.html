@@ -1,0 +1,656 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 19 期 · Solo or Spawn、Heuristic Learning 与 Skydive 替代方案 · LouisShark</title>
+  <meta name="description" content="Scalable Worlds 测了 8 套编码系统，5 套修完全部任务，委派效率得分却只有 26.3 至 60.6 分。另看 Heuristic Learning 的仿真实测、Skydive 替代方案、微软高管的 2027 年预测与 Anthropic 科研访问争议。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2026-12-31/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Solo or Spawn、Heuristic Learning 与 Skydive 替代方案","description":"Scalable Worlds 测了 8 套编码系统，5 套修完全部任务，委派效率得分却只有 26.3 至 60.6 分。另看 Heuristic Learning 的仿真实测、Skydive 替代方案、微软高管的 2027 年预测与 Anthropic 科研访问争议。","datePublished":"2026-12-31T00:00:00.000+08:00","dateModified":"2026-12-31T07:50:49.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2026-12-31/","keywords":["Harness 论文","Agent 工作流","产品演进","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://arxiv.org/abs/2612.41716","https://arxiv.org/pdf/2612.41716","https://scalableworlds.ai/research/sos/","https://github.com/Scalable-Worlds/sos","https://x.com/omarsar0/status/2138300837776826514","https://trinkle23897.github.io/beating-neural-nets/","https://x.com/Trinkle23897/status/2137789994047852852","https://x.com/Trinkle23897/status/2138391328027443515","https://github.com/YolandaXZhu/ARISE-harness","https://x.com/YolandaXZhu/status/2138079670637940921","https://x.com/leo_chenghui/status/2138029247583473830","https://x.com/UnitreeRobotics/status/2137506962111955271","https://github.com/YolandaXZhu/ARISE-harness/blob/main/programs/README.md","https://x.com/sharpricha65871/status/2137955092813005272","https://github.com/chingswy/code2policy","https://x.com/wangyenjen/status/2138091599171334399","https://x.com/HaoZhang623/status/2138197723698373116","https://x.com/dongxi_nlp/status/2138197238195036640","https://x.com/YSenqiao/status/2138119790203920401","https://x.com/ziqiao_ma/status/2137820422997725519","https://x.com/OpenAI/status/2132557293476823050","https://x.com/simonw/status/2138085313545457866","https://x.com/gdb/status/2138115213119631655","https://x.com/MOSS_Global/status/2138114091411722628","https://x.com/Mirasim_ADE/status/2137824785531105457","https://github.com/lymvista/DeskDive","https://github.com/AliSharjeell/BUADive","https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows","https://help.openai.com/en/articles/20001753-skydive-holiday-promo","https://mosmos.io/","https://mira.pro/mira-live-terms","https://deskdive.dev/","https://x.com/Rudra9439/status/2137516128582893631","https://x.com/88durandal/status/2138288884702429427","https://x.com/Illumimatti/status/2138361642069193048","https://x.com/nullbytes00/status/2138043158021988362","https://x.com/conormeng/status/2138278320836059339","https://x.com/taobanker/status/2138362478446932136","https://x.com/masvelio/status/2138363754668847143","https://x.com/mustafasuleyman/status/2137942334503370810","https://x.com/satyanadella/status/2137211713187713495","https://microsoft.ai/news/building-medical-superintelligence/","https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/","https://azure.microsoft.com/en-gb/pricing/details/ai-foundry-models/kimi/","https://x.com/emollick/status/2138056263346880609","https://x.com/nfergus/status/2138020440345907333","https://x.com/FareedZakaria/status/2138072011088023662","https://x.com/XChiefMI6/status/2138279310859636958","https://x.com/AbdulElSayed/status/2138103134958334026","https://x.com/umarsaif/status/2138146701177475168","https://x.com/edzitron/status/2138348476132184282","https://www.chosun.com/english/industry-en/2026/12/29/O5YGP2OLTZADJDC7QMEZRZ7ZBM/","https://conjectures.claude.com/","https://x.com/choblin29/status/2137609078973083983","https://x.com/unusual_whales/status/2137961091346858017","https://www.anthropic.com/conjectures","https://eu.36kr.com/en/p/4132584165533445","https://github.com/steineggerlab/foldseek/blob/master/LICENSE.md","https://www.anthropic.com/news/life-sciences-verification-program","https://x.com/gryhkn/status/2138175761894752293","https://x.com/kamivelasco/status/2138047046066028764","https://x.com/alexinexxx/status/2138161487344505092","https://x.com/LakeForeignX/status/2138089455823065556"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"Solo or Spawn、Heuristic Learning 与 Skydive 替代方案","item":"https://ilouis.me/digest/2026-12-31/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2026-12-31T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2026-12-31T07:50:49.000+08:00">
+  <meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="产品演进"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 19 期 · Solo or Spawn、Heuristic Learning 与 Skydive 替代方案 · LouisShark">
+  <meta property="og:description" content="Scalable Worlds 测了 8 套编码系统，5 套修完全部任务，委派效率得分却只有 26.3 至 60.6 分。另看 Heuristic Learning 的仿真实测、Skydive 替代方案、微软高管的 2027 年预测与 Anthropic 科研访问争议。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2026-12-31/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 19 期 · Solo or Spawn、Heuristic Learning 与 Skydive 替代方案 · LouisShark">
+  <meta name="twitter:description" content="Scalable Worlds 测了 8 套编码系统，5 套修完全部任务，委派效率得分却只有 26.3 至 60.6 分。另看 Heuristic Learning 的仿真实测、Skydive 替代方案、微软高管的 2027 年预测与 Anthropic 科研访问争议。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2026-12-31/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css?v=98af981340c9" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+      if (navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) {
+        root.setAttribute('data-standalone', '');
+      }
+      
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css?v=98af981340c9">
+  
+  <script src="/js/site.js?v=1f926263a4b1" defer data-style="/css/shark.css?v=98af981340c9"
+    data-reading-js="/js/reading.js?v=8fcfa05cd397" data-quiz-js="/js/quiz.js?v=0bc5887f2a58"></script>
+  
+  <script src="/js/reading.js?v=8fcfa05cd397" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+  <div id="top"></div>
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/reset/" >重置</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+
+  <dialog class="image-viewer" aria-label="查看大图">
+    <div class="image-stage" role="region" aria-label="图片"></div>
+    <div class="image-tools">
+      <button type="button" class="round zoom-out" aria-label="缩小">−</button>
+      <button type="button" class="zoom-toggle">原图</button>
+      <button type="button" class="round zoom-in" aria-label="放大">+</button>
+      <button type="button" class="round zoom-close" aria-label="关闭大图" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
+<div class="reader digest-issue">
+  <article tabindex="-1">
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><template><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></template></button>
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2026-12-31">2026.12.31</time> · 第 19 期<span> · 23 分钟</span></div>
+      
+      <h1>Solo or Spawn、Heuristic Learning 与 Skydive 替代方案</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、硬核论文与工程实测</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">Solo or Spawn 测了 8 套编码系统，什么时候值得开子 Agent？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">Heuristic Learning 让模型写策略，ARISE 在 54 项机器人仿真任务上平均成功率达 99.3%</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、产品演进与行业观察</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">OpenAI Skydive 能用语音指挥 3D 打印，四款同类产品各有什么限制？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Mustafa Suleyman 对 2027 年的 15 条预测，和 Satya Nadella 的关注点差在哪？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">Foldseek 共同作者 Martin Steinegger 为什么打算让实验室停用 Claude？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong> 12 月 25 日提交的《Solo or Spawn》发现，5 套全通过的编码系统各有至少一道题，换种分工就能把平均估算耗时或模型费用至少减半。12 月 30 日公布的 ARISE 结果里，编码 Agent 为 54 项机器人仿真任务分别写程序，平均成功率达 99.3%。</p>
+</blockquote>
+<p><img src="/asset/digest/2026-12-31/header.webp" alt="2026 年 12 月 31 日阿砚剪报封面，晨光透过弧形玻璃百叶，在浅水池里投下倒影"></p>
+<p><em>文中 X 帖子的日期按世界协调时（UTC）计算，互动量为采稿时的约数。</em></p>
+<hr>
+<h2 id="g1"><span class="old-anchor" id="一、硬核论文与工程实测"></span><a href="#g1" class="headerlink" title="一、硬核论文与工程实测"></a>一、硬核论文与工程实测</h2><h3 id="s1"><span class="old-anchor" id="1-Solo-or-Spawn-测了-8-套编码系统，什么时候值得开子-Agent？"></span><a href="#s1" class="headerlink" title="1. Solo or Spawn 测了 8 套编码系统，什么时候值得开子 Agent？"></a>1. Solo or Spawn 测了 8 套编码系统，什么时候值得开子 Agent？</h3><ul class="digest-sources">
+<li><strong>来源</strong> Xingdi Yuan、Zhengyan Shi（Scalable Worlds，2026 年 12 月 25 日提交）· 论文 <em>Solo or Spawn: Do Coding Agents Delegate When It Pays Off?</em>（<a href="https://arxiv.org/abs/2612.41716" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.41716</code></a>）· <a href="https://arxiv.org/pdf/2612.41716" target="_blank" rel="noopener noreferrer">原文图表</a> · <a href="https://scalableworlds.ai/research/sos/" target="_blank" rel="noopener noreferrer">研究博客</a> · <a href="https://github.com/Scalable-Worlds/sos" target="_blank" rel="noopener noreferrer">开源仓库 <code>Scalable-Worlds/sos</code></a> · Elvis（<code>@omarsar0</code>，12 月 30 日<a href="https://x.com/omarsar0/status/2138300837776826514" target="_blank" rel="noopener noreferrer">解读帖</a>）</li>
+<li><strong>标签</strong> <code>Harness 论文</code> <code>Agent 工作流</code></li>
+</ul>
+<p>12 月 25 日，Scalable Worlds 在《Solo or Spawn》里报告，8 套编码系统中有 5 套在自由选择分工时每次都通过了 15 项 Python 持续集成（CI）修复任务的指定测试，委派效率得分却只有 <strong>26.3 至 60.6 分</strong>（满分 100）。</p>
+<p>5 套系统各有 <strong>1 至 7 道题</strong>可以换一种分工。换过之后，所有尝试仍然通过，平均估计耗时或模型费用至少省下一半，另一项也不增加。这个分数衡量同一系统还有多少节省空间，无法用来判断哪款模型绝对速度最快。</p>
+<p><strong>这些任务有多大？</strong> 9 道单仓题分别在 <code>black</code>、<code>sqlglot</code>、<code>pydantic</code> 里组合 5、10、20 个缺陷。5 道跨仓题中，最大的一道加上了 <code>astroid</code>，四个仓库合计 42 个缺陷。还剩一道「单命令陷阱」，20 个 <code>sqlglot</code> 文件改坏了同一个方法名，一次全局替换就能修好。</p>
+<p>受测 8 套系统涵盖 <code>Claude Code 2.1.327</code>（Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5）、<code>Codex CLI 0.170.0</code>（GPT-6 Astra / GPT-6.2 Sol / GPT-6.1 Terra / GPT-6 Luna）与 <code>Qoder CLI 1.1.100</code>（Qwen3.8-Flash）。</p>
+<p>每套系统沿用相同模型和执行框架（Harness），对比三种策略。<strong>自由决策</strong>（<code>Free</code>）允许主 Agent 自行决定是否委派，所有 Agent 共享 4 核 CPU。<strong>禁用子 Agent</strong>（<code>Solo</code>）也用 4 核。<strong>固定并行</strong>（<code>Spawn</code>）按仓库或模块拆成 4 路，每路独享 4 核和代码副本，最后合并改动并跑全套测试。</p>
+<p>每道题通常跑 5 次 <code>Free</code>，另两种策略各跑 3 次。费用统计所有 Agent 的模型调用，不含基础设施。主评分用「记录时间」重放模型和工具调用，采用固定的模型延迟、输出速度和空闲机器上的测试耗时。这样能减小主机负载差异，也会低估资源紧张时的并行开销。</p>
+<p>未修完直接得零分。修完后，与同一系统更优的对照策略相比，<strong>费用相同而耗时翻倍，或耗时相同而费用达到 4 倍</strong>，这一次也得零分。若时间和费用一升一降，两者按公式折算后可以互相抵消。</p>
+<p><img src="/asset/digest/2026-12-31/solo-or-spawn-benchmark.webp" alt="Solo or Spawn（arXiv:2612.41716）子 Agent 委派效率对比：5 套全通系统的 Free、Solo、Spawn 得分分别为 Claude Opus 5.5 60.6 / 52.0 / 78.8（Free 委派 32.0%）、GPT-6.2 Sol 43.1 / 70.9 / 76.2（92.0%）、GPT-6 Astra 35.9 / 66.6 / 76.7（93.3%）、Claude Sonnet 5.5 33.1 / 29.3 / 79.4（9.3%）、GPT-6.1 Terra 26.3 / 40.1 / 82.0（100.0%）；按论文图 1、表 4 和表 10，明确要求 Claude Opus 5.5 开子 Agent 后，10 缺陷任务在同 4 核下仅 black 实测耗时降 22%（成本 1.00 倍），pydantic 耗时 1.03 倍且成本涨 67%，sqlglot 耗时点估计为 1.56 倍（区间跨过 1），成本涨 45%"></p>
+<p><strong>禁止委派后，4 套系统反而得分更高。</strong> 按 15 道题的平均分比较 <code>Free</code> 和 <code>Solo</code>，<code>GPT-6.2 Sol</code> 从 <strong>43.1 分升至 70.9 分</strong>，<code>GPT-6 Astra</code> 从 <strong>35.9 升至 66.6</strong>，<code>GPT-6.1 Terra</code> 从 <strong>26.3 升至 40.1</strong>，<code>Qwen3.8-Flash</code> 从 <strong>41.7 升至 51.8</strong>。</p>
+<p><code>GPT-6.2 Sol</code> 在「4 仓 8 缺陷」这道题的 5 次 <code>Free</code> 运行中都开了子 Agent，平均记录时间 328 秒、成本 $1.78。改走 <code>Solo</code> 仅需 <strong>249 秒、$0.55</strong>（降本 69%）。</p>
+<p><code>Claude Opus 5.5</code> 修复 <code>black</code> 的 10 个缺陷时，5 次都选择单干（855 秒、$2.71），固定并行 <code>Spawn</code> 把时间压到 <strong>387 秒</strong>（$2.64），<code>Free</code> 该题只拿 2.2 分。换成 <code>pydantic</code> 的 10 个缺陷，<code>Free</code> 同样选择单干（417 秒、$0.82），却拿到 99.9 分。</p>
+<p><strong>同样只有 4 核，明确要求开子 Agent 能提速吗？</strong> 在 <code>Asked</code> 实验里，Claude Opus 5.5 处理三道各含 10 个缺陷的题，每题试 3 次，9 次都委派了。对比 <code>Free</code>，只有 <code>black</code> 的实际等待明显缩短，降了 <strong>22%</strong>，费用约为原来的 1.00 倍。<code>pydantic</code> 的实测耗时是原来的 1.03 倍，费用多了 <strong>67%</strong>。</p>
+<p>图中 <code>sqlglot</code> 的 <strong>1.56 倍</strong>是实测耗时的几何均值之比，95% 区间为 0.91 至 2.68，仍有可能更快。论文记录了两次不同的等待，一次主 Agent 在启动子任务前循环了 10 分钟，另一次 7 个测试命令同时争用 4 核。该题的模型费用多了 45%。</p>
+<p>另一组不计分的两道题，各由一个缺陷引起多项测试失败。用户要求委派后，4 套 Codex CLI 系统每题 3 次都照做，平均模型费用升至自由决策的 <strong>1.5 至 2.9 倍</strong>。3 套 Claude Code 系统仍然单干。两边每次都修好了问题。</p>
+<p><strong>主实验改过 Codex CLI 的默认指令。</strong> 论文所测版本的默认指令要求用户点名才可委派。没有用户要求时，GPT-6.2 Sol 在独立缺陷实验中 12 次都没委派。主实验去掉这条限制，另测的独立任务 18 次全委派，两个对照任务（单命令陷阱与串行修复）共 6 次都单干。</p>
+<p>若把指令改成「鼓励委派」，GPT-6.2 Sol 和 GPT-6 Luna 在对照组都变成 6 次全委派。单独把推理档位从默认调至 <code>max</code>，对分工的影响却很小。Claude Opus 5.5 和 GPT-6.2 Sol 的记录时间约翻倍，费用按各题相对默认档的倍数取平均，分别为 <strong>4.47 倍</strong>和 <strong>1.93 倍</strong>。</p>
+<details class="reader-note">
+<summary>旁注 · 任务范围与跨任务验证</summary>
+<p>主评分只覆盖 4 个 Python 仓库，缺陷有上游修复记录。论文附录 F 还测了 10、20、40 个缺陷的 C/C++ 崩溃归因。Claude Opus 5.5 在 10 个缺陷时全单干，40 个时全委派。后者相对禁用委派的实测耗时短了 48%，诊断率为 83% 对 84%。GPT-6.2 Sol 的 12 次尝试都被服务商的安全过滤器拦下，没有可比结果。</p>
+</details>
+<blockquote>
+<p><strong>工程启发</strong> GPT-6.1 Terra 在 75 次运行里全都在前 7 秒启动了子 Agent，当时还没看到测试输出。可以先让主 Agent 读首轮测试摘要，找出哪些报错来自同一处改动，再决定拆几份。多人共用一台机器时，单独限制同时跑测试的进程数。</p>
+</blockquote>
+<hr>
+<h3 id="s2"><span class="old-anchor" id="2-Heuristic-Learning-让模型写策略，ARISE-在-54-项机器人仿真任务上平均成功率达-99-3"></span><a href="#s2" class="headerlink" title="2. Heuristic Learning 让模型写策略，ARISE 在 54 项机器人仿真任务上平均成功率达 99.3%"></a>2. Heuristic Learning 让模型写策略，ARISE 在 54 项机器人仿真任务上平均成功率达 99.3%</h3><ul class="digest-sources">
+<li><strong>来源</strong> 翁家翌（Jiayi Weng，<code>@Trinkle23897</code>）博客 <a href="https://trinkle23897.github.io/beating-neural-nets/" target="_blank" rel="noopener noreferrer"><em>Beating Neural Nets with Code</em></a>（2026 年 12 月 24 日）· <a href="https://x.com/Trinkle23897/status/2137789994047852852" target="_blank" rel="noopener noreferrer">365 字节宇树机械手转笔帖</a>（12 月 29 日，166 万浏览）· <a href="https://x.com/Trinkle23897/status/2138391328027443515" target="_blank" rel="noopener noreferrer">真机行走公开挑战</a>（12 月 30 日）· Yolanda X. Zhu（<code>@YolandaXZhu</code>）开源 <a href="https://github.com/YolandaXZhu/ARISE-harness" target="_blank" rel="noopener noreferrer"><code>ARISE-harness</code></a>（12 月 30 日，<a href="https://x.com/YolandaXZhu/status/2138079670637940921" target="_blank" rel="noopener noreferrer">分享帖</a>）· Leo Chenghui Li（<code>@leo_chenghui</code>，12 月 29 日<a href="https://x.com/leo_chenghui/status/2138029247583473830" target="_blank" rel="noopener noreferrer">复现帖</a>）</li>
+<li><strong>标签</strong> <code>Harness 论文</code> <code>Agent 工作流</code></li>
+</ul>
+<p>12 月 24 日，OpenAI 的翁家翌展示了怎样让编码 Agent 反复读评测反馈、改写策略代码。到了 30 日，围棋、图像分类和机器人操控等任务上都有了这类<strong>启发式学习</strong>（Heuristic Learning，简称 HL）的公开结果。</p>
+<p>最终运行的程序可以很小，甚至不用神经网络。寻找这个程序时，仍要靠大模型和能反复验证的环境。以下是不同作者自报的结果，任务、硬件和测试条件各不相同。</p>
+<p><strong>图像分类和围棋</strong></p>
+<p>翁家翌让 GPT-6.3 Astra 在 <code>max</code> 档从零写 ImageNet-1K 分类器，禁用神经网络、预训练特征和梯度下降。模型用多尺度 Fisher 向量和岭回归做分类，推理代码共 237 行 Python，权重 <strong>62.18 MiB</strong>。</p>
+<p>官方验证集 Top-1 准确率为 <strong>66.0%</strong>，Top-5 为 83.9%。按 TorchVision 的 Top-1 数据，AlexNet 为 56.5%（233.09 MiB），ResNet-18 为 69.8%（44.66 MiB）。</p>
+<p>换到 Fashion-MNIST（93.61% 对 94.77%）、Omniglot、CamVid 和 NYU Depth V2，这套方法都落后于卷积网络。57 款 Atari 游戏对比 Agent57，结果为 19 胜 1 平 37 负。</p>
+<p>在 19×19 围棋上，GPT-6.3 Astra 直接和 Pachi 500 下棋，32 局赢 6 局（18.75%，图中取整为 19%）。改让模型写约 2,000 行 C++ 的棋手程序，程序自我对弈 36,000 局后，选出的版本对同一引擎 <strong>512 局赢 384 局</strong>（75%）。图中相差约 56 个百分点，两次样本量不同。</p>
+<p><strong>365 字节转笔和真机行走挑战</strong></p>
+<p><a href="https://x.com/UnitreeRobotics/status/2137506962111955271" target="_blank" rel="noopener noreferrer">宇树发布 Dex5-S 转笔项目</a>次日，翁家翌贴出 GPT-6.3 Astra 搜出的 <strong>365 字节</strong> Python 策略，包含参数。按他的描述，搜索没有用人类示教或外部奖励。</p>
+<p>12 月 30 日，他又发起真机行走挑战。参赛者要用公开可用的大模型，行走策略禁用神经网络，底层封装也要接受检查。原则上要固定策略，在随机初始条件下连续做至少 10 次独立测试，成功率不低于 90%。还要公开代码、仿真配置和失败记录，说明从仿真直接迁到真机的成功率，以及根据真机反馈改了几次。</p>
+<p><strong>机器人操控的 54 个程序</strong></p>
+<p>12 月 30 日，Yolanda X. Zhu 分享了伯克利机器人开发工具包里的 <a href="https://github.com/YolandaXZhu/ARISE-harness" target="_blank" rel="noopener noreferrer">ARISE-harness</a>。每项任务各写一个 Python 程序，编码 Agent 依据仿真中的失败报告改程序，平均每项任务花约 30 分钟推理。运行时程序只能看标定后的 RGB-D 相机和本体感知数据。</p>
+<p><a href="https://github.com/YolandaXZhu/ARISE-harness/blob/main/programs/README.md" target="_blank" rel="noopener noreferrer">逐项成绩</a>覆盖 LIBERO、RoboTwin 2.0、MimicGen 等 9 组基准。每项用 500 个开发时没见过的仿真场景测试，合计 <strong>26,818 / 27,000</strong> 次成功，平均成功率为 <strong>99.3%</strong>。仓库说明，配套仿真环境能复验其中 51 项。</p>
+<p><strong>3D 视觉和低成本机械臂</strong></p>
+<p>Leo Chenghui Li 在 12 月 29 日报告，用 Claude Opus 5.6 写出的点云分类策略只有 <strong>250 字节</strong>，准确率 91.0%，对照 PointNets 为 13.9 MB、88.3%。两者在 CPU 上的推理耗时分别是 11.4 和 8.4 毫秒。代码更小，推理反而慢了 3 毫秒。</p>
+<p>他还报告，新视角合成的峰值信噪比（PSNR）为 32.06 dB，策略占 59,083 字节（约 59 KB），对照 NeRF 为 31.68 dB、4.77 MB。原帖未列出具体场景子集，两者用的显卡也不同。</p>
+<p><code>@sharpricha65871</code> 的<a href="https://x.com/sharpricha65871/status/2137955092813005272" target="_blank" rel="noopener noreferrer">机械臂实测</a>用了 Claude 写的 Python 控制程序，经 MuJoCo 仿真测试和真机修正，在单边间隙 1 毫米的任务上无人值守往返 30 次都成功。<code>@chingswy</code> 的 <a href="https://github.com/chingswy/code2policy" target="_blank" rel="noopener noreferrer">code2policy</a> 用三路 RGB 图像做感知和规划，运动控制另由外部系统执行。</p>
+<p><img src="/asset/digest/2026-12-31/heuristic-learning-benchmarks.webp" alt="Heuristic Learning（代码策略）公开实测对照：ImageNet-1K Top-1 准确率 HL 6.3 Astra 66.0%（62.18 MiB）高于 AlexNet 56.5%（233.09 MiB），低于 ResNet-18 69.8%（44.66 MiB）；19×19 围棋对 Pachi 胜率 HL 2,000 行 C++ 为 75%（384/512），直接对弈约 19%（6/32）；3D 点云分类 HL 91.0%（250 B）对 PointNets 88.3%（13.9 MB），新视角合成 HL 32.06 dB（59 KB）对 NeRF 31.68 dB（4.77 MB）；Berkeley ARISE-harness 在 54 项机器人操控仿真任务每项 500 留出场景达 99.3% 平均成功率"></p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>人形动作跟踪的反例。</strong> 开源人形动作库 MimicNow 的参与者 Yen-Jen Wang（<code>@wangyenjen</code>，<a href="https://x.com/wangyenjen/status/2138091599171334399" target="_blank" rel="noopener noreferrer">实测帖</a>）直言尝试用 HL 替代神经网络去跟踪人形机器人的 129,514 个动作，<strong>结果没跑通</strong>。他想知道，能否把 HL 和能在不同机器人之间迁移的神经网络模型结合起来。</li>
+<li><strong>搜索成本需要单算。</strong> 研究者 Hao Zhang（<code>@HaoZhang623</code>，<a href="https://x.com/HaoZhang623/status/2138197723698373116" target="_blank" rel="noopener noreferrer">长评</a>）指出，反向传播一次能拿到数千亿参数的梯度方向，而无梯度搜索在维度扩大时复杂度飙升。他更看好让模型参与选择训练策略和预测优化效果。</li>
+<li><strong>从搜答案到搜求解器。</strong> <code>@dongxi_nlp</code> 的<a href="https://x.com/dongxi_nlp/status/2138197238195036640" target="_blank" rel="noopener noreferrer">长评</a>把 HL 与带可验证奖励的强化学习（RLVR）放在一起看，两者都靠反复验证来积累经验，前者把成果写进代码。<code>@YSenqiao</code> 在<a href="https://x.com/YSenqiao/status/2138119790203920401" target="_blank" rel="noopener noreferrer">讨论中</a>追问，如果任务本身很难验证，怎么判断下一版有没有进步？</li>
+<li><strong>用短程序检查评测漏洞。</strong> Martin Ziqiao Ma（<code>@ziqiao_ma</code>，<a href="https://x.com/ziqiao_ma/status/2137820422997725519" target="_blank" rel="noopener noreferrer">原帖</a>，284 赞）提出，可以数一数大模型能找到的、在某项基准上表现不错的最短程序有多少字节。若几行代码就能拿高分，值得检查试题中有没有捷径。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 把搜索和执行分开记账。如果要把模型常做的判断写成一段固定代码，先留出一批从未交给模型的样本。再用同一台机器比较准确率、单次耗时和费用，看需要执行多少次，才能抵掉生成和验证这段程序的成本。</p>
+</blockquote>
+<hr>
+<h2 id="g2"><span class="old-anchor" id="二、产品演进与行业观察"></span><a href="#g2" class="headerlink" title="二、产品演进与行业观察"></a>二、产品演进与行业观察</h2><h3 id="s3"><span class="old-anchor" id="3-OpenAI-Skydive-能用语音指挥-3D-打印，四款同类产品各有什么限制？"></span><a href="#s3" class="headerlink" title="3. OpenAI Skydive 能用语音指挥 3D 打印，四款同类产品各有什么限制？"></a>3. OpenAI Skydive 能用语音指挥 3D 打印，四款同类产品各有什么限制？</h3><ul class="digest-sources">
+<li><strong>来源</strong> OpenAI <a href="https://x.com/OpenAI/status/2132557293476823050" target="_blank" rel="noopener noreferrer">Skydive 首发帖</a>（2026 年 12 月 14 日，4,020 万浏览）· Simon Willison（<code>@simonw</code>，12 月 30 日<a href="https://x.com/simonw/status/2138085313545457866" target="_blank" rel="noopener noreferrer">体验帖</a>，3,260 赞）· Greg Brockman（<code>@gdb</code>，12 月 30 日<a href="https://x.com/gdb/status/2138115213119631655" target="_blank" rel="noopener noreferrer">推荐帖</a>）· Mossdive（<code>@MOSS_Global</code>，12 月 30 日<a href="https://x.com/MOSS_Global/status/2138114091411722628" target="_blank" rel="noopener noreferrer">发布帖</a>）· Mira Live（<code>@Mirasim_ADE</code>，12 月 29 日<a href="https://x.com/Mirasim_ADE/status/2137824785531105457" target="_blank" rel="noopener noreferrer">发布帖</a>）· <a href="https://github.com/lymvista/DeskDive" target="_blank" rel="noopener noreferrer"><code>lymvista/DeskDive</code></a> · <a href="https://github.com/AliSharjeell/BUADive" target="_blank" rel="noopener noreferrer"><code>AliSharjeell/BUADive</code></a></li>
+<li><strong>标签</strong> <code>产品演进</code> <code>Agent 工作流</code></li>
+</ul>
+<p>12 月 14 日，OpenAI 开始在 Mac 版 ChatGPT 推出 Skydive。12 月 30 日，工程师 Simon Willison 分享了他的用法，<strong>开口描述一个简单的 3D 物体，就能让电脑建模并发给打印机</strong>。</p>
+<p>他在 Mac 上用语音控制切片软件 Bambu Studio，形容这是自己最接近体验《钢铁侠》里 Jarvis 的一次。OpenAI 总裁 Greg Brockman 当天也转发了一位用户的好评。</p>
+<p><strong>谁能用，怎么算额度？</strong> 截稿时，<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows" target="_blank" rel="noopener noreferrer">OpenAI 帮助中心</a>已列出 Mac 和 Windows 客户端，Mac 需要 macOS 26 或更新版本。Pro 100、200、500 覆盖欧洲经济区、英国、瑞士以外的可用地区。Business 的 Premium 席位则覆盖所有提供该服务的地区。</p>
+<p>这些用户的 Skydive 与 ChatGPT Work、Codex 共享套餐额度，开着后台监听却不说话也计入用量。另有<a href="https://help.openai.com/en/articles/20001753-skydive-holiday-promo" target="_blank" rel="noopener noreferrer">节日试用</a>分批开放，符合条件的 Plus（同样有地区限制）及 Business Standard 席位用户，每周最多免费使用 60 分钟，截止到 2027 年 1 月 2 日上午 10 点（美国太平洋时间）。</p>
+<p><strong>四款同类产品</strong>　Mossdive 用的是全双工语音系统 MOSS-Live，人说话时系统也可以继续操作电脑。下表按发布帖和项目文档整理。</p>
+<table>
+<thead>
+<tr>
+<th>产品和主要功能</th>
+<th>使用条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mossdive</strong> 边听边操作，随时可插话</td>
+<td><a href="https://mosmos.io/" target="_blank" rel="noopener noreferrer">MosMos</a> 的 macOS 测试版</td>
+</tr>
+<tr>
+<td><strong>Mira Live</strong> 看屏幕、听语音，跨应用操作</td>
+<td><a href="https://mira.pro/mira-live-terms" target="_blank" rel="noopener noreferrer">使用条款</a>说明会调用第三方模型</td>
+</tr>
+<tr>
+<td><strong>DeskDive</strong> 可接 6 款编码工具，支持本机 Ollama</td>
+<td>支持三大桌面系统，Wayland 仅能截屏</td>
+</tr>
+<tr>
+<td><strong>BUA Dive</strong> 本地识别语音，可中途改口</td>
+<td>复用 Codex 等订阅，消耗原套餐额度</td>
+</tr>
+</tbody></table>
+<p>两款 Rust 工具都开源。DeskDive 采用 MIT 或 Apache-2.0 双许可。BUA Dive 采用 MIT 许可，语音识别在本机运行，调用模型时仍会把转写和所需的屏幕内容发给服务商。</p>
+<p><strong>按下停止以后，谁来响应？</strong> <a href="https://deskdive.dev/" target="_blank" rel="noopener noreferrer">DeskDive</a> 的发布版单个可执行文件为 14.8 至 19.5 MiB。项目方在 Linux X11 下测得，1080p 截屏需要 5.74 毫秒，收到停止指令后回执需要 10.74 毫秒。后一个数值只量到系统确认收到指令。</p>
+<p>项目文档称，界面、命令行和 MCP 工具的操作都经过本机守护进程。移动鼠标或敲键盘会暂停自动操作，释放按住的键。<strong>默认模式</strong>下，高风险操作会停在本机确认框，MCP 工具不能自行批准。不同运行模式的确认规则有差异。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>额度消耗。</strong> <code>@Rudra9439</code> 在<a href="https://x.com/Rudra9439/status/2137516128582893631" target="_blank" rel="noopener noreferrer">体验帖</a>里估计，5 小时做完了平时近两天的工作，自己每月 200 美元的套餐用掉了一半周额度。<code>@88durandal</code>（<a href="https://x.com/88durandal/status/2138288884702429427" target="_blank" rel="noopener noreferrer">回复</a>）和 <code>@Illumimatti</code>（<a href="https://x.com/Illumimatti/status/2138361642069193048" target="_blank" rel="noopener noreferrer">回复</a>）也提到了用量压力。</li>
+<li><strong>减少点击。</strong> <code>@nullbytes00</code> 在<a href="https://x.com/nullbytes00/status/2138043158021988362" target="_blank" rel="noopener noreferrer">实测帖</a>中说，把常用 macOS 接口封装成命令行工具，在自定义指令里注明用法，启动浏览器、搜索等操作可以用一次调用完成，自报速度为原来的 2 至 3 倍。</li>
+<li><strong>哪些事手动更快？</strong> 一位用户用 Skydive <a href="https://x.com/conormeng/status/2138278320836059339" target="_blank" rel="noopener noreferrer">向美国运通咨询续卡优惠</a>。<code>@taobanker</code> 在<a href="https://x.com/taobanker/status/2138362478446932136" target="_blank" rel="noopener noreferrer">评论</a>里打趣，自己花五分钟也能完成，值得自动化吗？</li>
+<li><strong>打印前的最后一步。</strong> <code>@masvelio</code> 在 Simon Willison 帖下<a href="https://x.com/masvelio/status/2138363754668847143" target="_blank" rel="noopener noreferrer">追问</a>，打印前有没有看到标出尺寸的预览？他说自己想先看一眼，系统把「稍微大一点」理解成了多大。原帖没有交代这一步。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 可以把桌面助手的演示再做一遍，途中改一次主意。记录从开口叫停到鼠标停止动作的时间，再核对已经发出的命令能否撤销。像 3D 打印这样会消耗材料的操作，把改完后的尺寸、份数和目标设备放在同一张确认单上，让用户最后看一眼。</p>
+</blockquote>
+<hr>
+<h3 id="s4"><span class="old-anchor" id="4-Mustafa-Suleyman-对-2027-年的-15-条预测，和-Satya-Nadella-的关注点差在哪？"></span><a href="#s4" class="headerlink" title="4. Mustafa Suleyman 对 2027 年的 15 条预测，和 Satya Nadella 的关注点差在哪？"></a>4. Mustafa Suleyman 对 2027 年的 15 条预测，和 Satya Nadella 的关注点差在哪？</h3><ul class="digest-sources">
+<li><strong>来源</strong> Mustafa Suleyman（<code>@mustafasuleyman</code>，微软 AI CEO）X 长文 <a href="https://x.com/mustafasuleyman/status/2137942334503370810" target="_blank" rel="noopener noreferrer"><em>15 Predictions for AI in 2027</em></a>（2026 年 12 月 29 日，1,420 万浏览、5.03 万收藏、2.35 万赞、3,531 次引用）· Satya Nadella（<code>@satyanadella</code>，微软 CEO）X 长文 <a href="https://x.com/satyanadella/status/2137211713187713495" target="_blank" rel="noopener noreferrer"><em>A Golden Age for the Living</em></a>（12 月 27 日，743 万浏览）</li>
+<li><strong>标签</strong> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 29 日，微软 AI CEO <strong>Mustafa Suleyman</strong> 发表《15 Predictions for AI in 2027》。他认为，到 2027 年底，AI 的能力可能全面超越人类个体，呼吁实验室之间、政府与企业之间以及中美之间加强安全合作。</p>
+<p><strong>这 15 条里有预测，也有他的政策主张。</strong></p>
+<ul>
+<li><strong>算力规模（第 1 条）</strong>　Suleyman 预计，头部三家实验室的训练用电功率将达到 3 至 4 吉瓦量级，年运行成本约 300 亿至 400 亿美元。他所说的「百倍」包含两项估计。与 2026 年初相比，训练算力增长到 10 倍，再算上大量长时间协作的 Agent，用量再增至 10 倍。</li>
+<li><strong>自主改进和模型准入（第 2 至 4 条）</strong>　他担心递归自我改进会加速能力跃升，也预测前沿模型厂商会收紧蒸馏限制，逐步按风险核验使用者身份。他认为 Kimi K3.1 在 11 月的跑分落后前沿约 60 天，使用体验差距更大。对其训练依赖蒸馏的说法是他的判断，文中未提供训练记录。</li>
+<li><strong>医学和机器人（第 5 至 7 条）</strong>　他预测生物研究的瓶颈会转向实验验证，人形机器人出货量会超过 10 万台，多数产自中国。谈及 AI 诊断时，他引用了<a href="https://microsoft.ai/news/building-medical-superintelligence/" target="_blank" rel="noopener noreferrer">微软 10 月公布的研究</a>。在 MIMIC-IV-ED 的历史急诊病例评测中，MAI-DxO 的准确率为 <strong>80%</strong>，参与评测的医生为 <strong>47%</strong>。这组数字只反映该项回顾性测试。</li>
+<li><strong>事故与监管（第 8 至 13 条）</strong>　他预测关键基础设施会遭遇更严重的攻击，未来可能出现能自己赚钱买算力的 Agent、失控事故和 AI 权利运动。他主张禁止自主维持开销的 Agent，预期各国会在重大事故后同意阶段性暂停。中美已在 9 月商定<a href="https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/" target="_blank" rel="noopener noreferrer">为超级智能相关事故设立双边沟通渠道</a>，他预测 2027 年会首次启用。</li>
+<li><strong>知识工作与税收（第 14 至 15 条）</strong>　他预计，到 2027 年 8 月，知识工作者在电脑上做的大部分任务可以自动化，岗位流失会在 5 年甚至更长时间里陆续发生。他还主张对 Token 征税，减免收入较低的一半人口的税负。</li>
+</ul>
+<p><strong>两位微软高管的侧重点。</strong> 12 月 27 日，微软 CEO Satya Nadella 在《A Golden Age for the Living》中借文艺复兴的历史提醒读者，不能靠预言或恐慌来治理。他看重技术多久才能改善当下的生活，并主张把权限控制放在模型外部，让人能查明每个 Agent 做了什么，必要时能叫停。</p>
+<p>Suleyman 对开放权重模型能否跟上前沿持怀疑态度，同时也认为安全的开放权重模型有助于制衡垄断。微软自己的 <a href="https://azure.microsoft.com/en-gb/pricing/details/ai-foundry-models/kimi/" target="_blank" rel="noopener noreferrer">Foundry 价目表</a>就列着 Kimi K3.1 Pro。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>两篇文章放在一起读。</strong> 沃顿商学院教授 Ethan Mollick（<code>@emollick</code>，<a href="https://x.com/emollick/status/2138056263346880609" target="_blank" rel="noopener noreferrer">引用帖</a>，918 赞）指出，把微软其他部门公开传递的 AI 叙事与这 15 条预测并排对照「非常耐人寻味」。</li>
+<li><strong>值得一读。</strong> 历史学者 Niall Ferguson（<code>@nfergus</code>，<a href="https://x.com/nfergus/status/2138020440345907333" target="_blank" rel="noopener noreferrer">引用帖</a>，2,515 赞）、媒体人 Fareed Zakaria（<code>@FareedZakaria</code>，<a href="https://x.com/FareedZakaria/status/2138072011088023662" target="_blank" rel="noopener noreferrer">引用帖</a>，2,452 赞）与前英国军情六处局长 Richard Moore（<code>@XChiefMI6</code>，<a href="https://x.com/XChiefMI6/status/2138279310859636958" target="_blank" rel="noopener noreferrer">引用帖</a>）都公开表示认同。</li>
+<li><strong>监管建议。</strong> 美国公共卫生学者 Dr. Abdul El-Sayed（<code>@AbdulElSayed</code>，<a href="https://x.com/AbdulElSayed/status/2138103134958334026" target="_blank" rel="noopener noreferrer">长评</a>，1.02 万赞）呼吁立法禁止自主递归改进（RSI）、收紧芯片追踪并强制设置熔断开关。</li>
+<li><strong>对中断服务的担忧。</strong> 巴基斯坦前科技部长 Umar Saif（<code>@umarsaif</code>，<a href="https://x.com/umarsaif/status/2138146701177475168" target="_blank" rel="noopener noreferrer">评论</a>，199 赞）担心，如果能在本地运行的开放权重模型受到挤压，其他国家的医院、银行和高校可能受制于境外服务商。</li>
+<li><strong>质疑商业立场与历史公信力。</strong> 科技批评者 Ed Zitron（<code>@edzitron</code>，<a href="https://x.com/edzitron/status/2138348476132184282" target="_blank" rel="noopener noreferrer">评论</a>，188 赞）质疑微软此前对数据中心算力的披露，认为应谨慎看待高管给出的预测。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 可以从第 4 条做一次演练。假设明天某个常用接口需要重新核验资格，列出受影响的用户、可以临时人工处理的步骤，以及必须停下等待审核的操作。这样就能估计业务中断会持续多久。</p>
+</blockquote>
+<hr>
+<h3 id="s5"><span class="old-anchor" id="5-Foldseek-共同作者-Martin-Steinegger-为什么打算让实验室停用-Claude？"></span><a href="#s5" class="headerlink" title="5. Foldseek 共同作者 Martin Steinegger 为什么打算让实验室停用 Claude？"></a>5. Foldseek 共同作者 Martin Steinegger 为什么打算让实验室停用 Claude？</h3><ul class="digest-sources">
+<li><strong>来源</strong> 朝鲜日报英文版报道 <a href="https://www.chosun.com/english/industry-en/2026/12/29/O5YGP2OLTZADJDC7QMEZRZ7ZBM/" target="_blank" rel="noopener noreferrer"><em>Anthropic Uses Scientists’ Research While Blocking Their Work</em></a>（2026 年 12 月 29 日）· Anthropic 官方目录 <a href="https://conjectures.claude.com/" target="_blank" rel="noopener noreferrer"><em>Claude Conjectures</em></a>（2026 年 12 月发布）· X 讨论汇总 <a href="https://x.com/choblin29/status/2137609078973083983" target="_blank" rel="noopener noreferrer"><code>@choblin29</code></a>（12 月 28 日，66.8 万浏览、1.76 万赞）与 <a href="https://x.com/unusual_whales/status/2137961091346858017" target="_blank" rel="noopener noreferrer"><code>@unusual_whales</code></a>（12 月 29 日，3,765 赞）</li>
+<li><strong>标签</strong> <code>行业观察</code></li>
+</ul>
+<p>12 月 29 日，《朝鲜日报》英文版刊出对首尔大学教授 <strong>Martin Steinegger</strong> 的采访。作为 AlphaFold2 论文合著者和开源工具 Foldseek 的共同开发者，他说实验室计划停用 Claude。他担心，决定研究人员能用哪些工具的厂商，也在参与同一领域的研究。</p>
+<p><strong>公开项目与研究者的说法。</strong> 12 月 17 日，Anthropic <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">公布 Claude Conjectures</a>，并宣布拿出最高 1 亿美元资助外部科学家验证目录中的假说。公司称，获得资助的实验室自行设计研究，研究结果归实验室所有。</p>
+<p>Steinegger 在采访中说，Anthropic 在 FRIDGE 研究中使用了团队公开的 Foldseek，并提交了相关的临时专利申请。<a href="https://eu.36kr.com/en/p/4132584165533445" target="_blank" rel="noopener noreferrer">机器之心的报道</a>也核对了相关披露。临时申请与已获专利有区别。Foldseek <a href="https://github.com/steineggerlab/foldseek/blob/master/LICENSE.md" target="_blank" rel="noopener noreferrer">按 GPL-3.0 发布</a>，目前这些材料不足以认定存在侵权。</p>
+<p>另一边，据 Steinegger 讲述，他自己的研究问题曾触发 Claude 的安全过滤，屏幕显示 <code>Paused</code>。Anthropic 在 <a href="https://www.anthropic.com/news/life-sciences-verification-program" target="_blank" rel="noopener noreferrer">9 月 17 日推出生命科学验证计划</a>，他称团队当天就提出了申请，<strong>截至 12 月 27 日受访时</strong>已等了三个多月，仍未获批。</p>
+<p><strong>还有一件事尚无因果证据。</strong> Steinegger 说，他收到过 Anthropic 员工主动发来的邮件，内容与团队只在 Claude 里讨论过的未公开想法有重合。他明确表示，<strong>无法证明邮件和对话之间存在联系</strong>。</p>
+<p>这场争议呼应了 Suleyman 第 4 条预测中的问题。当服务商也做研究，谁来判断一项使用限制的依据是否充分？Suleyman 建议让监管机构和第三方审计者参与。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>服务商也是同行。</strong> <code>@gryhkn</code>（<a href="https://x.com/gryhkn/status/2138175761894752293" target="_blank" rel="noopener noreferrer">长评</a>，1,060 赞）关注开放工具和受限服务之间的不对称。<code>@kamivelasco</code>（<a href="https://x.com/kamivelasco/status/2138047046066028764" target="_blank" rel="noopener noreferrer">评论</a>，1,113 赞）追问，把工作细节交给涉足同一领域的服务商时，研究机构能保留多少控制权？</li>
+<li><strong>自托管的选择。</strong> <code>@alexinexxx</code> 的<a href="https://x.com/alexinexxx/status/2138161487344505092" target="_blank" rel="noopener noreferrer">帖子</a>提到实验室开始自行部署 DeepSeek。Steinegger 还把 Gemini 和 Qwen 列为备选。</li>
+<li><strong>对平台依赖的担忧。</strong> <code>@LakeForeignX</code> 在<a href="https://x.com/LakeForeignX/status/2138089455823065556" target="_blank" rel="noopener noreferrer">回复</a>里把这件事看成闭源服务的共性问题，倾向使用开放权重模型。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 给未公开的研究材料选工具时，先把几个问题分开问清楚。输入会保留多久？谁能在什么条件下查看？误拦后如何申诉，通常多久能收到答复？即使选择自托管，团队仍要安排访问控制、审计和安全维护。</p>
+</blockquote>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-30/"><small>上一期</small>Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2026-12-31%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、硬核论文与工程实测</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">Solo or Spawn 测了 8 套编码系统，什么时候值得开子 Agent？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">Heuristic Learning 让模型写策略，ARISE 在 54 项机器人仿真任务上平均成功率达 99.3%</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、产品演进与行业观察</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">OpenAI Skydive 能用语音指挥 3D 打印，四款同类产品各有什么限制？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Mustafa Suleyman 对 2027 年的 15 条预测，和 Satya Nadella 的关注点差在哪？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">Foldseek 共同作者 Martin Steinegger 为什么打算让实验室停用 Claude？</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2026 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

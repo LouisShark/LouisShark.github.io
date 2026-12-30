@@ -276,7 +276,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>行业观察</option><option>开源模型</option><option>Agent 记忆</option><option>Agent 工作流</option><option>产品演进</option><option>模型实测</option><option>Harness 论文</option><option>Context Engineering</option><option>Eval 评测</option><option>模型路由</option>
+          <option>Harness 论文</option><option>Agent 工作流</option><option>产品演进</option><option>行业观察</option><option>开源模型</option><option>Agent 记忆</option><option>模型实测</option><option>Context Engineering</option><option>Eval 评测</option><option>模型路由</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
@@ -297,6 +297,29 @@
     </div>
     <div class="editions">
       
+        <article class="edition" data-headings="一、硬核论文与工程实测 1. Solo or Spawn 测了 8 套编码系统，什么时候值得开子 Agent？ 2. Heuristic Learning 让模型写策略，ARISE 在 54 项机器人仿真任务上平均成功率达 99.3% 二、产品演进与行业观察 3. OpenAI Skydive 能用语音指挥 3D 打印，四款同类产品各有什么限制？ 4. Mustafa Suleyman 对 2027 年的 15 条预测，和 Satya Nadella 的关注点差在哪？ 5. Foldseek 共同作者 Martin Steinegger 为什么打算让实验室停用 Claude？">
+          <div class="edition-stamp">
+            <time datetime="2026-12-31">2026.12.31</time>
+            <span>第 19 期 · 23 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2026-12-31/">Solo or Spawn、Heuristic Learning 与 Skydive 替代方案</a></h2>
+            <p>Scalable Worlds 测了 8 套编码系统，5 套修完全部任务，委派效率得分却只有 26.3 至 60.6 分。另看 Heuristic Learning 的仿真实测、Skydive 替代方案、微软高管的 2027 年预测与 Anthropic 科研访问争议。</p>
+            <div class="edition-tags">
+              <a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=%E4%BA%A7%E5%93%81%E6%BC%94%E8%BF%9B" data-topic="产品演进">产品演进</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
+            </div>
+          </div>
+          
+            <nav class="edition-jumps" aria-label="最新一期分节">
+              
+                <a href="/digest/2026-12-31/#g1"><span>01</span>硬核论文与工程实测</a>
+              
+                <a href="/digest/2026-12-31/#g2"><span>02</span>产品演进与行业观察</a>
+              
+            </nav>
+          
+        </article>
+      
         <article class="edition" data-headings="一、安全披露、开源模型与量化实测 1. Google 披露云端测试环境遭入侵：Gemini 4 Hydrogen 与 Carbon 代码副本被窃，官方未提权重 2. OpenBMB 开源 MiniCPM-o 5.5：35B-A3B 全双工多模态模型边听边看边调工具 3. 月之暗面发布 Kimi K3.2 Flash：1M 上下文与 $0.006 缓存价，官方自曝三项限制 4. Unsloth Dynamic v3.5 发布 Qwen4-35B-A3B 量化：16GB 内存实测与两条评测偏差 二、Agent 记忆训练、验证闭环与 Harness 论文 5. 把记忆写作从主 Agent 拆出来：Supermemory Learner-1 与 Memory Self-Play（arXiv:2612.43997） 6. 写码快过验证之后：Warp 与一线团队缩短 CI 耗时，另看 AWS 70+ Agent 故障溯源与 RSI-Galaxy">
           <div class="edition-stamp">
             <time datetime="2026-12-30">2026.12.30</time>
@@ -309,14 +332,6 @@
               <a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a><a href="?tag=%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B" data-topic="开源模型">开源模型</a><a href="?tag=Agent%20%E8%AE%B0%E5%BF%86" data-topic="Agent 记忆">Agent 记忆</a><a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a>
             </div>
           </div>
-          
-            <nav class="edition-jumps" aria-label="最新一期分节">
-              
-                <a href="/digest/2026-12-30/#g1"><span>01</span>安全披露、开源模型与量化实测</a>
-              
-                <a href="/digest/2026-12-30/#g2"><span>02</span>Agent 记忆训练、验证闭环与 Harness 论文</a>
-              
-            </nav>
           
         </article>
       

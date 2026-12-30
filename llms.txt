@@ -37,6 +37,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2026-12-31 · Solo or Spawn、Heuristic Learning 与 Skydive 替代方案](https://ilouis.me/digest/2026-12-31/): Scalable Worlds 测了 8 套编码系统，5 套修完全部任务，委派效率得分却只有 26.3 至 60.6 分。另看 Heuristic Learning 的仿真实测、Skydive 替代方案、微软高管的 2027 年预测与 Anthropic 科研访问争议。
+- [2026-12-31 · Markdown](https://ilouis.me/digest/2026-12-31/index.md)
 - [2026-12-30 · Gemini 4 测试环境遭入侵、MiniCPM-o 5.5 与 Kimi K3.2 Flash](https://ilouis.me/digest/2026-12-30/): Alphabet 递交 SEC 8-K 披露，攻击者借员工凭证漏洞入侵测试环境，复制 Gemini 4 Hydrogen 与 Carbon 代码副本，未提权重。另看 MiniCPM-o 5.5、Kimi K3.2 Flash、Unsloth v3.5、记忆训练与 CI 提速。
 - [2026-12-30 · Markdown](https://ilouis.me/digest/2026-12-30/index.md)
 - [2026-12-29 · Codex Cloud iOS 预览、桌面客户端遥测审计与 Tablextract](https://ilouis.me/digest/2026-12-29/): OpenAI 推出 Codex Cloud 的 iOS 交互预览，无需配置 Xcode。开发者报告了 SwiftUI 预览的限制。另看桌面客户端遥测、Tablextract 评测、3D 手的六档成本和 Gartner 曲线回测。
