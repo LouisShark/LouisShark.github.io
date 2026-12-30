@@ -1432,6 +1432,121 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
   .digest-rss button span { display: inline; }
 }
 
+/* Quota resets. Three 8-bit signs, then a plain log. Colour only repeats what the words already say. */
+.reset { width: min(86%, 60rem); margin-inline: auto; --go: #0e7444; --soon: #7a4a00; --deal: #1455c0; }
+[data-mode="dark"] .reset { --go: #4fd39a; --soon: #ffc94a; --deal: #7ab8ff; }
+.reset-intro, .reset-asof, .reset-stats, .reset-sources p { color: var(--muted); font-size: max(.8125rem, calc(.875rem * var(--reader-scale))); text-wrap: pretty; }
+.reset :is(.reset-intro, .reset-log li > p:not([class]), .reset-sources > p) { font-family: var(--reader-face); font-weight: var(--reader-weight); }
+.reset-asof { margin-top: .5rem; }
+.reset-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.9rem; margin: 2rem 9px 3.75rem 3px; }
+.reset-card { --frame: var(--ink); --strip: var(--lamp); --on: #fff; --drop: var(--lamp); container-type: inline-size; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.reset-card[data-state="reset"] { --lamp: var(--go); --lit: #7ee7b0; --scene: url(/images/reset/leap.svg); --wide: 38; }
+.reset-card[data-state="offer"] { --lamp: var(--deal); --lit: #7cc4ff; --scene: url(/images/reset/coins.svg); --wide: 53; }
+.reset-card[data-state="announced"] { --lamp: var(--soon); --lit: #ffd24a; --scene: url(/images/reset/fin.svg); --wide: 38; }
+.reset-card[data-state="none"] { --scene: url(/images/reset/nap.svg); --wide: 44; --frame: color-mix(in srgb, var(--muted) 45%, transparent); outline: 2px dashed var(--frame); outline-offset: 1px; }
+/* Unblurred shadows leave the corner cells empty, as in 8-bit games. The last two are the drop shadow.
+   The dashed outline above reaches as far out as this frame, so the edges stay level. */
+.reset-card:not([data-state="none"]) {
+  background: var(--paper);
+  box-shadow: 0 -3px var(--frame), 0 3px var(--frame), -3px 0 var(--frame), 3px 0 var(--frame), 9px 6px var(--drop), 6px 9px var(--drop);
+}
+/* Neon at night: a lit frame around a dark title bar. */
+[data-mode="dark"] .reset-card:not([data-state="none"]) { --frame: var(--lamp); --strip: color-mix(in srgb, var(--lamp) 20%, var(--paper)); --on: var(--lit); --drop: color-mix(in srgb, var(--lamp) 38%, var(--paper)); }
+.reset-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .75rem; padding: .45rem 1rem; background: var(--strip); color: var(--on); }
+.reset-card h2 { font: 700 var(--tool)/1.7 var(--font); letter-spacing: 0; color: inherit; }
+.reset-state { display: flex; align-items: center; gap: .6em; font-weight: 700; font-size: var(--meta); line-height: 1.7; }
+.reset-state::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--lit); }
+/* `--columns` is the width of the word in half-width characters. The word fills the space beside the shark. */
+.reset-sign {
+  --cell: 3px; --cap: 5.5rem; position: relative; display: flex; align-items: center; overflow: hidden;
+  height: calc(38 * var(--cell)); padding: 0 1rem calc(5 * var(--cell)); background: var(--lit); color: #092449;
+  font: 700 min(var(--cap), calc((100cqi - var(--wide) * var(--cell) - 2.25rem) / (var(--columns) * .6)))/1 var(--font); white-space: nowrap;
+}
+.reset-sign::before, .reset-sign::after { content: ""; position: absolute; bottom: 0; }
+.reset-sign::before { inset-inline: 0; z-index: 1; height: calc(6 * var(--cell)); background: url(/images/reset/sea.svg) 0 0 / calc(12 * var(--cell)) 100%; }
+.reset-sign::after { right: calc(3 * var(--cell)); width: calc(var(--wide) * var(--cell)); height: calc(36 * var(--cell)); background: var(--scene) bottom / 100% no-repeat; }
+.reset-body { flex: 1; display: flex; flex-direction: column; padding: .9rem 1rem 1.05rem; }
+.reset-say { color: var(--ink); font-weight: 700; font-size: max(.875rem, calc(1rem * var(--reader-scale))); line-height: 1.6; }
+.reset-clock { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .4rem; margin-block: .6rem .7rem; color: var(--text); font-size: var(--tool); }
+/* Split-flap digits. */
+.reset-clock b { min-width: 2em; padding: .22em .4em; background: linear-gradient(#17325c 48%, #061730 48% 53%, #0f2547 53%); color: #fff; font-size: 1.25rem; line-height: 1.25; text-align: center; font-variant-numeric: tabular-nums; }
+@container (max-width: 17.9rem) {
+  .reset-sign { --cell: 2px; --cap: 3.5rem; }
+  .reset-clock { gap: .3rem .25rem; }
+  .reset-clock b { min-width: 1.6em; font-size: 1.1rem; }
+}
+/* The longest name and state need this much. Below it every bar takes two lines, so the signs stay level. */
+@container (max-width: 17.1rem) {
+  .reset-top { flex-direction: column; align-items: start; }
+}
+.reset-scope, .reset-card dl, .reset-also { color: var(--muted); font-size: var(--meta); line-height: 1.75; }
+.reset-card dl, .reset-sources dl { display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 0; }
+/* In this flex column the auto margin sends side notes to the bottom together. Margins add up instead of collapsing. */
+.reset-card dl { gap: .1rem .85rem; margin-block: .45rem auto; font-variant-numeric: tabular-nums; }
+.reset-clock + dl { margin-top: 0; }
+.reset :is(dt, dd) { margin: 0; }
+.reset-card dd { color: var(--text); }
+.reset-card dd :is(time, a) { display: inline-block; margin-right: .35em; }
+.reset :is(.reset-card, .reset-source, .reset-sources) a:not(.see-more) { color: var(--blue); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent); text-underline-offset: .22em; }
+.reset :is(.reset-card, .reset-source, .reset-sources) a:not(.see-more):hover { text-decoration-color: currentColor; }
+.reset-also { border-top: 2px dashed var(--line); margin-top: .8rem; padding-top: .7rem; }
+.reset-also time { white-space: nowrap; }
+/* Nothing today: a dashed frame, no colour, a sleeping shark. */
+[data-state="none"] .reset-top { background: none; color: var(--muted); }
+[data-state="none"] .reset-state::before { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+[data-state="none"] .reset-sign { --cap: 1.5rem; background: none; color: var(--muted); }
+[data-state="none"] .reset-sign::before { content: none; }
+[data-state="none"] .reset-clock b { background: none; box-shadow: inset 0 0 0 2px var(--frame); color: var(--muted); }
+[data-mode="dark"] [data-state="none"] .reset-sign::after { opacity: .7; }
+@media (prefers-reduced-motion: no-preference) {
+  .reset-sign::before { animation: reset-sea 3s steps(4) infinite; }
+  .reset-card:not([data-state="none"]) .reset-sign::after { animation: reset-bob 1.5s steps(1) infinite; }
+  .reset-card:not([data-state="none"]) .reset-state::before { animation: reset-blink 1.5s steps(1) infinite; }
+}
+@keyframes reset-sea { to { background-position-x: calc(-12 * var(--cell)); } }
+@keyframes reset-bob { 50% { translate: 0 var(--cell); } }
+@keyframes reset-blink { 50% { opacity: .35; } }
+.reset > section > .section-bar { margin-bottom: .6rem; }
+.reset-log h3 { margin-top: 2.25rem; color: var(--blue); font-size: 1rem; }
+.reset-log .history { margin: 1.35rem 0 0; }
+.reset-log .history li { padding-bottom: 1.9rem; }
+.reset-log .history a { display: inline; }
+.reset-log .history time { font-size: var(--meta); }
+.reset-log li > time { display: inline-block; margin-right: .75rem; }
+.reset-log li { --hue: var(--deal); }
+.reset-log li[data-type="reset"] { --hue: var(--go); }
+.reset-log li::after { border: 2px solid var(--hue); border-radius: 0; background: var(--paper); box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--hue) 14%, var(--paper)); }
+.reset-log li[data-type="reset"]::after { background: var(--hue); }
+.reset-log h4 { font-size: 1.0625rem; margin: .2rem 0 .3rem; }
+.reset-kind { display: inline; }
+.reset-kind b { color: var(--text); }
+.reset-tag { display: inline-block; margin-inline: .3em .35em; padding-inline: .5em; background: color-mix(in srgb, var(--hue) 12%, var(--paper)); color: var(--hue); font-weight: 700; }
+.reset-date { white-space: nowrap; }
+.reset-log :is(.reset-kind, .reset-source) { color: var(--muted); font-size: var(--meta); }
+.reset-source { margin-top: .35rem; }
+/* Filtering leaves gaps in the list. End the line at the last visible row and drop empty months. */
+.reset-log li:not(:has(~ li:not([hidden])))::before { display: none; }
+.reset-log h3:not(:has(+ ol > li:not([hidden]))) { display: none; }
+.reset-sources { margin-top: 3.5rem; padding-top: 2.25rem; border-top: 1px solid var(--line); }
+.reset-sources h2 { font-size: 1.0625rem; margin-bottom: .5rem; }
+.reset-sources dl { gap: .5rem 1.25rem; margin-block: 1.1rem; font-size: var(--tool); color: var(--muted); }
+.reset-sources dd { display: flex; flex-wrap: wrap; gap: .1rem 1.35rem; }
+.reset-subscribe { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.reset-subscribe .see-more:hover { color: var(--blue); }
+@media (max-width: 900px) {
+  .reset-cards { grid-template-columns: 1fr; gap: 1.6rem; margin-block: 1.4rem 2.75rem; }
+  /* Nothing to line up with in one column, so the quiet card stays small. */
+  [data-state="none"] .reset-top { padding-block: .7rem 0; }
+  [data-state="none"] .reset-sign { --cell: 2px; padding-bottom: 0; }
+  [data-state="none"] .reset-body { padding-top: .5rem; }
+}
+@media (max-width: 760px) {
+  .reset { width: min(90%, 38rem); }
+  .reset > section > .section-bar { flex-wrap: wrap; }
+  .reset-sources dl { grid-template-columns: 1fr; gap: .15rem; }
+  .reset-sources dt:not(:first-child) { margin-top: .75rem; }
+}
+
 /* Home Screen web apps can show the scrolling document behind the system clock,
    even when the safe inset is zero. Keep that surface still and scroll inside it. */
 @media screen {

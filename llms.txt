@@ -12,6 +12,7 @@
 - [关于我](https://ilouis.me/about/)
 - [原创订阅](https://ilouis.me/atom.xml)
 - [阿砚剪报](https://ilouis.me/digest/)
+- [今天重置吗](https://ilouis.me/reset/)
 
 ## 原创文章
 
