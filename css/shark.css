@@ -1435,9 +1435,8 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 /* Quota resets. Three 8-bit signs, then a plain log. Colour only repeats what the words already say. */
 .reset { width: min(86%, 60rem); margin-inline: auto; --go: #0e7444; --soon: #7a4a00; --deal: #1455c0; }
 [data-mode="dark"] .reset { --go: #4fd39a; --soon: #ffc94a; --deal: #7ab8ff; }
-.reset-intro, .reset-asof, .reset-stats, .reset-sources p { color: var(--muted); font-size: max(.8125rem, calc(.875rem * var(--reader-scale))); text-wrap: pretty; }
-.reset :is(.reset-intro, .reset-log li > p:not([class]), .reset-sources > p) { font-family: var(--reader-face); font-weight: var(--reader-weight); }
-.reset-asof { margin-top: .5rem; }
+.reset-asof, .reset-stats, .reset-sources p { color: var(--muted); font-size: max(.8125rem, calc(.875rem * var(--reader-scale))); text-wrap: pretty; }
+.reset :is(.reset-log li > p:not([class]), .reset-sources > p) { font-family: var(--reader-face); font-weight: var(--reader-weight); }
 .reset-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.9rem; margin: 2rem 9px 3.75rem 3px; }
 .reset-card { --frame: var(--ink); --strip: var(--lamp); --on: #fff; --drop: var(--lamp); container-type: inline-size; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .reset-card[data-state="reset"] { --lamp: var(--go); --lit: #7ee7b0; --scene: url(/images/reset/leap.svg); --wide: 38; }
