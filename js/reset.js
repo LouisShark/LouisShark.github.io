@@ -4,9 +4,10 @@
 // the status with the reader's clock and, on the published site, with the live records.
 const resetBoard = (() => {
   const MINUTE = 6e4, HOUR = 36e5, DAY = 864e5;
-  const states = {reset: '今日已重置', announced: '预告中', offer: '福利进行中', none: '今日暂无'};
+  const states = {reset: '今日已重置', announced: '预告中', suspected: '疑似重置', offer: '福利进行中', none: '今日暂无'};
+  // What really happened. Forecasts and hunches stay out of the timeline and the feed.
   const kinds = {reset: '全员重置', banked: '自选重置券', boost: '加量'};
-  const signs = {reset: 'YES!', announced: '快了', none: '还没动静'};
+  const signs = {reset: 'YES!', announced: '快了', suspected: '有动静', none: '还没动静'};
   const beijing = new Intl.DateTimeFormat('en', {timeZone: 'Asia/Shanghai', hourCycle: 'h23',
     year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'});
   const at = value => Date.parse(value);
@@ -41,15 +42,15 @@ const resetBoard = (() => {
     return parts.slice(parts.findIndex(([count]) => count)).map(([count, unit]) => count + ' ' + unit).join(' ');
   }
 
-  // A forecast may come without a time. Everything else has one.
+  // A forecast may come without a time, a hunch always does. Everything else has one.
   const start = event => at(event.effective_at ?? event.announced_at);
   const newestFirst = events => events.slice().sort((a, b) =>
     start(b) - start(a) || at(b.announced_at) - at(a.announced_at));
 
-  // Offers without a published expiry never count as running. A forecast needs an expiry too.
+  // Offers without a published expiry never count as running. Forecasts and hunches need an expiry too.
   function phase(event, now) {
     const end = at(event.expires_at);
-    if (event.type === 'announced') return now < end ? 'announced' : 'none';
+    if (event.type === 'announced' || event.type === 'suspected') return now < end ? event.type : 'none';
     if (event.type === 'reset') return start(event) > now ? 'announced' : now - start(event) < DAY ? 'reset' : 'none';
     return start(event) <= now && now < end ? 'offer' : 'none';
   }
@@ -59,7 +60,7 @@ const resetBoard = (() => {
     const own = newestFirst(events).filter(event => event.provider === provider);
     const active = own.filter(event => phase(event, now) !== 'none');
     const pick = state => active.filter(event => !event.partial && phase(event, now) === state);
-    const lead = pick('reset')[0] || pick('announced').at(-1) || pick('offer')[0];
+    const lead = pick('reset')[0] || pick('announced').at(-1) || pick('suspected')[0] || pick('offer')[0];
     return {
       state: lead ? phase(lead, now) : 'none', lead, also: active.filter(event => event !== lead),
       last: own.find(event => event.type === 'reset' && !event.partial && start(event) <= now)
@@ -77,7 +78,7 @@ const resetBoard = (() => {
   // Only true at this moment, so the static page leaves it out.
   function clockwork(event, state, now) {
     if (state === 'offer') return '还剩 ' + left(at(event.expires_at) - now);
-    if (state === 'reset' || state === 'none') return ago(now - start(event));
+    if (state !== 'announced') return ago(now - start(event));
     if (!event.effective_at) return '';
     return start(event) > now ? '还有 ' + left(start(event) - now) : '时间已到，还没确认';
   }
@@ -91,6 +92,11 @@ const resetBoard = (() => {
       time(event.effective_at, now) !== announced && ['生效', time(event.effective_at, now)],
       ['公告', announced + ' ' + source]
     ];
+    if (state === 'suspected') return [
+      ['状态', '<b>待官方确认</b>'],
+      ['线索', announced + ' ' + source],
+      ['时限', time(event.expires_at, now) + ' 前没确认就撤下']
+    ];
     const first = [state === 'announced' ? '预计' : '生效',
       event.effective_at ? time(event.effective_at, now) : '还没公布时间'];
     return [first, ['公告', (first[1] === announced ? '' : announced + ' ') + source]];
@@ -100,6 +106,7 @@ const resetBoard = (() => {
     const state = phase(event, now);
     const when = state === 'offer' ? time(event.expires_at, now) + ' 截止' :
       state === 'reset' ? time(event.effective_at, now) + ' 已重置' :
+      state === 'suspected' ? '待官方确认' :
       '预计 ' + (event.effective_at ? time(event.effective_at, now) : '时间未公布');
     const label = event.scope !== 'all' ? scope(event) : state === 'reset' ? '更早' : '同时';
     return '<p class="reset-also">' + label + '：' +
@@ -128,7 +135,7 @@ const resetBoard = (() => {
   function log(data) {
     const months = new Map();
     for (const event of newestFirst(data.events)) {
-      if (event.type === 'announced') continue;
+      if (!kinds[event.type]) continue;
       const begin = start(event);
       const {year, month} = fields(begin);
       const name = year + ' 年 ' + Number(month) + ' 月';
@@ -171,7 +178,7 @@ const resetBoard = (() => {
   }
   const checked = (data, now, live) => time(data.checked_at, now) + (live ? '，' + ago(now - at(data.checked_at)) : '');
 
-  return {card, log, stats, asOf, checked, clock, esc, newestFirst, MINUTE};
+  return {card, log, stats, asOf, checked, clock, esc, newestFirst, kinds, MINUTE};
 })();
 
 if (typeof module === 'object') module.exports = resetBoard;
@@ -182,15 +189,23 @@ else (() => {
   let data = JSON.parse(document.getElementById('reset-data').textContent);
   let only = '';
 
+  // The clock moves every minute. That alone must not take the focus out of a card.
+  const settled = html => html?.replace(/<p class="reset-clock">.*?<\/p>/, '');
+
   function update() {
     const now = Date.now();
     for (const card of board.querySelectorAll('.reset-card')) {
       const {state, html} = resetBoard.card(data, card.dataset.provider, now, true);
-      // Leave an unchanged card, or the one holding keyboard focus, in place.
-      if (html === shown.get(card) || card.contains(document.activeElement)) continue;
+      const before = shown.get(card);
+      const focused = card.contains(document.activeElement) && document.activeElement;
+      if (html === before || focused && settled(html) === settled(before)) continue;
       shown.set(card, html);
       card.dataset.state = state;
       card.innerHTML = html;
+      if (!focused) continue;
+      // The link may be gone together with its record. Stay on the card then.
+      card.tabIndex = -1;
+      ([...card.querySelectorAll('a')].find(link => link.href === focused.href) || card).focus({preventScroll: true});
     }
     const notice = resetBoard.asOf(data, now, true);
     find('asof').textContent = notice;
@@ -222,7 +237,8 @@ else (() => {
   // Previews and tests stay on the snapshot, as with comments. Any failure keeps it too.
   async function refresh() {
     try {
-      const response = await fetch(board.dataset.api + '/resets.json', {signal: AbortSignal.timeout(3000)});
+      // Browsers may keep a copy for minutes. A hunch that was denied must not come back from there.
+      const response = await fetch(board.dataset.api + '/resets.json', {cache: 'no-store', signal: AbortSignal.timeout(3000)});
       const live = await response.json();
       if (!response.ok || live.schema_version !== data.schema_version ||
           !(Date.parse(live.checked_at) >= Date.parse(data.checked_at))) return;
@@ -242,5 +258,9 @@ else (() => {
   update();
   setInterval(update, resetBoard.MINUTE);
   const canonical = document.querySelector('link[rel=canonical]').href;
-  if (board.dataset.api && location.origin === new URL(canonical).origin) refresh();
+  if (board.dataset.api && location.origin === new URL(canonical).origin) {
+    refresh();
+    // Tabs stay open for days. Read again when the reader comes back to one.
+    document.addEventListener('visibilitychange', () => document.hidden || refresh());
+  }
 })();

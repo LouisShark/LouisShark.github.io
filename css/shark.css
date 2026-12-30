@@ -1442,15 +1442,18 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 .reset-card[data-state="reset"] { --lamp: var(--go); --lit: #7ee7b0; --scene: url(/images/reset/leap.svg); --wide: 38; }
 .reset-card[data-state="offer"] { --lamp: var(--deal); --lit: #7cc4ff; --scene: url(/images/reset/coins.svg); --wide: 53; }
 .reset-card[data-state="announced"] { --lamp: var(--soon); --lit: #ffd24a; --scene: url(/images/reset/fin.svg); --wide: 38; }
-.reset-card[data-state="none"] { --scene: url(/images/reset/nap.svg); --wide: 44; --frame: color-mix(in srgb, var(--muted) 45%, transparent); outline: 2px dashed var(--frame); outline-offset: 1px; }
+.reset-card[data-state="suspected"] { --lamp: var(--soon); --lit: #ffd24a; --scene: url(/images/reset/peek.svg); --wide: 32; --edge: 0; --frame: var(--lamp); }
+.reset-card[data-state="none"] { --lamp: var(--muted); --scene: url(/images/reset/nap.svg); --wide: 44; --frame: color-mix(in srgb, var(--muted) 45%, transparent); }
+/* No official word yet: a dashed outline and a hollow title bar. */
+.reset-card:is([data-state="suspected"], [data-state="none"]) { outline: 2px dashed var(--frame); outline-offset: 1px; }
 /* Unblurred shadows leave the corner cells empty, as in 8-bit games. The last two are the drop shadow.
    The dashed outline above reaches as far out as this frame, so the edges stay level. */
-.reset-card:not([data-state="none"]) {
+.reset-card:not([data-state="suspected"], [data-state="none"]) {
   background: var(--paper);
   box-shadow: 0 -3px var(--frame), 0 3px var(--frame), -3px 0 var(--frame), 3px 0 var(--frame), 9px 6px var(--drop), 6px 9px var(--drop);
 }
 /* Neon at night: a lit frame around a dark title bar. */
-[data-mode="dark"] .reset-card:not([data-state="none"]) { --frame: var(--lamp); --strip: color-mix(in srgb, var(--lamp) 20%, var(--paper)); --on: var(--lit); --drop: color-mix(in srgb, var(--lamp) 38%, var(--paper)); }
+[data-mode="dark"] .reset-card:not([data-state="suspected"], [data-state="none"]) { --frame: var(--lamp); --strip: color-mix(in srgb, var(--lamp) 20%, var(--paper)); --on: var(--lit); --drop: color-mix(in srgb, var(--lamp) 38%, var(--paper)); }
 .reset-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .75rem; padding: .45rem 1rem; background: var(--strip); color: var(--on); }
 .reset-card h2 { font: 700 var(--tool)/1.7 var(--font); letter-spacing: 0; color: inherit; }
 .reset-state { display: flex; align-items: center; gap: .6em; font-weight: 700; font-size: var(--meta); line-height: 1.7; }
@@ -1463,7 +1466,7 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 }
 .reset-sign::before, .reset-sign::after { content: ""; position: absolute; bottom: 0; }
 .reset-sign::before { inset-inline: 0; z-index: 1; height: calc(6 * var(--cell)); background: url(/images/reset/sea.svg) 0 0 / calc(12 * var(--cell)) 100%; }
-.reset-sign::after { right: calc(3 * var(--cell)); width: calc(var(--wide) * var(--cell)); height: calc(36 * var(--cell)); background: var(--scene) bottom / 100% no-repeat; }
+.reset-sign::after { right: calc(var(--edge, 3) * var(--cell)); width: calc(var(--wide) * var(--cell)); height: calc(36 * var(--cell)); background: var(--scene) bottom / 100% no-repeat; }
 .reset-body { flex: 1; display: flex; flex-direction: column; padding: .9rem 1rem 1.05rem; }
 .reset-say { color: var(--ink); font-weight: 700; font-size: max(.875rem, calc(1rem * var(--reader-scale))); line-height: 1.6; }
 .reset-clock { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .4rem; margin-block: .6rem .7rem; color: var(--text); font-size: var(--tool); }
@@ -1486,13 +1489,14 @@ dialog::backdrop { background: rgb(9 23 45 / 45%); backdrop-filter: blur(7px); }
 .reset :is(dt, dd) { margin: 0; }
 .reset-card dd { color: var(--text); }
 .reset-card dd :is(time, a) { display: inline-block; margin-right: .35em; }
+.reset-card dd b { color: var(--lamp); }
 .reset :is(.reset-card, .reset-source, .reset-sources) a:not(.see-more) { color: var(--blue); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent); text-underline-offset: .22em; }
 .reset :is(.reset-card, .reset-source, .reset-sources) a:not(.see-more):hover { text-decoration-color: currentColor; }
 .reset-also { border-top: 2px dashed var(--line); margin-top: .8rem; padding-top: .7rem; }
 .reset-also time { white-space: nowrap; }
-/* Nothing today: a dashed frame, no colour, a sleeping shark. */
-[data-state="none"] .reset-top { background: none; color: var(--muted); }
-[data-state="none"] .reset-state::before { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+.reset-card:is([data-state="suspected"], [data-state="none"]) .reset-top { background: none; color: var(--lamp); }
+.reset-card:is([data-state="suspected"], [data-state="none"]) .reset-state::before { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+/* Nothing today: no colour and a sleeping shark. */
 [data-state="none"] .reset-sign { --cap: 1.5rem; background: none; color: var(--muted); }
 [data-state="none"] .reset-sign::before { content: none; }
 [data-state="none"] .reset-clock b { background: none; box-shadow: inset 0 0 0 2px var(--frame); color: var(--muted); }
