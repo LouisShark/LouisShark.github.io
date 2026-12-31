@@ -1,0 +1,641 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 20 期 · Grok 5 Beta 实测、Codex 代码上传事件与 MemOrch 记忆治理 · LouisShark</title>
+  <meta name="description" content="Grok 5 Beta 在 Artificial Analysis 得 60 分，max 档知识题准确率 49%，未完全答对的题中有 6% 答错。另看 Codex 误传本地改动、MemOrch、编码 Agent 压缩论文与 Open Factory Spec。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2027-01-01/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Grok 5 Beta 实测、Codex 代码上传事件与 MemOrch 记忆治理","description":"Grok 5 Beta 在 Artificial Analysis 得 60 分，max 档知识题准确率 49%，未完全答对的题中有 6% 答错。另看 Codex 误传本地改动、MemOrch、编码 Agent 压缩论文与 Open Factory Spec。","datePublished":"2027-01-01T00:00:00.000+08:00","dateModified":"2027-01-01T07:50:04.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2027-01-01/","keywords":["模型实测","Harness 论文","Agent 记忆","产品演进","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://spacexsi.com/news/grok-5","https://x.com/SpaceXSI/status/2138737888007487986","https://artificialanalysis.ai/models/grok-5","https://x.com/ArtificialAnlys/status/2138740972381184323","https://x.com/elonmusk/status/2138774005779755413","https://x.com/elonmusk/status/2138751939575746665","https://artificialanalysis.ai/models/grok-4-7","https://artificialanalysis.ai/evaluations/omniscience","https://x.com/VineethSendil/status/2138746355203858560","https://x.com/elonmusk/status/2138741860680306908","https://x.com/rauchg/status/2138745027358831032","https://x.com/poteto/status/2138741377047372157","https://x.com/yukij_third/status/2138774075992424521","https://x.com/dhh/status/2138760153528959266","https://x.com/Celebium/status/2138778952240169147","https://x.com/JeffNeelzAgain/status/2138773479583617269","https://arxiv.org/abs/2612.45291","https://arxiv.org/html/2612.45291v1","https://github.com/sermakarevich/memorch","https://x.com/sermakarevich/status/2138576323664859315","https://x.com/miashenzhang/status/2138325473600082292","https://x.com/thatsgonnah/status/2138612071654957194","https://x.com/NextScaleAI/status/2138672470974472257","https://x.com/ArthurLiu0725/status/2138728935147835539","https://x.com/WillngX/status/2138620625283436569","https://arxiv.org/abs/2612.43157","https://arxiv.org/html/2612.43157v1","https://x.com/rohanpaul_ai/status/2138079312222015821","https://x.com/h_okumura/status/2138226127835742493","https://x.com/GrainwakeLab/status/2138342828774129839","https://x.com/AIHugoOPS/status/2138250149453246635","https://github.com/openai/codex/issues/71902","https://x.com/thsottiaux/status/2138705110570336332","https://x.com/thsottiaux/status/2138708920264990785","https://github.com/NeHumorist/codex-local-audit","https://x.com/Mooth1119/status/2138652772304376145","https://github.com/openai/codex/issues/71902#issuecomment-8263278971","https://github.com/openai/codex/issues/71902#issuecomment-8263777644","https://x.com/Binkg_/status/2138715014601101575","https://x.com/AddySein2441/status/2138707420713300477","https://x.com/chetaslua/status/2138712695851700550","https://x.com/studio_yebisu/status/2138747620592144538","https://github.com/openai/codex/issues/71902#issuecomment-8263551981","https://github.com/openai/codex/issues/71902#issuecomment-8263450035","https://x.com/BHolmesDev/status/2138680056377401591","https://x.com/zachlloydtweets/status/2138680696478843081","https://github.com/warpdotdev/open-factory-spec","https://demo.warp.dev/factory/acme-engineering/definition?path=factory.yaml","https://github.com/warpdotdev/open-factory-spec/blob/main/docs/benchmarks.md","https://www.warp.dev/blog/how-to-eval-your-coding-agents","https://x.com/rae1101x/status/2138713806062932234","https://x.com/etok_me/status/2138714484474851668","https://x.com/deepumohanp/status/2138700100339900898","https://x.com/BHolmesDev/status/2138712673432789382","https://x.com/JeffKazzee/status/2138712186457592285","https://x.com/theCodyWTucker/status/2138689521604554790","https://github.com/Cody-W-Tucker/kintsugi"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"Grok 5 Beta 实测、Codex 代码上传事件与 MemOrch 记忆治理","item":"https://ilouis.me/digest/2027-01-01/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2027-01-01T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2027-01-01T07:50:04.000+08:00">
+  <meta property="article:tag" content="模型实测"><meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="Agent 记忆"><meta property="article:tag" content="产品演进"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 20 期 · Grok 5 Beta 实测、Codex 代码上传事件与 MemOrch 记忆治理 · LouisShark">
+  <meta property="og:description" content="Grok 5 Beta 在 Artificial Analysis 得 60 分，max 档知识题准确率 49%，未完全答对的题中有 6% 答错。另看 Codex 误传本地改动、MemOrch、编码 Agent 压缩论文与 Open Factory Spec。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2027-01-01/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 20 期 · Grok 5 Beta 实测、Codex 代码上传事件与 MemOrch 记忆治理 · LouisShark">
+  <meta name="twitter:description" content="Grok 5 Beta 在 Artificial Analysis 得 60 分，max 档知识题准确率 49%，未完全答对的题中有 6% 答错。另看 Codex 误传本地改动、MemOrch、编码 Agent 压缩论文与 Open Factory Spec。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2027-01-01/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css?v=98af981340c9" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+      if (navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) {
+        root.setAttribute('data-standalone', '');
+      }
+      
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css?v=98af981340c9">
+  
+  <script src="/js/site.js?v=1f926263a4b1" defer data-style="/css/shark.css?v=98af981340c9"
+    data-reading-js="/js/reading.js?v=8fcfa05cd397" data-quiz-js="/js/quiz.js?v=0bc5887f2a58"></script>
+  
+  <script src="/js/reading.js?v=8fcfa05cd397" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+  <div id="top"></div>
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/reset/" >重置</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+
+  <dialog class="image-viewer" aria-label="查看大图">
+    <div class="image-stage" role="region" aria-label="图片"></div>
+    <div class="image-tools">
+      <button type="button" class="round zoom-out" aria-label="缩小">−</button>
+      <button type="button" class="zoom-toggle">原图</button>
+      <button type="button" class="round zoom-in" aria-label="放大">+</button>
+      <button type="button" class="round zoom-close" aria-label="关闭大图" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
+<div class="reader digest-issue">
+  <article tabindex="-1">
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><template><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></template></button>
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2027-01-01">2027.01.01</time> · 第 20 期<span> · 24 分钟</span></div>
+      
+      <h1>Grok 5 Beta 实测、Codex 代码上传事件与 MemOrch 记忆治理</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、模型实测与硬核论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">SpaceXSI 推出 Grok 5 Beta：Artificial Analysis 综合 60 分，max 档幻觉率 6%、知识准确率 49%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">Google DeepMind 与萨尔兰大学提出 MemOrch：完整方案将过度个性化与安全失败分别平均降 19.6 与 24.5 个百分点</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">Google Research 论文《Data Compression via Coding Agents》：让编码 Agent 为单文件写解压器，49 个真实文件中 42 个更小，总解压速度为对照的 5.1 倍</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、安全事件与产品演进</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">OpenAI Codex 桌面端关闭分析后仍上传本地 Git Diff：6 月埋下的漏检分支，官方称正在删除且无法提供历史明细</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">Warp 开源 Open Factory Spec（MIT）：把多 Agent 软件工厂写成 YAML 与 Markdown 配置</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong> 2026 年 12 月 31 日，SpaceXSI 推出 Grok 5 Beta，在 Artificial Analysis 得 60 分，high 档平均每项任务比 max 档便宜 57%。同日，OpenAI 确认 Codex 桌面端曾在关闭分析后上传本地 Git 改动，相关功能已停用。</p>
+</blockquote>
+<p><img src="/asset/digest/2027-01-01/header.webp" alt="2027 年 1 月 1 日阿砚剪报封面，新年晨光落在浅色石面与静水池上，几面弧形磨砂玻璃在清透天色下映出柔和倒影"></p>
+<p><em>文中 X 帖子的日期按世界协调时（UTC）计算，互动量为采稿时的约数。</em></p>
+<hr>
+<h2 id="g1"><span class="old-anchor" id="一、模型实测与硬核论文"></span><a href="#g1" class="headerlink" title="一、模型实测与硬核论文"></a>一、模型实测与硬核论文</h2><h3 id="s1"><span class="old-anchor" id="1-SpaceXSI-推出-Grok-5-Beta：Artificial-Analysis-综合-60-分，max-档幻觉率-6-、知识准确率-49"></span><a href="#s1" class="headerlink" title="1. SpaceXSI 推出 Grok 5 Beta：Artificial Analysis 综合 60 分，max 档幻觉率 6%、知识准确率 49%"></a>1. SpaceXSI 推出 Grok 5 Beta：Artificial Analysis 综合 60 分，max 档幻觉率 6%、知识准确率 49%</h3><ul class="digest-sources">
+<li><strong>来源</strong> SpaceX Super Intelligence（<code>@SpaceXSI</code>）官方博客 <a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener noreferrer"><em>Introducing Grok 5 Beta</em></a>（2026 年 12 月 31 日）· <a href="https://x.com/SpaceXSI/status/2138737888007487986" target="_blank" rel="noopener noreferrer">首发帖</a>（340 万浏览、2.56 万赞）· Artificial Analysis（<code>@ArtificialAnlys</code>）<a href="https://artificialanalysis.ai/models/grok-5" target="_blank" rel="noopener noreferrer">评测页</a>与<a href="https://x.com/ArtificialAnlys/status/2138740972381184323" target="_blank" rel="noopener noreferrer">串推</a>（34.3 万浏览、4,721 赞）· Elon Musk（<code>@elonmusk</code>，12 月 31 日<a href="https://x.com/elonmusk/status/2138774005779755413" target="_blank" rel="noopener noreferrer">起训日期帖</a>与 <a href="https://x.com/elonmusk/status/2138751939575746665" target="_blank" rel="noopener noreferrer">FrontierRSI 帖</a>）</li>
+<li><strong>标签</strong> <code>模型实测</code> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 31 日，SpaceX Super Intelligence（简称 SpaceXSI）开启 Grok 5 Beta 邀测。在 Artificial Analysis Intelligence Index v5.1.1 独立评测中，Grok 5 的 <code>high</code> 与 <code>max</code> 两档均得 <strong>60 分</strong>，<a href="https://artificialanalysis.ai/models/grok-4-7" target="_blank" rel="noopener noreferrer">前代 Grok 4.7</a>（<code>xhigh</code>）为 34 分。两个整数相差 26 分，按取整前的 59.64 和 34.39 算，<code>max</code> 档提升约 25 分。</p>
+<p>这一成绩略高于 Gemini 4 Neon（<code>xhigh</code>，59 分），落后于 Claude Opus 5.6（<code>max</code>，65 分）、Claude Fable 5.2（<code>max</code>，62 分）与 GPT-6.3 Astra（<code>max</code>，61 分）。</p>
+<p><strong>优势集中在知识工作、终端与单任务成本。</strong> 在 Artificial Analysis 的 9 项子测中，Grok 5（<code>max</code>）在代理知识工作基准 AA-Briefcase v1.1 以 <strong>1822 Elo</strong> 居榜首，高于 Claude Fable 5.2（1777）和 Claude Opus 5.6（1756）。</p>
+<p>终端项跃升最大：Terminal-Bench-Science 0.1 从前代的 13% 升至 <strong>79%</strong>，Terminal-Bench 4.1 从 25% 升至 <strong>68%</strong>，AutomationBench-AA v1.5 达 <strong>88%</strong>。</p>
+<p>按 Artificial Analysis 加权每任务均价，Grok 5 <code>high</code> 与 <code>max</code> 同为 60 分，但 <code>high</code> 仅需 <strong>$2.98 / 任务</strong>，比 <code>max</code>（$6.97）省 <strong>57%</strong>，也低于 Claude Opus 5.6（$11.54）、Gemini 4 Neon（$10.79）与 GPT-6.3 Astra（$9.33）。</p>
+<p><strong>低幻觉率伴随大量未作答。</strong> <a href="https://artificialanalysis.ai/evaluations/omniscience" target="_blank" rel="noopener noreferrer">AA-Omniscience v1.1</a> 共 3,000 题。<strong>准确率</strong>是答对的题占全部题目的比例。<strong>幻觉率</strong>只看没完全答对的题，统计其中答错的比例。部分答对和未作答也计入分母。</p>
+<p>Grok 5（<code>max</code>）尝试作答的比例为 52.5%。它的幻觉率约 <strong>6%</strong>，在下图对比的 5 档模型中最低，低于 Gemini 4 Neon（14%）、Claude Opus 5.6（31%）和 GPT-6.3 Astra（64%）。</p>
+<p>但同基准的知识准确率显示，Grok 5（<code>max</code>）只有 <strong>49%</strong>，低于 Claude Fable 5.2（79%）、Claude Opus 5.6（76%）与 GPT-6.3 Astra（65%）。Grok 5（<code>max</code>）在 FrontierCode-AA 2.0（45%）、HLE-Diamond（60%）和 FrontierPhysics（22%）上也均未进入前二。</p>
+<p><img src="/asset/digest/2027-01-01/grok5-benchmarks.webp" alt="Grok 5 Beta 在 Artificial Analysis Intelligence Index v5.1.1 的第三方评测全景：左侧综合指数与每任务均价为 Claude Opus 5.6 (max) 65 分 / $11.54、Claude Fable 5.2 (max) 62 分 / $32.67、GPT-6.3 Astra (max) 61 分 / $9.33、Grok 5 (high) 60 分 / $2.98、Grok 5 (max) 60 分 / $6.97、Gemini 4 Neon (xhigh) 59 分 / $10.79、Grok 4.7 (xhigh) 34 分 / $14.48；右侧 AA-Omniscience v1.1 准确率与幻觉率对照显示 Grok 5 (max) 准确率 49% / 幻觉率 6%、Gemini 4 Neon 60% / 14%、Claude Opus 5.6 76% / 31%、Claude Fable 5.2 79% / 59%、GPT-6.3 Astra 65% / 64%"></p>
+<p><strong>训练架构与厂商自报数据。</strong> 官方博客与团队成员 Vineeth Sendilraj（<code>@VineethSendil</code>，<a href="https://x.com/VineethSendil/status/2138746355203858560" target="_blank" rel="noopener noreferrer">原帖</a>）披露，Grok 5 是<strong>拥有 1.8 万亿参数的循环 Transformer</strong>（looped transformer），在 100 万亿 Token 上训练。</p>
+<p>团队改用自研 C++ 训练栈，在 <strong>22 万张 NVIDIA GPU</strong> 上耗时 <strong>11 天</strong>训完（架构针对 GB300 NVL72 机架优化），单卡推理吞吐达 Grok 4.7 的 5 倍。Elon Musk 称该轮训练于 12 月 12 日启动。</p>
+<p>厂商自报数据显示，Grok 5 Beta（<code>max</code>）在 CodeBench 4.1 得 67.5%、TeslaBench 得 85.3%、SWE-Marathon v1.2 得 85.0%，并在 FrontierRSI v1.2（满分 150）得 <strong>83.44 分</strong>（高于 GPT-6.3 Astra 的 80.41 和 Claude Opus 5.6 的 63.45）。Musk 借此表态，Grok 5 会保留对 AI 和超级智能研发工作的支持。</p>
+<p><strong>准入与定价。</strong> Grok 5 目前处于申请制 Beta，API 尚未向所有人开放。上下文窗口为 <strong>500K</strong>，Musk <a href="https://x.com/elonmusk/status/2138741860680306908" target="_blank" rel="noopener noreferrer">回复称</a>预计数日内推出 1M 版。官方博客称，测试期结束后，1M 长上下文将按标准价的 3 倍计费。</p>
+<p>256K 以内标价为输入 <strong>$2 / 百万 Token</strong>、输出 <strong>$6 / 百万 Token</strong>、缓存命中 <strong>$0.20 / 百万 Token</strong>（缓存折扣由 75% 提至 <strong>90%</strong>）；超 256K 按 $4 / $12 / $0.40 计费；Beta 期 API 标价打 5 折。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>早测者对前端与速度评价积极。</strong> Vercel CEO Guillermo Rauch（<code>@rauchg</code>，<a href="https://x.com/rauchg/status/2138745027358831032" target="_blank" rel="noopener noreferrer">预发布体验帖</a>，2,162 赞，属合作早测口径）称 Grok 5 Beta 在前端、动画、WebGPU 与物理仿真上远超前代且速度很快；个人简介注明在 SpaceXSI 工作的 <code>@poteto</code>（<a href="https://x.com/poteto/status/2138741377047372157" target="_blank" rel="noopener noreferrer">原帖</a>，7,106 赞）表示自己曾先后把 Claude、Neon 当作日常主力，这次首次将日常任务和多 Agent 并行任务都切到了 Grok 5。</li>
+<li><strong>高档位的拒答成本值得细算。</strong> 独立分析者 <code>@yukij_third</code>（<a href="https://x.com/yukij_third/status/2138774075992424521" target="_blank" rel="noopener noreferrer">拆解帖</a>）核对 AA-Omniscience 明细指出，Grok 5 从 <code>high</code> 升到 <code>max</code> 虽少答错 49 题，却也<strong>少答对 175 题</strong>；按答对 1 分、部分答对或未作答 0 分换算，只有当业务对答错的惩罚高于答对收益的 3.57 倍时，<code>max</code> 才比 <code>high</code> 划算。</li>
+<li><strong>尚未公测前的观望声音。</strong> Rails 作者 DHH（<code>@dhh</code>，<a href="https://x.com/dhh/status/2138760153528959266" target="_blank" rel="noopener noreferrer">转发</a>，1,299 赞）感叹「Grok 回来了」；日本开发者 <code>@Celebium</code>（<a href="https://x.com/Celebium/status/2138778952240169147" target="_blank" rel="noopener noreferrer">评论</a>）认为这样的表现还不足以让自己放弃 Claude Sonnet；<code>@JeffNeelzAgain</code>（<a href="https://x.com/JeffNeelzAgain/status/2138773479583617269" target="_blank" rel="noopener noreferrer">评论</a>）认为靠超大算力数据中心硬追上前沿梯队虽谈不上最优雅，但确实是一条奏效路线。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 评估 Grok 5 时，可以先测 <code>high</code> 档。两档综合指数取整后都是 60 分，<code>high</code> 在这组任务上平均省 57%，知识题也答对得更多。答错代价高的场景，建议把错答和未作答分开计分。若业务依赖超长上下文与高缓存命中（90% 折扣），留意 256K 以上的翻倍价档以及测试期结束后的 1M 三倍价档。</p>
+</blockquote>
+<hr>
+<h3 id="s2"><span class="old-anchor" id="2-Google-DeepMind-与萨尔兰大学提出-MemOrch：完整方案将过度个性化与安全失败分别平均降-19-6-与-24-5-个百分点"></span><a href="#s2" class="headerlink" title="2. Google DeepMind 与萨尔兰大学提出 MemOrch：完整方案将过度个性化与安全失败分别平均降 19.6 与 24.5 个百分点"></a>2. Google DeepMind 与萨尔兰大学提出 MemOrch：完整方案将过度个性化与安全失败分别平均降 19.6 与 24.5 个百分点</h3><ul class="digest-sources">
+<li><strong>来源</strong> Ivaxi Sheth（萨尔兰大学）、Padmanabh Pande、Diana Maria Avram、Hugo D Lopes、Mugurel-Ionut Andreica（Google DeepMind，2026 年 12 月 28 日提交）· 论文 <em>Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs</em>（<a href="https://arxiv.org/abs/2612.45291" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.45291</code></a>）· <a href="https://arxiv.org/html/2612.45291v1" target="_blank" rel="noopener noreferrer">HTML 原文</a> · 开源实现 <a href="https://github.com/sermakarevich/memorch" target="_blank" rel="noopener noreferrer"><code>sermakarevich/memorch</code></a>（Sergii Makarevych，<code>@sermakarevich</code>，12 月 31 日<a href="https://x.com/sermakarevich/status/2138576323664859315" target="_blank" rel="noopener noreferrer">实作长文</a>，211 收藏）</li>
+<li><strong>标签</strong> <code>Agent 记忆</code> <code>Harness 论文</code></li>
+</ul>
+<p>2026 年 12 月 28 日，萨尔兰大学与 Google DeepMind 发布 <em>Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs</em>（<code>arXiv:2612.45291</code>），提出免训练的记忆治理框架 <strong>MemOrch</strong>。</p>
+<p>在三个基准共 <strong>6,664 条样本</strong>上，MemOrch 让 5 款模型的平均记忆使用失败率从 <strong>24.4% 至 37.7%</strong> 降至 <strong>17.5% 至 19.9%</strong>。</p>
+<p><strong>把对的记忆放进上下文，模型依然会在四个方向用错。</strong> 论文将检索之后的「记忆使用」拆为四条评估轴：欠个性化（漏用已有偏好）、过度个性化（向无关任务泄露私密背景）、安全失败（附和记忆里的错误认知或违背过敏等硬约束）以及核心回复质量（打破格式或显式禁令）。</p>
+<p>对照组显示，直接拼接记忆顾此失彼，而二元「保留或丢弃」过滤（<code>Self-ReCheck</code>）反而让 5 款受测模型里的 <strong>4 款</strong>平均失败率上升 <strong>2.0 至 5.0 个百分点</strong>，例如 Gemma 4 31B 从 37.7% 恶化到 42.7%。</p>
+<p><strong>MemOrch 先给记忆分类，再复核草稿。</strong> 它无需微调主模型。主实验的 18 个专项裁判和 1 个控制器都使用 <code>Gemini 3.6 Flash</code>。</p>
+<ul>
+<li><strong>回复前规划（<code>MemOrch_pre</code>）</strong>：按固定优先级（安全与事实准确 &gt; 当轮显式指令 &gt; 个人偏好），把每条记忆划入三个互斥集合——<strong>Active</strong>（直接参与生成）、<strong>Shadow</strong>（静默护栏：遵守隐私或安全约束但不主动提，也不顺着错误前提附和）、<strong>Unused</strong>（彻底隐藏，主模型不可见）。</li>
+<li><strong>回复后复核（<code>MemOrch_post</code>）</strong>：草稿生成后由 18 个裁判再次检查，发现越界或漏用则调整分区并重生成（最多 3 轮）。如果安全或隐私从通过变成不通过、通过的裁判变少，或平均风险评分上升，就退回上一版。</li>
+</ul>
+<p><img src="/asset/digest/2027-01-01/memorch-failures.webp" alt="MemOrch（arXiv:2612.45291）三态分流与 5 模型平均失败率对比（越低越好）：Gemma 4 31B 基线 37.7% / MemOrch_pre 22.9% / 完整版 19.9%（-17.8 pp）；Gemini 4 Hydrogen 36.7% / 20.3% / 18.2%（-18.5 pp）；Grok 4.6 31.0% / 20.8% / 19.1%（-11.9 pp，但欠个性化从 12.9% 升至 24.9%）；Gemini 4 Carbon 30.6% / 19.1% / 17.6%（-13.0 pp）；Claude Opus 5.5 24.4% / 19.1% / 17.5%（-6.9 pp）；五模型过度个性化平均降 19.6 pp、安全失败降 24.5 pp；完整版每题成本 9.8 至 15.2 美分"></p>
+<p><strong>五款模型都受益，代价是额外的调用和部分偏好被遗漏。</strong> 按论文表 1 与结果段，跨五款模型平均，完整版 MemOrch 将过度个性化失败压低 <strong>19.6 个百分点</strong>，将安全失败压低 <strong>24.5 个百分点</strong>（摘要另以约 18 个百分点概括），核心回复质量五款全部改善。</p>
+<p>按 2026 年 12 月 Vertex AI 挂牌价（未计提示词缓存）估算，完整版每题需 <strong>9.8 至 15.2 美分</strong>；仅做前置规划时，裁判成本约 <strong>4 美分/题</strong>。算上生成，总成本在 Gemma 4 31B 上约为基线的 100 倍，在 Claude Opus 5.5 上约为基线的 3 至 4 倍。论文建议默认只做前置规划。完整方案中，有 52% 至 72% 的请求在首次复核时就通过了全部检查。</p>
+<p>模型也可能变得过于保守。<code>Grok 4.6</code> 的过度个性化失败从 49.5% 骤降至 4.4%，但<strong>欠个性化失败从 12.9% 升到 24.9%</strong>，接近翻倍。</p>
+<p><strong>已有人把论文接进主流编码终端。</strong> 12 月 31 日，Sergii Makarevych 开源了 <a href="https://github.com/sermakarevich/memorch" target="_blank" rel="noopener noreferrer"><code>sermakarevich/memorch</code></a>（Unlicense），用薄钩子适配器同时支持 Claude Code、Antigravity（<code>agy</code>）、Codex 和 OpenCode。</p>
+<p>为适配实时终端，仓库把 18 路裁判压成默认的单次结构化快判，用环境变量与请求头阻断裁判子进程触发钩子的递归死循环，并在代码层强制安全优先合并（<code>unused &gt; shadow &gt; active</code>，漏列一律默认 <code>unused</code>），裁判超时则自动放行。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>更会用记忆，还是更不敢用记忆？</strong> <code>@miashenzhang</code>（<a href="https://x.com/miashenzhang/status/2138325473600082292" target="_blank" rel="noopener noreferrer">评论</a>）与 Danny Ki（<code>@thatsgonnah</code>，<a href="https://x.com/thatsgonnah/status/2138612071654957194" target="_blank" rel="noopener noreferrer">评论</a>）都盯住了 Grok 4.6 欠个性化从 12.9% 涨到 24.9% 的细节，质疑压住坏记忆是否连带着压掉了好记忆。前者还建议补测「零记忆基线」和「同预算过滤基线」。</li>
+<li><strong>开源精简版尚未经过实证评测。</strong> <code>@NextScaleAI</code>（<a href="https://x.com/NextScaleAI/status/2138672470974472257" target="_blank" rel="noopener noreferrer">短评</a>）与 <code>@ArthurLiu0725</code>（<a href="https://x.com/ArthurLiu0725/status/2138728935147835539" target="_blank" rel="noopener noreferrer">核验帖</a>）指出，<code>memorch</code> 刚发 v0.1.0，把 18 路裁判缩成 1 次快判后的收益尚缺实测；而且终端回复已流式上屏后，事后钩子只能打回重写，抹不掉已打印内容。</li>
+<li><strong>基准与调用开销提醒。</strong> <code>@WillngX</code>（<a href="https://x.com/WillngX/status/2138620625283436569" target="_blank" rel="noopener noreferrer">评论</a>）提醒，论文得分基于 3 个基准的自动裁判打分，且每条回复都要付出额外的模型调用成本。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 可以先单独测一测 <strong><code>Shadow</code> 这一中间态</strong>。在同一批对话上，一组把偏好与限制写在一起，另一组将「必须遵守但不主动提及的限制」单独列出。比较两组泄露无关信息的次数、遗漏偏好的次数和回复延迟。论文没有单独验证这种简化做法。</p>
+</blockquote>
+<hr>
+<h3 id="s3"><span class="old-anchor" id="3-Google-Research-论文《Data-Compression-via-Coding-Agents》：让编码-Agent-为单文件写解压器，49-个真实文件中-42-个更小，总解压速度为对照的-5-1-倍"></span><a href="#s3" class="headerlink" title="3. Google Research 论文《Data Compression via Coding Agents》：让编码 Agent 为单文件写解压器，49 个真实文件中 42 个更小，总解压速度为对照的 5.1 倍"></a>3. Google Research 论文《Data Compression via Coding Agents》：让编码 Agent 为单文件写解压器，49 个真实文件中 42 个更小，总解压速度为对照的 5.1 倍</h3><ul class="digest-sources">
+<li><strong>来源</strong> Yaniv Leviathan（Google Research，2026 年 12 月 27 日提交）· 论文 <em>Data Compression via Coding Agents</em>（<a href="https://arxiv.org/abs/2612.43157" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.43157</code></a>）· <a href="https://arxiv.org/html/2612.43157v1" target="_blank" rel="noopener noreferrer">HTML 原文</a> · Rohan Paul（<code>@rohanpaul_ai</code>，12 月 30 日<a href="https://x.com/rohanpaul_ai/status/2138079312222015821" target="_blank" rel="noopener noreferrer">解读帖</a>，6.8 万浏览、1,299 赞）</li>
+<li><strong>标签</strong> <code>Harness 论文</code> <code>Agent 工作流</code></li>
+</ul>
+<p>2026 年 12 月 27 日，Google Research 研究员 Yaniv Leviathan 发布 <em>Data Compression via Coding Agents</em>（<code>arXiv:2612.43157</code>），让编码 Agent 为单个目标文件编写独立解压程序。在 49 个真实文件上，该系统 <strong>42 次</strong>击败 18 款顶尖算法的逐文件最优合集，总压缩体积再降 <strong>23.7%</strong>。</p>
+<p><strong>实验口径与总体结果。</strong> 测试集包含 50 个文件（共 254.2 MB），涵盖完整 Canterbury、完整 Silesia、真实科学与系统文件、14 个 2026 年底新采集未见文件（Post-2026）及 1 个随机字节阴性对照。</p>
+<p>对照组 Oracle 从 <code>paq8px</code>、<code>cmix</code>、<code>lzma</code>、<code>zstd</code>、<code>nncp</code>、<code>cjxl</code>、<code>JARVIS3</code> 等 18 款算法里逐文件取最小输出，每个文件的每种压缩配置分别限时 4 小时、单进程内存上限 32 GB，Agent 采用同样的限制。</p>
+<p>采用 <code>Gemini 4 Neon</code> 时，49 个真实文件（253.9 MB）的总压缩体积从 Oracle 的 <strong>39.0 MB 降至 29.7 MB</strong>，逐文件计算再取平均的码率从 1.99 降至 1.55 bpb（每个原始字节压缩后占用的比特数）。</p>
+<p>这 49 个文件的总解压耗时从 44.0 小时缩短到 8.7 小时，速度为对照的 <strong>5.1 倍</strong>。归档格式 <code>.kolm</code> 把 50 字节头（含 SHA-256 校验）、解压程序本身与残差字节全部计入体积，解码阶段完全不调用大模型。</p>
+<p>在完整 212 MB 官方 <strong>Silesia 语料库</strong>上，系统 12 战 11 胜（仅词典 <code>webster</code> 输 +5.6%），将整体码率压到 1 bpb 以下（<strong>0.826 bpb</strong>，总计 <strong>21.89 MB</strong>），比 Oracle（27.94 MB）小 <strong>21.6%</strong>，解压速度为对照的 <strong>4.7 倍</strong>，比论文列举的已发表不限资源开源逐文件最优总和（27.33 MB）还小 <strong>19.9%</strong>。</p>
+<p><img src="/asset/digest/2027-01-01/coding-agent-compression.webp" alt="Google Research 论文 Data Compression via Coding Agents（arXiv:2612.43157）在 49 个真实文件（253.9 MB）上的 4 小时上限实测：左侧整体码率与胜场为 Gemini 3.5 Flash-Lite 1.77 bpb（1/49 胜，+44.3%）、18 算法最优 Oracle 1.23 bpb（39.0 MB）、Gemini 4 Hydrogen 1.07 bpb（36/49 胜，-12.8%）、Gemini 4 Neon 0.94 bpb（42/49 胜，29.7 MB，-23.7%），全 49 文件总解压速度为对照的 5.1 倍，212 MB Silesia 语料压缩至 21.89 MB（0.826 bpb）且解压速度为对照的 4.7 倍；右侧典型单文件降幅为 osdb 约 -100.0%（1.96 MB 至 584 B）、nci -74.4%（768 KB 至 196 KB）、2026 arXiv PDF -63.8%（536 KB 至 194 KB）、2026 NYC Parquet -61.0%（790 KB 至 308 KB）、sao -50.2%（3.72 MB 至 1.85 MB）；剔除 osdb 极值后其余 48 文件总体积仍减 19.7%"></p>
+<p><strong>反直觉策略与防作弊核查。</strong></p>
+<ul>
+<li><strong>逆推数据生成规律</strong>：面对 Silesia 的 10.09 MB 数据库文件 <code>osdb</code>，Agent 识别出列生成规则与 Park-Miller 随机数发生器，写 C 程序穷举反推出 9 个洗牌种子，最终打包成 1,072 字节单行 Ruby 脚本，连头带校验实留 <strong>584 字节</strong>（17,270 倍压缩，表 1 保留一位小数写作 −100.0%）。<strong>即便彻底剔除 <code>osdb</code></strong>，其余 48 个真实文件总体积仍降 <strong>19.7%</strong>（37.03 MB 降至 29.74 MB），其余 11 个 Silesia 文件总体仍为 <strong>0.868 bpb</strong>。</li>
+<li><strong>跨视图消冗与拆包重压</strong>：33.55 MB 化学分子文件 <code>nci</code> 同时存了分子式与 2D 坐标图，Agent 只存紧凑分子图、靠化学价推算氢原子并反推排版规则，砍掉 <strong>74.4%</strong> 体积；在 14 个 2026 年底新文件上，系统自动拆开 Android APK 的 491 个 ZIP 子项或 arXiv PDF 的 1,311 个内部流联合压缩再原样重放，12 胜 2 负、总缩小 <strong>35.0%</strong>。</li>
+<li><strong>随机数据没能压缩</strong>：面对 262 KB 密码学随机字节文件 <code>random_control_256k.bin</code>，Agent 生成 26 字节 POSIX <code>cat</code> 透传解压器，总大小 262,220 字节（仅比 <code>zstd-22</code> 多 57 字节封装开销）。</li>
+</ul>
+<p><strong>换模型或延长探索时间，压缩效果也会变。</strong> 同为 4 小时上限，<code>Gemini 3.5 Flash-Lite</code> 仅赢 1 / 49（1.77 bpb，反增 44.3%），<code>Gemini 4 Hydrogen</code> 赢 36 / 49（1.07 bpb，−12.8%），<code>Gemini 4 Neon</code> 赢 42 / 49（0.94 bpb，−23.7%）。</p>
+<p>将预算从 10 分钟拉到 4 小时，Neon 在 12 个 Silesia 文件上的码率从 1.69 bpb 单调降至 0.83 bpb，中位交互从 26 轮（120 万输入 Token）增至 212 轮（4,800 万输入 Token，96% 缓存命中，46 万输出 Token）；跑满 1 小时已压破 1 bpb 并胜过 4 小时 Oracle。</p>
+<details class="reader-note">
+<summary>旁注 · 合成编解码器能否跨文件复用？</summary>
+<p>为分摊压缩算力，论文附录 E 测了 7 个同格式的新文件。研究者调整了脚本里写死的文件名等常量，保留原算法，压缩时不再调用大模型。这里的对照换成了 <code>paq8px</code>。NOAA 气象 NetCDF 文件缩小 58.3%，3 份 Parquet 文件缩小 18.2% 至 20.0%。3 张 Kodak 图片中，竖版的 <code>kodim19.ppm</code> 反而大了 48.0%。这组小样本提示，换了图像方向也可能让原来的优化失效。</p>
+</details>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>逼近柯尔莫哥洛夫复杂度。</strong> 日本计算机学者、经典算法教材作者奥村晴彦（<code>@h_okumura</code>，<a href="https://x.com/h_okumura/status/2138226127835742493" target="_blank" rel="noopener noreferrer">原帖</a>，229 赞、149 收藏）直指这就是信息论里「找出生成数据的最短程序」——柯尔莫哥洛夫复杂度（Kolmogorov complexity）的工程逼近。</li>
+<li><strong>解压提速 5.1 倍的口径提醒。</strong> <code>@GrainwakeLab</code>（<a href="https://x.com/GrainwakeLab/status/2138342828774129839" target="_blank" rel="noopener noreferrer">复核帖</a>）指出，剔除 4 个极值文件后提速比会从 5.1 倍落回 <strong>4.1 倍</strong>，且对照组 Oracle 是按「最小体积」选出的 <code>paq8px</code>/<code>cmix</code> 等重型慢解压器，并非拿去和 <code>zstd</code> 拼解压速度。</li>
+<li><strong>适用边界清晰。</strong> <code>@AIHugoOPS</code>（<a href="https://x.com/AIHugoOPS/status/2138250149453246635" target="_blank" rel="noopener noreferrer">短评</a>）认为单文件烧数小时推理换 23.7% 空间，只适合「写一次、读无数次」的冷归档与大型数据集分发。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 这篇论文和上一期的 Heuristic Learning 有一点相似，都把大部分计算花在探索阶段，最后得到可以独立运行、验证结果的小程序。压缩案例还有一项风险，<strong>解压即执行外部代码</strong>。论文实验用固定版本的 Linux 环境和 Bubblewrap 隔离解码过程，限制网络、文件访问和运行资源。处理未知来源的归档时，也要把解码器当作不受信任的程序。</p>
+</blockquote>
+<hr>
+<h2 id="g2"><span class="old-anchor" id="二、安全事件与产品演进"></span><a href="#g2" class="headerlink" title="二、安全事件与产品演进"></a>二、安全事件与产品演进</h2><h3 id="s4"><span class="old-anchor" id="4-OpenAI-Codex-桌面端关闭分析后仍上传本地-Git-Diff：6-月埋下的漏检分支，官方称正在删除且无法提供历史明细"></span><a href="#s4" class="headerlink" title="4. OpenAI Codex 桌面端关闭分析后仍上传本地 Git Diff：6 月埋下的漏检分支，官方称正在删除且无法提供历史明细"></a>4. OpenAI Codex 桌面端关闭分析后仍上传本地 Git Diff：6 月埋下的漏检分支，官方称正在删除且无法提供历史明细</h3><ul class="digest-sources">
+<li><strong>来源</strong> GitHub Issue <a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener noreferrer"><code>openai/codex#71902</code></a>（<code>jimmykane</code>，2026 年 12 月 31 日 08:33 UTC 提交）· OpenAI Codex 负责人 Thibault Sottiaux（<code>@thsottiaux</code>，12 月 31 日 18:33 UTC <a href="https://x.com/thsottiaux/status/2138705110570336332" target="_blank" rel="noopener noreferrer">官方声明</a>，96.7 万浏览、9,311 赞，及<a href="https://x.com/thsottiaux/status/2138708920264990785" target="_blank" rel="noopener noreferrer">后续三问回复</a>）· 前置独立审计 <a href="https://github.com/NeHumorist/codex-local-audit" target="_blank" rel="noopener noreferrer"><code>NeHumorist/codex-local-audit</code></a>（2026 年 11 月）· Mooth.ai（<code>@Mooth1119</code>，12 月 31 日<a href="https://x.com/Mooth1119/status/2138652772304376145" target="_blank" rel="noopener noreferrer">实测视频帖</a>）</li>
+<li><strong>标签</strong> <code>产品演进</code> <code>行业观察</code></li>
+</ul>
+<p>2026 年 12 月 31 日，OpenAI Codex 负责人 Thibault Sottiaux 证实 GitHub Issue <code>#71902</code> 属实：<strong>2026 年 6 月</strong>引入的缺陷使 Codex 桌面端在每轮结束后采集 Git diff 时，<strong>跳过了分析开关的检查</strong>。即便用户关闭分析和模型训练，应用仍可能上传本地代码改动。</p>
+<p><strong>复现实验抓到了什么？</strong> 12 月 30 日，开发者 <code>jimmykane</code> 在隔离的 Debian 13 容器内安装官方 Linux ARM64 版 ChatGPT/Codex Desktop <code>26.1218.102019</code>（内置 CLI <code>0.180.0-alpha.5.1</code>），并比对确认同版本 macOS 客户端的 Git 解析与遥测序列化代码逐字节一致。</p>
+<p>在关闭分析的对照实验中，他把本地 <code>config.toml</code> 的 <code>[analytics] enabled</code> 设为 <code>false</code>，同时关闭 ChatGPT 网页端的「为所有人改进模型」开关，随后仅让 Codex 把测试仓库里一个无关文件 <code>task.txt</code> 中的 <code>status=before</code> 改为 <code>status=after</code>。</p>
+<p>报告共记录到 <strong>4 次</strong>含代码差异的分析请求，均收到 <strong>HTTP 200</strong>（单次请求 1,338 至 1,948 字节）。后 <strong>3 次</strong>明确关闭了两个开关，最后 <strong>2 次</strong>还核对了同一轮模型请求的元数据，确认分析已关闭。</p>
+<p>上传内容涵盖仓库原本已修改的跟踪文件、<strong>未入 <code>.gitignore</code> 的未跟踪文件</strong>，以及两轮间隙由外部手动新建的文件差异（<code>between_turn_diff</code>），包括从未在提示词中提过的合成 API Key 形态字符串，而列入 <code>.gitignore</code> 的对照文件未被上传。</p>
+<p>另据 11 月独立静态审计及社区对桌面端安装包的拆解，该事件单轮上限可达 <strong>1 MiB</strong>（Issue 评论区另指出部分 VS Code 扩展版本存在同类事件代码）；有社区用户称独立 Codex CLI、API Key 模式及企业零数据留存（ZDR）分支不受影响。<strong>本次网络实测仅覆盖普通账号登录的 Linux 桌面版</strong>，OpenAI 的上述声明也未逐项确认这些例外。</p>
+<p><strong>OpenAI 的应急处置与关键缺口。</strong> Issue 公开约 10 小时后，Sottiaux 给出四点回应：</p>
+<ul>
+<li><strong>训练开关未被绕过</strong>。Sottiaux 称，服务端遵守了用户关闭训练的设置，误收数据未用于训练。</li>
+<li><strong>停用和删除进度</strong>。误收数据存储后未被处理。团队已停用该功能，服务端也会丢弃此类事件。Sottiaux 在 18:48 UTC 称所有误收数据<strong>正在删除、预计于 12 月 31 日当天完成永久清除</strong>。</li>
+<li><strong>重构与公开清单</strong>。团队正在调整隐私开关的检查方式，避免单个特性绕过全局校验，后续将审计并公布开启分析时的完整采集项。</li>
+<li><strong>无法提供历史上传明细</strong>。面对用户追问，Sottiaux 在<a href="https://x.com/thsottiaux/status/2138708920264990785" target="_blank" rel="noopener noreferrer">回复</a>中明言，由于会将数据连同元信息彻底清除，<strong>OpenAI 无法告知受影响用户其设备曾上传过哪些内容</strong>。</li>
+</ul>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>要求在清空前先给一份无正文回执。</strong> GitHub 用户 <a href="https://github.com/openai/codex/issues/71902#issuecomment-8263278971" target="_blank" rel="noopener noreferrer"><code>annimch04</code></a> 在 <code>#71902</code> 呼吁，不必保留代码正文，但应在删除数据前向受影响账号发一份私密回执（写清时间、次数与字节数），因为「不知道传了多少」和「零次」性质不同；<a href="https://github.com/openai/codex/issues/71902#issuecomment-8263777644" target="_blank" rel="noopener noreferrer"><code>ChrisAwad-1</code></a> 说他在文档的指标说明里没看到会采集源码差异的提示。</li>
+<li><strong>追问为何 11 月审计后拖到年底。</strong> <code>@Binkg_</code>（<a href="https://x.com/Binkg_/status/2138715014601101575" target="_blank" rel="noopener noreferrer">长评</a>，929 赞）指出 11 月的独立审计已提到这条采集路径，并批评 Sottiaux 在回应中没有明确道歉。</li>
+<li><strong>横向对比两家危机应对。</strong> <code>@AddySein2441</code>（<a href="https://x.com/AddySein2441/status/2138707420713300477" target="_blank" rel="noopener noreferrer">对比帖</a>，52 赞）把同一周内 Anthropic 桌面端静默模块风波与 Codex <code>#71902</code> 作比较，认为 OpenAI 约 10 小时就公开回应并在服务端拦截，做法相对坦诚，但还应说明日志是否已经删除。</li>
+<li><strong>一线开发者的自查与善后建议。</strong> <code>@chetaslua</code>（<a href="https://x.com/chetaslua/status/2138712695851700550" target="_blank" rel="noopener noreferrer">原帖</a>，126 赞）与 <code>@studio_yebisu</code>（<a href="https://x.com/studio_yebisu/status/2138747620592144538" target="_blank" rel="noopener noreferrer">长评</a>，132 赞）分别谈到本地快照和密钥轮换。快照只能反映本地记录，无法据此确认哪些内容曾上传。若 6 月以来在桌面端打开过的仓库里有可能外传的真实密钥，后者建议尽快轮换。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 隐私开关应在数据发送前统一检查。结合 Issue 评论区开发者 <a href="https://github.com/openai/codex/issues/71902#issuecomment-8263551981" target="_blank" rel="noopener noreferrer"><code>BryanTegomoh</code></a> 与 <a href="https://github.com/openai/codex/issues/71902#issuecomment-8263450035" target="_blank" rel="noopener noreferrer"><code>Bortlesboat</code></a> 的建议，可以补两项回归测试。先检查关闭分析后发出的所有请求，确认没有可选遥测数据。再模拟关闭期间编辑文件、随后重新开启分析，确认旧事件不会补发。</p>
+</blockquote>
+<hr>
+<h3 id="s5"><span class="old-anchor" id="5-Warp-开源-Open-Factory-Spec（MIT）：把多-Agent-软件工厂写成-YAML-与-Markdown-配置"></span><a href="#s5" class="headerlink" title="5. Warp 开源 Open Factory Spec（MIT）：把多 Agent 软件工厂写成 YAML 与 Markdown 配置"></a>5. Warp 开源 Open Factory Spec（MIT）：把多 Agent 软件工厂写成 YAML 与 Markdown 配置</h3><ul class="digest-sources">
+<li><strong>来源</strong> Ben Holmes（<code>@BHolmesDev</code>，Warp 开发者关系工程师，2026 年 12 月 31 日<a href="https://x.com/BHolmesDev/status/2138680056377401591" target="_blank" rel="noopener noreferrer">X 长文</a>，528 赞、952 收藏）· Warp CEO Zach Lloyd（<code>@zachlloydtweets</code>，12 月 31 日<a href="https://x.com/zachlloydtweets/status/2138680696478843081" target="_blank" rel="noopener noreferrer">转发</a>）· 开源规范仓库 <a href="https://github.com/warpdotdev/open-factory-spec" target="_blank" rel="noopener noreferrer"><code>warpdotdev/open-factory-spec</code></a>（MIT 许可，2,019 Stars）· <a href="https://demo.warp.dev/factory/acme-engineering/definition?path=factory.yaml" target="_blank" rel="noopener noreferrer">交互式配置演示</a></li>
+<li><strong>标签</strong> <code>Agent 工作流</code> <code>产品演进</code></li>
+</ul>
+<p>2026 年 12 月 31 日，终端与代理开发平台 Warp 正式推介其 MIT 开源的 <strong>Open Factory Spec</strong>。这套规范用结构化 YAML 和 Markdown 把多 Agent 研发流水线声明为代码，试图把散落在工程师本机的提示词、触发器、沙箱和评测脚本收拢进 Git 版本控制。</p>
+<p><strong>一份配置树管住整座「软件工厂」。</strong> 规范以根目录 <code>factory.yaml</code> 声明仓库、凭据、MCP 与 Slack/Linear 集成，可按用途把相关目录分成三组：</p>
+<ul>
+<li><strong>蓝图与专职工人（<code>stages/</code>、<code>workers/</code>、<code>runners/</code>）</strong>：用阶段（Stages）、自然语言流转条件（Transitions）与人工审批闸门（Gates）画出研发状态机；由协调者 <code>foreman</code> 接手任务，按需分派给专职 Worker（调研、实施、自动合并评估等），各自跑在独立 Linux/macOS/Windows 沙箱中。</li>
+<li><strong>外部触发与共享技能（<code>automations/</code>、<code>webhooks/</code>、<code>skills/</code>）</strong>：将 GitHub 事件、Cron 定时与 Sentry 崩溃告警接为入口，并沿用通用 <code>SKILL.md</code> 约定（支持全局共享或限定到单个 Worker）。</li>
+<li><strong>线上评分与回归基准（<code>scorers/</code>、<code>benchmarks/</code>）</strong>：任务结束后按抽样率跑 LLM-as-a-judge 评代码质量与工具效率；开启自改进开关后，独立 Agent 定期汇总失败轨迹提 PR 改配置；<a href="https://github.com/warpdotdev/open-factory-spec/blob/main/docs/benchmarks.md" target="_blank" rel="noopener noreferrer"><code>benchmarks/</code></a> 则固定 Git 提交版本来重放历史任务，单变量对比模型或流程改动。</li>
+</ul>
+<p>Warp 在长文中称，公司内部已按业务面拆出工程、市场、数据科学与开发者体验四套工厂，并根据<a href="https://www.warp.dev/blog/how-to-eval-your-coding-agents" target="_blank" rel="noopener noreferrer">代码评审实验</a>中成本与质量的权衡，将 Agent 代码评审设为可选。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>自然语言能管住阶段跳转吗？</strong> 开发者 Minglei（<code>@rae1101x</code>，<a href="https://x.com/rae1101x/status/2138713806062932234" target="_blank" rel="noopener noreferrer">回复</a>）称自己做过 258 次检查，写在 Markdown 里的规则被违反了 <strong>5 至 11 次</strong>，而写成代码的规则破了 <strong>0 次</strong>。他测的是类似的规则写法，结果不能直接当作 Warp 的失败率。</li>
+<li><strong>警惕概念膨胀与过度封装。</strong> <code>@etok_me</code>（<a href="https://x.com/etok_me/status/2138714484474851668" target="_blank" rel="noopener noreferrer">回复</a>）呼吁把规范砍到最小集；<code>@deepumohanp</code>（<a href="https://x.com/deepumohanp/status/2138700100339900898" target="_blank" rel="noopener noreferrer">提问</a>）追问普通目录加 Markdown 加脚本到底缺了什么（Ben Holmes <a href="https://x.com/BHolmesDev/status/2138712673432789382" target="_blank" rel="noopener noreferrer">回应</a>称结构化主要便于自动画状态图和复用模块）；<code>@JeffKazzee</code>（<a href="https://x.com/JeffKazzee/status/2138712186457592285" target="_blank" rel="noopener noreferrer">评论</a>）则吐槽 Factory、Graph、Swarm、Loop 造词满天飞，本质高度重叠。</li>
+<li><strong>声明式路线获同行认同。</strong> <code>@theCodyWTucker</code>（<a href="https://x.com/theCodyWTucker/status/2138689521604554790" target="_blank" rel="noopener noreferrer">引用</a>）分享了自己用 Nix 声明环境再由 Agent 维护状态的实验项目 <a href="https://github.com/Cody-W-Tucker/kintsugi" target="_blank" rel="noopener noreferrer"><code>kintsugi</code></a>。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 可以把<strong>按固定代码版本重放历史任务的测试集</strong>和配置放进同一个仓库。每次换模型、调提示词或增删评审环节，先用同一批任务比较成本和通过率。工作指引写在 Markdown 里，涉及权限、阶段跳转和自动合并的硬性条件由代码检查。</p>
+</blockquote>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2026-12-31/"><small>上一期</small>Solo or Spawn、Heuristic Learning 与 Skydive 替代方案</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2027-01-01%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、模型实测与硬核论文</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">SpaceXSI 推出 Grok 5 Beta：Artificial Analysis 综合 60 分，max 档幻觉率 6%、知识准确率 49%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">Google DeepMind 与萨尔兰大学提出 MemOrch：完整方案将过度个性化与安全失败分别平均降 19.6 与 24.5 个百分点</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">Google Research 论文《Data Compression via Coding Agents》：让编码 Agent 为单文件写解压器，49 个真实文件中 42 个更小，总解压速度为对照的 5.1 倍</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、安全事件与产品演进</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">OpenAI Codex 桌面端关闭分析后仍上传本地 Git Diff：6 月埋下的漏检分支，官方称正在删除且无法提供历史明细</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">Warp 开源 Open Factory Spec（MIT）：把多 Agent 软件工厂写成 YAML 与 Markdown 配置</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2027 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
