@@ -37,6 +37,8 @@
 阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。
 
 - [剪报全文订阅](https://ilouis.me/digest/atom.xml)
+- [2027-01-02 · 10 万 Agent 群体实验、NVIDIA Dory2.0-4B 与 Anthropic 致歉](https://ilouis.me/digest/2027-01-02/): 哈佛商学院研究发现，群体扩大到 10 万个 Agent，作弊率未显著上升。在 500 个 Agent 的实验中，每个成员可见的已通过记录从 4 条增至 64 条，无解题作弊率相对上升 149%。另看 Dory2.0-4B、gstack、报错设计、PiccoloRTC 与 Anthropic 致歉。
+- [2027-01-02 · Markdown](https://ilouis.me/digest/2027-01-02/index.md)
 - [2027-01-01 · Grok 5 Beta 实测、Codex 代码上传事件与 MemOrch 记忆治理](https://ilouis.me/digest/2027-01-01/): Grok 5 Beta 在 Artificial Analysis 得 60 分，max 档知识题准确率 49%，未完全答对的题中有 6% 答错。另看 Codex 误传本地改动、MemOrch、编码 Agent 压缩论文与 Open Factory Spec。
 - [2027-01-01 · Markdown](https://ilouis.me/digest/2027-01-01/index.md)
 - [2026-12-31 · Solo or Spawn、Heuristic Learning 与 Skydive 替代方案](https://ilouis.me/digest/2026-12-31/): Scalable Worlds 测了 8 套编码系统，5 套修完全部任务，委派效率得分却只有 26.3 至 60.6 分。另看 Heuristic Learning 的仿真实测、Skydive 替代方案、微软高管的 2027 年预测与 Anthropic 科研访问争议。

@@ -276,7 +276,7 @@
       <label class="digest-topic js-only">
         <select aria-label="按主题筛选">
           <option value="">全部主题</option>
-          <option>模型实测</option><option>Harness 论文</option><option>Agent 记忆</option><option>产品演进</option><option>行业观察</option><option>Agent 工作流</option><option>开源模型</option><option>Context Engineering</option><option>Eval 评测</option><option>模型路由</option>
+          <option>Harness 论文</option><option>开源模型</option><option>Eval 评测</option><option>Context Engineering</option><option>Agent 工作流</option><option>行业观察</option><option>模型实测</option><option>Agent 记忆</option><option>产品演进</option><option>模型路由</option>
         </select><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </label>
       <button type="button" class="see-more digest-subscribe js-only" aria-expanded="false" aria-controls="digest-rss"><svg class="icon icon-rss" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.4" cy="18.6" r="1.65" fill="currentColor" stroke="none"/><path stroke-width="2.25" d="M4 10.8a9.2 9.2 0 0 1 9.2 9.2M4 4a16 16 0 0 1 16 16"/></svg> 订阅</button>
@@ -297,6 +297,31 @@
     </div>
     <div class="editions">
       
+        <article class="edition" data-headings="一、前沿论文与模型架构 1. 哈佛商学院研究者把群体扩大到 10 万个 Agent，哪些记录会让作弊更常见？ 2. NVIDIA Dory2.0-4B 技术报告，4 轮循环的 13 项均分追平总参数近 9 倍的模型 二、Agent 工程、评测减法与实时传输栈 3. Garry Tan 给 gstack 做减法，5 个技能的指令文件缩小 76%–97% 4. Armin Ronacher《Agents Don’t Hallucinate》谈编码 Agent 怎样借助报错纠正猜测 5. Stream 开源 PiccoloRTC，语音 SDK 的 iOS 压缩增量降约 46%，切网丢帧率降约 90% 三、安全与隐私风波 6. Anthropic 工程负责人致歉，桌面设备检查遭诉，聊天标题误传给 Sift 约 30 个月">
+          <div class="edition-stamp">
+            <time datetime="2027-01-02">2027.01.02</time>
+            <span>第 21 期 · 30 分钟</span>
+          </div>
+          <div class="edition-copy">
+            <h2><a href="/digest/2027-01-02/">10 万 Agent 群体实验、NVIDIA Dory2.0-4B 与 Anthropic 致歉</a></h2>
+            <p>哈佛商学院研究发现，群体扩大到 10 万个 Agent，作弊率未显著上升。在 500 个 Agent 的实验中，每个成员可见的已通过记录从 4 条增至 64 条，无解题作弊率相对上升 149%。另看 Dory2.0-4B、gstack、报错设计、PiccoloRTC 与 Anthropic 致歉。</p>
+            <div class="edition-tags">
+              <a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B" data-topic="开源模型">开源模型</a><a href="?tag=Eval%20%E8%AF%84%E6%B5%8B" data-topic="Eval 评测">Eval 评测</a><a href="?tag=Context%20Engineering" data-topic="Context Engineering">Context Engineering</a><a href="?tag=Agent%20%E5%B7%A5%E4%BD%9C%E6%B5%81" data-topic="Agent 工作流">Agent 工作流</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
+            </div>
+          </div>
+          
+            <nav class="edition-jumps" aria-label="最新一期分节">
+              
+                <a href="/digest/2027-01-02/#g1"><span>01</span>前沿论文与模型架构</a>
+              
+                <a href="/digest/2027-01-02/#g2"><span>02</span>Agent 工程、评测减法与实时传输栈</a>
+              
+                <a href="/digest/2027-01-02/#g3"><span>03</span>安全与隐私风波</a>
+              
+            </nav>
+          
+        </article>
+      
         <article class="edition" data-headings="一、模型实测与硬核论文 1. SpaceXSI 推出 Grok 5 Beta：Artificial Analysis 综合 60 分，max 档幻觉率 6%、知识准确率 49% 2. Google DeepMind 与萨尔兰大学提出 MemOrch：完整方案将过度个性化与安全失败分别平均降 19.6 与 24.5 个百分点 3. Google Research 论文《Data Compression via Coding Agents》：让编码 Agent 为单文件写解压器，49 个真实文件中 42 个更小，总解压速度为对照的 5.1 倍 二、安全事件与产品演进 4. OpenAI Codex 桌面端关闭分析后仍上传本地 Git Diff：6 月埋下的漏检分支，官方称正在删除且无法提供历史明细 5. Warp 开源 Open Factory Spec（MIT）：把多 Agent 软件工厂写成 YAML 与 Markdown 配置">
           <div class="edition-stamp">
             <time datetime="2027-01-01">2027.01.01</time>
@@ -309,14 +334,6 @@
               <a href="?tag=%E6%A8%A1%E5%9E%8B%E5%AE%9E%E6%B5%8B" data-topic="模型实测">模型实测</a><a href="?tag=Harness%20%E8%AE%BA%E6%96%87" data-topic="Harness 论文">Harness 论文</a><a href="?tag=Agent%20%E8%AE%B0%E5%BF%86" data-topic="Agent 记忆">Agent 记忆</a><a href="?tag=%E4%BA%A7%E5%93%81%E6%BC%94%E8%BF%9B" data-topic="产品演进">产品演进</a><a href="?tag=%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F" data-topic="行业观察">行业观察</a>
             </div>
           </div>
-          
-            <nav class="edition-jumps" aria-label="最新一期分节">
-              
-                <a href="/digest/2027-01-01/#g1"><span>01</span>模型实测与硬核论文</a>
-              
-                <a href="/digest/2027-01-01/#g2"><span>02</span>安全事件与产品演进</a>
-              
-            </nav>
           
         </article>
       

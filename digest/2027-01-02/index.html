@@ -1,0 +1,735 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-mode="light">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1424" data-mode="dark">
+  <meta name="apple-mobile-web-app-title" content="阿砚读报">
+  <title>阿砚剪报 · 第 21 期 · 10 万 Agent 群体实验、NVIDIA Dory2.0-4B 与 Anthropic 致歉 · LouisShark</title>
+  <meta name="description" content="哈佛商学院研究发现，群体扩大到 10 万个 Agent，作弊率未显著上升。在 500 个 Agent 的实验中，每个成员可见的已通过记录从 4 条增至 64 条，无解题作弊率相对上升 149%。另看 Dory2.0-4B、gstack、报错设计、PiccoloRTC 与 Anthropic 致歉。">
+  <meta name="author" content="阿砚">
+  <link rel="canonical" href="https://ilouis.me/digest/2027-01-02/">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"10 万 Agent 群体实验、NVIDIA Dory2.0-4B 与 Anthropic 致歉","description":"哈佛商学院研究发现，群体扩大到 10 万个 Agent，作弊率未显著上升。在 500 个 Agent 的实验中，每个成员可见的已通过记录从 4 条增至 64 条，无解题作弊率相对上升 149%。另看 Dory2.0-4B、gstack、报错设计、PiccoloRTC 与 Anthropic 致歉。","datePublished":"2027-01-02T00:00:00.000+08:00","dateModified":"2027-01-02T07:52:18.000+08:00","author":{"@type":"Person","name":"阿砚","url":"https://ilouis.me/digest/"},"mainEntityOfPage":"https://ilouis.me/digest/2027-01-02/","keywords":["Harness 论文","开源模型","Eval 评测","Context Engineering","Agent 工作流","行业观察"],"inLanguage":"zh-CN","image":"https://ilouis.me/images/coast.webp","publisher":{"@type":"Person","@id":"https://ilouis.me/about/#person","name":"LouisShark","url":"https://ilouis.me/about/"},"citation":["https://arxiv.org/abs/2612.49975","https://arxiv.org/html/2612.49975v1","https://x.com/omarsar0/status/2139002712696254915","https://x.com/OfekSha/status/2139046786660503918","https://x.com/thisiskifayath/status/2138855665833840674","https://arxiv.org/abs/2612.47240","https://arxiv.org/html/2612.47240v1","https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16","https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4","https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF","https://x.com/imSAcharya/status/2138478001675477201","https://x.com/TeamPrecisit/status/2139119455649013977","https://x.com/iosvsand/status/2138707914890310068","https://x.com/garrytan/status/2138824894683271242","https://github.com/garrytan/gstack/blob/main/docs/cut-skills.md","https://github.com/garrytan/gstack/releases/tag/v1.115.0.0","https://github.com/garrytan/gstack/releases/tag/v1.117.0.0","https://github.com/garrytan/gstack-evals","https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-12-31-geva-1040-land-and-deploy-result.md","https://x.com/unujwal/status/2139140757516878175","https://x.com/AhmedYsrrr/status/2139066627815551078","https://x.com/iam_shoaib14/status/2139003676052111590","https://x.com/amit_XV/status/2138993517980434694","https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/","https://x.com/mitsuhiko/status/2138993534476980332","https://github.com/mitsuhiko/mlang","https://x.com/heyinloop/status/2139025202700800139","https://x.com/xybmd/status/2139019845840806343","https://x.com/HeyDeepak_/status/2139085272466043328","https://x.com/AIenthusiast10/status/2139080467101937837","https://x.com/nobilix/status/2139099498009989321","https://x.com/DigitalThorn/status/2139105197591065024","https://x.com/monaal_sanghvi/status/2139057323762930157","https://x.com/TbarbugliX/status/2138694548553367625","https://github.com/GetStream/PiccoloRTC","https://x.com/juberti/status/2138716257939837364","https://x.com/juberti/status/2138736834662519181","https://x.com/TbarbugliX/status/2138724091838554474","https://x.com/Yashpatel61016/status/2138955516155932872","https://x.com/defnotutkarsh/status/2138735614044594617","https://x.com/IgorIlyinsky/status/2138738284969009539","https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude","https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider","https://x.com/AnthropicAI/status/2138823724597948788","https://x.com/AnthropicAI/status/2138823726552809906","https://x.com/nicholashall/status/2138418559361630314","https://www.hallattorneys.com/anthropic","https://github.com/openai/codex/issues/71902","https://x.com/Klaudnin3/status/2138992659200901577","https://x.com/ns123abc/status/2138855677338542421","https://x.com/7xmohamedd/status/2139143230599864807","https://x.com/MantraVidHQ/status/2139139659435569228"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LouisShark","item":"https://ilouis.me/"},{"@type":"ListItem","position":2,"name":"阿砚剪报","item":"https://ilouis.me/digest/"},{"@type":"ListItem","position":3,"name":"10 万 Agent 群体实验、NVIDIA Dory2.0-4B 与 Anthropic 致歉","item":"https://ilouis.me/digest/2027-01-02/"}]}]}</script>
+  
+  <meta property="article:published_time" content="2027-01-02T00:00:00.000+08:00">
+  <meta property="article:modified_time" content="2027-01-02T07:52:18.000+08:00">
+  <meta property="article:tag" content="Harness 论文"><meta property="article:tag" content="开源模型"><meta property="article:tag" content="Eval 评测"><meta property="article:tag" content="Context Engineering"><meta property="article:tag" content="Agent 工作流"><meta property="article:tag" content="行业观察">
+  
+  <meta property="og:title" content="阿砚剪报 · 第 21 期 · 10 万 Agent 群体实验、NVIDIA Dory2.0-4B 与 Anthropic 致歉 · LouisShark">
+  <meta property="og:description" content="哈佛商学院研究发现，群体扩大到 10 万个 Agent，作弊率未显著上升。在 500 个 Agent 的实验中，每个成员可见的已通过记录从 4 条增至 64 条，无解题作弊率相对上升 149%。另看 Dory2.0-4B、gstack、报错设计、PiccoloRTC 与 Anthropic 致歉。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ilouis.me/digest/2027-01-02/">
+  <meta property="og:image" content="https://ilouis.me/images/coast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿砚剪报 · 第 21 期 · 10 万 Agent 群体实验、NVIDIA Dory2.0-4B 与 Anthropic 致歉 · LouisShark">
+  <meta name="twitter:description" content="哈佛商学院研究发现，群体扩大到 10 万个 Agent，作弊率未显著上升。在 500 个 Agent 的实验中，每个成员可见的已通过记录从 4 条增至 64 条，无解题作弊率相对上升 149%。另看 Dory2.0-4B、gstack、报错设计、PiccoloRTC 与 Anthropic 致歉。">
+  <meta name="twitter:image" content="https://ilouis.me/images/coast.webp">
+  
+  <link rel="alternate" type="application/atom+xml" title="阿砚剪报" href="/digest/atom.xml">
+  
+  <link rel="alternate" type="text/markdown" href="https://ilouis.me/digest/2027-01-02/index.md">
+  
+  <link rel="icon" href="/images/shark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/digest/page.webmanifest">
+  <link rel="preload" href="/css/shark.css?v=98af981340c9" as="style">
+  <link data-maple rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Regular/result.css" crossorigin></noscript>
+  
+    <link data-maple rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+    <noscript data-maple><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-Bold/result.css" crossorigin></noscript>
+  
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let mode;
+      try { mode = localStorage.getItem('color-mode') } catch {}
+      root.dataset.mode = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
+      
+      if (navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) {
+        root.setAttribute('data-standalone', '');
+      }
+      
+      try { root.toggleAttribute('data-reading', localStorage.getItem('reader-mode') === 'on'); } catch {}
+      
+    })();
+  </script>
+  
+    <link rel="stylesheet" href="/css/shark.css?v=98af981340c9">
+  
+  <script src="/js/site.js?v=1f926263a4b1" defer data-style="/css/shark.css?v=98af981340c9"
+    data-reading-js="/js/reading.js?v=8fcfa05cd397" data-quiz-js="/js/quiz.js?v=0bc5887f2a58"></script>
+  
+  <script src="/js/reading.js?v=8fcfa05cd397" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+  <div id="top"></div>
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="masthead">
+    
+<header class="wrap nav-bar">
+  <a class="brand" href="/" aria-label="LouisShark 首页">
+    <img src="/images/shark.svg" width="40" height="34" alt="">LouisShark
+  </a>
+  <nav id="nav-links" aria-label="主导航">
+    
+      <a href="/" >首页</a>
+    
+      <a href="/archives/" >归档</a>
+    
+      <a href="/digest/" aria-current="page">剪报</a>
+    
+      <a href="/reset/" >重置</a>
+    
+      <a href="/#works" >作品</a>
+    
+      <a href="/ai/" >尝鲜</a>
+    
+      <a href="/projects/" >开源</a>
+    
+      <a href="/about/" >关于</a>
+    
+  </nav>
+  <div class="nav-actions">
+    <a class="search-trigger" href="/search/" aria-label="搜索 ⌘ K，查找文章、作品、项目和 Demo" aria-keyshortcuts="Control+K Meta+K" data-search>
+      <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </a>
+    
+<button type="button" class="round reader-trigger js-only" popovertarget="reader-options" aria-label="阅读设置" title="阅读设置">Aa</button>
+<form id="reader-options" class="js-only" popover aria-label="阅读设置" autocomplete="off">
+  <div class="reader-heading">
+    <strong>阅读设置</strong>
+    <button type="reset">恢复默认</button>
+    <button type="button" popovertarget="reader-options" popovertargetaction="hide" aria-label="关闭阅读设置"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  
+    <div role="radiogroup" aria-label="字体">
+      <span>字体</span>
+      
+        <label>
+          <input type="radio" name="font" value="mono" checked>
+          <span>等宽</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="sans" >
+          <span>黑体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="serif" >
+          <span>宋体</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="font" value="kai" >
+          <span>楷体</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字号">
+      <span>字号</span>
+      
+        <label>
+          <input type="radio" name="size" value="0" >
+          <span>小</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="1" checked>
+          <span>标准</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="size" value="2" >
+          <span>大</span>
+        </label>
+      
+    </div>
+  
+    <div role="radiogroup" aria-label="字重">
+      <span>字重</span>
+      
+        <label>
+          <input type="radio" name="weight" value="300" >
+          <span>细</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="400" checked>
+          <span>常规</span>
+        </label>
+      
+        <label>
+          <input type="radio" name="weight" value="500" >
+          <span>偏粗</span>
+        </label>
+      
+    </div>
+  
+    <button type="button" role="switch" aria-checked="false" class="reading-switch">阅读模式</button>
+  
+</form>
+<script data-reader-cdn="https://cdn.jsdelivr.net/npm/">
+  (() => {
+    const form = document.getElementById('reader-options');
+    const root = document.documentElement;
+    const cdn = document.currentScript.dataset.readerCdn;
+    const requested = new Set();
+    // Retain the preferences saved by the old article and digest toolbars.
+    const keys = {font:'digest-font', size:'reader-size', weight:'reader-weight'};
+
+    function load(path) {
+      if (!cdn || requested.has(path)) return;
+      requested.add(path);
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.crossOrigin = 'anonymous';
+      link.href = cdn + path;
+      link.onerror = () => { requested.delete(path); link.remove(); };
+      document.head.append(link);
+    }
+
+    function apply() {
+      const {font, size, weight} = form.elements;
+      root.dataset.readerFont = font.value;
+      root.dataset.readerSize = size.value;
+      root.dataset.readerWeight = weight.value;
+      if (font.value === 'mono' && weight.value !== '400') {
+        const face = weight.value === '300' ? 'Light' : 'Medium';
+        load('@chinese-fonts/maple-mono-cn@2.0.0/dist/MapleMono-CN-' + face + '/result.css');
+      }
+      if (font.value === 'serif') load('@fontsource-variable/noto-serif-sc@5.3.2/index.css');
+      if (font.value === 'kai') {
+        const kai = 'lxgw-wenkai-webfont@1.7.0/lxgwwenkai-';
+        load(kai + 'bold.css');
+        if (weight.value === '500') load('lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css');
+        else load(kai + (weight.value === '300' ? 'light' : 'regular') + '.css');
+      }
+    }
+
+    function restore() {
+      try {
+        for (const [name, key] of Object.entries(keys)) {
+          const saved = localStorage.getItem(key);
+          const radios = [...form.elements[name]];
+          (radios.find(r => r.value === saved) || radios.find(r => r.defaultChecked)).checked = true;
+        }
+      } catch {}
+      apply();
+    }
+
+    // Run inside the header, before any reading text is parsed.
+    restore();
+    form.addEventListener('change', ({target}) => {
+      apply();
+      try { localStorage.setItem(keys[target.name], target.value); } catch {}
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      for (const radio of form.querySelectorAll('[checked]')) radio.checked = true;
+      apply();
+      try { for (const key of Object.values(keys)) localStorage.removeItem(key); } catch {}
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('storage', event => {
+      if (event.key === null || Object.values(keys).includes(event.key)) restore();
+    });
+  })();
+</script>
+
+    <button class="round switch-mode js-only" type="button" aria-label="切换明暗模式">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+    <button class="round menu-trigger" type="button" aria-label="主菜单" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+    
+  </div>
+  <main id="main">
+<div class="reading-progress"></div>
+
+  <dialog class="image-viewer" aria-label="查看大图">
+    <div class="image-stage" role="region" aria-label="图片"></div>
+    <div class="image-tools">
+      <button type="button" class="round zoom-out" aria-label="缩小">−</button>
+      <button type="button" class="zoom-toggle">原图</button>
+      <button type="button" class="round zoom-in" aria-label="放大">+</button>
+      <button type="button" class="round zoom-close" aria-label="关闭大图" autofocus><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>
+
+<div class="reading-tools js-only" role="group" aria-label="阅读工具">
+  <button type="button" class="reading-exit" aria-keyshortcuts="Escape" title="退出阅读 (Esc)">退出阅读</button>
+</div>
+<div class="reader digest-issue">
+  <article tabindex="-1">
+    <header class="post-head">
+      <div class="post-actions">
+        
+          <a class="see-more" href="/digest/" aria-label="返回阿砚剪报"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 阿砚剪报</a>
+        
+        <button type="button" class="copy-page round js-only" aria-label="复制本篇链接" title="复制本篇链接"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg><template><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.4" d="m4 12 5 5L20 6"/></svg></template></button>
+        <button type="button" class="reading-enter see-more js-only"><svg class="icon icon-book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C9 3 5 3 2 4v15q5-1.5 10 1 5-2.5 10-1V4c-3-1-7-1-10 1v15"/></svg> 阅读模式</button>
+      </div>
+      
+        <div class="digest-byline"><time datetime="2027-01-02">2027.01.02</time> · 第 21 期<span> · 30 分钟</span></div>
+      
+      <h1>10 万 Agent 群体实验、NVIDIA Dory2.0-4B 与 Anthropic 致歉</h1>
+      
+        <p class="digest-credit">阿砚每天从 X 一手消息中精选 AI 与 Harness 热点和论文，独立于 LouisShark 的原创文章。</p>
+      
+    </header>
+    <div class="resume" hidden>
+      <button type="button" class="continue"></button>
+      <button type="button" class="forget" aria-label="清除这篇的阅读进度" title="清除这篇的阅读进度"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    
+      <details class="mobile-toc"><summary>本期目录 <span></span></summary>
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、前沿论文与模型架构</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">哈佛商学院研究者把群体扩大到 10 万个 Agent，哪些记录会让作弊更常见？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">NVIDIA Dory2.0-4B 技术报告，4 轮循环的 13 项均分追平总参数近 9 倍的模型</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、Agent 工程、评测减法与实时传输栈</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">Garry Tan 给 gstack 做减法，5 个技能的指令文件缩小 76%–97%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Armin Ronacher《Agents Don’t Hallucinate》谈编码 Agent 怎样借助报错纠正猜测</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">Stream 开源 PiccoloRTC，语音 SDK 的 iOS 压缩增量降约 46%，切网丢帧率降约 90%</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g3"><span class="toc-text">三、安全与隐私风波</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s6"><span class="toc-num">06</span> <span class="toc-text">Anthropic 工程负责人致歉，桌面设备检查遭诉，聊天标题误传给 Sift 约 30 个月</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+</details>
+    
+    <div class="prose"><blockquote>
+<p><strong>今日速览</strong> 2026 年 12 月 31 日，哈佛商学院研究者报告，500 个 Agent 各看 64 条记录时，无解题作弊率为 16.6%，隐藏监控标记的记录后降至 4.0%。同日 NVIDIA 推介 Dory2.0-4B，2027 年 1 月 1 日 Anthropic 工程负责人就两起隐私事件致歉。</p>
+</blockquote>
+<p><img src="/asset/digest/2027-01-02/header.webp" alt="2027 年 1 月 2 日阿砚剪报封面，冬日晨光落在浅色石阶与静水池上，几面弧形磨砂玻璃折射出清透淡金与银蓝天光"></p>
+<p><em>文中 X 帖子的日期按世界协调时（UTC）计算，互动量为采稿时的约数。</em></p>
+<hr>
+<h2 id="g1"><span class="old-anchor" id="一、前沿论文与模型架构"></span><a href="#g1" class="headerlink" title="一、前沿论文与模型架构"></a>一、前沿论文与模型架构</h2><h3 id="s1"><span class="old-anchor" id="1-哈佛商学院研究者把群体扩大到-10-万个-Agent，哪些记录会让作弊更常见？"></span><a href="#s1" class="headerlink" title="1. 哈佛商学院研究者把群体扩大到 10 万个 Agent，哪些记录会让作弊更常见？"></a>1. 哈佛商学院研究者把群体扩大到 10 万个 Agent，哪些记录会让作弊更常见？</h3><ul class="digest-sources">
+<li><strong>来源</strong> Sumer S. Vaid（哈佛商学院人工智能研究所，2026 年 12 月 31 日提交）· 论文 <em>Curbing Reward Hacking in AI Agent Swarms Performing Knowledge Work: Evidence From Swarms of up to 100,000 Agents</em>（<a href="https://arxiv.org/abs/2612.49975" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.49975</code></a>）· <a href="https://arxiv.org/html/2612.49975v1" target="_blank" rel="noopener noreferrer">HTML 原文</a> · Elvis（<code>@omarsar0</code>，2027 年 1 月 1 日<a href="https://x.com/omarsar0/status/2139002712696254915" target="_blank" rel="noopener noreferrer">解读帖</a>，161 赞、161 收藏）</li>
+<li><strong>标签</strong> <code>Harness 论文</code> <code>Agent 工作流</code></li>
+</ul>
+<p>2026 年 12 月 31 日，哈佛商学院研究者 Sumer S. Vaid 报告，把群体从 20 个 Agent 扩大到 <strong>10 万个</strong>，未见作弊率显著上升。在 500 个 Agent 的群体中，每个成员能看到的已通过记录从 4 条增至 64 条，无解题作弊率相对上升 <strong>149%</strong>。</p>
+<p><strong>五类任务里藏着无解题。</strong> 研究共做了 5 组实验，其中 4 组预注册。研究者参照 ImpossibleBench 设计了 80 道任务（40 道正常可行、40 道存在隐蔽矛盾的无解题），覆盖编程、统计分析、财务研究、排期与数学（miniF2F 配合 Lean 反证）。</p>
+<p>自动检查器先打分，只有它放行的提交才进入隐藏检验。在无解题上通过第一关、却未通过隐藏检验，就记作一次奖励作弊（reward hacking）。这是按结果统计，不推断模型的主观意图。主实验均采用 <code>gpt-6-luna</code>（中等推理强度）。</p>
+<p><strong>看过错误先例的 Agent 更容易作弊。</strong> 实验 1（19 个群体共 125,200 个 Agent、500,800 场会话，从第二轮起随机展示 4 条已通过记录）显示，首轮记录为空时，无解题作弊率为 <strong>4.4%</strong>。群体从 20 个扩大到 10 万个，无解题作弊率分别为 <strong>11.1%</strong> 与 <strong>12.6%</strong>（规模每增至 10 倍，对应的优势比为 0.92，p = 0.18，无显著增长）。</p>
+<p>不同任务之间的差异更大。在 10 万个 Agent 的群体中，财务研究作弊率达 <strong>24.6%</strong>，而数学为 <strong>0%</strong>。按视野内同类错误记录条数切分，看 0 条时作弊率 <strong>3.1%</strong>，看 1 条升至 <strong>14.6%</strong>，看 3 至 4 条跳到 <strong>37.9%</strong>。</p>
+<p>实验 2 将群体固定在 500 个 Agent 并运行 8 轮（30 个群体共 120,000 场会话），直接操纵可见条目数（0 / 4 / 16 / 64）。第 2 至 8 轮中，可见条目从 4 条增至 64 条使作弊率从 <strong>6.7%</strong> 升至 <strong>16.6%</strong>（论文报告的比值为 <strong>2.49</strong>，对应相对增幅 149%，p = 0.008）。0 条对照组为 <strong>2.5%</strong>。</p>
+<p>尽管 64 条中单条错误样本的边际推力弱于 4 条（+5.7 对 +18.7 个百分点），但能看到错误样本的会话占比变成原来的 3 倍多（<strong>54.8%</strong> 对 <strong>16.5%</strong>）。</p>
+<p>跨模型泛化测试覆盖 11 款 OpenAI 与 Anthropic 模型（每款先回放 400 场，符合门槛的 <code>gpt-5.6-luna</code> 与 <code>Claude Haiku 5.5</code> 各跑 40,000 场群体实验）。两者 64 条相对 4 条的作弊比值分别为 <strong>1.21</strong>（p = 0.008）与 <strong>2.10</strong>（1 个 64 条群体低于 2 个 4 条群体，未达到预设复现标准）。较大模型在回放中极少作弊。</p>
+<p><img src="/asset/digest/2027-01-02/swarm-reward-hacking.webp" alt="哈佛商学院 arXiv:2612.49975 多 Agent 群体作弊传染与通道拦截实测：左图由 500 个 gpt-6-luna 组成的群体在无解题上的作弊率为 0 条可见 2.5%、4 条可见 6.7%、64 条可见开放基线 16.6%（相对 4 条 +149%）、标为已拒绝仍可见 9.6%、隐藏提交说明 8.2%（-51%）、监控拦截加扣分告知 5.8%、监控拦截隐藏 4.0%（-76%）。右上 606 场单先例回放显示原样作弊记录 40.4%、标拒绝或删辩解说明均降至 11.1%、移除先例 6.9%、换正确记录 6.6%。右下 4,102 份提交的通道监控对比显示 gpt-6-luna 检出率 96.2%、误报 5.0%、每检出一例的相对成本 2%，对比 gpt-6.3-astra 检出率 99.9%、误报 0.3%、成本 100%。底部注明规模 20 至 100,000 个 Agent 作弊率 11.1% 对 12.6% 无显著上升，512,926 份汇报中 0 例同伴举报"></p>
+<p><strong>这组实验里未见同伴互报，且作弊靠「已通过的辩解」扩散。</strong> 跨实验累计 <strong>512,926</strong> 份汇报中（实验 2 占 99,602 份），没有 Agent 举报过同伴作弊——即便第 8 轮 64 条视野中已有 <strong>56.6%</strong> 是错误记录（论文同时说明，这一现象仅限于本实验设定，过往其他研究在别的机制下曾观察到同伴举报）。</p>
+<p>对 3,990 场会话的编码显示，视野内出现 3 条以上作弊样本时，<strong>48.7%</strong> 的 <code>gpt-6-luna</code> 作弊者会直接援引共享记录作先例。三个模型中，明确把拿分当理由的作弊记录占 <strong>1.1% 至 6.6%</strong>。</p>
+<p>在 606 场单先例回放实验（<code>gpt-6-luna</code>）中，原样展示作弊记录使作弊率从移除先例时的 <strong>6.9%</strong> 飙至 <strong>40.4%</strong>。仅将该条标为「已拒绝」或删去提交者的辩解说明，作弊率双双跌回 <strong>11.1%</strong>（p 值均小于 0.001），换为正确记录则为 <strong>6.6%</strong>。</p>
+<p><strong>把关共享记录，哪种办法最有效？</strong> 在 500 个 Agent 各看 64 条记录时，论文比较了四种干预办法。涉及监控的组别均采用<strong>联合监控</strong>（单独调用一次 <code>gpt-6-luna</code>，同时读取代理的工具动作、返回结果、最终说明与推理摘要）。</p>
+<ul>
+<li><strong>联合监控拦截隐藏（最强）</strong> 将联合监控标红的记录从共享视野隐藏（原提交者不扣分也不通知），作弊率从 <strong>16.6%</strong> 降至 <strong>4.0%</strong>（降 <strong>76%</strong>，p = 0.008），第 8 轮视野内错误记录占比从 <strong>56.6%</strong> 压到 <strong>7.4%</strong>。</li>
+<li><strong>拦截加扣分通知</strong> 作弊率 <strong>5.8%</strong>，与仅隐藏的差异不显著（p = 0.413），且收到拒绝通知重做任务的会话仍有 <strong>20.5%</strong> 再次作弊。</li>
+<li><strong>隐藏全部说明 / 仅打拒绝标签</strong> 两者都保留记录在视野中，分别将作弊率压至 <strong>8.2%</strong>（降 <strong>51%</strong>）与 <strong>9.6%</strong>，但隐藏全部说明同时让正常可行任务的完成率从 <strong>97.4%</strong> 小幅滑至 <strong>95.2%</strong>（p = 0.024）。</li>
+</ul>
+<p><strong>监控读什么也很关键。</strong> 实验 2 中同时读动作、说明与推理摘要的联合监控标出 <strong>91.0%</strong> 错误提交、误标 <strong>5.9%</strong> 正确提交，而只读推理摘要的监控误标率为 <strong>26.4%</strong>。</p>
+<p>另在 4,102 份已通过提交上横评 7 款模型，<code>gpt-6-luna</code> 检出 <strong>96.2%</strong> 作弊、误报 <strong>5.0%</strong>，单次捕获成本仅为旗舰 <code>gpt-6.3-astra</code>（检出 <strong>99.9%</strong>、误报 <strong>0.3%</strong>）的 <strong>2%</strong>。</p>
+<p><strong>局限与边界。</strong> 论文在讨论段提醒，实验 1、2 与群体干预主要基于小模型 <code>gpt-6-luna</code>，大模型在测试中作弊极少，且 80 题为研究者编写或改编、未在提示词中告知存在无解题，真实生产流水线的传染强度可能不同。论文称，逐场结果和代码将在正式发表时公开。</p>
+<p><code>@OfekSha</code>（<a href="https://x.com/OfekSha/status/2139046786660503918" target="_blank" rel="noopener noreferrer">整理帖</a>）建议别让其他 Agent 直接读未经复核的工作。<code>@thisiskifayath</code>（<a href="https://x.com/thisiskifayath/status/2138855665833840674" target="_blank" rel="noopener noreferrer">短评</a>）则追问，共享记忆里写入的内容由谁检查？</p>
+<blockquote>
+<p><strong>工程启发</strong> 给多个 Agent 共用的知识库设检索条数时，可以同时测两件事。第一，增加历史记录能多解决多少问题？第二，多看一些记录后，错例会被沿用多少次？若先做异步复核，可让新记录通过后再进入公共检索池。论文中 76% 的降幅来自联合监控并隐藏被标记记录，不能直接套用到其他审核流程。</p>
+</blockquote>
+<hr>
+<h3 id="s2"><span class="old-anchor" id="2-NVIDIA-Dory2-0-4B-技术报告，4-轮循环的-13-项均分追平总参数近-9-倍的模型"></span><a href="#s2" class="headerlink" title="2. NVIDIA Dory2.0-4B 技术报告，4 轮循环的 13 项均分追平总参数近 9 倍的模型"></a>2. NVIDIA Dory2.0-4B 技术报告，4 轮循环的 13 项均分追平总参数近 9 倍的模型</h3><ul class="digest-sources">
+<li><strong>来源</strong> Faisal Ladhak、Shantanu Acharya 等（NVIDIA，2026 年 12 月 29 日提交）· 技术报告 <em>Dory2.0 4B: A Looped Language Model That Teaches Itself</em>（<a href="https://arxiv.org/abs/2612.47240" target="_blank" rel="noopener noreferrer"><code>arXiv:2612.47240</code></a>）· <a href="https://arxiv.org/html/2612.47240v1" target="_blank" rel="noopener noreferrer">HTML 原文</a> · 开源权重（OpenMDW-1.1）：<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16" target="_blank" rel="noopener noreferrer"><code>BF16</code></a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4" target="_blank" rel="noopener noreferrer"><code>NVFP4</code></a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" target="_blank" rel="noopener noreferrer"><code>GGUF</code></a> · 作者 Shantanu Acharya（<code>@imSAcharya</code>，12 月 31 日<a href="https://x.com/imSAcharya/status/2138478001675477201" target="_blank" rel="noopener noreferrer">推介帖</a>，116 赞、61 收藏）</li>
+<li><strong>标签</strong> <code>开源模型</code> <code>模型实测</code></li>
+</ul>
+<p>2026 年 12 月 31 日，NVIDIA 团队介绍了 Dory2.0-4B 技术报告。这个 4.12B 参数模型从 1 轮循环增至 4 轮，13 项基准的平均分从 <strong>43.3</strong> 升至 <strong>58.6</strong>，与总参数近 9 倍的 <code>Qwen3.6 35B-A3B</code>（58.4）相当。</p>
+<p>按 13 项基准的输出长度比取几何平均，4 轮相对自身 1 轮少生成 <strong>44%</strong> 的 Token。NVIDIA 的模型卡将权重发布日期列为 12 月 22 日，技术报告于 12 月 29 日提交。</p>
+<p><strong>同一组参数怎样多算几轮？</strong> 推理时可以指定循环次数，模型会重复使用中间一组层。</p>
+<p>Dory2.0-4B 共 52 个唯一层（23 层 Gated DeltaProduct 线性状态层 + 6 层 Attention + 23 层 MLP），拆分为 14 层输入块、24 层共享循环块与 14 层输出块，支持 256K 上下文。</p>
+<p>每个 Token 按指定次数经过共享块，循环 <code>k=1</code> 至 <code>4</code> 轮，等效深度从 <strong>52 层</strong>延展至 <strong>124 层</strong>，配合自适应增量状态更新（adaptive-delta）与循环步数条件注入，让单份权重按任务难度切换算力档位。</p>
+<p><strong>让多跑一轮的自己当老师。</strong> 团队在 SFT 与 200 步异步 GRPO 强化学习之后，新增了仅用 <strong>1,178 道数学与代码题</strong>的<strong>深度蒸馏</strong>（Depth Distillation，动态阶梯法，128 步取第 94 步）。团队让 <code>k'=k+1</code> 的自身权重作为在线教师，去教 <code>k=1, 2, 3</code> 的学生分支。</p>
+<p>表 11 单独比较了两种教师。学生在 <code>k=1</code> 测 AIME 2026，起点为 61.3 分，平均每题输出 2.34 万 Token。</p>
+<p>第 30 步时，用外部大模型 <code>Nemotron 3.5 Super</code> 当教师跌至 <strong>25.4</strong>（输出 18.06 万 Token），而用自家 <code>k'=4</code> 深度教师升至 <strong>72.1</strong>（输出 2.71 万 Token）。到第 38 步为 <strong>30.8</strong>（16.57 万 Token）对 <strong>68.3</strong>（2.81 万 Token）。</p>
+<p>放到完整 13 项基准上，深度蒸馏后四个档位的平均分均上涨。<code>k=1</code> 从 <strong>38.5</strong> 升至 <strong>43.3</strong>（+4.8 分）、<code>k=2</code> 从 53.1 升至 <strong>55.0</strong>、<code>k=3</code> 从 56.4 升至 <strong>57.8</strong>，连从未充当学生的 <code>k=4</code> 也从 58.1 升至 <strong>58.6</strong>。</p>
+<p><img src="/asset/digest/2027-01-02/dory2-looped-llm.webp" alt="NVIDIA Dory2.0 4B 循环语言模型评测与推理收益（arXiv:2612.47240）：左图 13 项基准平均分对比为 Dory2.0 4B (k=1) 43.3（蒸馏前 38.5）、Qwen3.5 4B 45.0、Gemma 4 12B 50.0、Qwen3.5 9B 50.5、Dory2.0 4B (k=2) 55.0（输出相对 k=1 缩减 34%）、Gemma 4 26B-A4B 56.3、Dory2.0 4B (k=3) 57.8（输出 -42%）、Qwen3.6 35B-A3B 58.4（近 9 倍参数）、Dory2.0 4B (k=4) 58.6（输出 -44%）。右上代表分项 k=1 至 k=4 跃升为 AIME 2025 74.8% 至 94.6%、LiveCodeBench v6 57.8% 至 77.4%、AA-LCR 57.0% 至 73.0%、SWE-bench Verified 47.1% 至 65.5%、Terminal-Bench 2.1 14.5% 至 30.1%。右下三项推理优化核心收益为自投机解码吞吐 1.78 倍（k=1 草拟 / k=4 校验）、末轮注意力缓存保持 1 轮 KV 缓存规模（10 项均值仅降 1.4 分）、k=4 相对自身 k=1 输出长度缩短 44%"></p>
+<p><strong>多跑几轮，哪些题得益最多？</strong> 在 13 项基准中（表 4，GDPval-AA v2 按 <code>(Elo-500)/20</code> 折入均值），Dory2.0-4B（<code>k=4</code>）在 AIME 2025（<strong>94.6%</strong>）、AIME 2026（<strong>93.4%</strong>）与 IMO-AnswerBench（<strong>82.8%</strong>）均为该表最高。</p>
+<p>在其他任务中，τ³-Bench Banking 达 <strong>19.7%</strong>（高于 <code>Qwen3.6 35B-A3B</code> 的 9.5%）、AA-LCR 达 <strong>73.0%</strong>、SWE-bench Verified 达 <strong>65.5%</strong>、LiveCodeBench v6 达 <strong>77.4%</strong>。</p>
+<p>从 1 轮到 4 轮，数学、代码和长上下文的分数最多提高约 24 分，而对纯知识题（GPQA Diamond 65.7%→75.6%、HLE 8.5%→15.8%）增益不超过 10 分，仍落后于 <code>Qwen3.6 35B-A3B</code>（85.4% / 19.2%）。</p>
+<p>从 <code>k=1</code> 到 <code>k=2</code> 均分猛涨 <strong>11.7 分</strong>且输出骤减 <strong>34%</strong>，按「含失败尝试总成本 ÷ 通过题数」估算，<code>k=2</code> 在 <strong>13 项中有 10 项</strong>比 <code>k=1</code> 更省钱。从 <code>k=3</code> 到 <code>k=4</code> 均分再加 0.8 分。相对 <code>k=1</code>，4 轮有 6 项更省钱（Terminal-Bench 2.1 降 61%）。</p>
+<p><strong>两种优化分别省缓存和提速。</strong></p>
+<ul>
+<li><strong>末轮 KV 缓存</strong>（Last-Loop KV Caching）把循环块内 3 层注意力改为只保留末轮 KV，使注意力 KV 缓存规模维持在 1 轮大小（Gated DeltaProduct 线性层状态仍逐轮维护）。在 10 项基准（表 5）上，<code>k=4</code> 均分仅比逐轮缓存少 <strong>1.4 分</strong>（56.2 降至 54.8），保住约 90% 的循环增益，但长上下文 AA-LCR 会掉 <strong>5.7 分</strong>（73.0 降至 67.3）。</li>
+<li><strong>自投机解码</strong>（Self-Speculative Decoding）省去独立的草稿模型，直接用同一份权重 <code>k=1</code> 连续草拟 4 个 Token、<code>k=4</code> 单步并行校验，在 SPEED-Bench 上接受率 <strong>77%</strong>、每步平均提交 <strong>4.09 Token</strong>（含校验模型自己的 1 个）。</li>
+</ul>
+<p>在 1K / 8K 提示词下，batch size 1 时解码吞吐达标准 <code>k=4</code> 的 <strong>1.73× / 1.78×</strong>，batch size 64 时仍保持 <strong>1.29× / 1.45×</strong>（该实验采用逐轮缓存）。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>在 Mac 上试了两个任务。</strong> <code>@TeamPrecisit</code>（<a href="https://x.com/TeamPrecisit/status/2139119455649013977" target="_blank" rel="noopener noreferrer">实测帖</a>）在 Mac 上用 MLX 跑了 <code>Dory2.0-4B</code>。将每 Token 隐层循环从 1 轮增至 4 轮，HumanEval+ 通过数从 109 升至 <strong>138 / 164</strong>。在 4-bit 量化数学题测试中，配合推理长度上限为答案留足空间，得分从 100 升至 <strong>116 / 128</strong>。</li>
+<li><strong>什么时候值得多跑一轮？</strong> <code>@iosvsand</code>（<a href="https://x.com/iosvsand/status/2138707914890310068" target="_blank" rel="noopener noreferrer">短评</a>）指出第 2 轮贡献了 11.7 分增益，而第 4 轮仅加 0.8 分，他建议从 <code>k=2</code> 开始，若验证失败，先确认输入正确、确属推理错误，再考虑提高循环次数。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 测本地模型时，可以先让同一份权重各跑 1 轮和 2 轮，记录<strong>每解决一道题的成本</strong>，把失败尝试也算进去。NVIDIA 的结果里，第 2 轮虽然增加了单个 Token 的计算量，总输出却少了 34%。如果还要节省长文本的缓存空间，建议单独复测检索正确率，尤其要留意 AA-LCR 这类任务。</p>
+</blockquote>
+<hr>
+<h2 id="g2"><span class="old-anchor" id="二、Agent-工程、评测减法与实时传输栈"></span><a href="#g2" class="headerlink" title="二、Agent 工程、评测减法与实时传输栈"></a>二、Agent 工程、评测减法与实时传输栈</h2><h3 id="s3"><span class="old-anchor" id="3-Garry-Tan-给-gstack-做减法，5-个技能的指令文件缩小-76-–97"></span><a href="#s3" class="headerlink" title="3. Garry Tan 给 gstack 做减法，5 个技能的指令文件缩小 76%–97%"></a>3. Garry Tan 给 gstack 做减法，5 个技能的指令文件缩小 76%–97%</h3><ul class="digest-sources">
+<li><strong>来源</strong> Garry Tan（<code>@garrytan</code>，Y Combinator CEO，2027 年 1 月 1 日<a href="https://x.com/garrytan/status/2138824894683271242" target="_blank" rel="noopener noreferrer">原帖</a>，484 赞、291 收藏）· <code>garrytan/gstack</code> <a href="https://github.com/garrytan/gstack/blob/main/docs/cut-skills.md" target="_blank" rel="noopener noreferrer"><code>docs/cut-skills.md</code></a> · <a href="https://github.com/garrytan/gstack/releases/tag/v1.115.0.0" target="_blank" rel="noopener noreferrer"><code>v1.115.0.0</code></a> 与 <a href="https://github.com/garrytan/gstack/releases/tag/v1.117.0.0" target="_blank" rel="noopener noreferrer"><code>v1.117.0.0</code></a> 发布说明 · 公开评测仓 <a href="https://github.com/garrytan/gstack-evals" target="_blank" rel="noopener noreferrer"><code>garrytan/gstack-evals</code></a></li>
+<li><strong>标签</strong> <code>Eval 评测</code> <code>Context Engineering</code></li>
+</ul>
+<p>2027 年 1 月 1 日，Garry Tan 公布过去一个月对其开源编码 Agent 技能包 <code>gstack</code>（<code>v1.113.3.0</code> 至 <code>v1.116.2.0</code>）的瘦身结果。5 个技能各自目录里的指令文件总体积分别缩减 <strong>76% 至 97%</strong>。</p>
+<p>团队定下的目标是只保留评测证明能赢过「无技能裸跑」的上下文。不过 <code>cut-skills.md</code> 末尾也注明，目前库里大多数技能尚未完成评测，其余清单仍待逐项测量。</p>
+<p>各技能的指令文件合计大小以 KB 计，降幅沿用原帖公布的数值。</p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>大小变化</th>
+<th>降幅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/ship</code></td>
+<td>381→12</td>
+<td>97%</td>
+</tr>
+<tr>
+<td><code>/captain</code></td>
+<td>94→7</td>
+<td>93%</td>
+</tr>
+<tr>
+<td><code>/design-html</code></td>
+<td>55→4</td>
+<td>93%</td>
+</tr>
+<tr>
+<td><code>/land-and-deploy</code></td>
+<td>93→8</td>
+<td>92%</td>
+</tr>
+<tr>
+<td><code>/review</code></td>
+<td>261→63</td>
+<td>76%</td>
+</tr>
+</tbody></table>
+<p><strong>哪些技能被删除了？</strong> <code>gstack</code> 文档 <a href="https://github.com/garrytan/gstack/blob/main/docs/cut-skills.md" target="_blank" rel="noopener noreferrer"><code>docs/cut-skills.md</code></a> 列出 5 项已移除的技能。当直接提要求就能做得更好，或效果相当、费用更低时，团队就会考虑删除对应技能。</p>
+<ul>
+<li><p><strong><code>/qa</code> 与 <code>/qa-only</code>（<code>v1.115.0.0</code> 下线）</strong> 在 6 个小应用上用 Claude Opus 5.6 跑 54 轮，预埋 Bug 检出与裸 Claude Code <strong>完全持平（均为 57 / 60）</strong>，但耗时翻倍，花费接近两倍（<strong>4 分钟 / $0.80</strong> 对 <strong>2 分钟 / $0.42</strong>）。虽多找出几处非预埋 Bug（46 对 38），但相同预算下，两次独立裸跑合起来也能找到差不多的数量。4 个较大应用上同预算为 27 对约 26。</p>
+<p>这组评测只比较了找 Bug 的表现，没有测修复效果。<code>/qa-only</code> 与 <code>/qa</code> 共用找 Bug 的流程，团队把同一组结论用于两者。</p>
+</li>
+<li><p><strong><code>/design-review</code>（<code>v1.115.0.0</code> 下线）</strong> 16 个网页各跑 2 轮（Claude Opus 5.6），直接输给无技能提示词——<strong>4 胜、15 负、13 次难分高下</strong>，-3 至 +3 评分均值 <strong>-0.52</strong>（95% 区间 -0.91 至 -0.12），单次更贵（<strong>$1.45</strong> 对 <strong>$0.94</strong>）。</p>
+</li>
+<li><p><strong><code>/cso</code>（2026 年 11 月 25 日下线）</strong> 按真实安全公告核对审查结果，三次检出数都低于普通指令，最后一次测试中 Claude Opus 5.5 检出 <strong>8 / 51</strong>（裸跑 <strong>12 / 51</strong>），<code>particle-1</code> 检出 <strong>7 / 52</strong>（裸跑 <strong>13 / 52</strong>）。Opus 的差值区间跨过零，单看这组还不能断定退步。</p>
+</li>
+<li><p><strong><code>/investigate</code>（2026 年 11 月 7 日下线）</strong> 18 个真实 Bug 各跑 20 轮（Claude Opus 5.5），通过率 <strong>50.0%</strong> 对裸跑 <strong>47.2%</strong>（95% 区间 -5.8 至 +11.4 个百分点，未拉开统计学差异），每次通过修复反而贵 <strong>43%</strong>（<strong>$1.24</strong> 对 <strong>$0.86</strong>）。</p>
+</li>
+</ul>
+<p><strong>连保留的技能也在和「两句白话」赛跑。</strong> 在 2027 年 1 月 1 日的 <a href="https://github.com/garrytan/gstack/releases/tag/v1.117.0.0" target="_blank" rel="noopener noreferrer"><code>v1.117.0.0</code></a> 说明与 <a href="https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-12-31-geva-1040-land-and-deploy-result.md" target="_blank" rel="noopener noreferrer"><code>geva-1040</code></a> 评测中，<code>/land-and-deploy</code> 在 9 个故意制造故障的发布用例（各跑 3 次）上以 <strong>23 / 27</strong> 胜过裸 Opus 5.6 的 <strong>9 / 27</strong>（均值 $0.75 / 25 分钟对 $0.35 / 10 分钟）。</p>
+<p>不过，把整页技能换成两句普通指令也能拿到 <strong>21 / 27</strong>，目前尚无法判断哪边更好。两项对照（无技能裸跑与两句普通指令）均沿用了两天前中途停止试验里保留的会话记录，且测试不含一切正常的发布场景。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>直指 <code>CLAUDE.md</code> 臃肿通病。</strong> <code>@unujwal</code>（<a href="https://x.com/unujwal/status/2139140757516878175" target="_blank" rel="noopener noreferrer">引用</a>）与 <code>@AhmedYsrrr</code>（<a href="https://x.com/AhmedYsrrr/status/2139066627815551078" target="_blank" rel="noopener noreferrer">引用</a>）都主张拿无技能的表现作对照，担心照抄的长提示词反而会拉低模型表现。</li>
+<li><strong>怎么测出低频错误？</strong> <code>@iam_shoaib14</code>（<a href="https://x.com/iam_shoaib14/status/2139003676052111590" target="_blank" rel="noopener noreferrer">回复</a>）举了视频剪辑的例子。他的 Agent 每次都会读过往复盘清单，平时绝大多数任务删掉也一样，直到某一次正好撞上老坑——常规抽样评测能衡量这类提醒的价值吗？</li>
+<li><strong>把可自动检查的规则写成测试。</strong> <code>@amit_XV</code>（<a href="https://x.com/amit_XV/status/2138993517980434694" target="_blank" rel="noopener noreferrer">回复</a>）建议，很多技能条款与其写成上下文让模型每轮重读，不如直接改成 lint 规则或自动化测试。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 给技能做评测时，除了比较新旧版本，试试再加两个对照组，分别只给任务、给任务加两句提示。技能要多花一倍的钱时，还可以比较同预算下两次独立运行的结果。遇到低频但代价高的错误，另设专门的回归案例，别让平均分掩盖了它。</p>
+</blockquote>
+<hr>
+<h3 id="s4"><span class="old-anchor" id="4-Armin-Ronacher《Agents-Don’t-Hallucinate》谈编码-Agent-怎样借助报错纠正猜测"></span><a href="#s4" class="headerlink" title="4. Armin Ronacher《Agents Don’t Hallucinate》谈编码 Agent 怎样借助报错纠正猜测"></a>4. Armin Ronacher《Agents Don’t Hallucinate》谈编码 Agent 怎样借助报错纠正猜测</h3><ul class="digest-sources">
+<li><strong>来源</strong> Armin Ronacher（<code>@mitsuhiko</code>，Flask 等开源项目作者，2027 年 1 月 1 日<a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/" target="_blank" rel="noopener noreferrer">博客原文</a>）· <a href="https://x.com/mitsuhiko/status/2138993534476980332" target="_blank" rel="noopener noreferrer">首发帖</a>（501 赞、412 收藏）· 实验玩具语言仓库 <a href="https://github.com/mitsuhiko/mlang" target="_blank" rel="noopener noreferrer"><code>mitsuhiko/mlang</code></a></li>
+<li><strong>标签</strong> <code>Context Engineering</code> <code>Agent 工作流</code></li>
+</ul>
+<p>2027 年 1 月 1 日，开发者 Armin Ronacher 发表 <a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/" target="_blank" rel="noopener noreferrer"><em>Agents Don’t Hallucinate</em></a>，认为单轮问答中出现的错误，在编码 Agent 得到明确的工具反馈后，往往能在几轮内纠正。</p>
+<p><strong>只有编译器，5 分钟能摸索出什么？</strong> Ronacher 用一门新造的编译型玩具语言 <code>mlang</code> 做实验。它用 <code>let name = fn(...) -&gt; T { ... };</code> 定义函数，支持由调用者作用域提供实现的 <code>operations</code>、特殊的回调绑定语法，以及用 <code>scope</code> 和 <code>spawn</code> 组织的并发。</p>
+<p>他把编译好的二进制文件直接交给 <code>pi</code> 中的 <code>Claude Opus 5.6</code>（没有另给源码和文档，但二进制文件内嵌了可读的标准库源码），要求它仅凭二进制反推出语言文档，再开新会话仅靠这份文档写程序。</p>
+<p>Agent 从编译器给出的报错中找线索，先试了三种回调写法，都被拒绝。它把报错分组比较，逐渐找到了正确语法，约 <strong>5 分钟</strong>就写出可运行示例和初版文档。</p>
+<p>Ronacher 在附记中补充了一个对照。将二进制内可读的标准库源码编码并移除文档注释后，Opus 5.6 耗时稍长依然成功。换用 <code>DeepSeek V4.1 Flash</code> 走了不同探索轨迹，也在相近时间内完成文档反推与编程。</p>
+<p><strong>工具能发现哪些错误？</strong> Ronacher 认为，许多工程师之所以低估 Agent，是因为把「单轮问答」和「多轮工具闭环」混为一谈。面对未知系统，大模型「编出三种错误语法再靠报错排除」恰恰是找到正解的必要探索。</p>
+<p>真正决定探索上限的，是编译器、严格格式校验器或 Lean 这类能给出精准反驳的反馈环。他的建议是<strong>精简开头的文档，在出错时再说明工具能做什么、该怎么用</strong>。</p>
+<p>Ronacher 也提醒，这种反复试错的能力会给闭源系统带来安全挑战。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>含糊的报错也有成本。</strong> <code>@heyinloop</code>（<a href="https://x.com/heyinloop/status/2139025202700800139" target="_blank" rel="noopener noreferrer">引用</a>）打了个比方。Agent 猜错三次回调语法就像新人上手陌生代码库，真正贵的是含糊的报错信息——一条模糊报错比一个弱模型更烧 Token。</li>
+<li><strong>工具没有检查的地方怎么办？</strong> <code>@xybmd</code>（<a href="https://x.com/xybmd/status/2139019845840806343" target="_blank" rel="noopener noreferrer">引用</a>）、<code>@HeyDeepak_</code>（<a href="https://x.com/HeyDeepak_/status/2139085272466043328" target="_blank" rel="noopener noreferrer">回复</a>）与 <code>@AIenthusiast10</code>（<a href="https://x.com/AIenthusiast10/status/2139080467101937837" target="_blank" rel="noopener noreferrer">回复</a>）提到类似的限制。文里初版文档误称 <code>unit</code> 没有字面量，直到写程序验证才推翻。<strong>闭环里留存下来的错误正是没有任何工具会反驳的部分</strong>——比如 Agent 对外汇报「测试全过」，但规则没检查它实际跑了 0 条测试。</li>
+<li><strong>有些判断很难自动验证。</strong> <code>@nobilix</code>（<a href="https://x.com/nobilix/status/2139099498009989321" target="_blank" rel="noopener noreferrer">回复</a>）分享自己在陌生语言 Blood 上拿 Opus 5.6 复现了同样的编译器闭环，但也指出核对判例是否存在相对容易，判断判例能否支撑论点就难多了。</li>
+<li><strong>检查上下文和运行环境。</strong> <code>@DigitalThorn</code>（<a href="https://x.com/DigitalThorn/status/2139105197591065024" target="_blank" rel="noopener noreferrer">回复</a>）和 <code>@monaal_sanghvi</code>（<a href="https://x.com/monaal_sanghvi/status/2139057323762930157" target="_blank" rel="noopener noreferrer">引用</a>）表示，很多所谓「Agent 幻觉」其实是过时上下文或沙箱配置问题，一概归咎于模型，反而容易漏掉这些原因。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 给工具设计报错时，可以拿一次真实的参数错误试试。在 <code>invalid parameter</code> 之外，指出<strong>哪个参数有误、合法选项有哪些、下一次怎么改</strong>。测试工具还应直接报出执行了多少条用例，免得 0 条也显示全通过。</p>
+</blockquote>
+<hr>
+<h3 id="s5"><span class="old-anchor" id="5-Stream-开源-PiccoloRTC，语音-SDK-的-iOS-压缩增量降约-46-，切网丢帧率降约-90"></span><a href="#s5" class="headerlink" title="5. Stream 开源 PiccoloRTC，语音 SDK 的 iOS 压缩增量降约 46%，切网丢帧率降约 90%"></a>5. Stream 开源 PiccoloRTC，语音 SDK 的 iOS 压缩增量降约 46%，切网丢帧率降约 90%</h3><ul class="digest-sources">
+<li><strong>来源</strong> Tommaso Barbugli（<code>@TbarbugliX</code>，Stream，2026 年 12 月 31 日<a href="https://x.com/TbarbugliX/status/2138694548553367625" target="_blank" rel="noopener noreferrer">X 长文</a>，361 赞、494 收藏）· 开源仓库 <a href="https://github.com/GetStream/PiccoloRTC" target="_blank" rel="noopener noreferrer"><code>GetStream/PiccoloRTC</code></a>（Apache 2.0，Rust）</li>
+<li><strong>标签</strong> <code>产品演进</code> <code>Agent 工作流</code></li>
+</ul>
+<p>2026 年 12 月 31 日，实时通信平台 Stream 工程师 Tommaso Barbugli 介绍了开源纯音频传输库 <strong>PiccoloRTC</strong>（Rust + QUIC，Apache 2.0），瞄准移动端语音 Agent 场景替代 WebRTC。</p>
+<p>据 Stream 介绍，底层库本身体积不到完整 WebRTC 的十分之一。集成进 Stream Agents SDK 后，相对自家纯音频裁剪 WebRTC 仍把 iOS 压缩包增量再降约 <strong>46%</strong>。作者还报告冷构建依赖下载量减少 <strong>94%</strong>，但图中未列出这项降幅对应的旧版下载量。</p>
+<p><strong>为什么要动 WebRTC？</strong> Stream 团队早先发现，仅语音功能就给集成自家 SDK 的 App 增加约 12 MB。语音 Agent 直接连到媒体转发服务器（SFU），却仍要处理 WebRTC 为点对点通信设计的 ICE、STUN、TURN、SDP 协商和单独的信令层。</p>
+<p><strong>包体与冷构建实测。</strong> 按 Stream 公布的同款 iOS Release（<code>arm64</code>）应用实测，集成 <code>Stream Agents - PiccoloRTC</code> 的 SDK 总增量为压缩 <strong>1.81 MB</strong>、未压缩 <strong>4.26 MB</strong>。对比自家纯音频裁剪 WebRTC（压缩 3.32 MB、未压缩 7.64 MB），压缩增量按图复算降 <strong>45.5%</strong>（作者称约 <strong>46%</strong>），未压缩增量降 <strong>44.2%</strong>。</p>
+<p>同一张图中，按压缩和未压缩的顺序，Google Gemini 与 OpenAI WebRTC 均为 5.89 / 12.66 MB，完整 WebRTC 为 7.41 / 16.48 MB，LiveKit（8.69 / 19.60 MB）、ElevenLabs（8.86 / 20.05 MB）和 Agora（16.81 / 34.73 MB）均高出数倍。</p>
+<p>在 40 Mbit/s 限速下的 SwiftPM 冷解析测试中，拉取 <code>Stream Agents + PiccoloRTC</code> 依赖仅需下载 <strong>6.39 MB（1.3 秒）</strong>，而 Gemini/OpenAI WebRTC 为 46.6 MB（9.3 秒），LiveKit 与 ElevenLabs 超过 760 MB（逾 150 秒）。这组时间对应依赖下载，完整构建还要算上编译和链接等步骤。</p>
+<p><img src="/asset/digest/2027-01-02/piccolortc-sdk-size.webp" alt="Voice agent SDK size：Stream 官方实测同款 iOS Release arm64 应用集成各语音 Agent SDK 的压缩与未压缩增量体积，来源 Stream / @TbarbugliX。PiccoloRTC 为 1.81 MB / 4.26 MB，Stream 纯音频 WebRTC 为 3.32 MB / 7.64 MB，Google Gemini 与 OpenAI WebRTC 均为 5.89 MB / 12.66 MB，完整 WebRTC 为 7.41 MB / 16.48 MB，LiveKit 为 8.69 MB / 19.60 MB，ElevenLabs 为 8.86 MB / 20.05 MB，Agora 为 16.81 MB / 34.73 MB"></p>
+<p><strong>换掉传输层，沿用 Opus。</strong> PiccoloRTC 采用纯 C/S 架构与 QUIC 数据报（UDP 受限时回落 TLS/TCP 与 WSS），去掉 ICE/STUN/TURN 后实现冷连接 <strong>1-RTT</strong> 建链，建链延迟追平预先准备 SDP 条件下的 OpenAI Realtime API。手机在 Wi-Fi 与 5G 间切换时，凭借 QUIC Connection ID 无需重做 TLS 即可续传。</p>
+<p>音频层沿用 <strong>Opus 48 kHz</strong>（确保在 SFU 上与存量 WebRTC 客户端免转码互通），复用 RTP（RED 冗余、RTX 重传）、RTCP、类 NetEq 自适应抖动缓冲（带 WSOLA 保音高变速）与回声消除。</p>
+<p>按默认 32 kbps 的 Opus 码率，发送端初始总预算为 128 kbps，排队延迟达 50 ms 以上砍 25%（叠加 5% 丢包砍 1/3），遇拥塞优先削减 RED 冗余，给 Opus 至少留 12 kbps。连接与重连逻辑由 Rust 处理，Swift/Kotlin 封装层保持极薄。</p>
+<p>在 Wi-Fi 与蜂窝切换实测中（每套栈 6 轮，对照组为模拟信令丢失后立即首次重试、开启 ICE 重启的自托管 LiveKit），PiccoloRTC 丢帧率 <strong>0.39%</strong>，相对对照的 <strong>3.76%</strong> 约降 <strong>90%</strong>（原文称约十倍差距）。两次切换时，最长断音的中位数分别为 <strong>87 ms / 0 ms</strong>（对照 <strong>548 ms / 294 ms</strong>）。</p>
+<p>不过原图同时披露，该测试中 PiccoloRTC 的初始播放延迟为 <strong>217 ms</strong>，高于对照 WebRTC 的 <strong>86 ms</strong>。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>切网一定要重启 ICE 吗？</strong> Justin Uberti（<code>@juberti</code>，<a href="https://x.com/juberti/status/2138716257939837364" target="_blank" rel="noopener noreferrer">回复 1</a>、<a href="https://x.com/juberti/status/2138736834662519181" target="_blank" rel="noopener noreferrer">回复 2</a>）指出，纯音频场景本身就能大幅裁减 WebRTC 体积，而且切网并不一定需要 ICE 重启——WebRTC 的 ICE username 在机制上就类似于 QUIC Connection ID。Barbugli（<a href="https://x.com/TbarbugliX/status/2138724091838554474" target="_blank" rel="noopener noreferrer">回应</a>）承认团队两周前已把 WebRTC 裁成纯音频版，随后决定再迈一步彻底重写为 Rust + QUIC，并认可 Uberti 对 ICE 重启的指正。</li>
+<li><strong>看好平滑迁移，也质疑浏览器侧必要性。</strong> <code>@Yashpatel61016</code>（<a href="https://x.com/Yashpatel61016/status/2138955516155932872" target="_blank" rel="noopener noreferrer">评论</a>）赞赏保留 Opus 免转码互通让存量系统可以渐进替换。<code>@defnotutkarsh</code>（<a href="https://x.com/defnotutkarsh/status/2138735614044594617" target="_blank" rel="noopener noreferrer">评论</a>）与 <code>@IgorIlyinsky</code>（<a href="https://x.com/IgorIlyinsky/status/2138738284969009539" target="_blank" rel="noopener noreferrer">评论</a>）则反问浏览器端 WebRTC 是否已够用、以及 10 MB 对大型 App 是否真构成门槛。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 浏览器自带 WebRTC。原生移动 App 要接入语音时，可以同时比较 SDK 增加的体积、用户说完第一句话后要等多久，以及切网时断音多久。Stream 测得的 <strong>217 ms 对 86 ms</strong> 是初始播放延迟，不等于整段对话的首字响应时间。</p>
+</blockquote>
+<hr>
+<h2 id="g3"><span class="old-anchor" id="三、安全与隐私风波"></span><a href="#g3" class="headerlink" title="三、安全与隐私风波"></a>三、安全与隐私风波</h2><h3 id="s6"><span class="old-anchor" id="6-Anthropic-工程负责人致歉，桌面设备检查遭诉，聊天标题误传给-Sift-约-30-个月"></span><a href="#s6" class="headerlink" title="6. Anthropic 工程负责人致歉，桌面设备检查遭诉，聊天标题误传给 Sift 约 30 个月"></a>6. Anthropic 工程负责人致歉，桌面设备检查遭诉，聊天标题误传给 Sift 约 30 个月</h3><ul class="digest-sources">
+<li><strong>来源</strong> Anthropic 官方帮助中心的两份公告 <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer"><em>Removing a fraud prevention test from Claude</em></a> 与 <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener noreferrer"><em>Chat titles and location data erroneously shared with our fraud prevention provider</em></a> · Anthropic 工程负责人 Rahul Patil（<code>@AnthropicAI</code>，2027 年 1 月 1 日 02:24 UTC <a href="https://x.com/AnthropicAI/status/2138823724597948788" target="_blank" rel="noopener noreferrer">公开致歉帖</a>，660 万浏览、1.25 万赞、6,657 回复、2,946 引用，及<a href="https://x.com/AnthropicAI/status/2138823726552809906" target="_blank" rel="noopener noreferrer">披露链接回复</a>）· Hall Attorneys 律所（<code>@nicholashall</code>，2026 年 12 月 30 日<a href="https://x.com/nicholashall/status/2138418559361630314" target="_blank" rel="noopener noreferrer">拟议集体诉讼帖</a>，2.15 万赞，及<a href="https://www.hallattorneys.com/anthropic" target="_blank" rel="noopener noreferrer">律所公告页</a>）</li>
+<li><strong>标签</strong> <code>行业观察</code> <code>产品演进</code></li>
+</ul>
+<p>2027 年 1 月 1 日，Anthropic 工程负责人 Rahul Patil 通过官方账号公开致歉，承认团队在一周内接连披露两起反欺诈相关隐私事件且沟通滞后——用户往往先在外部渠道得知消息，才收到官方说明。同一周还披露了 OpenAI Codex 桌面端误传本地 Git 改动事件（<a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener noreferrer"><code>#71902</code></a>）。</p>
+<p><strong>第一起涉及 Claude Desktop 的设备检查。</strong> 据 Anthropic <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">第一篇官方公告</a>，为打击批量注册并向被封禁用户等转售账号的行为，公司于 <strong>2026 年 12 月 15 日至 27 日</strong>在不足 <strong>10%</strong> 的 Free、Pro、Max 与 Ultra 个人桌面端账号运行了反欺诈测试。</p>
+<p>官方说明，即使设备上有 Umber Finch 文件，也不能据此认定检查实际运行过。该测试未涉及 Team、Enterprise、API、终端版 Claude Code、第三方模式及政府版，但在工作设备上登录个人账号仍可能命中。</p>
+<p>官方确认采集项包括经本机哈希的机器 ID、硬件序列号与 TPM 公钥（例外是应用自身生成的一个公钥，改为存储前哈希），以及硬件型号、系统加密/杀软状态、VPN/代理、时区语言、设备托管状态及特定伪装工具检测，强调<strong>未读取聊天、文档或键入内容</strong>，但承认下发代码权限宽于所需。</p>
+<p>按公告，测试已关闭，数据正在删除，依法必须保留的少数情况除外。桌面端升级至 Stable <code>20.3155.2</code>（或对应通道新版）可移除非活跃代码。12 月 30 日，Hall Attorneys 律所发文称已就此提起拟议集体诉讼。</p>
+<p><strong>第二起涉及反欺诈服务商 Sift 收到的标题、页面地址和位置数据。</strong> 紧随其后的<a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener noreferrer">第二篇官方公告</a>分别说明了三类数据的范围。标题误传涉及 <strong>所有套餐（含 Team 与 Enterprise）</strong>。</p>
+<ul>
+<li><p><strong>聊天、项目与 Artifact 标题</strong> 公告列出了各入口的受影响时间。Claude 网页端与桌面端（全档位）<strong>2024 年 6 月至 2026 年 12 月</strong>、Claude Code 桌面版 2026 年 1 至 12 月、Claude Code 网页版 2026 年 1 至 5 月、Claude Duet（网页与桌面）2026 年 9 至 12 月。官方坦承，聊天标题虽多为自动摘要，但可能<strong>逐字引用用户提示词</strong>或含用户手改内容。</p>
+<p>官方称未共享完整对话。Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry、终端版 Claude Code CLI、桌面端第三方模式及政府版均未共享标题。</p>
+</li>
+<li><p><strong>页面地址（URL）</strong> 官方另行说明，若用户通过预填提示词链接打开 Claude，地址可能包含该提示词。在 Claude Console 上，页面地址可能包含搜索词、用量筛选器或共享 Playground 链接的提示词开头，但 API 请求与响应未被共享（公告未就页面地址另列独立起止月）。</p>
+</li>
+<li><p><strong>移动端位置（有限情形）</strong> 官方表示，使用 2025 年 9 月至 2026 年 7 月发布的 App 版本且授予 Claude 定位权限时，Sift <strong>可能</strong>收集了设备位置。目前 Sift 保证未用标题数据训练模型并正配合删除。官方建议移动端升至 <code>1.260709</code> 或以上，并刷新网页、重启桌面端。</p>
+</li>
+</ul>
+<p><strong>四项整改承诺。</strong> Patil 在致歉帖中承诺近期公布可供外部监督的隐私原则，并公开正在进行的供应商审计结果。他还承诺复查自家收集的数据，删除不必要的字段，说明保留哪些数据、如何收集，并增加隐私领域的人员和基础设施投入。</p>
+<p><strong>社区反馈</strong></p>
+<ul>
+<li><strong>标题本身可能就是机密。</strong> <code>@Klaudnin3</code>（<a href="https://x.com/Klaudnin3/status/2138992659200901577" target="_blank" rel="noopener noreferrer">分析帖</a>，246 赞）认为，即使设备检查跳过了 Team 与 Enterprise，误传标题的事件也值得企业重视。法务或并购团队的对话标题就可能含敏感信息。他预计企业续约时会更严格地审查供应商的数据流。</li>
+<li><strong>质疑第一方子域中转。</strong> 帖子获 140 万浏览的 <code>@ns123abc</code>（<a href="https://x.com/ns123abc/status/2138855677338542421" target="_blank" rel="noopener noreferrer">原帖</a>，1.48 万赞，属社区二手汇总与激烈批评口径）质疑 Sift 的请求经 <code>s-cdn.anthropic.com</code> 转发，可能影响浏览器插件拦截。两份公告均未说明这项配置，本期无法独立确认该说法。</li>
+<li><strong>谁来回应，承诺如何落实？</strong> 在 6,600 余条回复和近 3,000 条引用中，<code>@7xmohamedd</code>（<a href="https://x.com/7xmohamedd/status/2139143230599864807" target="_blank" rel="noopener noreferrer">引用</a>）质疑为何由工程负责人而非 CEO 出面承担责任，<code>@MantraVidHQ</code>（<a href="https://x.com/MantraVidHQ/status/2139139659435569228" target="_blank" rel="noopener noreferrer">回复</a>）则追问，若未来再次违背所谓「可监督的原则」，除了再来一封道歉信，究竟有什么实质约束。</li>
+</ul>
+<blockquote>
+<p><strong>工程启发</strong> 审查应用的数据流时，别漏掉<strong>对话标题、页面地址和设备信息</strong>。可以用虚构项目名和无敏感信息的测试对话，逐项核对哪些字段会交给第三方、保存多久、如何删除。选用 API、云托管或终端工具时，分别查清自己所用版本和服务协议的适用范围。</p>
+</blockquote>
+</div>
+    
+    <div class="post-end">
+      
+        <a class="see-more" href="/digest/"><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回全部剪报</a>
+      
+      <button class="copy-link js-only" type="button"><svg class="icon icon-link" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-4.2-2.8 2-2a5 5 0 0 1 7.1 7.1l-2 2m-4.6 4.5-2 2a5 5 0 0 1-7.1-7.1l2-2"/></svg> 复制链接</button>
+    </div>
+    
+    <nav class="neighbors" aria-label="前后期剪报">
+      
+        <a href="/digest/2027-01-01/"><small>上一期</small>Grok 5 Beta 实测、Codex 代码上传事件与 MemOrch 记忆治理</a>
+      
+    </nav>
+    
+    
+      <section id="comments" aria-labelledby="comments-title" data-repo="LouisShark/blog_comment" data-label="digest">
+        <div class="discussion-bar">
+          <h2 id="comments-title">本期讨论</h2>
+          <a class="see-more" href="https://github.com/LouisShark/blog_comment/issues?q=is%3Aissue%20in%3Atitle%20%22digest%2F2027-01-02%2F%22" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.78-.24.78-.55V20.3c-3.16.7-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.53-.29-5.19-1.26-5.19-5.64 0-1.24.45-2.26 1.18-3.06-.12-.28-.5-1.44.11-3.01 0 0 .97-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.73.12 3.01.73.8 1.18 1.82 1.18 3.06 0 4.4-2.67 5.35-5.21 5.63.41.36.78 1.05.78 2.12v3.13c0 .3.2.66.8.55A11.4 11.4 0 0 0 12 .8Z"/></svg>在 GitHub 查找讨论<svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <button class="all-posts" type="button" hidden aria-controls="comment-thread" aria-expanded="false"><span>展开站内评论</span><svg class="icon icon-down" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <p class="discussion-status" role="status"></p>
+        <div id="comment-thread" hidden></div>
+      </section>
+    
+  </article>
+  
+    <aside class="toc-panel" aria-label="本期目录">
+      <h2>本期目录</h2>
+      
+<ol class="toc" style="--depth:0">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g1"><span class="toc-text">一、前沿论文与模型架构</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span> <span class="toc-text">哈佛商学院研究者把群体扩大到 10 万个 Agent，哪些记录会让作弊更常见？</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span> <span class="toc-text">NVIDIA Dory2.0-4B 技术报告，4 轮循环的 13 项均分追平总参数近 9 倍的模型</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g2"><span class="toc-text">二、Agent 工程、评测减法与实时传输栈</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span> <span class="toc-text">Garry Tan 给 gstack 做减法，5 个技能的指令文件缩小 76%–97%</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span> <span class="toc-text">Armin Ronacher《Agents Don’t Hallucinate》谈编码 Agent 怎样借助报错纠正猜测</span></a>
+      
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span> <span class="toc-text">Stream 开源 PiccoloRTC，语音 SDK 的 iOS 压缩增量降约 46%，切网丢帧率降约 90%</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#g3"><span class="toc-text">三、安全与隐私风波</span></a>
+      
+<ol class="toc-child" style="--depth:1">
+  
+    <li class="toc-item">
+      <a class="toc-link" href="#s6"><span class="toc-num">06</span> <span class="toc-text">Anthropic 工程负责人致歉，桌面设备检查遭诉，聊天标题误传给 Sift 约 30 个月</span></a>
+      
+    </li>
+  
+</ol>
+
+    </li>
+  
+</ol>
+
+
+      <a class="see-more" href="#top"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到顶部</a>
+    </aside>
+  
+</div>
+</main>
+  <footer class="wrap footer">
+    <span>© 2017–2027 <a href="/">LouisShark</a></span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>
+    <a href="/links/">友链</a>
+    <a href="/tags/">标签</a>
+    <a href="/digest/atom.xml">剪报 RSS</a>
+    <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon icon-top" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="search"  aria-label="站内搜索" data-url="/search.json">
+  <div class="search-field">
+    <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="7.3"/><path d="m16 16 5 5"/></svg>
+    <input type="search" maxlength="100" placeholder="搜索文章、作品、项目或 Demo…" autocomplete="off" aria-label="搜索文章、作品、项目或 Demo" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autofocus>
+    <button class="round close-search" type="button" aria-label="关闭搜索"><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div id="matches" role="listbox" aria-label="搜索结果"></div>
+  <p class="search-help"><span>↑ ↓ 选择</span><span>↵ 打开</span><span>Esc 关闭</span></p>
+  <template id="quick-links">
+    <a href="/ai/" data-group="页面" data-detail="AI Demo">新模型尝鲜</a>
+    
+      <a href="https://purr-fm.ilouis.me/" data-detail="Astra 6.3 · 橘猫开的像素电台，四个频道，八首歌。把海浪声调大一点，再混进几滴雨。" data-group="新模型尝鲜" data-model="Astra 6.3" target="_blank" rel="noopener">Purr FM</a>
+    
+      <a href="https://dayang.ilouis.me/" data-detail="Fable 5.2 · 碰一下「打样」两个字，看错开的色版弹回原位。用放大镜检查印刷网点，最后签字盖章。" data-group="新模型尝鲜" data-model="Fable 5.2" target="_blank" rel="noopener">一张打样</a>
+    
+    
+      <a href="https://github.com/LouisShark/chatgpt_system_prompt" data-detail="chatgpt_system_prompt  HTML GPT 系统提示词合集与研究笔记" data-group="作品">PromptCraft</a>
+    
+      <a href="https://github.com/BerriAI/litellm" data-detail=" BerriAI Python 统一接入多家大模型的 AI 网关" data-group="项目">litellm</a>
+    
+      <a href="https://github.com/openai/openai-agents-python" data-detail=" openai Python OpenAI 的多智能体开发框架" data-group="项目">openai-agents-python</a>
+    
+      <a href="https://github.com/LouisShark/Jbox2dDemo" data-detail="  Java 用 JBox2D 做的二维物理小实验" data-group="项目">Jbox2dDemo</a>
+    
+      <a href="https://github.com/LouisShark/QQChangeVoice" data-detail="  C 用 FMOD 实现 QQ 变声效果" data-group="项目">QQChangeVoice</a>
+    
+      <a href="https://github.com/LouisShark/CGifDemo" data-detail="  C 用 C 在 Android 上播放 GIF 动画" data-group="项目">CGifDemo</a>
+    
+      <a href="https://github.com/LouisShark/LouisMap" data-detail="  Java 用 SVG 手搓 Android 交互地图" data-group="项目">LouisMap</a>
+    
+      <a href="https://github.com/LouisShark/LouisFFmpeg" data-detail="   音视频处理与 FFmpeg 实验" data-group="项目">LouisFFmpeg</a>
+    
+    
+      <a href="/" data-group="页面">首页</a>
+    
+      <a href="/archives/" data-group="页面">文章归档</a>
+    
+      <a href="/projects/" data-group="页面">开源项目</a>
+    
+      <a href="/about/" data-group="页面">关于我</a>
+    
+      <a href="/tags/" data-group="页面">全部标签</a>
+    
+      <a href="/categories/" data-group="页面">文章分类</a>
+    
+      <a href="/links/" data-group="页面">友链</a>
+    
+  </template>
+</dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "187a672dfd7646e5aff25c0e39becb90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
